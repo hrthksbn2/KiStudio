@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="settings-tick-shapes-chart-fix-112">
+<meta name="traku-build" content="tick-square-row-wakesleep-chart-fix-113">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -774,20 +774,17 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 
 
 
-/* Tick type picker: full-width shape previews, one choice per row */
-#ss #sb .tick-shapes{display:flex;flex-direction:column;gap:0;margin:8px 0}
-#ss #sb .tick-shapes button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;min-width:0;height:58px;min-height:58px;padding:0 6px;border:0;border-bottom:1px solid rgba(255,255,255,.20);border-radius:0;background:transparent;color:var(--ink);font-size:0}
-#ss #sb .tick-shapes button[aria-pressed=true]{background:rgba(255,255,255,.10)}
-#ss #sb .tick-shapes .shp{position:relative;display:block;flex:0 0 calc(100% - 14px);width:calc(100% - 14px);height:18px;margin:0;background:#f4f4f4;vertical-align:initial}
+/* Tick type picker: five standard square previews in one horizontal row */
+#ss #sb .tick-shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+#ss #sb .tick-shapes button{box-sizing:border-box;display:grid;place-items:center;width:100%;aspect-ratio:1/1;height:auto;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:6px;background:transparent;color:var(--ink);font-size:0}
+#ss #sb .tick-shapes button[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.12)}
+#ss #sb .tick-shapes .shp{position:relative;display:block;flex:none;width:16px;height:16px;margin:0;background:var(--ink);vertical-align:initial}
 #ss #sb .tick-shapes .shp-circle{border-radius:50%}
 #ss #sb .tick-shapes .shp-square{border-radius:2px}
-#ss #sb .tick-shapes .shp-x{background:transparent;clip-path:none}
-#ss #sb .tick-shapes .shp-x::before,#ss #sb .tick-shapes .shp-x::after{content:"";position:absolute;left:0;top:7px;width:100%;height:4px;background:#f4f4f4}
-#ss #sb .tick-shapes .shp-x::before{transform:rotate(2deg)}
-#ss #sb .tick-shapes .shp-x::after{transform:rotate(-2deg)}
-#ss #sb .tick-shapes .shp-check{height:18px;border-radius:50%;clip-path:none}
-#ss #sb .tick-shapes .shp-check::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:6px;transform:translate(-50%,-65%) rotate(-45deg);border-left:3px solid #111;border-bottom:3px solid #111;background:transparent;clip-path:none}
-#ss #sb .tick-shapes .shp-box{height:20px;border:2px solid #f4f4f4;border-radius:3px;background:transparent}
+#ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
+#ss #sb .tick-shapes .shp-check{width:18px;height:18px;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+#ss #sb .tick-shapes .shp-box{width:16px;height:16px;border:2px solid var(--ink);border-radius:2px;background:transparent}
+#ss #sb .tick-shapes .shp-box::after{width:8px;height:8px;background:var(--bg)}
 /* Tick color and size controls use the same compact square C/P/reset buttons */
 #ss #sb .tick-control{display:flex;flex-direction:column;gap:10px}
 #ss #sb .tick-color-tools{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 28px 34px;align-items:center;gap:4px}
@@ -1321,28 +1318,32 @@ function chartSVG(data){
 function sleepChartSVG(){
  const axisFont=FONT_OPTIONS.includes(S.ui&&S.ui.fonts&&S.ui.fonts.dhd)?S.ui.fonts.dhd:"Plus Jakarta Sans";
  const W=340,pl=48,pr=8,pt=12,pb=42,ph=156,base=pt+ph/2,pixel=4.5,gap=2,monthBoundaryGap=8.5,unit=pixel+gap,days=[],offset=pl+8;
- const today=new Date(),end=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-const actualTimes={};for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry)continue;for(const type of ["w","s"]){if(!entry[type])continue;const actualDate=entry[type+"Date"]||recordDate;(actualTimes[actualDate]||(actualTimes[actualDate]={}))[type]=entry[type];const parts=actualDate.split("-").map(Number),date=new Date(parts[0],parts[1]-1,parts[2]);if(date>end)end.setTime(date.getTime())}}
- const start=new Date(end);start.setDate(end.getDate()-29);
+ const end=new Date(),today=new Date(end.getFullYear(),end.getMonth(),end.getDate());
+ const start=new Date(today);start.setDate(today.getDate()-29);
+ const actualTimes={};
+ for(const [recordDate,entry] of Object.entries(S.tm||{})){
+  if(!entry||typeof entry!=="object")continue;
+  for(const type of ["w","s"]){
+   const value=entry[type];if(typeof value!=="string"||!/^\d{1,2}:\d{2}$/.test(value))continue;
+   const rawDate=entry[type+"Date"]||recordDate,parts=String(rawDate).split("-").map(Number);
+   if(parts.length!==3||!parts.every(Number.isFinite))continue;
+   const date=new Date(parts[0],parts[1]-1,parts[2]);
+   if(Number.isNaN(date.getTime())||date<start||date>today)continue;
+   const dateKey=key(date);
+   (actualTimes[dateKey]||(actualTimes[dateKey]={}))[type]=value;
+  }
+ }
  for(let i=0;i<30;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=key(d),tm=actualTimes[k]||{};days.push({k,day:String(d.getDate()),month:d.getMonth(),year:d.getFullYear(),monthLabel:L().mo[d.getMonth()],monthKey:d.getFullYear()+"-"+d.getMonth(),w:tm.w||null,s:tm.s||null})}
  const x=i=>offset+i*unit+days.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey!==days[k].monthKey?monthBoundaryGap-gap:0),0)+pixel/2;
  const mins=t=>{const q=t.split(":").map(Number);return q[0]*60+q[1]};
  const ticks=Array.from({length:25},(_,i)=>{const h=i-12;return {h,l:String((12+h+12)%12||12)}});
  const grid=ticks.map(t=>{const yy=base-t.h*unit,opacity=t.h===0?".38":(t.h>0?".15":".10");return '<line x1="'+(pl-3)+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="currentColor" stroke-opacity="'+opacity+'" shape-rendering="crispEdges"/><text x="'+(pl-7)+'" y="'+(yy+2.2)+'" text-anchor="end" font-size="6" fill="currentColor">'+t.l+'</text>'+((t.h===0||Math.abs(t.h)===12)?'<text x="'+(pl-32)+'" y="'+(yy+2.2)+'" text-anchor="end" font-size="6" fill="currentColor">'+(t.h===0?"PM":"AM")+'</text>':"")}).join("");
- const pixels=(key,color)=>days.map((d,i)=>{
-  if(!d[key])return "";
-  let delta=(mins(d[key])-720)/60;
-  if(delta===-12&&key==="s")delta=12;
-  const abs=Math.abs(delta),count=Math.floor(abs),fraction=abs-count,cx=x(i),xx=cx-pixel/2;
+ const pixels=(type,color)=>days.map((d,i)=>{
+  const value=d[type];if(!value)return "";
+  const delta=(mins(value)-720)/60,cx=x(i),xx=cx-pixel/2,abs=Math.abs(delta),count=Math.floor(abs),fraction=abs-count;
   let out="";
-  for(let q=0;q<count;q++){
-   const yy=delta>=0?base-(q+1)*unit:base+1+q*unit;
-   out+='<rect x="'+xx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+pixel+'" height="'+pixel+'" fill="'+color+'" shape-rendering="crispEdges"/>';
-  }
-  if(fraction>0.001){
-   const yy=delta>=0?base-(count+1)*unit+pixel*(1-fraction):base+1+count*unit;
-   out+='<rect x="'+xx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+pixel+'" height="'+(pixel*fraction).toFixed(2)+'" fill="'+color+'" shape-rendering="crispEdges"/>';
-  }
+  for(let q=0;q<count;q++){const yy=delta>=0?base-(q+1)*unit:base+1+q*unit;out+='<rect x="'+xx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+pixel+'" height="'+pixel+'" fill="'+color+'" shape-rendering="crispEdges"/>'}
+  if(fraction>0.001){const yy=delta>=0?base-(count+1)*unit+pixel*(1-fraction):base+1+count*unit;out+='<rect x="'+xx.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+pixel+'" height="'+(pixel*fraction).toFixed(2)+'" fill="'+color+'" shape-rendering="crispEdges"/>'}
   return out;
  }).join("");
  const labelY=pt+ph+20;
