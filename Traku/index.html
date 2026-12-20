@@ -673,6 +673,56 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   border-bottom-color:rgba(255,255,255,.42)!important;
 }
 
+
+/* Settings element controls: keep Font/Color + C/P/Reset on one line */
+#ss #sb .setting-list-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"name name" "font color"!important;
+  column-gap:10px!important;
+}
+#ss #sb .setting-mini{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 28px 28px 28px!important;
+  align-items:center!important;
+  gap:3px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+#ss #sb .setting-open{
+  width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+#ss #sb .setting-copy{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:28px!important;
+  min-width:28px!important;
+  height:28px!important;
+  min-height:28px!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.42)!important;
+  border-radius:5px!important;
+  background:transparent!important;
+  color:rgba(255,255,255,.94)!important;
+  -webkit-text-fill-color:rgba(255,255,255,.94)!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+@media(max-width:390px){
+  #ss #sb .setting-list-row{column-gap:7px!important}
+  #ss #sb .setting-mini{
+    grid-template-columns:minmax(0,1fr) 25px 25px 25px!important;
+    gap:2px!important;
+  }
+  #ss #sb .setting-copy{
+    width:25px!important;min-width:25px!important;
+    height:25px!important;min-height:25px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1592,15 +1642,3 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
-
-/* Compact square C/P controls in Settings element rows */
-#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:4px!important}
-#ss #sb .setting-copy{width:30px!important;min-width:30px!important;height:30px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:6px!important;font-size:12px!important;font-weight:700!important;line-height:1!important}
-@media(max-width:390px){#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 28px 28px!important;gap:3px!important}#ss #sb .setting-copy{width:28px!important;min-width:28px!important;height:28px!important}}
-
-/* Clearly bordered square C / P / Reset controls */
-#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px 30px!important;gap:4px!important}
-#ss #sb .setting-copy{box-sizing:border-box!important;width:30px!important;min-width:30px!important;height:30px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:5px!important;background:transparent!important;color:rgba(255,255,255,.94)!important;-webkit-text-fill-color:rgba(255,255,255,.94)!important;font-size:12px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important}
-#ss #sb .setting-copy:disabled{opacity:.28!important}
-#ss #sb .setting-copy svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:390px){#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 27px 27px 27px!important;gap:3px!important}#ss #sb .setting-copy{width:27px!important;min-width:27px!important;height:27px!important}}
