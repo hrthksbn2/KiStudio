@@ -8,8 +8,6 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     await Promise.all((await caches.keys()).filter(name => name.startsWith("traku-pages-") && name !== CACHE_NAME).map(name => caches.delete(name)));
     await self.clients.claim();
-    const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    await Promise.all(clients.map(client => client.navigate(client.url).catch(() => null)));
   })());
 });
 
