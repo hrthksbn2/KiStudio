@@ -1,5 +1,6 @@
 
 const $=s=>document.querySelector(s);
+/* 01 — Language strings and shared utilities */
 const T={
 en:{journal:"Journal",pastJournal:"Past journal",todayJournal:"Today’s journal",writeJournal:"Write today’s journal",pleaseWrite:"Please write today’s journal",saveJournal:"Save journal",editJournal:"Edit",mo:["January","February","March","April","May","June","July","August","September","October","November","December"],wd:["S","M","T","W","T","F","S"],add:"Add habit",none:"No habits yet. Add your first one.",nw:"New habit",ed:"Edit habit",ph:"Habit name",save:"Save",del:"Delete habit",del2:"Tap again to delete",err:"Name your habit first.",prev:"Previous month",next:"Next month",sw:"BM",swl:"Switch to Bahasa Malaysia",se:"Settings",fo:"Font",rs:"Reset to default",vibration:"Vibration",animation:"Tick Animation",on:"On",off:"Off",cp:"Copy",ps:"Paste",au:"Follow category",go:"Add",og:"Organize",ot:"Other",cx:"Cancel",sa:"Saturation",mv:"Drag to move",lg:"Language",cps:"Copy size",pss:"Paste size",gm:"Wake up &amp; Sleep",gj:"Journal",tmw:"Wake up",tms:"Sleep",hl:"Header Layout",hc:"Header cards",hcon:"On",hcoff:"Off",ym:"Year &amp; Month",pL:"Left",pC:"Center",pR:"Right",ba:"Done / total",bb:"Avg wake &amp; sleep",bc:"Best streaks",bd:"Percent done",p1:"Today",p2:"Week",p3:"Month",p4:"Year",bs:"Streak",cu:"now",dy:"d",cl:"Close",dash:"Dashboard",cal:"Calendar",gdb:"Dashboard",gkl:"Calendar",n_pd:"Percent &amp; ticks",n_ws:"Wake up &amp; sleep",n_sd:"Sleep duration",n_st:"Streaks",n_tt:"Total ticks",n_bd:"Best day / weekday / month",n_th:"Top &amp; worst habit",s_pd:"% &amp; ticks",s_ws:"Wake/sleep",s_sd:"Sleep dur.",s_st:"Streaks",s_tt:"Total",s_bd:"Best day",s_th:"Top/worst",f_sd:"Duration",f_rn:"Running",f_h:"habits",f_tt:"Total",f_k:"ticks",f_bd:"Best day",f_bw:"Best wkday",f_bm:"Best month",d_bd:"Best day",d_bm:"Best month",gdash:"Go to dashboard",gtbl:"Go to table",gcal:"Go to calendar",dsd:"Sleep duration",dbs:"Best streak",das:"Running streaks",dpd:"Perfect days",dta:"Total ticks",dbw:"Best weekday",dtp:"Top habit",dlh:"Needs work",dtr:"Trend",dr1:"30 days",dr2:"12 weeks",dr3:"12 months",dbh:"By habit \u00b7 this month",dall:"all habits",wdf:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],gd:"Dark",gl:"Light",be:"Spare box 1",bf:"Spare box 2",emp:"Empty. Reserved for a future indicator.",wkl:"Week",dd:"Day / Date",tcl:"Clear",szl:"Size",tc:"Tick",lo:"Opacity",lt:"Thickness",sh:"Shape",s1:"Circle",s2:"Square",s3:"X",s4:"Check",s5:"Checkbox",co:"Color &amp; Size",gp:"Page",gh:"Header",gt:"Table",gb:"Bottom bar",bk:"Back",c0:"No Categories",sc:"Sub-category",sn:"Add sub-category",ca:"Categories",ac:"Add category",nc:"New category",dc:"Delete?",el:["Background","Category List","App Name","Year","Month","Arrows","Habit Names","Dates","Weekday Letters","Grid Lines","Tick","Today Column","Add Button","Settings Icon","Bottom Bar","Header","Weekend","Category Name","Wake Up Time","Sleep Time","Week Border","Week Names","Row Labels","Card Background","Card Label","Card Value","Card Note","Section Titles","Chart Line","Habit Rows","Calendar Weekdays","Calendar Day Numbers","Calendar Day Counts","Progress Fill","Day Background","Today Outline","Journal Title","Journal Day &amp; Date","Journal Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator","Blank Journal Icon","Written Journal Icon","Header Card Background","Header Card Text","Default Items"]},
 ms:{journal:"Jurnal",pastJournal:"Jurnal lepas",todayJournal:"Jurnal hari ini",writeJournal:"Tulis jurnal hari ini",pleaseWrite:"Sila tulis jurnal hari ini",saveJournal:"Simpan jurnal",editJournal:"Edit",mo:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],wd:["A","I","S","R","K","J","S"],add:"Tambah tabiat",none:"Belum ada tabiat. Tambah yang pertama.",nw:"Tabiat baharu",ed:"Ubah tabiat",ph:"Nama tabiat",save:"Simpan",del:"Padam tabiat",del2:"Tekan sekali lagi untuk padam",err:"Isi nama tabiat dahulu.",prev:"Bulan sebelum",next:"Bulan seterusnya",sw:"EN",swl:"Switch to English",se:"Tetapan",fo:"Fon",rs:"Set semula ke asal",vibration:"Getaran",animation:"Animasi Tick",on:"Hidup",off:"Mati",cp:"Salin",ps:"Tampal",au:"Ikut kategori",go:"Tambah",og:"Susun",ot:"Lain-lain",cx:"Batal",sa:"Ketepuan warna",mv:"Seret untuk alih",lg:"Bahasa",cps:"Salin saiz",pss:"Tampal saiz",gm:"Bangun &amp; Tidur",gj:"Jurnal",tmw:"Bangun",tms:"Tidur",hl:"Header Layout",hc:"Kad header",hcon:"Hidup",hcoff:"Mati",ym:"Tahun &amp; Bulan",pL:"Kiri",pC:"Tengah",pR:"Kanan",ba:"Siap / jumlah",bb:"Purata bangun &amp; tidur",bc:"Streak terbaik",bd:"Peratus siap",p1:"Hari ini",p2:"Minggu",p3:"Bulan",p4:"Tahun",bs:"Streak",cu:"kini",dy:"h",cl:"Tutup",dash:"Papan pemuka",cal:"Kalendar",gdb:"Papan pemuka",gkl:"Kalendar",n_pd:"Peratus &amp; tick",n_ws:"Bangun &amp; tidur",n_sd:"Tempoh tidur",n_st:"Streak",n_tt:"Jumlah tick",n_bd:"Hari / hari minggu / bulan terbaik",n_th:"Tabiat terbaik &amp; lemah",s_pd:"% &amp; tick",s_ws:"Bangun/tidur",s_sd:"Tempoh",s_st:"Streak",s_tt:"Jumlah",s_bd:"Terbaik",s_th:"Atas/bawah",f_sd:"Tempoh",f_rn:"Berjalan",f_h:"tabiat",f_tt:"Jumlah",f_k:"tick",f_bd:"Hari top",f_bw:"Hari mgu",f_bm:"Bulan top",d_bd:"Hari terbaik",d_bm:"Bulan terbaik",gdash:"Pergi ke papan pemuka",gtbl:"Pergi ke jadual",gcal:"Pergi ke kalendar",dsd:"Tempoh tidur",dbs:"Streak terbaik",das:"Streak berjalan",dpd:"Hari sempurna",dta:"Jumlah tick",dbw:"Hari terbaik",dtp:"Tabiat terbaik",dlh:"Perlu usaha",dtr:"Trend",dr1:"30 hari",dr2:"12 minggu",dr3:"12 bulan",dbh:"Ikut tabiat \u00b7 bulan ini",dall:"semua tabiat",wdf:["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],gd:"Gelap",gl:"Cerah",be:"Kotak kosong 1",bf:"Kotak kosong 2",emp:"Kosong. Disediakan untuk penunjuk akan datang.",wkl:"Minggu",dd:"Hari / Tarikh",tcl:"Kosongkan",szl:"Saiz",tc:"Tanda",lo:"Kelegapan",lt:"Ketebalan",sh:"Bentuk",s1:"Bulat",s2:"Segi empat",s3:"X",s4:"Tanda semak",s5:"Kotak semak",co:"Warna &amp; Saiz",gp:"Halaman",gh:"Kepala",gt:"Jadual",gb:"Bar bawah",bk:"Kembali",c0:"Belum ada kategori. Tambah daripada borang tabiat.",sc:"Sub-kategori",sn:"Tambah sub-kategori",ca:"Kategori",ac:"Tambah kategori",nc:"Kategori baharu",dc:"Padam?",el:["Latar","Senarai Kategori","Nama App","Tahun","Bulan","Anak Panah","Nama Tabiat","Tarikh","Huruf Hari","Garisan Jadual","Tanda","Lajur Hari Ini","Butang Tambah","Ikon Tetapan","Bar Bawah","Kepala","Hujung Minggu","Nama Kategori","Masa Bangun","Masa Tidur","Garisan Minggu","Nama Minggu","Label Baris","Latar Kad","Label Kad","Nilai Kad","Nota Kad","Tajuk Bahagian","Garisan Carta","Baris Tabiat","Hari Kalendar","Nombor Hari","Bilangan Harian","Warna Isian","Latar Hari","Bingkai Hari Ini","Tajuk Jurnal","Hari &amp; Tarikh Jurnal","Masa Jurnal","Tulisan Jurnal","Garisan Tulisan","Latar Kad","Bingkai Kad","Label Kad","Masa Dalam Kad","Petunjuk Swipe","Ikon Jurnal Kosong","Ikon Jurnal Bertulis","Latar Kad Header","Teks Kad Header","Item Lalai"]}};
@@ -7,6 +8,7 @@ const p2=n=>String(n).padStart(2,"0");
 const key=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
+/* 02 — Persistent state, backup and restore */
 const LS="tabiat.v1";
 const THEME_LS="traku.themes.v1";
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
@@ -72,6 +74,7 @@ async function push(){if(!ref)return;try{await ref.set({t:S.t,j:JSON.stringify(S
  }else if(S.habits.length)push();
 }catch(e){}})();
 
+/* 03 — Table and journal rendering */
 const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
@@ -120,6 +123,7 @@ function closeJournal(){$("#journalPrompt").hidden=true;$("#journalPage").hidden
 function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journals[k]||{createdAt:new Date().toISOString()};if(!entry.createdAt)entry.createdAt=new Date().toISOString();entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[k]=entry;save();closeJournal();render()}
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}const ms=S.lang==="ms";$("#journalPromptTitle").textContent=ms?"Simpan perubahan journal?":"Save journal changes?";$("#journalSaveYes").textContent=ms?"Ya, simpan":"Yes, save";$("#journalSaveNo").textContent=ms?"Tidak, buang":"No, discard";$("#journalPrompt").hidden=false}
 
+/* 04 — Appearance tokens and UI preferences */
 const EL=[["bg","--bg"],["catlist","--c-catlist",13,9,22],["app","--c-app",13,10,28],["yr","--c-yr",15,10,40],["mo","--c-mo",48,14,80],["ar","--c-ar",28,16,38],["nm","--c-nm",11,8,20],["dt","--c-dt",11,7,18],["wd","--c-wd",11,6,16],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,16],["tw","--c-tw",11,7,12],["ts","--c-ts",11,7,12],["wb","--c-wb",2,1,6],["wk","--c-wk",11,6,14],["rl","--c-rl",11,7,16],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,14],["dcv","--c-dcv",24,14,34],["dcs","--c-dcs",11,8,16],["dhd","--c-dhd",11,8,16],["dch","--c-dch"],["dhr","--c-dhr",12,9,18],["kwd","--c-kwd",10,8,16],["kdn","--c-kdn",12,9,18],["kct","--c-kct",9,7,14],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,9,22],["jdate","--c-jdate",20,12,32],["jtime","--c-jtime",13,8,20],["jtext","--c-jtext",17,12,24],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,8,16],["jcv","--c-jcv",16,10,24],["jhint","--c-jhint",11,8,18],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,8,22],["di","--c-di",11,8,20],["sbg","--c-sbg"],["shd","--c-shd",14,12,20],["sit","--c-sit",14,11,18],["stx","--c-stx",13,10,18],["sbt","--c-sbt",12,10,16],["sln","--c-sln"]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
@@ -156,6 +160,7 @@ let sCat=null,sSub=null;
 const subSat=(c,id)=>{const s=c&&c.subs&&c.subs.find(x=>x.id===id);return s?s.s:100};
 const mixc=(col,s)=>`color-mix(in srgb,${col} ${s}%,#808080)`;
 const catHabits=c=>S.habits.filter(h=>h.cat===c.id).sort((a,b)=>subSat(c,b.sub)-subSat(c,a.sub));
+/* 05 — Categories, colours and sub-categories */
 function subUI(){
  const c=S.cats.find(x=>x.id===sCat);$("#sw").hidden=!c;if(!c)return;
  const subs=c.subs||[],cur=subs.find(s=>s.id===sSub);
@@ -187,6 +192,7 @@ function subtleVibrate(){
  if(S.ui&&S.ui.vibrate===false)return;
  if(typeof navigator!=="undefined"&&typeof navigator.vibrate==="function")navigator.vibrate(8);
 }
+/* 06 — Tick feedback and sound */
 function wiggleTick(target){
  target.classList.remove("tick-wiggle");
  for(let i=1;i<=6;i++){
@@ -307,6 +313,7 @@ const SETTING_ELEMENTS={
 };
 const FONT_KEYS=new Set(["timePicker","catlist","app","yr","mo","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","di","shd","sit","stx","sbt"]);
 const OPACITY_KEYS=new Set(["catlist","app","yr","mo","ar","nm","dt","wd","tk","td","st","bar","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di","sbg","shd","sit","stx","sbt","sln"]);
+/* 07 — Settings navigation and controls */
 const FONT_OPTIONS=FONTS;
 function renderSet(){
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
@@ -361,7 +368,8 @@ function renderSet(){
  if(setting==="color"&&EL.some(e=>e[0]===key))openPk(key);
  if(pg==="popup:main"||pg==="popup:secondary")openPk(pg==="popup:main"?"holdMain":"holdSecond");
 }$("#sb").addEventListener("input",e=>{const jlo=e.target.dataset.jlo;if(jlo){S.ui.jlo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const aw=e.target.dataset.aw;if(aw){S.ui.aw=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;applyUI();save();return}const lo=e.target.dataset.lo;if(lo){S.ui.lo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const w=e.target.dataset.w;if(w){S.ui.wo=+e.target.value;e.target.closest(".rw").querySelector("output").textContent=wLbl(L(),S.ui.wo);applyUI();save();return}const ssl=e.target.dataset.ssl;if(ssl){const q=ssl.split(":"),c=S.cats.find(x=>x.id===q[0]),x=c&&(c.subs||[]).find(y=>y.id===q[1]);if(x){x.s=+e.target.value;e.target.nextElementSibling.textContent=x.s+"%";const dt=e.target.closest(".rw").querySelector(".dotc");if(dt)dt.style.background=mixc(c.col,x.s);save();render();const selected=$("#sp [aria-pressed=true]");if(selected)selected.style.background=mixc(c.col,x.s)}return}const cn=e.target.dataset.cn;if(cn){S.cats.find(c=>c.id===cn).n=e.target.value;save();render();return}const op=e.target.dataset.opacity;if(op){S.ui.opacity=S.ui.opacity||{};S.ui.opacity[op]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const z=e.target.dataset.z;if(!z)return;const n=+e.target.value;if(z==="ln")S.ui.ln=n;else S.ui.sz[z]=n;e.target.nextElementSibling.textContent=n+"px";applyUI();save()});
-let tsW=null,tsK=null,tsOriginalK=null,tsBaseDate=null,tsHour=6,tsMinute=0,tsAp="am";
+/* 08 — Date and time picker */
+let tsW=null,tsOriginalK=null,tsBaseDate=null,tsHour=6,tsMinute=0,tsAp="am";
 function syncAp(){document.querySelectorAll("[data-ap]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ap===tsAp)))}
 const tsDateKey=d=>key(d);
 const TS_ROW=22,TS_PAD=22,tsWheelTimers=new WeakMap();
@@ -403,7 +411,7 @@ function tsWheelStopOnHold(el){
 }
 document.querySelectorAll(".ts-wheel").forEach(tsWheelStopOnHold);
 function openTime(w,k){
- const l=L(),entry=S.tm[k]||{},t=entry[w];tsW=w;tsK=k;tsOriginalK=k;
+ const l=L(),entry=S.tm[k]||{},t=entry[w];tsW=w;tsOriginalK=k;
  const now=new Date(),dateKey=entry[w+"Date"]||k,[cellYear,cellMonth,cellDay]=dateKey.split("-").map(Number);tsBaseDate=new Date(cellYear,cellMonth-1,cellDay);
  const saved=typeof t==="string"&&/^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(t)?t:null;
  const h=saved?Number(saved.split(":")[0]):now.getHours(),m=saved?Number(saved.split(":")[1]):now.getMinutes();
@@ -424,6 +432,7 @@ function saveTime(){
 function clearTime(){
  if(S.tm[tsOriginalK]){delete S.tm[tsOriginalK][tsW];delete S.tm[tsOriginalK][tsW+"Date"];if(!S.tm[tsOriginalK].w&&!S.tm[tsOriginalK].s)delete S.tm[tsOriginalK]}
  save();$("#tsh").hidden=true;render()}
+/* 09 — Dashboard, charts and analytics */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
@@ -521,6 +530,7 @@ function renderDash(){
  ${chartSVG(trendData(dashRange,sel?sel.id:null))}
  <div class="fs drp"><p class="dh">${l.dbh} · ${["Default","Most active","Least active","Most consistent"][dashSort]}</p><button data-dsort="cycle" aria-label="${["Default","Most active","Least active","Most consistent"][dashSort]}" title="${["Default","Most active","Least active","Most consistent"][dashSort]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V5m-4 4 4-4 4 4M16 5v14m-4-4 4 4 4-4"/></svg></button></div>
  ${dashSorted().map(h=>{const v=hPct(h,3);return `<button class="hb${dashHabit===h.id?" on":""}" data-dh="${h.id}" style="--ck:${hcl(h)}"><span class="hb-label">${esc(h.n)}</span><i class="hb-bar"><u style="width:${v}%"></u></i><span class="hb-pct">${v}%</span></button>`}).join("")}</div>`}
+/* 10 — Calendar and Malaysian event list */
 const CAL_EVENTS_2027=[
 ["01-01","Tahun Baharu","Melaka, N. Sembilan, Pahang, Perak, Pulau Pinang, Sabah, Sarawak, Selangor, Wilayah Persekutuan","cuti"],
 ["01-06","Israk dan Mikraj","Kedah, N. Sembilan, Perlis, Terengganu","cuti"],
@@ -587,6 +597,7 @@ function renderCal(){
  const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="cuti"?"Cuti umum":"Hari penting";return `<div class="cevent"><i class="cevent-pixel" style="background:${e[3]==="cuti"?"var(--ac)":"var(--ink)"}"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
  const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">Tiada event disenaraikan untuk bulan ini.</div>'}</div></section>`;
  $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${[1,2,3,4,5,6,0].map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
+/* 11 — Dashboard cards and statistics */
 const BOXK=["a","b","c","d","e","f"];
 const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((q[0]+11)%12)+1)+":"+p2(q[1])+(q[0]<12?"AM":"PM")};
 function pStart(p){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(p===2)d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p===3)d.setDate(1);else if(p===4)d.setMonth(0,1);return d}
@@ -623,6 +634,7 @@ function renderStats(){
  $("#hst").hidden=S.ui.hcards===false;
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
+/* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false;
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
@@ -677,6 +689,7 @@ document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{pas
 // iOS Safari pinch policy: disable zoom on Dashboard, Calendar and Journal only.
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
 const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gesturestart",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gesturechange",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gestureend",blockSafariPinch,{capture:true,passive:false});document.addEventListener("touchmove",ev=>{if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{capture:true,passive:false});
+/* 13 — Habit and category dialogs */
 function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id);
  ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
@@ -703,11 +716,13 @@ function delHabit(){
 
 document.querySelector("#v").addEventListener("click",e=>{const b=e.target.closest("[data-journal],[data-journal-edit]");if(!b)return;if(b.dataset.journalEdit){openJournal(b.dataset.journalEdit,true);return}openJournal(b.dataset.journal,false)});
 
+/* 14 — Saved themes and journal interactions */
 let themeDeleteMode=false,themeDeleteConfirm=false;
 const selectedThemeDeletes=new Set();
 
  $("#journalEdit").addEventListener("click",editJournal);$("#journalSaveYes").addEventListener("click",saveJournal);$("#journalSaveNo").addEventListener("click",()=>{closeJournal();render()});
 let journalTouchX=0,journalTouchY=0;const journalPage=$("#journalPage");journalPage.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;journalTouchX=e.touches[0].clientX;journalTouchY=e.touches[0].clientY},{passive:true});journalPage.addEventListener("touchend",e=>{if(e.changedTouches.length!==1||journalPage.hidden)return;const dx=e.changedTouches[0].clientX-journalTouchX,dy=e.changedTouches[0].clientY-journalTouchY;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;if(activeJournalEditable){const entry=S.journals[activeJournalKey]||{createdAt:new Date().toISOString()};entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[activeJournalKey]=entry;save();activeJournalEditable=false}const d=new Date(activeJournalKey+"T00:00:00");d.setDate(d.getDate()+(dx>0?-1:1));openJournal(key(d),false)},{passive:true});
+/* 15 — Floating navigation and delegated actions */
 let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOrigin=null,holdTargets={},holdMoved=false;
  const closeHoldMenu=()=>{holdMenu.forEach(b=>b.remove());holdMenu=[];holdTargets={};holdOrigin=null;holdMoved=false};
  const updateHoldMenu=(x,y)=>{
@@ -737,6 +752,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){setStack=[];renderSet();$("#ss").hidden=false}else if(chosen==="organize"){if(pgN!=="table")setPage("table");enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard")setPage("dash");else if(chosen==="calendar")setPage("cal")}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
+// Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
  const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],#data-tproceed,[data-tno],[data-tyes],[data-assign-cat],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
