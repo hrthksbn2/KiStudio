@@ -511,6 +511,31 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .setting-empty{color:var(--mute);font-size:10px}
 @media(max-width:390px){.setting-list-row{grid-template-columns:minmax(60px,.8fr) minmax(104px,1fr) minmax(104px,1fr);gap:4px}.setting-mini{grid-template-columns:minmax(0,1fr) 34px 34px;gap:2px}.setting-open,.setting-copy{font-size:9px;padding:0 2px}}
 /* Settings: plain vertical lists throughout every level; no tile/card grid */
+
+/* Settings navigation: left-aligned rows, no trailing arrows, tight dividers */
+#ss .nl .nr,#ss .settings-grid .nr{
+  justify-content:flex-start!important;
+  align-items:center!important;
+  text-align:left!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:3px 4px!important;
+  line-height:1.35!important;
+  border:0!important;
+  border-bottom:1px solid var(--c-sln,var(--line))!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+#ss .nl .nr::after,#ss .settings-grid .nr::after{
+  content:none!important;
+  display:none!important;
+}
+#ss .nl .nr span,#ss .settings-grid .nr span{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+
 #ss .nl,#ss .settings-grid{display:flex!important;flex-direction:column!important;gap:0!important;margin:10px 0 0!important;padding:0!important;border:0!important}
 #ss .nl .nr,#ss .settings-grid .nr{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;min-height:46px!important;aspect-ratio:auto!important;padding:11px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important;overflow:visible!important}
 #ss .nl .nr span{flex:1 1 auto!important;text-align:left!important;overflow-wrap:anywhere!important}
