@@ -13,13 +13,23 @@ const LS="tabiat.v1";
 const THEME_LS="traku.themes.v1";
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
-if(!S||typeof S!=="object"||Array.isArray(S))S={habits:[],logs:{},journals:{},tm:{},t:0,lang:"en"};
-if(!Array.isArray(S.habits))S.habits=[];
-if(!S.logs||typeof S.logs!=="object"||Array.isArray(S.logs))S.logs={};
-if(!S.journals||typeof S.journals!=="object"||Array.isArray(S.journals))S.journals={};
-if(!S.tm||typeof S.tm!=="object"||Array.isArray(S.tm))S.tm={};
-if(!Array.isArray(S.cats))S.cats=null;
-if(!S.ui||typeof S.ui!=="object"||Array.isArray(S.ui))S.ui={col:{},sz:{}};
+function isRecord(value){return !!value&&typeof value==="object"&&!Array.isArray(value)}
+function normalizeState(value){
+ const state=isRecord(value)?value:{};
+ if(!Array.isArray(state.habits))state.habits=[];
+ if(!isRecord(state.logs))state.logs={};
+ for(const [date,items] of Object.entries(state.logs))if(!Array.isArray(items))state.logs[date]=[];
+ if(!isRecord(state.journals))state.journals={};
+ if(!isRecord(state.tm))state.tm={};
+ for(const [date,entry] of Object.entries(state.tm))if(!isRecord(entry))delete state.tm[date];
+ if(!Array.isArray(state.cats))state.cats=null;
+ if(!isRecord(state.ui))state.ui={};
+ for(const key of ["col","sz","opacity","fonts"])if(!isRecord(state.ui[key]))state.ui[key]={};
+ state.lang=state.lang==="ms"?"ms":"en";
+ state.t=Number.isFinite(Number(state.t))?Number(state.t):0;
+ return state;
+}
+S=normalizeState(S);
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -46,14 +56,9 @@ function save(){S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}ca
     if(!data||!Array.isArray(data.habits)||!data.logs||typeof data.logs!=="object"||Array.isArray(data.logs))throw new Error("Invalid backup");
     if(hasThemes&&!Array.isArray(parsed.themes))throw new Error("Invalid themes backup");
     if(!confirm("Import this backup? Your current Traku data will be replaced. Saved Themes will also be replaced when included in this backup. Export your current data first if you want to keep it."))return;
-    const restored={...data};
-    if(!restored.journals||typeof restored.journals!=="object")restored.journals={};
-    if(!restored.cats)restored.cats=DEFCATS.map(c=>({...c}));
-    if(!restored.tm)restored.tm={};
-    if(!restored.ui)restored.ui={col:{},sz:{}};
     if(hasThemes)writeThemes(parsed.themes);
-    S=restored;save();
-    setStack=[];render();applyUI();renderSet();
+    S=normalizeState({...data});save();
+    setStack=[];render();renderSet();
     alert(hasThemes?"Backup and Saved Themes imported successfully.":"Backup imported successfully. Existing Saved Themes were kept because this older backup does not contain them.");
    }catch(e){alert("This file is not a valid Traku backup. Your current data was not changed.")}
   };
@@ -69,7 +74,7 @@ async function push(){if(!ref)return;try{await ref.set({t:S.t,j:JSON.stringify(S
  ref=db.doc("data/users/"+id+"/habit");
  const s=await ref.get();
  if(s.exists){const r=s.data();
-  if(r&&r.t>(S.t||0)){S=JSON.parse(r.j);if(!S.journals)S.journals={};try{localStorage.setItem(LS,r.j)}catch(e){}render()}
+  if(r&&r.t>(S.t||0)){S=normalizeState(JSON.parse(r.j));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}
   else if(r&&r.t<(S.t||0))push();
  }else if(S.habits.length)push();
 }catch(e){}})();
@@ -130,7 +135,8 @@ const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashbo
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
 function applyUI(){
  if(!S.cats)S.cats=DEFCATS.map(c=>({...c}));if(!S.tm)S.tm={};
- const u=S.ui||(S.ui={col:{},sz:{}}),r=document.documentElement.style;
+ const u=S.ui||(S.ui={}),r=document.documentElement.style;
+ if(!isRecord(u.col))u.col={};if(!isRecord(u.sz))u.sz={};if(!isRecord(u.opacity))u.opacity={};if(!isRecord(u.fonts))u.fonts={};
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
  if(!u.hl)u.hl={ym:"c",a:1,b:2,c:5,d:6,e:3,f:4};if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}document.documentElement.dataset.hy=u.hl.ym;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
  if(!u.opacity)u.opacity={};if(!u.fonts)u.fonts={};for(const [k,v,d] of EL){const op=u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
