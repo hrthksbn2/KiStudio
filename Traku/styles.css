@@ -306,84 +306,9 @@ th.dg{z-index:7}
 #ss .lb,#ss .sub{color:var(--c-stx,var(--mute));font-size:var(--s-stx,13px)}
 #ss .mb,#ss .bkb{color:var(--c-sbt,var(--ink));font-size:var(--s-sbt,12px)}
 #ss .rw,#ss .nr{border-color:var(--c-sln,var(--line))}
-.setting-list-row{display:grid;grid-template-columns:minmax(76px,1fr) minmax(112px,1.15fr) minmax(112px,1.15fr);align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
-.setting-name{font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}
-.setting-mini{display:grid;grid-template-columns:minmax(0,1fr) 30px 30px;align-items:center;gap:3px;min-width:0}
-.setting-open,.setting-copy{height:30px;min-width:0;padding:0 3px;border:1px solid var(--line);border-radius:8px;background:none;font-size:10px;font-weight:600;white-space:nowrap}
-.setting-open{overflow:hidden;text-overflow:ellipsis}
-.setting-copy:disabled{opacity:.3}
-.setting-empty{color:var(--mute);font-size:10px}
-@media(max-width:390px){.setting-list-row{grid-template-columns:minmax(60px,.8fr) minmax(104px,1fr) minmax(104px,1fr);gap:4px}.setting-mini{grid-template-columns:minmax(0,1fr) 34px 34px;gap:2px}.setting-open,.setting-copy{font-size:9px;padding:0 2px}}
-/* Settings: plain vertical lists throughout every level; no tile/card grid */
-
-/* Settings navigation: left-aligned rows, no trailing arrows, tight dividers */
-#ss .nl .nr,#ss .settings-grid .nr{
-  justify-content:flex-start!important;
-  align-items:center!important;
-  text-align:left!important;
-  min-height:0!important;
-  height:auto!important;
-  padding:3px 4px!important;
-  line-height:1.35!important;
-  border:0!important;
-  border-bottom:1px solid var(--c-sln,var(--line))!important;
-  border-radius:0!important;
-  background:transparent!important;
-}
-#ss .nl .nr::after,#ss .settings-grid .nr::after{
-  content:none!important;
-  display:none!important;
-}
-#ss .nl .nr span,#ss .settings-grid .nr span{
-  flex:1 1 auto!important;
-  min-width:0!important;
-  text-align:left!important;
-}
-
-#ss .nl,#ss .settings-grid{display:flex!important;flex-direction:column!important;gap:0!important;margin:10px 0 0!important;padding:0!important;border:0!important}
-#ss .nl .nr,#ss .settings-grid .nr{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;min-height:46px!important;aspect-ratio:auto!important;padding:11px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important;overflow:visible!important}
-#ss .nl .nr span{flex:1 1 auto!important;text-align:left!important;overflow-wrap:anywhere!important}
-#ss .nl .nr em{margin-left:auto!important}
+/* Font options remain a vertical list; secondary Settings controls retain their compact text treatment. */
 #ss .fs{display:flex!important;flex-direction:column!important;gap:0!important;margin:8px 0!important}
-#ss .fs button{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:44px!important;padding:10px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important}
-#ss .rw{padding:12px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
 #ss .mb{height:auto!important;min-height:32px!important;padding:5px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;text-decoration:underline;text-underline-offset:3px}
-#ss .setting-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
-#ss .setting-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere}
-#ss .setting-mini{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-#ss .setting-open,#ss .setting-copy{height:auto;min-width:0;padding:2px 0;border:0;border-radius:0;background:transparent;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-#ss .setting-empty{font-size:11px;color:var(--mute);white-space:nowrap}
-#ss .setting-copy:disabled{opacity:.3}
-#ss .system-grid{display:flex!important;flex-direction:column!important}
-@media(max-width:390px){#ss .setting-list-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#ss .setting-mini{gap:5px}#ss .setting-open,#ss .setting-copy{font-size:11px}}
-
-/* FINAL OVERRIDE: force every Settings list label to the left edge */
-#ss #sb .nl .nr,
-#ss #sb .settings-grid .nr,
-#ss #sb .fs button{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  text-align:left!important;
-  padding:3px 4px!important;
-  min-height:0!important;
-  height:auto!important;
-  line-height:1.35!important;
-}
-#ss #sb .nl .nr span,
-#ss #sb .settings-grid .nr span,
-#ss #sb .fs button span,
-#ss #sb .setting-name{
-  display:block!important;
-  flex:1 1 auto!important;
-  width:100%!important;
-  min-width:0!important;
-  text-align:left!important;
-}
-#ss #sb .nl .nr::after,
-#ss #sb .settings-grid .nr::after{content:none!important;display:none!important}
-#ss #sb .setting-list-row{ text-align:left!important }
-
 
 /* Traku Settings UI/UX refresh — layout only; navigation/data branches untouched */
 #ss .sheet{
