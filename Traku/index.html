@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="trend-pixels-only-checked-habits-category-colors-103">
+<meta name="traku-build" content="trend-pixels-only-checked-habits-category-colors-104">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -575,7 +575,7 @@ cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 function save(){S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(push,700)}
  function exportBackup(){
   try{
-   const payload={app:"Traku",formatVersion:1,exportedAt:new Date().toISOString(),data:S};
+   const payload={app:"Traku",formatVersion:2,exportedAt:new Date().toISOString(),data:S,themes:readThemes()};
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
    const url=URL.createObjectURL(blob),a=document.createElement("a");
    a.href=url;a.download="Traku-Backup-"+new Date().toISOString().slice(0,10)+".json";
@@ -588,17 +588,21 @@ function save(){S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}ca
   reader.onload=()=>{
    try{
     const parsed=JSON.parse(String(reader.result||""));
-    const data=parsed&&(parsed.app==="Traku"||parsed.app==="Habitrack")&&parsed.data?parsed.data:parsed;
+    const wrapped=parsed&&(parsed.app==="Traku"||parsed.app==="Habitrack")&&parsed.data;
+    const data=wrapped?parsed.data:parsed;
+    const hasThemes=!!(wrapped&&Object.prototype.hasOwnProperty.call(parsed,"themes"));
     if(!data||!Array.isArray(data.habits)||!data.logs||typeof data.logs!=="object"||Array.isArray(data.logs))throw new Error("Invalid backup");
-    if(!confirm("Import this backup? Your current Traku data will be replaced. Export your current data first if you want to keep it."))return;
+    if(hasThemes&&!Array.isArray(parsed.themes))throw new Error("Invalid themes backup");
+    if(!confirm("Import this backup? Your current Traku data will be replaced. Saved Themes will also be replaced when included in this backup. Export your current data first if you want to keep it."))return;
     const restored={...data};
     if(!restored.journals||typeof restored.journals!=="object")restored.journals={};
     if(!restored.cats)restored.cats=DEFCATS.map(c=>({...c}));
     if(!restored.tm)restored.tm={};
     if(!restored.ui)restored.ui={col:{},sz:{}};
+    if(hasThemes)writeThemes(parsed.themes);
     S=restored;save();
     setStack=[];render();applyUI();renderSet();
-    alert("Backup imported successfully.");
+    alert(hasThemes?"Backup and Saved Themes imported successfully.":"Backup imported successfully. Existing Saved Themes were kept because this older backup does not contain them.");
    }catch(e){alert("This file is not a valid Traku backup. Your current data was not changed.")}
   };
   reader.onerror=()=>alert("Could not read this backup file.");
