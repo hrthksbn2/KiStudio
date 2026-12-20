@@ -631,7 +631,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 @media(max-width:360px){
   #ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:3px!important}
   #ss #sb .setting-copy{width:30px!important;font-size:9px!important}
-  #ss #sb .setting-open{font-size:11px!important}
+  #ss #sb .setting-open{font-size:12px!important}
 }
 
 
@@ -765,7 +765,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .settings-grid .nr span,
 #ss #sb .system-grid .nr span,
 #ss #sb .setting-name{
-  font-size:var(--s-sit,14px)!important;
+  font-size:15px!important;
   font-weight:500!important;
   line-height:1.35!important;
   color:var(--c-sit,var(--ink))!important;
