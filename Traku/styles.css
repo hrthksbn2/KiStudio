@@ -355,7 +355,7 @@ th.dg{z-index:7}
   font-size:clamp(13px,3.5vw,14px)!important;font-weight:600;
   line-height:1.35;text-align:left!important;
 }
-#ss #sb .setting-mini{display:grid!important;grid-template-columns:minmax(0,1fr) 34px 34px!important;gap:4px!important;min-width:0}
+
 #ss #sb .setting-list-row>.setting-mini:nth-child(2){grid-area:font}
 #ss #sb .setting-list-row>.setting-mini:nth-child(3){grid-area:color}
 #ss #sb .setting-open,#ss #sb .setting-copy{
@@ -366,17 +366,13 @@ th.dg{z-index:7}
   font-size:12px!important;font-weight:600;white-space:nowrap;
 }
 #ss #sb .setting-open{width:100%;text-decoration:none;overflow:hidden;text-overflow:ellipsis}
-#ss #sb .setting-copy{width:34px!important;padding:0!important;font-size:10px!important}
+
 #ss #sb .setting-empty{font-size:11px;align-self:center}
 #ss #sb .rw{padding:14px 2px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important}
 #ss #sb .lb,#ss #sb .sub{display:block;margin:0 0 8px;font-size:13px!important;line-height:1.4}
 #ss #sb input,#ss #sb select,#ss #sb textarea{max-width:100%;box-sizing:border-box}
 #ss #sb .mb{min-height:40px;padding:8px 4px!important;font-size:13px!important}
-@media(max-width:360px){
-  #ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:3px!important}
-  #ss #sb .setting-copy{width:30px!important;font-size:9px!important}
-  #ss #sb .setting-open{font-size:11px!important}
-}
+@media(max-width:360px){#ss #sb .setting-open{font-size:11px!important}}
 
 
 /* Settings separators: subtle white lines on the dark Settings surface */
