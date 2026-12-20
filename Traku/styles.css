@@ -839,3 +839,16 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .nl:has(> [data-go="tick"]) > *{
   border-bottom:1px solid var(--c-sln,var(--line))!important;
 }
+
+/* SETTINGS DIVIDERS — visible on the black sheet; custom Settings Dividers color still takes priority */
+#ss #sb .nl .nr,
+#ss #sb .settings-grid .nr,
+#ss #sb .system-grid .nr,
+#ss #sb .fs button,
+#ss #sb .setting-list-row,
+#ss #sb .rw{
+  border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+}
+#ss #sb .nl:has(> [data-go="tick"]) > *{
+  border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+}
