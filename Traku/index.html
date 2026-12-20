@@ -552,6 +552,34 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .setting-copy:disabled{opacity:.3}
 #ss .system-grid{display:flex!important;flex-direction:column!important}
 @media(max-width:390px){#ss .setting-list-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#ss .setting-mini{gap:5px}#ss .setting-open,#ss .setting-copy{font-size:11px}}
+
+/* FINAL OVERRIDE: force every Settings list label to the left edge */
+#ss #sb .nl .nr,
+#ss #sb .settings-grid .nr,
+#ss #sb .fs button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  padding:3px 4px!important;
+  min-height:0!important;
+  height:auto!important;
+  line-height:1.35!important;
+}
+#ss #sb .nl .nr span,
+#ss #sb .settings-grid .nr span,
+#ss #sb .fs button span,
+#ss #sb .setting-name{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+#ss #sb .nl .nr::after,
+#ss #sb .settings-grid .nr::after{content:none!important;display:none!important}
+#ss #sb .setting-list-row{ text-align:left!important }
+
 </style>
 </head>
 <body>
