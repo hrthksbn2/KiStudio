@@ -635,17 +635,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 
 
-/* Settings separators: subtle white lines on the dark Settings surface */
-#ss #sb .nl .nr,
-#ss #sb .settings-grid .nr,
-#ss #sb .system-grid .nr,
-#ss #sb .fs button,
-#ss #sb .setting-list-row,
-#ss #sb .rw{
-  border-bottom:1px solid rgba(255,255,255,.18)!important;
-}
-
-
 /* Keep font-family choices readable on the dark Settings background */
 #ss #sb .fs button{
   color:rgba(255,255,255,.92)!important;
@@ -835,20 +824,13 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   border-radius:0!important;
 }
 
-/* Table settings: consistent divider between every item, including Tick and Weekend Background */
-#ss #sb .nl:has(> [data-go="tick"]) > *{
-  border-bottom:1px solid var(--c-sln,var(--line))!important;
-}
-
-/* SETTINGS DIVIDERS — visible on the black sheet; custom Settings Dividers color still takes priority */
-#ss #sb .nl .nr,
-#ss #sb .settings-grid .nr,
-#ss #sb .system-grid .nr,
-#ss #sb .fs button,
+/* SETTINGS DIVIDERS — single rule, visible on black even if saved divider color is dark */
+#ss #sb .nl > .nr,
+#ss #sb .settings-grid > .nr,
+#ss #sb .system-grid > .nr,
+#ss #sb .fs > button,
 #ss #sb .setting-list-row,
 #ss #sb .rw{
   border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
-}
-#ss #sb .nl:has(> [data-go="tick"]) > *{
-  border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.24)!important;
 }
