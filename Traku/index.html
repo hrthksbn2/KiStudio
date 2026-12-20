@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="tick-preview-glyph-lock-wakesleep-dynamic-end-116">
+<meta name="traku-build" content="tick-row-preview-117">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -815,6 +815,18 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-shapes .shp-box{border:2px solid var(--ink)!important;border-radius:22%!important;background:transparent!important;clip-path:none!important}
 #ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 
+
+/* Five tick choices in one compact horizontal row; glyphs stay square and undistorted */
+#ss #sb .tick-shapes{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;width:100%!important;margin:8px 0!important}
+#ss #sb .tick-shapes button{display:grid!important;place-items:center!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:38px!important;min-height:38px!important;aspect-ratio:auto!important;padding:0!important}
+#ss #sb .tick-shapes .shp{display:block!important;position:relative!important;box-sizing:border-box!important;flex:none!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;max-height:20px!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;transform:none!important}
+#ss #sb .tick-shapes .shp-circle{border-radius:50%!important}
+#ss #sb .tick-shapes .shp-square{border-radius:2px!important}
+#ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)!important}
+#ss #sb .tick-shapes .shp-box{border:2px solid var(--ink)!important;border-radius:2px!important;background:transparent!important;clip-path:none!important}
+#ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+#ss #sb .tick-shapes .shp-check{border:0!important;border-radius:0!important;background:var(--ink)!important;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)!important}
+
 </style>
 </head>
 <body>
@@ -1213,7 +1225,7 @@ function renderSet(){
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
  else if(pg==="hl")h=`<div class="hl-settings ${u.hcards===false?"off":""}"><p class="lb">${l.ym}</p><div class="fs">${["l","c","r"].map(v=>`<button data-ymv="${v}" aria-pressed="${u.hl.ym===v}">${l["p"+v.toUpperCase()]}</button>`).join("")}</div><div class="slots">${u.hc.map(id=>`<span>${HCODE[id]}</span>`).join("")}</div>${u.hc.map((cu,i)=>`<div class="rw"><div class="rh"><span>${i+1} · ${l["n_"+cu]}</span></div><div class="fs sl2">${HC.map(id=>`<button data-hs="${i}:${id}" aria-pressed="${cu===id}">${l["s_"+id]}</button>`).join("")}</div></div>`).join("")}</div>`;
  else if(pg==="weekend")h=rowHTML("we");
- else if(pg==="tick")h=`<p class="lb">${l.sh}</p><div class="fs tick-shapes">${["circle","square","x","check","box"].map((k,i)=>`<button type="button" data-ts="${k}" aria-label="${l["s"+(i+1)]}" title="${l["s"+(i+1)]}" aria-pressed="${(u.tick||"circle")===k}"><span class="shp shp-${k}"></span></button>`).join("")}</div><p class="lb">${l.animation}</p><div class="fs"><button data-tick-animation="bubble" aria-pressed="${(u.tickAnimation||"bubble")==="bubble"}">Bubble</button><button data-tick-animation="light" aria-pressed="${u.tickAnimation==="light"}">Light</button></div>${rowHTML("tk")}`;
+ else if(pg==="tick")h=`<p class="lb">${l.sh}</p><div class="fs tick-shapes">${["circle","square","x","box","check"].map((k,i)=>`<button type="button" data-ts="${k}" aria-label="${l["s"+(i+1)]}" title="${l["s"+(i+1)]}" aria-pressed="${(u.tick||"circle")===k}"><span class="shp shp-${k}"></span></button>`).join("")}</div><p class="lb">${l.animation}</p><div class="fs"><button data-tick-animation="bubble" aria-pressed="${(u.tickAnimation||"bubble")==="bubble"}">Bubble</button><button data-tick-animation="light" aria-pressed="${u.tickAnimation==="light"}">Light</button></div>${rowHTML("tk")}`;
  else if(pg==="cats")h=S.cats.length?list(S.cats.map(c=>`<button class="nr" data-go="cat:${c.id}"><i class="dotc" style="background:${c.col}"></i><span>${esc(c.n)}</span></button>`)):`<p class="sub">${l.c0}</p>`;
  else if(pg.startsWith("cat:")){const c=S.cats.find(x=>x.id===pg.slice(4));h=c?`<div class="rw" id="r-cat_${c.id}"><div class="rh"><input class="cn" data-cn="${c.id}" value="${esc(c.n)}" maxlength="30" aria-label="${l.ca}"><button class="swb" data-sw="cat_${c.id}" style="background:${c.col}" aria-label="${esc(c.n)}"></button><button class="mb" data-cd="${c.id}" aria-label="${l.dc}">×</button></div><div class="sz"><button class="mb" data-cp="cat_${c.id}">${l.cp}</button><button class="mb" data-ps="cat_${c.id}" ${clipC?"":"disabled"}>${l.ps}<i style="background:${clipC||"transparent"}"></i></button></div></div><p class="lb">${l.sc}</p>`+(c.subs||[]).map(x=>`<div class="rw"><div class="rh"><i class="dotc" style="background:${mixc(c.col,x.s)}"></i><span>${l.sa}</span><button class="mb" data-ssx="${c.id}:${x.id}" aria-label="${l.dc}">×</button></div><div class="sz"><input type="range" min="0" max="100" step="1" value="${x.s}" data-ssl="${c.id}:${x.id}" aria-label="${l.sa}"><output>${x.s}%</output></div></div>`).join("")+`<button class="btn ghost" data-ssa="${c.id}" style="margin:14px 0 4px;width:100%">+ ${l.sn}</button>`:"";}
  else if(isElement){const e=EL.find(x=>x[0]===key),d=e&&e[2],available=[];if(FONT_KEYS.has(key))available.push(nav("el:"+key+":font","Font"));if(d&&!FONT_KEYS.has(key))available.push(nav("el:"+key+":size","Size"));if(OPACITY_KEYS.has(key)&&!FONT_KEYS.has(key))available.push(nav("el:"+key+":opacity","Opacity"));if(key!=="timePicker")available.push(nav("el:"+key+":color","Color"));h=list(available);}
