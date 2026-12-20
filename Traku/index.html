@@ -502,6 +502,14 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .lb,#ss .sub{color:var(--c-stx,var(--mute))}
 #ss .mb,#ss .bkb{color:var(--c-sbt,var(--ink))}
 #ss .rw,#ss .nr{border-color:var(--c-sln,var(--line))}
+.setting-list-row{display:grid;grid-template-columns:minmax(76px,1fr) minmax(112px,1.15fr) minmax(112px,1.15fr);align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.setting-name{font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.setting-mini{display:grid;grid-template-columns:minmax(0,1fr) 38px 38px;align-items:center;gap:3px;min-width:0}
+.setting-open,.setting-copy{height:30px;min-width:0;padding:0 3px;border:1px solid var(--line);border-radius:8px;background:none;font-size:10px;font-weight:600;white-space:nowrap}
+.setting-open{overflow:hidden;text-overflow:ellipsis}
+.setting-copy:disabled{opacity:.3}
+.setting-empty{color:var(--mute);font-size:10px}
+@media(max-width:390px){.setting-list-row{grid-template-columns:minmax(60px,.8fr) minmax(104px,1fr) minmax(104px,1fr);gap:4px}.setting-mini{grid-template-columns:minmax(0,1fr) 34px 34px;gap:2px}.setting-open,.setting-copy{font-size:9px;padding:0 2px}}
 </style>
 </head>
 <body>
@@ -705,7 +713,7 @@ function h2x(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.
 function x2h(x){const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,mx?d/mx:0,mx]}
 const pk=document.createElement("div");
 pk.innerHTML='<div class="pk-label">Hue</div><div class="pkbar hue"><i class="knob"></i></div><div class="pk-label">Saturation</div><div class="pkbar sat"><i class="knob"></i></div><div class="pk-label">Brightness</div><div class="pkbar bri"><i class="knob"></i></div><div class="pk-cc"><label for="pkCC">CC</label><input id="pkCC" type="text" maxlength="7" value="#000000" aria-label="Color code"></div>';
-let pkK=null,H=0,Sv=0,V=0,clipC=null,clipS=null,clipO=null;
+let pkK=null,H=0,Sv=0,V=0,clipC=null,clipS=null,clipO=null,clipFont=null;
 const DEFCATS=[{id:"deen",n:"Deen",col:"#17A05D"},{id:"work",n:"Work",col:"#2B50FF"},{id:"music",n:"Music",col:"#7B4DFF"},{id:"photo",n:"Photography / Videography",col:"#E23D8C"},{id:"arts",n:"Arts",col:"#FF8A1F"},{id:"health",n:"Health",col:"#111111"}];
 const CATCOL=["#FF8A1F","#2B50FF","#17A05D","#E23D8C","#7B4DFF","#111111"];
 const catOf=k=>typeof k==="string"&&k.startsWith("cat_")?(S.cats.find(c=>"cat_"+c.id===k)||null):null;
@@ -876,6 +884,7 @@ function renderSet(){
  const list=items=>`<div class="nl">${items.join("")}</div>`;
  const labelFor=k=>{if(k==="timePicker")return "Time & Date Picker";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const elementNav=k=>nav("el:"+k,labelFor(k));
+ const settingRow=k=>{const name=labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=k!=="timePicker";const group=(label,go,copy,paste,disabled)=>`<div class="setting-mini"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" aria-label="Copy ${label}">Copy</button><button type="button" class="setting-copy" data-${paste}="${k}" ${disabled?"disabled":""} aria-label="Paste ${label}">Paste</button></div>`;return `<div class="setting-list-row"><span class="setting-name">${name}</span>${hasFont?group("Font","el:"+k+":font","fcopy","fpaste",!clipFont):'<div class="setting-mini setting-empty">Font —</div>'}${hasColor?group("Color","el:"+k+":color","cp","ps",!clipC):'<div class="setting-mini setting-empty">Color —</div>'}</div>`;};
  const key=pg.split(":")[1],setting=pg.split(":")[2],isSetting=pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting),isElement=pg.startsWith("el:")&&!isSetting;
  const titles={"":"Settings","ui":"UI","pages":"Pages","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files","hl":l.hl};
  const ttl=isElement?labelFor(key):isSetting?({font:"Font",size:"Size",opacity:"Opacity",color:"Color"}[setting]):(titles[pg]||(pg.startsWith("cat:")?l.ca:l.se));
@@ -888,7 +897,7 @@ function renderSet(){
 
  else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(elementNav)]);
- else if(pg==="home:table")h=list([nav("cats",l.ca),nav("tick",l.tc),nav("weekend","Weekend Background"),...SETTING_ELEMENTS[pg].map(elementNav)]);
+ else if(pg==="home:table")h=list([nav("cats",l.ca),nav("tick",l.tc),nav("weekend","Weekend Background"),...SETTING_ELEMENTS[pg].map(settingRow)]);
  else if(pg==="home:bar")h=list(SETTING_ELEMENTS[pg].map(elementNav));
  else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(elementNav));
  else if(pg==="dash")h=list([nav("dash:cards","Cards"),nav("dash:graph","Graph"),nav("dash:list","List")]);
@@ -1307,7 +1316,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],#data-tproceed,[data-tno],[data-tyes],[data-assign-cat],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],#data-tproceed,[data-tno],[data-tyes],[data-assign-cat],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(d.assignCat){finishSaveSheet(d.assignCat);return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
@@ -1363,6 +1372,8 @@ if(d.ops){if(clipO==null)return;const k=d.ops,v=Math.max(0,Math.min(100,clipO));
 if(d.cp){const e=EL.find(x=>x[0]===d.cp);clipC=catOf(d.cp)?catOf(d.cp).col:S.ui.col[d.cp]||(d.cp==="tk"?tk0():e?curHex(e[1]):"#555555");document.querySelectorAll("[data-ps]").forEach(b=>{b.disabled=false;const i=b.querySelector("i");if(i)i.style.background=clipC});return}
  if(d.ps){if(!clipC)return;if(catOf(d.ps)){catOf(d.ps).col=clipC;render()}else S.ui.col[d.ps]=clipC;const sw=$("#r-"+d.ps+" .swb");if(sw)sw.style.background=clipC;if(pkK===d.ps){[H,Sv,V]=x2h(clipC);pkUI()}applyUI();save();return}
  if(d.tpf){S.ui.fonts=S.ui.fonts||{};S.ui.fonts.timePicker=d.tpf;applyUI();save();renderSet();return}
+ if(d.fcopy){clipFont=S.ui.fonts[d.fcopy]||"Plus Jakarta Sans";renderSet();return}
+ if(d.fpaste){if(!clipFont)return;S.ui.fonts=S.ui.fonts||{};S.ui.fonts[d.fpaste]=clipFont;applyUI();save();renderSet();return}
  if(d.efc){const q=d.efc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
  if(d.f){S.ui.font=d.f;applyUI();save();document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===d.f));return}
