@@ -894,7 +894,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const uid=()=>Math.random().toString(36).slice(2,9);
 const LS="tabiat.v1";
 const THEME_LS="traku.themes.v1";
-let selectedThemeId=null;
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
 if(!S||typeof S!=="object"||Array.isArray(S))S={habits:[],logs:{},journals:{},tm:{},t:0,lang:"en"};
@@ -1052,7 +1051,7 @@ const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
 function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
-function pkUI(){const k=pk.querySelectorAll(".knob");const pure=h2x(H,1,1),gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
+function pkUI(){const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
  k[0].style.left=H/360*100+"%";k[0].style.top="50%";k[1].style.left=Sv*100+"%";k[1].style.top="50%";k[2].style.left=V*100+"%";k[2].style.top="50%"}
 function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))};
  el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);mv(e);el.onpointermove=mv});
@@ -1133,7 +1132,6 @@ function pixelTick(){
 const FLAG={ms:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect y="0.00" width="100" height="7.19" fill="#CC0001"/><rect y="7.14" width="100" height="7.19" fill="#fff"/><rect y="14.29" width="100" height="7.19" fill="#CC0001"/><rect y="21.43" width="100" height="7.19" fill="#fff"/><rect y="28.57" width="100" height="7.19" fill="#CC0001"/><rect y="35.71" width="100" height="7.19" fill="#fff"/><rect y="42.86" width="100" height="7.19" fill="#CC0001"/><rect y="50.00" width="100" height="7.19" fill="#fff"/><rect y="57.14" width="100" height="7.19" fill="#CC0001"/><rect y="64.29" width="100" height="7.19" fill="#fff"/><rect y="71.43" width="100" height="7.19" fill="#CC0001"/><rect y="78.57" width="100" height="7.19" fill="#fff"/><rect y="85.71" width="100" height="7.19" fill="#CC0001"/><rect y="92.86" width="100" height="7.19" fill="#fff"/><rect width="100" height="50" fill="#010066"/><circle cx="38" cy="25" r="15" fill="#FC0"/><circle cx="43" cy="25" r="12" fill="#010066"/><polygon points="69.0,12.0 70.4,19.0 74.6,13.3 72.9,20.2 79.2,16.9 74.6,22.3 81.7,22.1 75.2,25.0 81.7,27.9 74.6,27.7 79.2,33.1 72.9,29.8 74.6,36.7 70.4,31.0 69.0,38.0 67.6,31.0 63.4,36.7 65.1,29.8 58.8,33.1 63.4,27.7 56.3,27.9 62.8,25.0 56.3,22.1 63.4,22.3 58.8,16.9 65.1,20.2 63.4,13.3 67.6,19.0" fill="#FC0"/></svg>',en:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#012169"/><path d="M0 0L100 100M100 0L0 100" stroke="#fff" stroke-width="20"/><path d="M0 0L100 100M100 0L0 100" stroke="#C8102E" stroke-width="8"/><path d="M50 0V100M0 50H100" stroke="#fff" stroke-width="32"/><path d="M50 0V100M0 50H100" stroke="#C8102E" stroke-width="18"/></svg>'};
 const flag=(k,z)=>`<span class="flag${z?" "+z:""}">${FLAG[k]}</span>`;
 let setStack=[];
-const GROUPS=[["gp",["bg"]],["gh",["hd","app","yr","mo","ar","hcb","hcf"]],["gt",["nm","cn","dt","wd","ln","wb","wk","rl","td","we","jblank","jwritten"]],["gm",["tw","ts"]],["gdb",["dcb","dcl","dcv","dcs","dhd","dch","dhr"]],["gkl",["kwd","kdn","kct","kfl","kbs","ktd"]],["gb",["bar","st","ad"]],["gj",["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"]]];
 const mixh=(x,y,t)=>{const A=parseInt(x.slice(1),16),B=parseInt(y.slice(1),16),f=q=>Math.round(((A>>q)&255)*(1-t)+((B>>q)&255)*t);return "#"+[16,8,0].map(q=>f(q).toString(16).padStart(2,"0")).join("")};
 function rowHTML(k){
  const l=L(),u=S.ui,i=EL.findIndex(e=>e[0]===k),v=EL[i][1],d=EL[i][2],a=EL[i][3],b=EL[i][4],nm=l.el[i];
@@ -1251,8 +1249,6 @@ function renderSet(){
 let tsW=null,tsK=null,tsOriginalK=null,tsBaseDate=null,tsHour=6,tsMinute=0,tsAp="am";
 function syncAp(){document.querySelectorAll("[data-ap]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ap===tsAp)))}
 const tsDateKey=d=>key(d);
-const tsDateLabel=d=>d.toLocaleDateString(S.lang==="ms"?"ms-MY":"en-MY",{day:"numeric",month:"long",year:"numeric"});
-const tsStamp=(d,h,m)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime();
 const TS_ROW=22,TS_PAD=22,tsWheelTimers=new WeakMap();
 function tsDaysInMonth(y,m){return new Date(y,m+1,0).getDate()}
 function tsWheelMarkup(values,selected){return '<div class="ts-wheel-pad" style="height:'+TS_PAD+'px"></div>'+values.map(v=>'<div class="ts-wheel-item" data-value="'+v.value+'" aria-selected="'+(v.value===selected?'true':'false')+'">'+v.label+'</div>').join("")+'<div class="ts-wheel-pad" style="height:'+TS_PAD+'px"></div><div class="ts-wheel-selection" style="top:'+TS_PAD+'px"></div>'}
@@ -1476,7 +1472,7 @@ function renderCal(){
  const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="cuti"?"Cuti umum":"Hari penting";return `<div class="cevent"><i class="cevent-pixel" style="background:${e[3]==="cuti"?"var(--ac)":"var(--ink)"}"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
  const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">Tiada event disenaraikan untuk bulan ini.</div>'}</div></section>`;
  $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${[1,2,3,4,5,6,0].map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
-const BOXK=["a","b","c","d","e","f"];let skIdx=0;
+const BOXK=["a","b","c","d","e","f"];
 const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((q[0]+11)%12)+1)+":"+p2(q[1])+(q[0]<12?"AM":"PM")};
 function pStart(p){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(p===2)d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p===3)d.setDate(1);else if(p===4)d.setMonth(0,1);return d}
 function rng(p){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),o=[];for(let d=pStart(p);d<=e;d.setDate(d.getDate()+1))o.push(key(d));return o}
@@ -1511,15 +1507,6 @@ function renderStats(){
  const l=L(),hc=S.ui.hc;
  $("#hst").hidden=S.ui.hcards===false;
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
-function openStat(k){
- const l=L(),pn=[l.p1,l.p2,l.p3,l.p4],row=(a,b)=>`<div class="srw"><span>${a}</span><b>${b}</b></div>`;let h="";
- if(k==="a")h=[1,2,3,4].map(p=>{const d=doneTot(p);return row(pn[p-1],d[0]+" / "+d[1])}).join("");
- if(k==="d")h=[1,2,3,4].map(p=>{const d=doneTot(p);return row(pn[p-1],pct(d[0],d[1])+"%")}).join("");
- if(k==="b")h=[2,3,4].map(p=>row(pn[p-1],l.tmw+" "+fmtA(avgTm("w",p))+" \u00b7 "+l.tms+" "+fmtA(avgTm("s",p)))).join("");
- if(k==="e"||k==="f")h=`<p class="sub">${l.emp}</p>`;
- if(k==="c"){const t=topStreaks(3).filter(x=>x[1][0]>0);h=t.length?t.map((x,i)=>row((i+1)+". "+esc(x[0].n),x[1][0]+" "+l.dy+" \u00b7 "+l.cu+" "+x[1][1])).join(""):`<p class="sub">\u2013</p>`}
- $("#sttT").innerHTML=l["b"+k];$("#stb").innerHTML=h;$("#stx").textContent=l.cl;$("#stt").hidden=false}
-
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 let orgOn=false,dragging=false;
 function enterOrg(){if(pgN!=="table")setPage("table");
