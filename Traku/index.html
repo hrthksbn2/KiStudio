@@ -1538,7 +1538,8 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.ps){if(!clipC)return;if(catOf(d.ps)){catOf(d.ps).col=clipC;render()}else S.ui.col[d.ps]=clipC;const sw=$("#r-"+d.ps+" .swb");if(sw)sw.style.background=clipC;if(pkK===d.ps){[H,Sv,V]=x2h(clipC);pkUI()}applyUI();save();return}
  if(d.tpf){S.ui.fonts=S.ui.fonts||{};S.ui.fonts.timePicker=d.tpf;applyUI();save();renderSet();return}
  if(d.freset){S.ui.fonts=S.ui.fonts||{};delete S.ui.fonts[d.freset];if(["shd","sit","stx","sbt"].includes(d.freset))delete S.ui.fonts.settings;applyUI();save();renderSet();return}
- if(d.creset){S.ui.col=S.ui.col||{};delete S.ui.col[d.creset];applyUI();save();renderSet();return}\n if(d.fcopy){clipFont=S.ui.fonts[d.fcopy]||"Plus Jakarta Sans";renderSet();return}
+ if(d.creset){S.ui.col=S.ui.col||{};delete S.ui.col[d.creset];applyUI();save();renderSet();return}
+ if(d.fcopy){clipFont=S.ui.fonts[d.fcopy]||"Plus Jakarta Sans";renderSet();return}
  if(d.fpaste){if(!clipFont)return;S.ui.fonts=S.ui.fonts||{};S.ui.fonts[d.fpaste]=clipFont;applyUI();save();renderSet();return}
  if(d.efc){const q=d.efc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;if(["shd","sit","stx","sbt"].includes(id))S.ui.fonts.settings=font;applyUI();save();renderSet();return}
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
