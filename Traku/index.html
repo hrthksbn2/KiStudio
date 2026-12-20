@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="tick-row-preview-117">
+<meta name="traku-build" content="audit-refactor-118">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -897,7 +897,13 @@ const THEME_LS="traku.themes.v1";
 let selectedThemeId=null;
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
-if(!S.journals)S.journals={};
+if(!S||typeof S!=="object"||Array.isArray(S))S={habits:[],logs:{},journals:{},tm:{},t:0,lang:"en"};
+if(!Array.isArray(S.habits))S.habits=[];
+if(!S.logs||typeof S.logs!=="object"||Array.isArray(S.logs))S.logs={};
+if(!S.journals||typeof S.journals!=="object"||Array.isArray(S.journals))S.journals={};
+if(!S.tm||typeof S.tm!=="object"||Array.isArray(S.tm))S.tm={};
+if(!Array.isArray(S.cats))S.cats=null;
+if(!S.ui||typeof S.ui!=="object"||Array.isArray(S.ui))S.ui={col:{},sz:{}};
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -956,7 +962,6 @@ const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
-const defaultTimeRow=(w,days,y,m,tk)=>{const l=L(),cells=days.map(d=>tcell(w,y+"-"+p2(m+1)+"-"+p2(d),d,y,m,tk)).join("");return `<tbody class="default-items" data-default-item="${w}"><tr class="tzr default-time-row ${w}"><th scope="row" class="nm"><span class="tl">${w==="w"?l.tmw:l.tms}</span></th>${cells}</tr></tbody>`};
 function render(){
  applyUI();renderStats();
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),tk=key(new Date()),now=new Date();
@@ -1189,7 +1194,7 @@ const SETTING_ELEMENTS={
 };
 const FONT_KEYS=new Set(["timePicker","catlist","app","yr","mo","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","di","shd","sit","stx","sbt"]);
 const OPACITY_KEYS=new Set(["catlist","app","yr","mo","ar","nm","dt","wd","tk","td","st","bar","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di","sbg","shd","sit","stx","sbt","sln"]);
-const FONT_OPTIONS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext"];
+const FONT_OPTIONS=FONTS;
 function renderSet(){
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
  if(!u.col)u.col={};if(!u.sz)u.sz={};if(!u.fonts)u.fonts={};if(!u.opacity)u.opacity={};
@@ -1242,7 +1247,7 @@ function renderSet(){
  const resetButton=$("#rs");if(resetButton){resetButton.textContent=l.rs;resetButton.hidden=pg!=="system";}
  if(setting==="color"&&EL.some(e=>e[0]===key))openPk(key);
  if(pg==="popup:main"||pg==="popup:secondary")openPk(pg==="popup:main"?"holdMain":"holdSecond");
-}$("#sb").addEventListener("input",e=>{const jlo=e.target.dataset.jlo;if(jlo){S.ui.jlo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const aw=e.target.dataset.aw;if(aw){S.ui.aw=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;applyUI();save();return}const lo=e.target.dataset.lo;if(lo){S.ui.lo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const w=e.target.dataset.w;if(w){S.ui.wo=+e.target.value;e.target.closest(".rw").querySelector("output").textContent=wLbl(L(),S.ui.wo);applyUI();save();return}const ssl=e.target.dataset.ssl;if(ssl){const q=ssl.split(":"),c=S.cats.find(x=>x.id===q[0]),x=c&&(c.subs||[]).find(y=>y.id===q[1]);if(x){x.s=+e.target.value;e.target.nextElementSibling.textContent=x.s+"%";const dt=e.target.closest(".rw").querySelector(".dotc");if(dt)dt.style.background=mixc(c.col,x.s);save();render()}return}const cn=e.target.dataset.cn;if(cn){S.cats.find(c=>c.id===cn).n=e.target.value;save();render();return}const op=e.target.dataset.opacity;if(op){S.ui.opacity=S.ui.opacity||{};S.ui.opacity[op]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const z=e.target.dataset.z;if(!z)return;const n=+e.target.value;if(z==="ln")S.ui.ln=n;else S.ui.sz[z]=n;e.target.nextElementSibling.textContent=n+"px";applyUI();save()});
+}$("#sb").addEventListener("input",e=>{const jlo=e.target.dataset.jlo;if(jlo){S.ui.jlo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const aw=e.target.dataset.aw;if(aw){S.ui.aw=+e.target.value;e.target.nextElementSibling.textContent=e.target.value;applyUI();save();return}const lo=e.target.dataset.lo;if(lo){S.ui.lo=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const w=e.target.dataset.w;if(w){S.ui.wo=+e.target.value;e.target.closest(".rw").querySelector("output").textContent=wLbl(L(),S.ui.wo);applyUI();save();return}const ssl=e.target.dataset.ssl;if(ssl){const q=ssl.split(":"),c=S.cats.find(x=>x.id===q[0]),x=c&&(c.subs||[]).find(y=>y.id===q[1]);if(x){x.s=+e.target.value;e.target.nextElementSibling.textContent=x.s+"%";const dt=e.target.closest(".rw").querySelector(".dotc");if(dt)dt.style.background=mixc(c.col,x.s);save();render();const selected=$("#sp [aria-pressed=true]");if(selected)selected.style.background=mixc(c.col,x.s)}return}const cn=e.target.dataset.cn;if(cn){S.cats.find(c=>c.id===cn).n=e.target.value;save();render();return}const op=e.target.dataset.opacity;if(op){S.ui.opacity=S.ui.opacity||{};S.ui.opacity[op]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+"%";applyUI();save();return}const z=e.target.dataset.z;if(!z)return;const n=+e.target.value;if(z==="ln")S.ui.ln=n;else S.ui.sz[z]=n;e.target.nextElementSibling.textContent=n+"px";applyUI();save()});
 let tsW=null,tsK=null,tsOriginalK=null,tsBaseDate=null,tsHour=6,tsMinute=0,tsAp="am";
 function syncAp(){document.querySelectorAll("[data-ap]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ap===tsAp)))}
 const tsDateKey=d=>key(d);
@@ -1289,7 +1294,8 @@ document.querySelectorAll(".ts-wheel").forEach(tsWheelStopOnHold);
 function openTime(w,k){
  const l=L(),entry=S.tm[k]||{},t=entry[w];tsW=w;tsK=k;tsOriginalK=k;
  const now=new Date(),dateKey=entry[w+"Date"]||k,[cellYear,cellMonth,cellDay]=dateKey.split("-").map(Number);tsBaseDate=new Date(cellYear,cellMonth-1,cellDay);
- const h=now.getHours(),m=now.getMinutes();
+ const saved=typeof t==="string"&&/^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(t)?t:null;
+ const h=saved?Number(saved.split(":")[0]):now.getHours(),m=saved?Number(saved.split(":")[1]):now.getMinutes();
  tsHour=h%12||12;tsAp=h<12?"am":"pm";tsMinute=m;
  $("#tsErr").textContent="";
  $("#tsT").textContent=w==="w"?l.tmw:l.tms;
@@ -1343,20 +1349,15 @@ function sleepChartSVG(){
  const end=new Date(),today=new Date(end.getFullYear(),end.getMonth(),end.getDate());
  let endDate=new Date(today);
  const actualTimes={};
- for(const [recordDate,entry] of Object.entries(S.tm||{})){
-  if(!entry||typeof entry!=="object")continue;
-  for(const type of ["w","s"]){
-   const value=entry[type];if(typeof value!=="string"||!/^\d{1,2}:\d{2}$/.test(value))continue;
-   const rawDate=entry[type+"Date"]||recordDate,parts=String(rawDate).split("-").map(Number);
-   if(parts.length!==3||!parts.every(Number.isFinite))continue;
-   const date=new Date(parts[0],parts[1]-1,parts[2]);
-   if(Number.isNaN(date.getTime()))continue;
-   if(date>endDate)endDate=new Date(date);
-   const dateKey=key(date);
-   (actualTimes[dateKey]||(actualTimes[dateKey]={}))[type]=value;
+  for(const [recordDate,entry] of Object.entries(S.tm||{})){
+   if(!entry||typeof entry!=="object")continue;
+   for(const type of ["w","s"]){
+    const value=entry[type],stamp=parseTimeStamp(value,entry[type+"Date"]||recordDate);if(stamp===null)continue;
+    const date=new Date(stamp);if(date>endDate)endDate=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+    const dateKey=key(date);(actualTimes[dateKey]||(actualTimes[dateKey]={}))[type]=value;
+   }
   }
- }
- const start=new Date(endDate);start.setDate(endDate.getDate()-29);
+  const start=new Date(endDate);start.setDate(endDate.getDate()-29);
  for(let i=0;i<30;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=key(d),tm=actualTimes[k]||{};days.push({k,day:String(d.getDate()),month:d.getMonth(),year:d.getFullYear(),monthLabel:L().mo[d.getMonth()],monthKey:d.getFullYear()+"-"+d.getMonth(),w:tm.w||null,s:tm.s||null})}
  const x=i=>offset+i*unit+days.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey!==days[k].monthKey?monthBoundaryGap-gap:0),0)+pixel/2;
  const mins=t=>{const q=t.split(":").map(Number);return q[0]*60+q[1]};
@@ -1375,7 +1376,8 @@ function sleepChartSVG(){
  const bands=monthBands(days,x,pt+ph+7,pt+ph+34);
  return '<div class="sleep-legend" style="font-family:&quot;'+axisFont+'&quot;,system-ui,sans-serif"><span><i style="--sc:var(--c-tw)"></i>'+L().tmw+'</span><span><i style="--sc:var(--c-ts)"></i>'+L().tms+'</span></div><svg viewBox="0 0 '+W+' '+(pt+ph+pb)+'" class="sleep-chart" style="font-family:&quot;'+axisFont+'&quot;,system-ui,sans-serif" role="img" aria-label="Wake and sleep pixel columns on a 24-hour scale centred on 12 PM. Hours above the centre are PM and hours below are AM. Each pixel represents one hour.">'+grid+'<line x1="'+pl+'" x2="'+pl+'" y1="'+pt+'" y2="'+(pt+ph)+'" stroke="currentColor" stroke-width="1" stroke-opacity=".5" shape-rendering="crispEdges"/><line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+base+'" y2="'+base+'" stroke="currentColor" stroke-width="1" stroke-opacity=".5" shape-rendering="crispEdges"/>'+pixels("s","var(--c-ts)")+pixels("w","var(--c-tw)")+bands.indicators+labels+bands.names+'</svg>';
 }
-function durAvg(p){const range=new Set(rng(p)),sleeps=[],wakes=[];for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry)continue;for(const type of ["s","w"]){if(!entry[type])continue;const actualDate=(entry[type+"Date"]||recordDate).split("-").map(Number),q=entry[type].split(":").map(Number),stamp=new Date(actualDate[0],actualDate[1]-1,actualDate[2],q[0],q[1]).getTime();(type==="s"?sleeps:wakes).push({recordDate,stamp})}}let tot=0,c=0;for(const sl of sleeps){if(!range.has(sl.recordDate))continue;const next=wakes.filter(w=>w.stamp>sl.stamp).sort((a,b)=>a.stamp-b.stamp)[0];if(!next)continue;const m=(next.stamp-sl.stamp)/60000;if(m>0&&m<960){tot+=m;c++}}if(!c)return "\u2013";const m=Math.round(tot/c);return Math.floor(m/60)+"h "+p2(m%60)+"m"}
+function parseTimeStamp(value,dateKey){if(typeof value!=="string"||!/^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(value))return null;const parts=String(dateKey||"").split("-").map(Number);if(parts.length!==3||!parts.every(Number.isInteger))return null;const [y,m,d]=parts;if(m<1||m>12||d<1||d>31)return null;const [hh,mm]=value.split(":").map(Number),date=new Date(y,m-1,d,hh,mm);if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;return date.getTime()}
+function durAvg(p){const range=new Set(rng(p)),sleeps=[],wakes=[];for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry||typeof entry!=="object")continue;for(const type of ["s","w"]){const stamp=parseTimeStamp(entry[type],entry[type+"Date"]||recordDate);if(stamp===null)continue;(type==="s"?sleeps:wakes).push({date:key(new Date(stamp)),stamp})}}wakes.sort((a,b)=>a.stamp-b.stamp);let total=0,count=0;for(const sl of sleeps){if(!range.has(sl.date))continue;const next=wakes.find(w=>w.stamp>sl.stamp);if(!next)continue;const minutes=(next.stamp-sl.stamp)/60000;if(minutes>0&&minutes<960){total+=minutes;count++}}if(!count)return "\u2013";const minutes=Math.round(total/count);return Math.floor(minutes/60)+"h "+p2(minutes%60)+"m"}
 function perfectDays(){const ids=S.habits.map(h=>h.id);if(!ids.length)return 0;let c=0;for(const k of rng(3))if(dayPct(k,ids)===1)c++;return c}
 function totalTicks(){const ids=new Set(S.habits.map(h=>h.id));let n=0;for(const k in S.logs)for(const id of S.logs[k])if(ids.has(id))n++;return n}
 function bestWd(){const ids=S.habits.map(h=>h.id),sum=Array(7).fill(0),cnt=Array(7).fill(0),t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
@@ -1479,7 +1481,7 @@ const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((
 function pStart(p){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(p===2)d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p===3)d.setDate(1);else if(p===4)d.setMonth(0,1);return d}
 function rng(p){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),o=[];for(let d=pStart(p);d<=e;d.setDate(d.getDate()+1))o.push(key(d));return o}
 function doneTot(p){const ids=new Set(S.habits.map(h=>h.id)),ks=rng(p);let n=0;for(const k of ks)for(const id of (S.logs[k]||[]))if(ids.has(id))n++;return [n,S.habits.length*ks.length]}
-function avgTm(w,p){let tot=0,c=0;for(const k of rng(p)){const t=(S.tm[k]||{})[w];if(!t)continue;const q=t.split(":").map(Number);let m=q[0]*60+q[1];if(w==="s"&&m<720)m+=1440;tot+=m;c++}if(!c)return null;const m=Math.round(tot/c)%1440;return p2(Math.floor(m/60))+":"+p2(m%60)}
+function avgTm(w,p){const range=new Set(rng(p));let total=0,count=0;for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry||typeof entry!=="object")continue;const date=entry[w+"Date"]||recordDate;if(!range.has(date))continue;const stamp=parseTimeStamp(entry[w],date);if(stamp===null)continue;const d=new Date(stamp);let minutes=d.getHours()*60+d.getMinutes();if(w==="s"&&minutes<720)minutes+=1440;total+=minutes;count++}if(!count)return null;const minutes=Math.round(total/count)%1440;return p2(Math.floor(minutes/60))+":"+p2(minutes%60)}
 function streaks(h){const ks=Object.keys(S.logs).filter(k=>(S.logs[k]||[]).includes(h.id)).sort();let best=0,run=0,prev=null;
  for(const k of ks){const d=new Date(k+"T00:00:00");run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;if(run>best)best=run;prev=d}
  const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());let c=0;if(!(S.logs[key(d)]||[]).includes(h.id))d.setDate(d.getDate()-1);
@@ -1573,7 +1575,6 @@ document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{pas
 // iOS Safari pinch policy: disable zoom on Dashboard, Calendar and Journal only.
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
 const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gesturestart",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gesturechange",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gestureend",blockSafariPinch,{capture:true,passive:false});document.addEventListener("touchmove",ev=>{if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{capture:true,passive:false});
-$("#ssl").addEventListener("input",e=>{const c=S.cats.find(x=>x.id===sCat),s=c&&(c.subs||[]).find(x=>x.id===sSub);if(!s)return;s.s=+e.target.value;$("#sso").textContent=s.s+"%";save();render();const p=$("#sp [aria-pressed=true]");if(p)p.style.background=mixc(c.col,s.s)});
 function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id);
  ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
