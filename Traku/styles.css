@@ -537,48 +537,6 @@ th.dg{z-index:7}
 }
 
 
-/* Restore the Check tick to a square checkbox shape */
-:root[data-tks=check] .c::before,
-:root[data-tks=check] .c[aria-pressed=true]::before{
-  box-sizing:border-box;
-  border-radius:2px;
-  border:2px solid color-mix(in srgb,var(--ck,var(--ac)) 55%,transparent);
-  background:transparent;
-  clip-path:none;
-}
-:root[data-tks=check] .c[aria-pressed=true]::before{
-  border-color:transparent;
-  background:var(--c-tk,var(--ck,var(--ink)));
-}
-:root[data-tks=check] .c::after{
-  display:none;
-  width:calc(min(var(--s-tk,26px),26px)*.36);
-  height:calc(min(var(--s-tk,26px),26px)*.36);
-  clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);
-}
-:root[data-tks=check] .c[aria-pressed=true]::after{display:block}
-.shp-check{
-  box-sizing:border-box;
-  position:relative;
-  border:1.5px solid var(--ink);
-  border-radius:2px;
-  background:transparent;
-  clip-path:none;
-}
-.shp-check::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:9px;
-  height:9px;
-  transform:translate(-50%,-50%);
-  background:var(--bg);
-  clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);
-}
-
-
-
 /* Tick type picker: five square choices; keep each preview icon at normal table size */
 
 #ss #sb .tick-shapes button{box-sizing:border-box;display:grid;place-items:center;width:100%;aspect-ratio:1/1;height:auto;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:6px;background:transparent;color:var(--ink);font-size:0}
@@ -589,7 +547,7 @@ th.dg{z-index:7}
 
 
 
-#ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+
 /* Tick color and size controls use the same compact square C/P/reset buttons */
 #ss #sb .tick-control{display:flex;flex-direction:column;gap:10px}
 #ss #sb .tick-color-tools{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 28px 34px;align-items:center;gap:4px}
