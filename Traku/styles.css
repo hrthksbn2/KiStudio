@@ -795,3 +795,23 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   overflow-wrap:anywhere!important;
   text-align:left!important;
 }
+
+
+/* Category settings entry inside the Add / Edit category list */
+#sh #cp button.cat-settings-entry{
+  grid-column:1/-1;
+  justify-content:space-between;
+  min-height:44px;
+  margin-top:5px;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:transparent;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:600;
+}
+#sh #cp button.cat-settings-entry em{font-style:normal;font-size:20px;line-height:1;color:var(--mute)}
+#ss{position:fixed;inset:0;z-index:30}
+#ss .bk{z-index:0}
+#ss .sheet{z-index:1}
