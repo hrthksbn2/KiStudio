@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="settings-square-tick-111">
+<meta name="traku-build" content="settings-tick-shapes-chart-fix-112">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -773,7 +773,22 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 
 
-\n/* Tick type picker: compact square icon buttons, not elongated pills */\n#ss #sb .tick-shapes{display:flex;flex-wrap:wrap;gap:8px}\n#ss #sb .tick-shapes button{box-sizing:border-box;display:grid;place-items:center;flex:0 0 42px;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:7px;background:transparent;color:var(--ink);font-size:0}\n#ss #sb .tick-shapes button[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.12)}\n#ss #sb .tick-shapes .shp{display:block;width:17px;height:17px;margin:0;vertical-align:initial}\n/* Tick color and size controls use the same compact square C/P/reset buttons */
+
+/* Tick type picker: full-width shape previews, one choice per row */
+#ss #sb .tick-shapes{display:flex;flex-direction:column;gap:0;margin:8px 0}
+#ss #sb .tick-shapes button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;min-width:0;height:58px;min-height:58px;padding:0 6px;border:0;border-bottom:1px solid rgba(255,255,255,.20);border-radius:0;background:transparent;color:var(--ink);font-size:0}
+#ss #sb .tick-shapes button[aria-pressed=true]{background:rgba(255,255,255,.10)}
+#ss #sb .tick-shapes .shp{position:relative;display:block;flex:0 0 calc(100% - 14px);width:calc(100% - 14px);height:18px;margin:0;background:#f4f4f4;vertical-align:initial}
+#ss #sb .tick-shapes .shp-circle{border-radius:50%}
+#ss #sb .tick-shapes .shp-square{border-radius:2px}
+#ss #sb .tick-shapes .shp-x{background:transparent;clip-path:none}
+#ss #sb .tick-shapes .shp-x::before,#ss #sb .tick-shapes .shp-x::after{content:"";position:absolute;left:0;top:7px;width:100%;height:4px;background:#f4f4f4}
+#ss #sb .tick-shapes .shp-x::before{transform:rotate(2deg)}
+#ss #sb .tick-shapes .shp-x::after{transform:rotate(-2deg)}
+#ss #sb .tick-shapes .shp-check{height:18px;border-radius:50%;clip-path:none}
+#ss #sb .tick-shapes .shp-check::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:6px;transform:translate(-50%,-65%) rotate(-45deg);border-left:3px solid #111;border-bottom:3px solid #111;background:transparent;clip-path:none}
+#ss #sb .tick-shapes .shp-box{height:20px;border:2px solid #f4f4f4;border-radius:3px;background:transparent}
+/* Tick color and size controls use the same compact square C/P/reset buttons */
 #ss #sb .tick-control{display:flex;flex-direction:column;gap:10px}
 #ss #sb .tick-color-tools{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 28px 34px;align-items:center;gap:4px}
 #ss #sb .tick-size-tools{display:grid;grid-template-columns:42px minmax(50px,1fr) auto 28px 28px 28px;align-items:center;gap:4px}
@@ -863,8 +878,6 @@ const THEME_LS="traku.themes.v1";
 let selectedThemeId=null;
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
-const CLEAR_WS_LS="traku.clear-wake-sleep.v1";
-if(!localStorage.getItem(CLEAR_WS_LS)){S.tm={};S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(CLEAR_WS_LS,"1")}catch(e){}}
 if(!S.journals)S.journals={};
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
@@ -913,7 +926,6 @@ async function push(){if(!ref)return;try{await ref.set({t:S.t,j:JSON.stringify(S
  if(!db||!u)return;
  const id=await u.id();if(!id)return;
  ref=db.doc("data/users/"+id+"/habit");
- if(localStorage.getItem(CLEAR_WS_LS)==="1"){await ref.set({t:S.t,j:JSON.stringify(S)});localStorage.removeItem(CLEAR_WS_LS);return}
  const s=await ref.get();
  if(s.exists){const r=s.data();
   if(r&&r.t>(S.t||0)){S=JSON.parse(r.j);if(!S.journals)S.journals={};try{localStorage.setItem(LS,r.j)}catch(e){}render()}
