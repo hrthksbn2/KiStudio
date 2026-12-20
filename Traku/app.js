@@ -181,7 +181,7 @@ let pkK=null,H=0,Sv=0,V=0,clipC=null,clipS=null,clipO=null,clipFont=null;
 const DEFCATS=[{id:"deen",n:"Deen",col:"#17A05D"},{id:"work",n:"Work",col:"#2B50FF"},{id:"music",n:"Music",col:"#7B4DFF"},{id:"photo",n:"Photography / Videography",col:"#E23D8C"},{id:"arts",n:"Arts",col:"#FF8A1F"},{id:"health",n:"Health",col:"#111111"}];
 const CATCOL=["#FF8A1F","#2B50FF","#17A05D","#E23D8C","#7B4DFF","#111111"];
 const catOf=k=>typeof k==="string"&&k.startsWith("cat_")?(S.cats.find(c=>"cat_"+c.id===k)||null):null;
-const tk0=()=>S.cats[0]?S.cats[0].col:"#000000";
+const tk0=()=>S.cats[0]?visibleColor(S.cats[0].col,curHex("--bg")):visibleColor("#000000",curHex("--bg"));
 const tkbg=()=>{const bg=curHex("--bg"),c=S.cats.map(x=>visibleColor(x.col,bg));return c.length>1?"linear-gradient(90deg,"+c.map((x,i)=>x+" "+(100*i/c.length)+"% "+(100*(i+1)/c.length)+"%").join(",")+")":(c[0]||visibleColor("#000000",bg))};
 let sCat=null,sSub=null;
 const subSat=(c,id)=>{const s=c&&c.subs&&c.subs.find(x=>x.id===id);return s?s.s:100};
