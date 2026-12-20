@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="tick-square-row-wakesleep-chart-fix-113">
+<meta name="traku-build" content="tick-preview-normal-shapes-114">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -774,17 +774,17 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 
 
 
-/* Tick type picker: five standard square previews in one horizontal row */
+/* Tick type picker: five square choices; keep each preview icon at normal table size */
 #ss #sb .tick-shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
 #ss #sb .tick-shapes button{box-sizing:border-box;display:grid;place-items:center;width:100%;aspect-ratio:1/1;height:auto;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:6px;background:transparent;color:var(--ink);font-size:0}
 #ss #sb .tick-shapes button[aria-pressed=true]{border-color:var(--ink);background:rgba(255,255,255,.12)}
-#ss #sb .tick-shapes .shp{position:relative;display:block;flex:none;width:16px;height:16px;margin:0;background:var(--ink);vertical-align:initial}
+#ss #sb .tick-shapes .shp{box-sizing:border-box;position:relative;display:block;flex:none;width:16px;height:16px;min-width:16px;min-height:16px;margin:0;padding:0;border:0;border-radius:0;background:var(--ink);clip-path:none;vertical-align:initial}
 #ss #sb .tick-shapes .shp-circle{border-radius:50%}
-#ss #sb .tick-shapes .shp-square{border-radius:2px}
+#ss #sb .tick-shapes .shp-square{border-radius:28%}
 #ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)}
-#ss #sb .tick-shapes .shp-check{width:18px;height:18px;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
-#ss #sb .tick-shapes .shp-box{width:16px;height:16px;border:2px solid var(--ink);border-radius:2px;background:transparent}
-#ss #sb .tick-shapes .shp-box::after{width:8px;height:8px;background:var(--bg)}
+#ss #sb .tick-shapes .shp-check{width:16px;height:16px;border:0;border-radius:0;background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+#ss #sb .tick-shapes .shp-box{width:16px;height:16px;border:2px solid var(--ink);border-radius:22%;background:transparent;clip-path:none}
+#ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 /* Tick color and size controls use the same compact square C/P/reset buttons */
 #ss #sb .tick-control{display:flex;flex-direction:column;gap:10px}
 #ss #sb .tick-color-tools{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 28px 34px;align-items:center;gap:4px}
