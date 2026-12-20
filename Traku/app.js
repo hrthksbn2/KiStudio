@@ -143,7 +143,7 @@ function applyUI(){
  const pageBg=curHex("--bg");
  const setDefaultColor=(k,color)=>{if(u.col[k])return;const op=u.opacity[k];r.setProperty("--c-"+k,op!=null&&op<100?"color-mix(in srgb,"+color+" "+op+"%,transparent)":color)};
  setDefaultColor("tw",visibleColor("#2F80ED",pageBg,3));setDefaultColor("ts",visibleColor("#E66C00",pageBg,3));
- const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):curHex("--c-hd");r.setProperty("--on-hd",onColor(headerBg));
+ const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):u.col.hd?effectiveBg("hd",pageBg):curHex("--c-hd");r.setProperty("--on-hd",onColor(headerBg));
  const dcardBg=effectiveBg("dcb",pageBg),dcardInk=onColor(dcardBg);
  setDefaultColor("dcv",dcardInk);setDefaultColor("dcl","color-mix(in srgb,"+dcardInk+" 68%,"+dcardBg+")");setDefaultColor("dcs","color-mix(in srgb,"+dcardInk+" 65%,"+dcardBg+")");
  const chartAxis=u.col.dcl?curHex("--c-dcl"):"color-mix(in srgb,"+onColor(pageBg)+" 65%,"+pageBg+")",chartOpacity=u.opacity.dcl;r.setProperty("--c-chart-axis",chartOpacity!=null&&chartOpacity<100&&!u.col.dcl?"color-mix(in srgb,"+chartAxis+" "+chartOpacity+"%,transparent)":chartAxis);
@@ -173,7 +173,7 @@ const DEFCATS=[{id:"deen",n:"Deen",col:"#17A05D"},{id:"work",n:"Work",col:"#2B50
 const CATCOL=["#FF8A1F","#2B50FF","#17A05D","#E23D8C","#7B4DFF","#111111"];
 const catOf=k=>typeof k==="string"&&k.startsWith("cat_")?(S.cats.find(c=>"cat_"+c.id===k)||null):null;
 const tk0=()=>S.cats[0]?S.cats[0].col:"#000000";
-const tkbg=()=>{const bg=curHex("--bg"),c=S.cats.map(x=>visibleColor(x.col,bg));return c.length>1?"linear-gradient(90deg,"+c.map((x,i)=>x+" "+(100*i/c.length)+"% "+(100*(i+1)/c.length)+"%").join(",")+")":(c[0]||"#000")};
+const tkbg=()=>{const bg=curHex("--bg"),c=S.cats.map(x=>visibleColor(x.col,bg));return c.length>1?"linear-gradient(90deg,"+c.map((x,i)=>x+" "+(100*i/c.length)+"% "+(100*(i+1)/c.length)+"%").join(",")+")":(c[0]||visibleColor("#000000",bg))};
 let sCat=null,sSub=null;
 const subSat=(c,id)=>{const s=c&&c.subs&&c.subs.find(x=>x.id===id);return s?s.s:100};
 const mixc=(col,s)=>`color-mix(in srgb,${col} ${s}%,#808080)`;
