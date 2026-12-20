@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="habitrack-build" content="trend-pixels-follow-table-category-order-100">
+<meta name="habitrack-build" content="trend-pixels-only-checked-habits-category-colors-101">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Habitrack">
@@ -983,7 +983,7 @@ const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).
 const hcl=h=>{const c=S.cats.find(x=>x.id===h.cat);return c?mixc(c.col,subSat(c,h.sub)):"var(--ink)"};
 function trendData(r,hid){
  const tableHabits=hid?[S.habits.find(h=>h.id===hid)].filter(Boolean):[...S.cats.flatMap(c=>catHabits(c)),...S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))],ids=tableHabits.map(h=>h.id),t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate()),out=[];
- const colorsFor=keys=>tableHabits.map(h=>hcl(h)).reverse();
+ const colorsFor=keys=>{const checked=new Set();for(const k of keys)for(const id of (S.logs[k]||[]))if(ids.includes(id))checked.add(id);return tableHabits.filter(h=>checked.has(h.id)).map(h=>hcl(h)).reverse()};
  const period=(start,end)=>{const keys=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))keys.push(key(d));return keys};
  const ticks=k=>{const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n};
  if(r==="30d"){for(let i=29;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=key(d);out.push({day:String(d.getDate()),month:d.getMonth(),year:d.getFullYear(),monthLabel:L().mo[d.getMonth()],monthKey:d.getFullYear()+"-"+d.getMonth(),v:ticks(k),colors:colorsFor([k])})}}
