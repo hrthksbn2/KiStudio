@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hd h1{font-size:var(--s-mo,20px);color:var(--c-mo);line-height:1.1;font-weight:800;margin:0 2px;letter-spacing:-.01em}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.app{font-size:var(--s-app,27px);color:var(--c-app);font-weight:800;letter-spacing:.02em;line-height:1;text-transform:uppercase}
 .nv{width:40px;height:40px;border:0;background:none;color:var(--c-ar);display:grid;place-items:center;cursor:pointer;padding:0}
-.nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:var(--arw,1.5);stroke-linecap:round;stroke-linejoin:round}
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
 .tw{overflow-x:auto;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
