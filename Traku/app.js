@@ -140,18 +140,27 @@ function applyUI(){
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
  if(!u.hl)u.hl={ym:"c",a:1,b:2,c:5,d:6,e:3,f:4};if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}document.documentElement.dataset.hy=u.hl.ym;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
  if(!u.opacity)u.opacity={};if(!u.fonts)u.fonts={};for(const [k,v,d] of EL){const op=u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
- const pageBg=curHex("--bg");
+ const pageBg=curHex("--bg"),pageInk=onColor(pageBg),pageMute="color-mix(in srgb,"+pageInk+" 62%,"+pageBg+")",accent=visibleColor("#FF8A1F",pageBg,3);
  const setDefaultColor=(k,color)=>{if(u.col[k])return;const op=u.opacity[k];r.setProperty("--c-"+k,op!=null&&op<100?"color-mix(in srgb,"+color+" "+op+"%,transparent)":color)};
- setDefaultColor("tw",visibleColor("#2F80ED",pageBg,3));setDefaultColor("ts",visibleColor("#E66C00",pageBg,3));
- const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):u.col.hd?effectiveBg("hd",pageBg):curHex("--c-hd");r.setProperty("--on-hd",onColor(headerBg));setDefaultColor("hcb","color-mix(in srgb,"+onColor(headerBg)+" 10%,transparent)");setDefaultColor("hcf",onColor(headerBg));
+ const setDefaultVar=(name,k,color)=>{if(u.col[k])return;const op=u.opacity[k];r.setProperty(name,op!=null&&op<100?"color-mix(in srgb,"+color+" "+op+"%,transparent)":color)};
+ setDefaultColor("catlist",pageInk);setDefaultColor("app",pageInk);setDefaultColor("yr",pageInk);setDefaultColor("mo",pageInk);setDefaultColor("ar",pageInk);setDefaultColor("nm",pageInk);setDefaultColor("dt",pageInk);setDefaultColor("wd",pageMute);
+ setDefaultColor("td",pageInk);setDefaultColor("ad",accent);setDefaultColor("st",pageInk);setDefaultColor("bar",pageBg);setDefaultColor("hd",accent);
+ setDefaultVar("--gl","ln",pageInk);setDefaultColor("cn","var(--cc,var(--ink))");setDefaultColor("tw",visibleColor("#2F80ED",pageBg,3));setDefaultColor("ts",visibleColor("#E66C00",pageBg,3));
+ if(!u.col.tk&&u.opacity.tk!=null&&u.opacity.tk<100)r.setProperty("--c-tk","color-mix(in srgb,var(--ck,var(--ink)) "+u.opacity.tk+"%,transparent)");
+ setDefaultColor("wb",pageInk);setDefaultColor("wk",pageInk);setDefaultColor("rl",pageInk);
+ const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):u.col.hd?effectiveBg("hd",pageBg):curHex("--c-hd"),headerInk=onColor(headerBg);
+ r.setProperty("--on-hd",headerInk);setDefaultColor("hcb","color-mix(in srgb,"+headerInk+" 10%,transparent)");setDefaultColor("hcf",headerInk);
  const dcardBg=effectiveBg("dcb",pageBg),dcardInk=onColor(dcardBg);
- setDefaultColor("dcv",dcardInk);setDefaultColor("dcl","color-mix(in srgb,"+dcardInk+" 68%,"+dcardBg+")");setDefaultColor("dcs","color-mix(in srgb,"+dcardInk+" 65%,"+dcardBg+")");
- const chartAxis=u.col.dcl?curHex("--c-dcl"):"color-mix(in srgb,"+onColor(pageBg)+" 65%,"+pageBg+")",chartOpacity=u.opacity.dcl;r.setProperty("--c-chart-axis",chartOpacity!=null&&chartOpacity<100&&!u.col.dcl?"color-mix(in srgb,"+chartAxis+" "+chartOpacity+"%,transparent)":chartAxis);
- const calendarBg=effectiveBg("kbs",pageBg),calendarInk=onColor(calendarBg);setDefaultColor("kdn",calendarInk);setDefaultColor("kct","color-mix(in srgb,"+calendarInk+" 70%,"+calendarBg+")");
- const journalBg=effectiveBg("jcardbg",pageBg),journalInk=onColor(journalBg);setDefaultColor("jcv",journalInk);setDefaultColor("jcl","color-mix(in srgb,"+journalInk+" 70%,"+journalBg+")");setDefaultColor("jcardborder","color-mix(in srgb,"+journalInk+" 22%,"+journalBg+")");setDefaultColor("jline","color-mix(in srgb,"+onColor(pageBg)+" 45%,"+pageBg+")");setDefaultColor("jblank",onColor(pageBg));setDefaultColor("jwritten",visibleColor("#E66C00",pageBg,3));
- const settingsBg=effectiveBg("sbg",pageBg),settingsInk=onColor(settingsBg),settingsMute="color-mix(in srgb,"+settingsInk+" 62%,"+settingsBg+")";
- r.setProperty("--settings-bg",settingsBg);r.setProperty("--settings-ink",settingsInk);r.setProperty("--settings-mute",settingsMute);r.setProperty("--settings-line","color-mix(in srgb,"+settingsInk+" 22%,"+settingsBg+")");
- setDefaultColor("shd",settingsInk);setDefaultColor("sit",settingsInk);setDefaultColor("stx",settingsMute);setDefaultColor("sbt",settingsInk);setDefaultColor("sln","color-mix(in srgb,"+settingsInk+" 22%,"+settingsBg+")");
+ setDefaultColor("dcb","color-mix(in srgb,"+pageInk+" 6%,"+pageBg+")");setDefaultColor("dcv",dcardInk);setDefaultColor("dcl","color-mix(in srgb,"+dcardInk+" 68%,"+dcardBg+")");setDefaultColor("dcs","color-mix(in srgb,"+dcardInk+" 65%,"+dcardBg+")");setDefaultColor("dhd",pageInk);setDefaultColor("dch",accent);setDefaultColor("dhr",pageInk);
+ const chartAxis=u.col.dcl?curHex("--c-dcl"):"color-mix(in srgb,"+pageInk+" 65%,"+pageBg+")",chartOpacity=u.opacity.dcl;r.setProperty("--c-chart-axis",chartOpacity!=null&&chartOpacity<100&&!u.col.dcl?"color-mix(in srgb,"+chartAxis+" "+chartOpacity+"%,transparent)":chartAxis);
+ const calendarBg=effectiveBg("kbs",pageBg),calendarInk=onColor(calendarBg),calendarMute="color-mix(in srgb,"+calendarInk+" 70%,"+calendarBg+")";
+ setDefaultColor("kwd",pageMute);setDefaultColor("kbs","color-mix(in srgb,"+pageInk+" 5%,"+pageBg+")");setDefaultColor("kdn",calendarInk);setDefaultColor("kct",calendarMute);setDefaultColor("kfl",accent);setDefaultColor("ktd",pageInk);
+ const journalBg=effectiveBg("jcardbg",pageBg),journalInk=onColor(journalBg),journalMute="color-mix(in srgb,"+journalInk+" 70%,"+journalBg+")";
+ setDefaultColor("jhead",pageInk);setDefaultColor("jdate",pageInk);setDefaultColor("jtime",pageMute);setDefaultColor("jtext",pageInk);setDefaultColor("jline","color-mix(in srgb,"+pageInk+" 45%,"+pageBg+")");setDefaultColor("jcardbg","transparent");setDefaultColor("jcardborder","color-mix(in srgb,"+journalInk+" 22%,"+journalBg+")");setDefaultColor("jcl",journalMute);setDefaultColor("jcv",journalInk);setDefaultColor("jhint",pageMute);setDefaultColor("jblank",pageInk);setDefaultColor("jwritten",accent);
+ const settingsBg=effectiveBg("sbg",pageBg),settingsInk=onColor(settingsBg),settingsMute="color-mix(in srgb,"+settingsInk+" 62%,"+settingsBg+")",settingsLine="color-mix(in srgb,"+settingsInk+" 22%,"+settingsBg+")";
+ r.setProperty("--settings-bg",settingsBg);r.setProperty("--settings-ink",settingsInk);r.setProperty("--settings-mute",settingsMute);r.setProperty("--settings-line",settingsLine);
+ setDefaultColor("sbg",pageBg);setDefaultColor("shd",settingsInk);setDefaultColor("sit",settingsInk);setDefaultColor("stx",settingsMute);setDefaultColor("sbt",settingsInk);setDefaultColor("sln",settingsLine);
+ setDefaultColor("di",pageInk);
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
  /* --on-hd is derived above from the actual header-card background. */
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
