@@ -834,3 +834,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   margin-left:auto!important;
   border-radius:0!important;
 }
+
+/* Table settings: consistent divider between every item, including Tick and Weekend Background */
+#ss #sb .nl:has(> [data-go="tick"]) > *{
+  border-bottom:1px solid var(--c-sln,var(--line))!important;
+}
