@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v2";
+const CACHE_NAME = "traku-pages-v3";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -56,14 +56,17 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-
-    const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
+    try {
+      const response = await fetch(request, { cache: "no-store" });
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      throw error;
     }
-    return response;
   })());
 });
