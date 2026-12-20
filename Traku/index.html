@@ -510,6 +510,23 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .setting-copy:disabled{opacity:.3}
 .setting-empty{color:var(--mute);font-size:10px}
 @media(max-width:390px){.setting-list-row{grid-template-columns:minmax(60px,.8fr) minmax(104px,1fr) minmax(104px,1fr);gap:4px}.setting-mini{grid-template-columns:minmax(0,1fr) 34px 34px;gap:2px}.setting-open,.setting-copy{font-size:9px;padding:0 2px}}
+/* Settings: plain vertical lists throughout every level; no tile/card grid */
+#ss .nl,#ss .settings-grid{display:flex!important;flex-direction:column!important;gap:0!important;margin:10px 0 0!important;padding:0!important;border:0!important}
+#ss .nl .nr,#ss .settings-grid .nr{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:auto!important;min-height:46px!important;aspect-ratio:auto!important;padding:11px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important;line-height:1.35!important;white-space:normal!important;overflow:visible!important}
+#ss .nl .nr span{flex:1 1 auto!important;text-align:left!important;overflow-wrap:anywhere!important}
+#ss .nl .nr em{margin-left:auto!important}
+#ss .fs{display:flex!important;flex-direction:column!important;gap:0!important;margin:8px 0!important}
+#ss .fs button{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:44px!important;padding:10px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important}
+#ss .rw{padding:12px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
+#ss .mb{height:auto!important;min-height:32px!important;padding:5px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;text-decoration:underline;text-underline-offset:3px}
+#ss .setting-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
+#ss .setting-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+#ss .setting-mini{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#ss .setting-open,#ss .setting-copy{height:auto;min-width:0;padding:2px 0;border:0;border-radius:0;background:transparent;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#ss .setting-empty{font-size:11px;color:var(--mute);white-space:nowrap}
+#ss .setting-copy:disabled{opacity:.3}
+#ss .system-grid{display:flex!important;flex-direction:column!important}
+@media(max-width:390px){#ss .setting-list-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#ss .setting-mini{gap:5px}#ss .setting-open,#ss .setting-copy{font-size:11px}}
 </style>
 </head>
 <body>
@@ -884,7 +901,7 @@ function renderSet(){
  const list=items=>`<div class="nl">${items.join("")}</div>`;
  const labelFor=k=>{const custom={sbg:"Settings Background",shd:"Settings Header",sit:"Settings Item Names",stx:"Settings Labels",sbt:"Settings Buttons",sln:"Settings Dividers"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date Picker";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const elementNav=k=>nav("el:"+k,labelFor(k));
- const settingRow=k=>{const name=labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=k!=="timePicker";const group=(label,go,copy,paste,disabled)=>`<div class="setting-mini"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" aria-label="Copy ${label}">Copy</button><button type="button" class="setting-copy" data-${paste}="${k}" ${disabled?"disabled":""} aria-label="Paste ${label}">Paste</button></div>`;return `<div class="setting-list-row"><span class="setting-name">${name}</span>${hasFont?group("Font","el:"+k+":font","fcopy","fpaste",!clipFont):'<div class="setting-mini setting-empty">Font —</div>'}${hasColor?group("Color","el:"+k+":color","cp","ps",!clipC):'<div class="setting-mini setting-empty">Color —</div>'}</div>`;};
+ const settingRow=k=>{const name=labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=k!=="timePicker";const group=(label,go,copy,paste,disabled)=>`<span class="setting-mini"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" ${disabled?"disabled":""}>Copy</button><button type="button" class="setting-copy" data-${paste}="${k}" ${disabled?"disabled":""}>Paste</button></span>`;return `<div class="setting-list-row"><span class="setting-name">${name}</span>${hasFont?group("Font","el:"+k+":font","fcopy","fpaste",!clipFont):'<span class="setting-empty">Font —</span>'}${hasColor?group("Color","el:"+k+":color","cp","ps",!clipC):'<span class="setting-empty">Color —</span>'}</div>`;};
  const key=pg.split(":")[1],setting=pg.split(":")[2],isSetting=pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting),isElement=pg.startsWith("el:")&&!isSetting;
  const titles={"":"Settings","ui":"UI","pages":"Pages","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files","hl":l.hl};
  const ttl=isElement?labelFor(key):isSetting?({font:"Font",size:"Size",opacity:"Opacity",color:"Color"}[setting]):(titles[pg]||(pg.startsWith("cat:")?l.ca:l.se));
