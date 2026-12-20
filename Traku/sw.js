@@ -1,36 +1,69 @@
-const CACHE_NAME = "traku-pages-v1";
+const CACHE_NAME = "traku-pages-v2";
+const APP_SHELL = [
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./pwa.js",
+  "./manifest.json",
+  "./LOGO.jpeg",
+  "./fonts/Square.ttf",
+  "./fonts/Symtext.ttf",
+  "./fonts/TT Octosquares Trial Bold.ttf"
+];
 
 self.addEventListener("install", event => {
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    await Promise.all((await caches.keys()).filter(name => name.startsWith("traku-pages-") && name !== CACHE_NAME).map(name => caches.delete(name)));
+    const oldCaches = (await caches.keys()).filter(
+      name => name.startsWith("traku-pages-") && name !== CACHE_NAME
+    );
+    await Promise.all(oldCaches.map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
+  if (request.method !== "GET") return;
 
-  if (request.method !== "GET" || request.mode !== "navigate") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.searchParams.has("traku_check")) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put("./index.html", response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request) || await caches.match("./index.html");
+        if (cached) return cached;
+        throw error;
+      }
+    })());
+    return;
+  }
 
   event.respondWith((async () => {
-    try {
-      const freshRequest = new Request(request, { cache: "no-store", headers: new Headers([...request.headers, ["Cache-Control", "no-cache"]]) });
-      const response = await fetch(freshRequest);
+    const cached = await caches.match(request);
+    if (cached) return cached;
 
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
-      }
-
-      return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      throw error;
+    const response = await fetch(request);
+    if (response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
     }
+    return response;
   })());
 });
