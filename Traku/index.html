@@ -659,6 +659,20 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   border-bottom:1px solid rgba(255,255,255,.18)!important;
 }
 
+
+/* Keep font-family choices readable on the dark Settings background */
+#ss #sb .fs button{
+  color:rgba(255,255,255,.92)!important;
+  -webkit-text-fill-color:rgba(255,255,255,.92)!important;
+  background:transparent!important;
+}
+#ss #sb .fs button[aria-pressed="true"]{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:rgba(255,255,255,.10)!important;
+  border-bottom-color:rgba(255,255,255,.42)!important;
+}
+
 </style>
 </head>
 <body>
