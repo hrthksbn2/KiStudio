@@ -495,6 +495,13 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  #tsh .ts-secondary-actions{gap:4px}
  #tsh .ts-secondary-actions .btn{min-width:56px;padding:0 7px;font-size:10px}
 }
+/* Settings appearance controls */
+#ss .sheet{background:var(--c-sbg,var(--bg));color:var(--ink)}
+#ss .sheet h2{color:var(--c-shd,var(--ink))}
+#ss .nr span{color:var(--c-sit,var(--ink))}
+#ss .lb,#ss .sub{color:var(--c-stx,var(--mute))}
+#ss .mb,#ss .bkb{color:var(--c-sbt,var(--ink))}
+#ss .rw,#ss .nr{border-color:var(--c-sln,var(--line))}
 </style>
 </head>
 <body>
@@ -672,7 +679,7 @@ function closeJournal(){$("#journalPrompt").hidden=true;$("#journalPage").hidden
 function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journals[k]||{createdAt:new Date().toISOString()};if(!entry.createdAt)entry.createdAt=new Date().toISOString();entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[k]=entry;save();closeJournal();render()}
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}const ms=S.lang==="ms";$("#journalPromptTitle").textContent=ms?"Simpan perubahan journal?":"Save journal changes?";$("#journalSaveYes").textContent=ms?"Ya, simpan":"Yes, save";$("#journalSaveNo").textContent=ms?"Tidak, buang":"No, discard";$("#journalPrompt").hidden=false}
 
-const EL=[["bg","--bg"],["catlist","--c-catlist",13,9,22],["app","--c-app",13,10,28],["yr","--c-yr",15,10,40],["mo","--c-mo",48,14,80],["ar","--c-ar",28,16,38],["nm","--c-nm",11,8,20],["dt","--c-dt",11,7,18],["wd","--c-wd",11,6,16],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,16],["tw","--c-tw",11,7,12],["ts","--c-ts",11,7,12],["wb","--c-wb",2,1,6],["wk","--c-wk",11,6,14],["rl","--c-rl",11,7,16],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,14],["dcv","--c-dcv",24,14,34],["dcs","--c-dcs",11,8,16],["dhd","--c-dhd",11,8,16],["dch","--c-dch"],["dhr","--c-dhr",12,9,18],["kwd","--c-kwd",10,8,16],["kdn","--c-kdn",12,9,18],["kct","--c-kct",9,7,14],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,9,22],["jdate","--c-jdate",20,12,32],["jtime","--c-jtime",13,8,20],["jtext","--c-jtext",17,12,24],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,8,16],["jcv","--c-jcv",16,10,24],["jhint","--c-jhint",11,8,18],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,8,22],["di","--c-di",11,8,20]];
+const EL=[["sbg","--c-sbg"],["shd","--c-shd",14,12,20],["sit","--c-sit",14,11,18],["stx","--c-stx",13,10,18],["sbt","--c-sbt",12,10,16],["sln","--c-sln"],["bg","--bg"],["catlist","--c-catlist",13,9,22],["app","--c-app",13,10,28],["yr","--c-yr",15,10,40],["mo","--c-mo",48,14,80],["ar","--c-ar",28,16,38],["nm","--c-nm",11,8,20],["dt","--c-dt",11,7,18],["wd","--c-wd",11,6,16],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,16],["tw","--c-tw",11,7,12],["ts","--c-ts",11,7,12],["wb","--c-wb",2,1,6],["wk","--c-wk",11,6,14],["rl","--c-rl",11,7,16],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,14],["dcv","--c-dcv",24,14,34],["dcs","--c-dcs",11,8,16],["dhd","--c-dhd",11,8,16],["dch","--c-dch"],["dhr","--c-dhr",12,9,18],["kwd","--c-kwd",10,8,16],["kdn","--c-kdn",12,9,18],["kct","--c-kct",9,7,14],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,9,22],["jdate","--c-jdate",20,12,32],["jtime","--c-jtime",13,8,20],["jtext","--c-jtext",17,12,24],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,8,16],["jcv","--c-jcv",16,10,24],["jhint","--c-jhint",11,8,18],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,8,22],["di","--c-di",11,8,20]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
@@ -692,7 +699,7 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv svg",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl"};fs.textContent=Object.entries(u.fonts).filter(([k,v])=>targets[k]&&FONT_OPTIONS.includes(v)).map(([k,v])=>`${targets[k]}{font-family:"${v}",system-ui,sans-serif!important}`).join("\n")+`\n.sb small{font-size:calc(var(--s-hcf,13px)*.58)!important}.sb b{font-size:var(--s-hcf,13px)!important}`;}
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={sbg:"#ss .sheet",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb",sln:"#ss .rw,#ss .nr",timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv svg",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl"};fs.textContent=Object.entries(u.fonts).filter(([k,v])=>targets[k]&&FONT_OPTIONS.includes(v)).map(([k,v])=>`${targets[k]}{font-family:"${v}",system-ui,sans-serif!important}`).join("\n")+`\n.sb small{font-size:calc(var(--s-hcf,13px)*.58)!important}.sb b{font-size:var(--s-hcf,13px)!important}`;}
 function curHex(v){const e=document.createElement("i");e.style.color="var("+v+")";document.body.appendChild(e);const cs=getComputedStyle(e).color,m=cs.match(/[\d.]+/g),sc=cs.startsWith("color(")?255:1;e.remove();return "#"+m.slice(0,3).map(x=>Math.max(0,Math.min(255,Math.round(+x*sc))).toString(16).padStart(2,"0")).join("")}
 function h2x(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
 function x2h(x){const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,mx?d/mx:0,mx]}
@@ -852,14 +859,14 @@ const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</sp
  }
 const SETTING_ELEMENTS={
  "home:header":["app","yr","mo","ar","hd","hcb","hcf"],
- "home:table":["bg","di","nm","dt","wd","ln","td","cn","catlist","tw","ts","wb","wk","rl","jblank","jwritten","timePicker"],
+ "home:table":["bg","nm","dt","wd","ln","td","cn","catlist","tw","ts","wb","wk","rl","jblank","jwritten","timePicker"],
  "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch"],"dash:list":["dhr"],
  "journal":["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
- "calendar":["kwd","kdn","kct","kfl","kbs","ktd"]
+ "calendar":["kwd","kdn","kct","kfl","kbs","ktd"],"settings":["sbg","shd","sit","stx","sbt","sln"]
 };
-const FONT_KEYS=new Set(["timePicker","catlist","app","yr","mo","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","di"]);
-const OPACITY_KEYS=new Set(["catlist","app","yr","mo","ar","nm","dt","wd","tk","td","st","bar","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di"]);
+const FONT_KEYS=new Set(["timePicker","catlist","app","yr","mo","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","di","shd","sit","stx","sbt"]);
+const OPACITY_KEYS=new Set(["catlist","app","yr","mo","ar","nm","dt","wd","tk","td","st","bar","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di","sbg","shd","sit","stx","sbt","sln"]);
 const FONT_OPTIONS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext"];
 function renderSet(){
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
@@ -870,19 +877,20 @@ function renderSet(){
  const labelFor=k=>{if(k==="timePicker")return "Time & Date Picker";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const elementNav=k=>nav("el:"+k,labelFor(k));
  const key=pg.split(":")[1],setting=pg.split(":")[2],isSetting=pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting),isElement=pg.startsWith("el:")&&!isSetting;
- const titles={"":"Settings","ui":"UI","pages":"Pages","timepicker":"Time & Date Picker","home":"Homepage","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files","hl":l.hl};
+ const titles={"":"Settings","ui":"UI","pages":"Pages","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files","hl":l.hl};
  const ttl=isElement?labelFor(key):isSetting?({font:"Font",size:"Size",opacity:"Opacity",color:"Color"}[setting]):(titles[pg]||(pg.startsWith("cat:")?l.ca:l.se));
  $("#ssT").innerHTML=(pg?`<button class="bkb" data-bk="1" aria-label="${l.bk}">\u2039</button>`:"")+ttl;
 
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
  else if(pg==="ui")h=list([nav("pages","Pages"),nav("popup","Popup Bubble"),nav("themes","Save Themes")]);
- else if(pg==="pages")h=list([nav("home","Homepage"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar")]);
+ else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("settings","Settings")]);
 
  else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(elementNav)]);
  else if(pg==="home:table")h=list([nav("cats",l.ca),nav("tick",l.tc),nav("weekend","Weekend Background"),...SETTING_ELEMENTS[pg].map(elementNav)]);
  else if(pg==="home:bar")h=list(SETTING_ELEMENTS[pg].map(elementNav));
+ else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(elementNav));
  else if(pg==="dash")h=list([nav("dash:cards","Cards"),nav("dash:graph","Graph"),nav("dash:list","List")]);
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(elementNav));
  else if(pg==="popup")h=list([nav("popup:main","Main / Selected bubble"),nav("popup:secondary","Other bubbles")]);
