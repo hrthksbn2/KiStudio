@@ -338,13 +338,13 @@ function renderSet(){
 
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
- else if(pg==="ui")h=list([nav("pages","Pages"),nav("popup","Popup Bubble"),nav("themes","Save Themes")]);
+ else if(pg==="ui")h=list([nav("pages","Pages"),nav("home:bar","Bottom Bar"),nav("themes","Save Themes")]);
  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("settings","Settings")]);
 
- else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
+ else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table")]);
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(elementNav)]);
  else if(pg==="home:table")h=list([nav("tick",l.tc),nav("weekend","Weekend Background"),...SETTING_ELEMENTS[pg].map(settingRow)]);
- else if(pg==="home:bar")h=list(SETTING_ELEMENTS[pg].map(elementNav));
+ else if(pg==="home:bar")h=list([...SETTING_ELEMENTS[pg].map(elementNav),nav("popup","Popup Bubble")]);
  else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(elementNav));
  else if(pg==="dash")h=list([nav("dash:cards","Cards"),nav("dash:graph","Graph"),nav("dash:list","List")]);
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(elementNav));
