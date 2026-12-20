@@ -148,7 +148,7 @@ function applyUI(){
  setDefaultVar("--gl","ln",pageInk);setDefaultColor("cn","var(--cc,var(--ink))");setDefaultColor("tw",visibleColor("#2F80ED",pageBg,3));setDefaultColor("ts",visibleColor("#E66C00",pageBg,3));
  if(!u.col.tk&&u.opacity.tk!=null&&u.opacity.tk<100)r.setProperty("--c-tk","color-mix(in srgb,var(--ck,var(--ink)) "+u.opacity.tk+"%,transparent)");
  setDefaultColor("wb",pageInk);setDefaultColor("wk",pageInk);setDefaultColor("rl",pageInk);
- const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):u.col.hd?effectiveBg("hd",pageBg):curHex("--c-hd"),headerInk=onColor(headerBg);
+ const headerParentBg=u.col.hd?effectiveBg("hd",pageBg):curHex("--c-hd"),headerBg=u.col.hcb?effectiveBg("hcb",headerParentBg):headerParentBg,headerInk=onColor(headerBg);
  r.setProperty("--on-hd",headerInk);setDefaultColor("hcb","color-mix(in srgb,"+headerInk+" 10%,transparent)");setDefaultColor("hcf",headerInk);
  const dcardBg=effectiveBg("dcb",pageBg),dcardInk=onColor(dcardBg);
  setDefaultColor("dcb","color-mix(in srgb,"+pageInk+" 6%,"+pageBg+")");setDefaultColor("dcv",dcardInk);setDefaultColor("dcl","color-mix(in srgb,"+dcardInk+" 68%,"+dcardBg+")");setDefaultColor("dcs","color-mix(in srgb,"+dcardInk+" 65%,"+dcardBg+")");setDefaultColor("dhd",pageInk);setDefaultColor("dch",accent);setDefaultColor("dhr",pageInk);
@@ -165,7 +165,7 @@ function applyUI(){
  /* --on-hd is derived above from the actual header-card background. */
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
  if(u.col.bg){const dk=lum(u.col.bg)<=.18;r.setProperty("--ink",dk?"#ffffff":"#000000");r.setProperty("--mute",dk?"rgba(255,255,255,.6)":"rgba(0,0,0,.55)")}else{r.removeProperty("--ink");r.removeProperty("--mute")}
- for(const k of ["td","ad"])u.col[k]?r.setProperty("--on-"+k,lum(u.col[k])>.18?"#000":"#fff"):r.removeProperty("--on-"+k);
+ const tdOpacity=u.opacity.td,tdBg=u.col.td?effectiveBg("td",pageBg):tdOpacity!=null&&tdOpacity<100?mixh(pageBg,pageInk,tdOpacity/100):pageInk;const adOpacity=u.opacity.ad,adBg=u.col.ad?effectiveBg("ad",pageBg):adOpacity!=null&&adOpacity<100?mixh(pageBg,accent,adOpacity/100):accent;r.setProperty("--on-td",onColor(tdBg));r.setProperty("--on-ad",onColor(adBg));
  {const bg=pageBg,v=u.wo!=null?u.wo:(lum(bg)>.4?47:56),g=u.col.we?effectiveBg("we",bg):mixh(bg,v<50?"#000000":"#ffffff",Math.abs(v-50)/50);r.setProperty("--c-we",g);r.setProperty("--on-we",onColor(g))}
  if(u.lo!=null){r.setProperty("--gp",u.lo+"%");r.setProperty("--gv",u.lo*0.2+"%")}else{r.removeProperty("--gp");r.removeProperty("--gv")}
  document.documentElement.dataset.tks=u.tick||"circle";
