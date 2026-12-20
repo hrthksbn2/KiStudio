@@ -100,11 +100,11 @@ function render(){
  const grp=[...S.cats.map(c=>[c,catHabits(c)]),[null,S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))]];
  const bgh=curHex("--bg");
  for(const [cat,hs] of grp){if(!hs.length)continue;let gb="";
-  if(cat)gb+=`<tr class="ch" style="--ck:${cat.col};--cc:${lum(mixh(bgh,cat.col,.22))>.18?"#000":"#fff"}"><th colspan="${n+1}" scope="colgroup"><div class="cl">${esc(cat.n)}</div></th></tr>`;
-  let pv=null;for(const h of hs){const sv=subSat(cat,h.sub);if(cat&&pv!==null&&sv!==pv)gb+=`<tr class="cs" style="--ck:${cat.col}"><th class="nm"></th><td colspan="${n}"></td></tr>`;pv=sv;let c="";
+  const catColor=cat?visibleColor(cat.col,bgh):null;if(cat)gb+=`<tr class="ch" style="--ck:${catColor};--cc:${lum(mixh(bgh,catColor,.22))>.18?"#000":"#fff"}"><th colspan="${n+1}" scope="colgroup"><div class="cl">${esc(cat.n)}</div></th></tr>`;
+  let pv=null;for(const h of hs){const sv=subSat(cat,h.sub);if(cat&&pv!==null&&sv!==pv)gb+=`<tr class="cs" style="--ck:${catColor}"><th class="nm"></th><td colspan="${n}"></td></tr>`;pv=sv;let c="";
   for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),on=done(h,k);
    c+=`<td class="${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${d%7===0&&d<n?" wb":""}"><button class="c" data-t="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.n)}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${on?"•":""}</button></td>`}
-  gb+=`<tr data-hid="${h.id}" data-es="${sv}"${cat?` style="--ck:${mixc(cat.col,sv)}"`:""}><th scope="row" class="nm"><button data-edit="${h.id}">${esc(h.n)}</button></th>${c}</tr>`}
+  gb+=`<tr data-hid="${h.id}" data-es="${sv}"${cat?` style="--ck:${visibleColor(mixh(catColor,"#808080",1-sv/100),bgh)}`:""}><th scope="row" class="nm"><button data-edit="${h.id}">${esc(h.n)}</button></th>${c}</tr>`}
   bd+=`<tbody class="grp" data-cid="${cat?cat.id:""}">${gb}</tbody>`}
  const bookIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8"/></svg>`;
  const pencilIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4z"/><path d="m14.8 5.7 3.5 3.5M4 21h16"/></svg>`;
@@ -173,7 +173,7 @@ const DEFCATS=[{id:"deen",n:"Deen",col:"#17A05D"},{id:"work",n:"Work",col:"#2B50
 const CATCOL=["#FF8A1F","#2B50FF","#17A05D","#E23D8C","#7B4DFF","#111111"];
 const catOf=k=>typeof k==="string"&&k.startsWith("cat_")?(S.cats.find(c=>"cat_"+c.id===k)||null):null;
 const tk0=()=>S.cats[0]?S.cats[0].col:"#000000";
-const tkbg=()=>{const c=S.cats.map(x=>x.col);return c.length>1?"linear-gradient(90deg,"+c.map((x,i)=>x+" "+(100*i/c.length)+"% "+(100*(i+1)/c.length)+"%").join(",")+")":(c[0]||"#000")};
+const tkbg=()=>{const bg=curHex("--bg"),c=S.cats.map(x=>visibleColor(x.col,bg));return c.length>1?"linear-gradient(90deg,"+c.map((x,i)=>x+" "+(100*i/c.length)+"% "+(100*(i+1)/c.length)+"%").join(",")+")":(c[0]||"#000")};
 let sCat=null,sSub=null;
 const subSat=(c,id)=>{const s=c&&c.subs&&c.subs.find(x=>x.id===id);return s?s.s:100};
 const mixc=(col,s)=>`color-mix(in srgb,${col} ${s}%,#808080)`;
@@ -183,12 +183,12 @@ function subUI(){
  const c=S.cats.find(x=>x.id===sCat);$("#sw").hidden=!c;if(!c)return;
  const subs=c.subs||[],cur=subs.find(s=>s.id===sSub);
  $("#sl").textContent=L().sa;
- $("#sp").innerHTML=`<button type="button" class="dot" data-sb="" style="background:${mixc(c.col,100)}" aria-pressed="${!cur}" aria-label="100%"></button>`+subs.map(s=>`<button type="button" class="dot" data-sb="${s.id}" style="background:${mixc(c.col,s.s)}" aria-pressed="${cur?cur.id===s.id:false}" aria-label="${s.s}%"></button>`).join("")+`<button type="button" class="dot plus" data-sa="1" aria-label="+">+</button>`;
+ const base=visibleColor(c.col,curHex("--bg"));$("#sp").innerHTML=`<button type="button" class="dot" data-sb="" style="background:${base}" aria-pressed="${!cur}" aria-label="100%"></button>`+subs.map(s=>`<button type="button" class="dot" data-sb="${s.id}" style="background:${mixh(base,"#808080",1-s.s/100)}" aria-pressed="${cur?cur.id===s.id:false}" aria-label="${s.s}%"></button>`).join("")+`<button type="button" class="dot plus" data-sa="1" aria-label="+">+</button>`;
  $("#sr").hidden=!cur;if(cur){$("#ssl").value=cur.s;$("#sso").textContent=cur.s+"%"}}
 const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
-function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
+function catChips(){$("#cl").hidden=!S.cats.length;const bg=curHex("--bg");$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${visibleColor(c.col,bg)}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
 function pkUI(){const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
  k[0].style.left=H/360*100+"%";k[0].style.top="50%";k[1].style.left=Sv*100+"%";k[1].style.top="50%";k[2].style.left=V*100+"%";k[2].style.top="50%"}
 function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))};
@@ -373,8 +373,8 @@ function renderSet(){
  else if(pg==="hl")h=`<div class="hl-settings ${u.hcards===false?"off":""}"><p class="lb">${l.ym}</p><div class="fs">${["l","c","r"].map(v=>`<button data-ymv="${v}" aria-pressed="${u.hl.ym===v}">${l["p"+v.toUpperCase()]}</button>`).join("")}</div><div class="slots">${u.hc.map(id=>`<span>${HCODE[id]}</span>`).join("")}</div>${u.hc.map((cu,i)=>`<div class="rw"><div class="rh"><span>${i+1} · ${l["n_"+cu]}</span></div><div class="fs sl2">${HC.map(id=>`<button data-hs="${i}:${id}" aria-pressed="${cu===id}">${l["s_"+id]}</button>`).join("")}</div></div>`).join("")}</div>`;
  else if(pg==="weekend")h=rowHTML("we");
  else if(pg==="tick")h=`<p class="lb">${l.sh}</p><div class="fs tick-shapes">${["circle","square","x","box","check"].map((k,i)=>`<button type="button" data-ts="${k}" aria-label="${l["s"+(i+1)]}" title="${l["s"+(i+1)]}" aria-pressed="${(u.tick||"circle")===k}"><span class="shp shp-${k}"></span></button>`).join("")}</div><p class="lb">${l.animation}</p><div class="fs"><button data-tick-animation="bubble" aria-pressed="${(u.tickAnimation||"bubble")==="bubble"}">Bubble</button><button data-tick-animation="light" aria-pressed="${u.tickAnimation==="light"}">Light</button></div>${rowHTML("tk")}`;
- else if(pg==="cats")h=S.cats.length?list(S.cats.map(c=>`<button class="nr" data-go="cat:${c.id}"><i class="dotc" style="background:${c.col}"></i><span>${esc(c.n)}</span></button>`)):`<p class="sub">${l.c0}</p>`;
- else if(pg.startsWith("cat:")){const c=S.cats.find(x=>x.id===pg.slice(4));h=c?`<div class="rw" id="r-cat_${c.id}"><div class="rh"><input class="cn" data-cn="${c.id}" value="${esc(c.n)}" maxlength="30" aria-label="${l.ca}"><button class="swb" data-sw="cat_${c.id}" style="background:${c.col}" aria-label="${esc(c.n)}"></button><button class="mb" data-cd="${c.id}" aria-label="${l.dc}">×</button></div><div class="sz"><button class="mb" data-cp="cat_${c.id}">${l.cp}</button><button class="mb" data-ps="cat_${c.id}" ${clipC?"":"disabled"}>${l.ps}<i style="background:${clipC||"transparent"}"></i></button></div></div><p class="lb">${l.sc}</p>`+(c.subs||[]).map(x=>`<div class="rw"><div class="rh"><i class="dotc" style="background:${mixc(c.col,x.s)}"></i><span>${l.sa}</span><button class="mb" data-ssx="${c.id}:${x.id}" aria-label="${l.dc}">×</button></div><div class="sz"><input type="range" min="0" max="100" step="1" value="${x.s}" data-ssl="${c.id}:${x.id}" aria-label="${l.sa}"><output>${x.s}%</output></div></div>`).join("")+`<button class="btn ghost" data-ssa="${c.id}" style="margin:14px 0 4px;width:100%">+ ${l.sn}</button>`:"";}
+ else if(pg==="cats")h=S.cats.length?list(S.cats.map(c=>`<button class="nr" data-go="cat:${c.id}"><i class="dotc" style="background:${visibleColor(c.col,curHex("--bg"))}"></i><span>${esc(c.n)}</span></button>`)):`<p class="sub">${l.c0}</p>`;
+ else if(pg.startsWith("cat:")){const c=S.cats.find(x=>x.id===pg.slice(4));h=c?`<div class="rw" id="r-cat_${c.id}"><div class="rh"><input class="cn" data-cn="${c.id}" value="${esc(c.n)}" maxlength="30" aria-label="${l.ca}"><button class="swb" data-sw="cat_${c.id}" style="background:${c.col}" aria-label="${esc(c.n)}"></button><button class="mb" data-cd="${c.id}" aria-label="${l.dc}">×</button></div><div class="sz"><button class="mb" data-cp="cat_${c.id}">${l.cp}</button><button class="mb" data-ps="cat_${c.id}" ${clipC?"":"disabled"}>${l.ps}<i style="background:${clipC||"transparent"}"></i></button></div></div><p class="lb">${l.sc}</p>`+(c.subs||[]).map(x=>`<div class="rw"><div class="rh"><i class="dotc" style="background:${visibleColor(mixh(c.col,"#808080",1-x.s/100),curHex("--bg"))}"></i><span>${l.sa}</span><button class="mb" data-ssx="${c.id}:${x.id}" aria-label="${l.dc}">×</button></div><div class="sz"><input type="range" min="0" max="100" step="1" value="${x.s}" data-ssl="${c.id}:${x.id}" aria-label="${l.sa}"><output>${x.s}%</output></div></div>`).join("")+`<button class="btn ghost" data-ssa="${c.id}" style="margin:14px 0 4px;width:100%">+ ${l.sn}</button>`:"";}
  else if(isElement){const e=EL.find(x=>x[0]===key),d=e&&e[2],available=[];if(FONT_KEYS.has(key))available.push(nav("el:"+key+":font","Font"));if(d&&!FONT_KEYS.has(key))available.push(nav("el:"+key+":size","Size"));if(OPACITY_KEYS.has(key)&&!FONT_KEYS.has(key))available.push(nav("el:"+key+":opacity","Opacity"));if(key!=="timePicker")available.push(nav("el:"+key+":color","Color"));h=list(available);}
  else if(isSetting&&(EL.some(e=>e[0]===key)||key==="timePicker")){
   const e=EL.find(x=>x[0]===key),d=e&&e[2],a=e&&e[3],b=e&&e[4];
@@ -463,7 +463,7 @@ function barUI(){const l=L();document.documentElement.dataset.pg=pgN;
 function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render()}
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
 const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).includes(h.id))n++;return ks.length?Math.round(100*n/ks.length):0};
-const hcl=h=>{const c=S.cats.find(x=>x.id===h.cat);return c?mixc(c.col,subSat(c,h.sub)):"var(--ink)"};
+const hcl=h=>{const c=S.cats.find(x=>x.id===h.cat);return c?visibleColor(mixh(c.col,"#808080",1-subSat(c,h.sub)/100),curHex("--bg")):"var(--ink)"};
 function trendData(r,hid){
  const tableHabits=hid?[S.habits.find(h=>h.id===hid)].filter(Boolean):[...S.cats.flatMap(c=>catHabits(c)),...S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))],ids=tableHabits.map(h=>h.id),t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate()),out=[];
  const colorsFor=keys=>{const checked=new Set();for(const k of keys)for(const id of (S.logs[k]||[]))if(ids.includes(id))checked.add(id);return tableHabits.filter(h=>checked.has(h.id)).map(h=>hcl(h)).reverse()};
@@ -725,7 +725,7 @@ function finishSaveSheet(catId){
  save();$("#catPrompt").hidden=true;closeSheet();render()}
 function openCategoryPrompt(){
  const ms=S.lang==="ms";$("#catPromptTitle").textContent=ms?"Masukkan habit ini ke kategori mana?":"Which category should this habit go in?";
- $("#catPromptChoices").innerHTML=S.cats.map(c=>`<button type="button" class="nr" data-assign-cat="${c.id}"><i class="dotc" style="background:${c.col}"></i><span>${esc(c.n)}</span></button>`).join("")||`<p class="sub">${ms?"Belum ada kategori. Tambah kategori baharu di bawah.":"No categories yet. Add a new category below."}</p>`;
+ $("#catPromptChoices").innerHTML=S.cats.map(c=>`<button type="button" class="nr" data-assign-cat="${c.id}"><i class="dotc" style="background:${visibleColor(c.col,curHex("--bg"))}"></i><span>${esc(c.n)}</span></button>`).join("")||`<p class="sub">${ms?"Belum ada kategori. Tambah kategori baharu di bawah.":"No categories yet. Add a new category below."}</p>`;
  $("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAdd").textContent=ms?"Tambah & simpan":"Add & save";$("#catPromptCancel").textContent=ms?"Batal":"Cancel";$("#catPromptInput").value="";$("#catPrompt").hidden=false;
 }
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!sCat){openCategoryPrompt();return}finishSaveSheet(sCat)}
