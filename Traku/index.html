@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="settings-copy-paste-square-109">
+<meta name="traku-build" content="settings-square-copy-paste-reset-110">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -1047,7 +1047,7 @@ function renderSet(){
  const list=items=>`<div class="nl">${items.join("")}</div>`;
  const labelFor=k=>{const custom={sbg:"Settings Background",shd:"Settings Header",sit:"Settings Item Names",stx:"Settings Labels",sbt:"Settings Buttons",sln:"Settings Dividers"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date Picker";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const elementNav=k=>nav("el:"+k,labelFor(k));
- const settingRow=k=>{const name=labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=k!=="timePicker";const group=(label,go,copy,paste,disabled)=>`<span class="setting-mini"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" ${disabled?"disabled":""} aria-label="Copy ${label.toLowerCase()}" title="Copy">${"C"}</button><button type="button" class="setting-copy" data-${paste}="${k}" ${disabled?"disabled":""} aria-label="Paste ${label.toLowerCase()}" title="Paste">P</button></span>`;return `<div class="setting-list-row"><span class="setting-name">${name}</span>${hasFont?group("Font","el:"+k+":font","fcopy","fpaste",!clipFont):'<span class="setting-empty">Font —</span>'}${hasColor?group("Color","el:"+k+":color","cp","ps",!clipC):'<span class="setting-empty">Color —</span>'}</div>`;};
+ const settingRow=k=>{const name=labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=k!=="timePicker";const group=(label,go,copy,paste,reset,disabled)=>`<span class="setting-mini"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" ${disabled?"disabled":""} aria-label="Copy ${label.toLowerCase()}" title="Copy">C</button><button type="button" class="setting-copy" data-${paste}="${k}" ${disabled?"disabled":""} aria-label="Paste ${label.toLowerCase()}" title="Paste">P</button><button type="button" class="setting-copy setting-reset" data-${reset}="${k}" aria-label="Reset ${label.toLowerCase()}" title="Reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button></span>`;return `<div class="setting-list-row"><span class="setting-name">${name}</span>${hasFont?group("Font","el:"+k+":font","fcopy","fpaste","freset",!clipFont):'<span class="setting-empty">Font —</span>'}${hasColor?group("Color","el:"+k+":color","cp","ps","creset",!clipC):'<span class="setting-empty">Color —</span>'}</div>`;};
  const key=pg.split(":")[1],setting=pg.split(":")[2],isSetting=pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting),isElement=pg.startsWith("el:")&&!isSetting;
  const titles={"":"Settings","ui":"UI","pages":"Pages","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files","hl":l.hl};
  const ttl=isElement?labelFor(key):isSetting?({font:"Font",size:"Size",opacity:"Opacity",color:"Color"}[setting]):(titles[pg]||(pg.startsWith("cat:")?l.ca:l.se));
@@ -1479,7 +1479,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],#data-tproceed,[data-tno],[data-tyes],[data-assign-cat],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],#data-tproceed,[data-tno],[data-tyes],[data-assign-cat],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(d.assignCat){finishSaveSheet(d.assignCat);return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
@@ -1537,7 +1537,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.cp){const e=EL.find(x=>x[0]===d.cp);clipC=catOf(d.cp)?catOf(d.cp).col:S.ui.col[d.cp]||(d.cp==="tk"?tk0():e?curHex(e[1]):"#555555");document.querySelectorAll("[data-ps]").forEach(b=>{b.disabled=false;const i=b.querySelector("i");if(i)i.style.background=clipC});if(pk.querySelector("[data-pkpaste]"))pk.querySelector("[data-pkpaste]").disabled=false;return}
  if(d.ps){if(!clipC)return;if(catOf(d.ps)){catOf(d.ps).col=clipC;render()}else S.ui.col[d.ps]=clipC;const sw=$("#r-"+d.ps+" .swb");if(sw)sw.style.background=clipC;if(pkK===d.ps){[H,Sv,V]=x2h(clipC);pkUI()}applyUI();save();return}
  if(d.tpf){S.ui.fonts=S.ui.fonts||{};S.ui.fonts.timePicker=d.tpf;applyUI();save();renderSet();return}
- if(d.fcopy){clipFont=S.ui.fonts[d.fcopy]||"Plus Jakarta Sans";renderSet();return}
+ if(d.freset){S.ui.fonts=S.ui.fonts||{};delete S.ui.fonts[d.freset];if(["shd","sit","stx","sbt"].includes(d.freset))delete S.ui.fonts.settings;applyUI();save();renderSet();return}\n if(d.creset){S.ui.col=S.ui.col||{};delete S.ui.col[d.creset];applyUI();save();renderSet();return}\n if(d.fcopy){clipFont=S.ui.fonts[d.fcopy]||"Plus Jakarta Sans";renderSet();return}
  if(d.fpaste){if(!clipFont)return;S.ui.fonts=S.ui.fonts||{};S.ui.fonts[d.fpaste]=clipFont;applyUI();save();renderSet();return}
  if(d.efc){const q=d.efc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;if(["shd","sit","stx","sbt"].includes(id))S.ui.fonts.settings=font;applyUI();save();renderSet();return}
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
@@ -1595,3 +1595,10 @@ if ("serviceWorker" in navigator) {
 #ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:4px!important}
 #ss #sb .setting-copy{width:30px!important;min-width:30px!important;height:30px!important;padding:0!important;display:grid!important;place-items:center!important;border-radius:6px!important;font-size:12px!important;font-weight:700!important;line-height:1!important}
 @media(max-width:390px){#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 28px 28px!important;gap:3px!important}#ss #sb .setting-copy{width:28px!important;min-width:28px!important;height:28px!important}}
+
+/* Clearly bordered square C / P / Reset controls */
+#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px 30px!important;gap:4px!important}
+#ss #sb .setting-copy{box-sizing:border-box!important;width:30px!important;min-width:30px!important;height:30px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:5px!important;background:transparent!important;color:rgba(255,255,255,.94)!important;-webkit-text-fill-color:rgba(255,255,255,.94)!important;font-size:12px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important}
+#ss #sb .setting-copy:disabled{opacity:.28!important}
+#ss #sb .setting-copy svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:390px){#ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 27px 27px 27px!important;gap:3px!important}#ss #sb .setting-copy{width:27px!important;min-width:27px!important;height:27px!important}}
