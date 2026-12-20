@@ -140,12 +140,24 @@ function applyUI(){
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
  if(!u.hl)u.hl={ym:"c",a:1,b:2,c:5,d:6,e:3,f:4};if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}document.documentElement.dataset.hy=u.hl.ym;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
  if(!u.opacity)u.opacity={};if(!u.fonts)u.fonts={};for(const [k,v,d] of EL){const op=u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
+ const pageBg=curHex("--bg");
+ const setDefaultColor=(k,color)=>{if(u.col[k])return;const op=u.opacity[k];r.setProperty("--c-"+k,op!=null&&op<100?"color-mix(in srgb,"+color+" "+op+"%,transparent)":color)};
+ setDefaultColor("tw",visibleColor("#2F80ED",pageBg,3));setDefaultColor("ts",visibleColor("#E66C00",pageBg,3));
+ const headerBg=u.col.hcb?effectiveBg("hcb",pageBg):curHex("--c-hd");r.setProperty("--on-hd",onColor(headerBg));
+ const dcardBg=effectiveBg("dcb",pageBg),dcardInk=onColor(dcardBg);
+ setDefaultColor("dcv",dcardInk);setDefaultColor("dcl","color-mix(in srgb,"+dcardInk+" 68%,"+dcardBg+")");setDefaultColor("dcs","color-mix(in srgb,"+dcardInk+" 65%,"+dcardBg+")");
+ const chartAxis=u.col.dcl?curHex("--c-dcl"):"color-mix(in srgb,"+onColor(pageBg)+" 65%,"+pageBg+")",chartOpacity=u.opacity.dcl;r.setProperty("--c-chart-axis",chartOpacity!=null&&chartOpacity<100&&!u.col.dcl?"color-mix(in srgb,"+chartAxis+" "+chartOpacity+"%,transparent)":chartAxis);
+ const calendarBg=effectiveBg("kbs",pageBg),calendarInk=onColor(calendarBg);setDefaultColor("kdn",calendarInk);setDefaultColor("kct","color-mix(in srgb,"+calendarInk+" 70%,"+calendarBg+")");
+ const journalBg=effectiveBg("jcardbg",pageBg),journalInk=onColor(journalBg);setDefaultColor("jcv",journalInk);setDefaultColor("jcl","color-mix(in srgb,"+journalInk+" 70%,"+journalBg+")");
+ const settingsBg=effectiveBg("sbg",pageBg),settingsInk=onColor(settingsBg),settingsMute="color-mix(in srgb,"+settingsInk+" 62%,"+settingsBg+")";
+ r.setProperty("--settings-bg",settingsBg);r.setProperty("--settings-ink",settingsInk);r.setProperty("--settings-mute",settingsMute);r.setProperty("--settings-line","color-mix(in srgb,"+settingsInk+" 22%,"+settingsBg+")");
+ setDefaultColor("shd",settingsInk);setDefaultColor("sit",settingsInk);setDefaultColor("stx",settingsMute);setDefaultColor("sbt",settingsInk);
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
- u.col.hd?r.setProperty("--on-hd",lum(u.col.hd)>.18?"#000":"#fff"):r.removeProperty("--on-hd");
+ /* --on-hd is derived above from the actual header-card background. */
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
  if(u.col.bg){const dk=lum(u.col.bg)<=.18;r.setProperty("--ink",dk?"#ffffff":"#000000");r.setProperty("--mute",dk?"rgba(255,255,255,.6)":"rgba(0,0,0,.55)")}else{r.removeProperty("--ink");r.removeProperty("--mute")}
  for(const k of ["td","ad"])u.col[k]?r.setProperty("--on-"+k,lum(u.col[k])>.18?"#000":"#fff"):r.removeProperty("--on-"+k);
- {const bg=curHex("--bg"),v=u.wo!=null?u.wo:(lum(bg)>.4?47:56),g=mixh(bg,v<50?"#000000":"#ffffff",Math.abs(v-50)/50);r.setProperty("--c-we",g);if(u.wo!=null)r.setProperty("--on-we",lum(g)>.18?"#000":"#fff");else r.removeProperty("--on-we")}
+ {const bg=pageBg,v=u.wo!=null?u.wo:(lum(bg)>.4?47:56),g=u.col.we?effectiveBg("we",bg):mixh(bg,v<50?"#000000":"#ffffff",Math.abs(v-50)/50);r.setProperty("--c-we",g);r.setProperty("--on-we",onColor(g))}
  if(u.lo!=null){r.setProperty("--gp",u.lo+"%");r.setProperty("--gv",u.lo*0.2+"%")}else{r.removeProperty("--gp");r.removeProperty("--gv")}
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
@@ -260,6 +272,10 @@ const FLAG={ms:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect y="0.00" wid
 const flag=(k,z)=>`<span class="flag${z?" "+z:""}">${FLAG[k]}</span>`;
 let setStack=[];
 const mixh=(x,y,t)=>{const A=parseInt(x.slice(1),16),B=parseInt(y.slice(1),16),f=q=>Math.round(((A>>q)&255)*(1-t)+((B>>q)&255)*t);return "#"+[16,8,0].map(q=>f(q).toString(16).padStart(2,"0")).join("")};
+const contrastRatio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onColor=bg=>lum(bg)>.179?"#000000":"#FFFFFF";
+const visibleColor=(color,bg,min=3)=>{if(contrastRatio(color,bg)>=min)return color;const target=lum(bg)>.179?"#000000":"#FFFFFF";for(let i=1;i<=20;i++){const candidate=mixh(color,target,i/20);if(contrastRatio(candidate,bg)>=min)return candidate}return target};
+const effectiveBg=(key,bg)=>{const color=S.ui&&S.ui.col&&S.ui.col[key];if(!color)return bg;const op=S.ui.opacity&&S.ui.opacity[key];return op!=null&&op<100?mixh(bg,color,op/100):color};
 function rowHTML(k){
  const l=L(),u=S.ui,i=EL.findIndex(e=>e[0]===k),v=EL[i][1],d=EL[i][2],a=EL[i][3],b=EL[i][4],nm=l.el[i];
  if(k==="we"){const g=u.wo!=null?u.wo:wdef();return `<div class="rw" id="r-we"><div class="rh"><span>${nm}</span><output>${wLbl(l,g)}</output></div><div class="sz"><input class="gs" type="range" min="0" max="100" step="1" value="${g}" data-w="we" style="background:linear-gradient(to right,#000,${curHex("--bg")} 50%,#fff)" aria-label="${nm}"></div></div>`}
