@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="traku-build" content="tick-preview-normal-shapes-114">
+<meta name="traku-build" content="tick-preview-glyph-lock-wakesleep-dynamic-end-116">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Traku">
@@ -805,6 +805,16 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  #ss #sb .tick-control .setting-copy{width:25px;min-width:25px;height:25px;min-height:25px}
 }
 
+
+/* Lock Settings tick preview glyphs to the same square proportions as Table ticks */
+#ss #sb .tick-shapes .shp{display:block!important;box-sizing:border-box!important;flex:0 0 16px!important;width:16px!important;min-width:16px!important;max-width:16px!important;height:16px!important;min-height:16px!important;max-height:16px!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;transform:none!important}
+#ss #sb .tick-shapes .shp-circle{border-radius:50%!important}
+#ss #sb .tick-shapes .shp-square{border-radius:28%!important}
+#ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)!important}
+#ss #sb .tick-shapes .shp-check{clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)!important}
+#ss #sb .tick-shapes .shp-box{border:2px solid var(--ink)!important;border-radius:22%!important;background:transparent!important;clip-path:none!important}
+#ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+
 </style>
 </head>
 <body>
@@ -1319,7 +1329,7 @@ function sleepChartSVG(){
  const axisFont=FONT_OPTIONS.includes(S.ui&&S.ui.fonts&&S.ui.fonts.dhd)?S.ui.fonts.dhd:"Plus Jakarta Sans";
  const W=340,pl=48,pr=8,pt=12,pb=42,ph=156,base=pt+ph/2,pixel=4.5,gap=2,monthBoundaryGap=8.5,unit=pixel+gap,days=[],offset=pl+8;
  const end=new Date(),today=new Date(end.getFullYear(),end.getMonth(),end.getDate());
- const start=new Date(today);start.setDate(today.getDate()-29);
+ let endDate=new Date(today);
  const actualTimes={};
  for(const [recordDate,entry] of Object.entries(S.tm||{})){
   if(!entry||typeof entry!=="object")continue;
@@ -1328,11 +1338,13 @@ function sleepChartSVG(){
    const rawDate=entry[type+"Date"]||recordDate,parts=String(rawDate).split("-").map(Number);
    if(parts.length!==3||!parts.every(Number.isFinite))continue;
    const date=new Date(parts[0],parts[1]-1,parts[2]);
-   if(Number.isNaN(date.getTime())||date<start||date>today)continue;
+   if(Number.isNaN(date.getTime()))continue;
+   if(date>endDate)endDate=new Date(date);
    const dateKey=key(date);
    (actualTimes[dateKey]||(actualTimes[dateKey]={}))[type]=value;
   }
  }
+ const start=new Date(endDate);start.setDate(endDate.getDate()-29);
  for(let i=0;i<30;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=key(d),tm=actualTimes[k]||{};days.push({k,day:String(d.getDate()),month:d.getMonth(),year:d.getFullYear(),monthLabel:L().mo[d.getMonth()],monthKey:d.getFullYear()+"-"+d.getMonth(),w:tm.w||null,s:tm.s||null})}
  const x=i=>offset+i*unit+days.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey!==days[k].monthKey?monthBoundaryGap-gap:0),0)+pixel/2;
  const mins=t=>{const q=t.split(":").map(Number);return q[0]*60+q[1]};
