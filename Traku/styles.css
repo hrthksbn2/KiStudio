@@ -1153,3 +1153,81 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
 #ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
 #ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
+
+
+/* Traku Settings — final mobile subsetting alignment */
+#ss #sb .setting-list-row.has-size-row,
+#ss #sb .tick-settings-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:start!important;
+  column-gap:10px!important;
+  row-gap:9px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+#ss #sb .setting-list-row.has-size-row{
+  grid-template-areas:"name name" "font size" "color opacity"!important;
+}
+#ss #sb .setting-list-row.has-size-row>.setting-name{grid-area:name!important;grid-column:1/-1!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-font{grid-area:font!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .tick-settings-row{
+  grid-template-areas:"name name" "type size" "animation color" "opacity ."!important;
+}
+#ss #sb .tick-settings-row>.setting-name{grid-area:name!important;grid-column:1/-1!important}
+#ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
+#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:animation!important}
+#ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini,
+#ss #sb .tick-settings-row>.setting-mini{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 20px 20px 20px!important;
+  grid-template-rows:30px!important;
+  align-items:center!important;
+  gap:3px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+}
+#ss #sb .tick-settings-row>.setting-mini-plain{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+#ss #sb .setting-list-row.has-size-row .setting-open,
+#ss #sb .tick-settings-row .setting-open{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 2px!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+#ss #sb .setting-list-row.has-size-row .setting-copy,
+#ss #sb .tick-settings-row .setting-copy{
+  display:grid!important;
+  place-items:center!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:28px!important;
+  min-height:28px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  font-size:10px!important;
+  line-height:1!important;
+}
+#ss #sb .setting-list-row.has-size-row>.setting-mini,
+#ss #sb .tick-settings-row>.setting-mini{align-self:start!important}
