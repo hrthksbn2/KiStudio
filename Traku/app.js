@@ -92,7 +92,8 @@ function copyFreezeStyles(source,target){
  const a=source.children,b=target.children;
  for(let i=0;i<a.length&&i<b.length;i++)copyFreezeStyles(a[i],b[i]);
 }
-function syncTableFreezeHorizontal(tw=$("#tw")){
+function syncTableFreezeHorizontal(tw){
+ if(!tw||typeof tw.scrollLeft!=="number")tw=$("#tw");
  if(!tw)return;
  const daysTable=$("#twFreeze .tw-freeze-days table");
  if(daysTable)daysTable.style.transform="translate3d("+(-tw.scrollLeft)+"px,0,0)";
