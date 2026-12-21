@@ -813,7 +813,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-opacity-row:not(.has-size-row){
  grid-template-areas:"name name" "font color" "opacity opacity"!important;
 }
-#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-name{grid-area:name!important}
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
 #ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-font{grid-area:font!important}
 #ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-color{grid-area:color!important}
 #ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-opacity{grid-area:opacity!important}
@@ -822,7 +822,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row{
  grid-template-areas:"name name" "font size" "color opacity"!important;
 }
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-name{grid-area:name!important}
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-name{grid-column:1/-1!important;grid-row:1!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-font{grid-area:font!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-size{grid-area:size!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-color{grid-area:color!important}
@@ -832,7 +832,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-size-row:not(.has-opacity-row){
  grid-template-areas:"name name" "color size" "opacity opacity"!important;
 }
-#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-name{grid-area:name!important}
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
 #ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-color{grid-area:color!important}
 #ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-size{grid-area:size!important}
 #ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-opacity{grid-area:opacity!important}
@@ -841,7 +841,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-settings-row{
  grid-template-areas:"name name" "type size" "animation color" "opacity opacity"!important;
 }
-#ss #sb .tick-settings-row>.setting-name{grid-area:name!important}
+#ss #sb .tick-settings-row>.setting-name{grid-column:1/-1!important;grid-row:1!important}
 #ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
 #ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
 #ss #sb .tick-settings-row>.setting-mini-animation{grid-area:animation!important}
