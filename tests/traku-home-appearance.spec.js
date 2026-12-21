@@ -1,6 +1,6 @@
 const {test,expect}=require("@playwright/test");
 
-test("Every UI Pages subsetting uses the same mobile table layout",async({page})=>{
+test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  const pages=["home:header","home:table","home:bar","dash","journal","calendar","settings"];
@@ -10,105 +10,66 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
    await page.evaluate(p=>{setStack=["ui","pages",p];renderSet();document.querySelector("#ss").hidden=false},path);
    const rows=page.locator("#ss #sb .setting-list-row.has-subsettings");
    const count=await rows.count();
-   expect(count, path+" should render subsetting rows").toBeGreaterThan(0);
+   expect(count,path+" should render subsetting rows").toBeGreaterThan(0);
    for(let i=0;i<count;i++){
     const row=rows.nth(i);
     await expect(row.locator(".setting-name")).toBeVisible();
-    const rowLayout=await row.evaluate(el=>{
-     const s=getComputedStyle(el),n=el.querySelector(".setting-name"),r=el.getBoundingClientRect();
-     return {display:s.display,columns:s.gridTemplateColumns,nameStart:getComputedStyle(n).gridColumnStart,nameEnd:getComputedStyle(n).gridColumnEnd,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth};
+    const layout=await row.evaluate(el=>{
+     const s=getComputedStyle(el),name=el.querySelector(".setting-name"),nr=name.getBoundingClientRect(),r=el.getBoundingClientRect();
+     const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(node=>{
+      const b=node.getBoundingClientRect(),st=getComputedStyle(node);
+      return {x:b.x,y:b.y,width:b.width,gridColumn:st.gridColumn,gridRow:st.gridRow};
+     });
+     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,groups};
     });
-    expect(rowLayout.display,path+" row "+i).toBe("grid");
-    expect(rowLayout.columns.trim().split(/\s+/).length,path+" row "+i+" should have two columns: "+rowLayout.columns).toBe(2);
-    expect(rowLayout.nameStart).toBe("1");
-    expect(rowLayout.nameEnd).toBe("-1");
-    expect(rowLayout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(rowLayout.clientWidth+1);
-    const groups=row.locator(".setting-mini");
-    const groupCount=await groups.count();
-    expect(groupCount,path+" row "+i+" subsetting count").toBeGreaterThanOrEqual(1);
-    const isTick=await row.evaluate(el=>el.classList.contains("tick-settings-row"));
-    const hasFont=await row.locator(".setting-mini-font").count()>0;
-    const hasSize=await row.evaluate(el=>el.classList.contains("has-size-row"));
-    if(!hasFont&&!isTick&&!hasSize){
-     expect(groupCount,path+" no-font row "+i+" should have 1 or 2 subsettings").toBeLessThanOrEqual(2);
-     const cells=await groups.evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {x:r.x,y:r.y,width:r.width,start:s.gridColumnStart,end:s.gridColumnEnd}}));
-     if(groupCount===1){
-      expect(cells[0].start,path+" no-font row "+i+" single group should span first column").toBe("1");
-      expect(cells[0].end,path+" no-font row "+i+" single group should span table").toBe("-1");
-     }else{
-      expect(Math.abs(cells[0].y-cells[1].y),path+" no-font row "+i+" groups should share a row").toBeLessThanOrEqual(1);
-      expect(cells[1].x,path+" no-font row "+i+" second group should be right column").toBeGreaterThan(cells[0].x);
-      expect(Math.abs(cells[0].width-cells[1].width),path+" no-font row "+i+" columns should be equal").toBeLessThanOrEqual(1);
-     }
+    expect(layout.display,path+" row "+i).toBe("grid");
+    expect(layout.columns,path+" row "+i+" must have two columns").toBe(2);
+    expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
+    expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
+    for(let g=0;g<layout.groups.length;g++){
+     const cell=layout.groups[g],column=g%2,rowIndex=Math.floor(g/2);
+     expect(cell.width,path+" row "+i+" group "+g+" must occupy one column").toBeLessThan(layout.width*.65);
+     if(column===0)expect(cell.x,path+" row "+i+" group "+g+" must start at left column").toBeLessThan(layout.nameX+layout.nameWidth*.55);
+     else expect(cell.x,path+" row "+i+" group "+g+" must start at right column").toBeGreaterThan(layout.groups[g-1].x);
+     if(g>0&&column===1)expect(Math.abs(cell.y-layout.groups[g-1].y),path+" row "+i+" groups in same row").toBeLessThanOrEqual(1);
+     if(g>1&&column===0)expect(cell.y,path+" row "+i+" next row should be below previous row").toBeGreaterThan(layout.groups[g-2].y);
     }
-    if(hasSize){
-     if(hasFont){
-
-      const boxes=await row.evaluate(el=>Object.fromEntries(["font","size","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
-      expect(Math.abs(boxes.font.y-boxes.size.y),path+" size row font/size alignment").toBeLessThanOrEqual(1);
-      expect(boxes.size.x).toBeGreaterThan(boxes.font.x);
-      expect(Math.abs(boxes.color.y-boxes.opacity.y),path+" size row color/opacity alignment").toBeLessThanOrEqual(1);
-      expect(boxes.opacity.x).toBeGreaterThan(boxes.color.x);
-      expect(boxes.color.y).toBeGreaterThan(boxes.font.y);
-     }else{
-      const boxes=await row.evaluate(el=>Object.fromEntries(["color","size","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
-      const {color,size,opacity}=boxes;
-      expect(Math.abs(color.y-size.y),path+" color/size alignment without Font").toBeLessThanOrEqual(1);
-      expect(size.x).toBeGreaterThan(color.x);
-      expect(opacity.y).toBeGreaterThan(color.y);
-      const span=await row.locator(".setting-mini-opacity").evaluate(el=>({start:getComputedStyle(el).gridColumnStart,end:getComputedStyle(el).gridColumnEnd}));
-      expect(span.start).toBe("1");expect(span.end).toBe("-1");
-     }
-    }
-    if(await row.evaluate(el=>el.classList.contains("has-opacity-row"))){
-     const boxes=await row.evaluate(el=>Object.fromEntries(["font","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
-     const {font,color,opacity}=boxes;
-     expect(Math.abs(font.y-color.y),path+" font/color alignment").toBeLessThanOrEqual(1);
-     expect(color.x).toBeGreaterThan(font.x);
-     expect(opacity.y).toBeGreaterThan(font.y);
-    }
-    const copyMetrics=await row.locator(".setting-copy").evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
-    expect(new Set(copyMetrics).size,path+" row "+i+" Copy/Paste/Reset controls should match").toBeLessThanOrEqual(1);
-    for(let g=0;g<groupCount;g++){
-     const group=groups.nth(g);
-     const isPlain=await group.evaluate(el=>el.classList.contains("setting-mini-plain"));
-     const columns=await group.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
-     expect(columns,path+" row "+i+" group "+g).toBe(isPlain?1:4);
-     const buttons=await group.locator(".setting-copy").count();
-     expect(buttons,path+" row "+i+" group "+g).toBe(isPlain?0:3);
-     const overflow=await group.evaluate(el=>el.scrollWidth-el.clientWidth);
-     expect(overflow,path+" row "+i+" group "+g+" horizontal overflow").toBeLessThanOrEqual(1);
+    const copyMetrics=await row.locator(".setting-copy").evaluateAll(nodes=>nodes.map(el=>{
+     const s=getComputedStyle(el),r=el.getBoundingClientRect();
+     return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|");
+    }));
+    expect(new Set(copyMetrics).size,path+" row "+i+" Copy/Paste/Reset controls must match").toBeLessThanOrEqual(1);
+    for(const group of await row.locator(".setting-mini").all()){
+     const plain=await group.evaluate(el=>el.classList.contains("setting-mini-plain"));
+     expect(await group.locator(".setting-copy").count()).toBe(plain?0:3);
+     expect(await group.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
     }
    }
   }
   if(width===390){
-   const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name', {hasText:"Weekend Background"})});
+   await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
+   const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name',{hasText:"Weekend Background"})});
    await expect(weekend).toHaveCount(1);
-   await expect(weekend.locator('.setting-mini-font')).toHaveCount(0);
-   await expect(weekend.locator('.setting-mini')).toHaveCount(2);
-   const weekendCells=await weekend.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
-   expect(Math.abs(weekendCells[0].y-weekendCells[1].y)).toBeLessThanOrEqual(1);
-   expect(weekendCells[1].x).toBeGreaterThan(weekendCells[0].x);
-   const tick=page.locator('#ss #sb .tick-settings-row');
-   const tickOrder=await tick.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith('setting-mini-')&&!['setting-mini','setting-mini-plain'].includes(c))));
-   expect(tickOrder).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
-   const tickBoxes=await tick.evaluate(el=>Object.fromEntries(["type","size","animation","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
-   expect(Math.abs(tickBoxes.type.y-tickBoxes.size.y)).toBeLessThanOrEqual(1);
-   expect(tickBoxes.size.x).toBeGreaterThan(tickBoxes.type.x);
-   expect(Math.abs(tickBoxes.animation.y-tickBoxes.color.y)).toBeLessThanOrEqual(1);
-   expect(tickBoxes.color.x).toBeGreaterThan(tickBoxes.animation.x);
-   expect(tickBoxes.opacity.y).toBeGreaterThan(tickBoxes.animation.y);
+   const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
+   expect(weekendGroups).toHaveLength(2);
+   expect(Math.abs(weekendGroups[0].y-weekendGroups[1].y)).toBeLessThanOrEqual(1);
+   expect(weekendGroups[1].x).toBeGreaterThan(weekendGroups[0].x);
+   await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+   const tick=page.locator("#ss #sb .tick-settings-row");
+   const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
+   expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
   }
   for(const path of ["popup:main","popup:secondary"]){
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
    const row=page.locator("#ss #sb .setting-list-row.has-subsettings");
    await expect(row).toHaveCount(1);
-   await expect(row.locator(".setting-mini-color .setting-copy")).toHaveCount(3);
-   expect(await row.evaluate(el=>getComputedStyle(el).display)).toBe("grid");
+   const single=await row.locator(":scope > .setting-mini").evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {x:r.x,width:r.width,parentX:p.x,parentWidth:p.width}});
+   expect(single.x).toBeLessThan(single.parentX+single.parentWidth*.55);
+   expect(single.width).toBeLessThan(single.parentWidth*.65);
   }
-  const allCopyButtons=page.locator("#ss #sb .setting-copy");
-  const allCopyMetrics=await allCopyButtons.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
-  expect(new Set(allCopyMetrics).size).toBeLessThanOrEqual(1);
+  const all=page.locator("#ss #sb .setting-copy");
+  const metrics=await all.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
+  expect(new Set(metrics).size).toBeLessThanOrEqual(1);
  }
  expect(errors).toEqual([]);
 });
