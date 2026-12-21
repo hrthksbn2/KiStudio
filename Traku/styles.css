@@ -782,6 +782,14 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  font-size:9px!important;font-weight:500!important;line-height:1!important;
  text-decoration:none!important;text-decoration-line:none!important;
 }
+#ss #sb .setting-list-row.has-subsettings .setting-copy{position:relative!important}
+#ss #sb .setting-list-row.has-subsettings .setting-copy i,
+#ss #sb .setting-list-row.has-subsettings .setting-copy .szv{
+ position:absolute!important;right:2px!important;bottom:2px!important;
+ width:4px!important;height:4px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-copy .szv{display:none!important}
 #ss #sb .setting-list-row.has-subsettings .setting-copy:disabled,
 #ss #sb .tick-control .setting-copy:disabled{opacity:.3!important}
 #ss #sb .setting-list-row.has-subsettings:not(.has-size-row):not(.has-opacity-row):not(.tick-settings-row):has(>.setting-mini:nth-child(2):last-child)>.setting-mini{grid-column:1/-1!important}
@@ -793,17 +801,17 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-opacity{grid-column:1/-1!important;grid-row:3!important}
 
 /* Four controls: Font | Size, then Color | Opacity. */
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-font{grid-column:1!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-size{grid-column:2!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-color{grid-column:1!important;grid-row:3!important}
-#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-opacity{grid-column:2!important;grid-row:3!important}
+#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
+#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-font{grid-column:1!important;grid-row:2!important}
+#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-size{grid-column:2!important;grid-row:2!important}
+#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-color{grid-column:1!important;grid-row:3!important}
+#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-opacity{grid-column:2!important;grid-row:3!important}
 
 /* Three controls without Font: Color | Size, then Opacity across both cells. */
-#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-color{grid-column:1!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-size{grid-column:2!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-opacity{grid-column:1/-1!important;grid-row:3!important}
+#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-name{grid-column:1/-1!important;grid-row:1!important}
+#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-color{grid-column:1!important;grid-row:2!important}
+#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-size{grid-column:2!important;grid-row:2!important}
+#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-opacity{grid-column:1/-1!important;grid-row:3!important}
 
 /* Tick: Type | Size, Animation | Color, then Opacity across both cells. */
 #ss #sb .tick-settings-row>.setting-name{grid-column:1/-1!important;grid-row:1!important}
