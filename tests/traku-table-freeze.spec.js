@@ -1,87 +1,31 @@
-const { test, expect } = require("@playwright/test");
-
-test("Day/Date freeze stays in sync and Column A remains pinned", async ({ page }) => {
-  const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
-
-  await page.addInitScript(() => {
-    const habits = Array.from({ length: 24 }, (_, i) => ({
-      id: "habit-" + i,
-      n: "Habit " + (i + 1),
-      cat: null,
-      sub: null
-    }));
-    const state = {
-      habits,
-      logs: {},
-      journals: {},
-      tm: {},
-      cats: [],
-      lang: "en",
-      t: 1,
-      ui: {
-        hc: [],
-        hcards: false,
-        hl: {},
-        col: {},
-        sz: {},
-        opacity: {},
-        fonts: {}
-      }
-    };
-    localStorage.setItem("tabiat.v1", JSON.stringify(state));
-    localStorage.setItem("traku.themes.v1", JSON.stringify([{ id: "keep-theme", name: "Keep theme" }]));
-  });
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/Traku/index.html");
-  await expect(page.locator("#tw table")).toBeVisible();
-  await expect(page.locator("#twColumnA")).toBeVisible();
-
-  await page.evaluate(() => window.scrollTo(0, 500));
-  await page.waitForFunction(() => {
-    const freeze = document.querySelector("#twFreeze");
-    return freeze && !freeze.hidden;
-  });
-
-  for (const scrollLeft of [160, 260]) {
-    await page.locator("#tw").evaluate((el, value) => {
-      el.scrollLeft = value;
-      el.dispatchEvent(new Event("scroll"));
-    }, scrollLeft);
-
-    const metrics = await page.evaluate(() => {
-      const sourceCell = document.querySelector("#tw thead tr:last-child th:not(.nm)");
-      const frozenCell = document.querySelector("#twFreeze .tw-freeze-days th");
-      const sticky = document.querySelector(".stk");
-      const freeze = document.querySelector("#twFreeze");
-      const column = document.querySelector("#twColumnA");
-      const sourceRow = document.querySelector('#tw tr[data-hid="habit-10"]');
-      const frozenRow = document.querySelector('#twColumnA tr[data-hid="habit-10"]');
-      return {
-        sourceCellLeft: sourceCell.getBoundingClientRect().left,
-        frozenCellLeft: frozenCell.getBoundingClientRect().left,
-        columnLeft: column.getBoundingClientRect().left,
-        columnRowTop: frozenRow.getBoundingClientRect().top,
-        sourceRowTop: sourceRow.getBoundingClientRect().top,
-        freezeTop: freeze.getBoundingClientRect().top,
-        stickyBottom: sticky.getBoundingClientRect().bottom,
-        transform: document.querySelector("#twFreeze .tw-freeze-days table").style.transform
-      };
-    });
-
-    expect(Math.abs(metrics.frozenCellLeft - metrics.sourceCellLeft)).toBeLessThan(1.5);
-    expect(Math.abs(metrics.columnLeft)).toBeLessThan(0.5);
-    expect(Math.abs(metrics.columnRowTop - metrics.sourceRowTop)).toBeLessThan(1.5);
-    expect(Math.abs(metrics.freezeTop - metrics.stickyBottom)).toBeLessThan(1.5);
-    expect(metrics.transform).toContain(String(-scrollLeft));
-  }
-
-  const storage = await page.evaluate(() => ({
-    data: localStorage.getItem("tabiat.v1"),
-    themes: localStorage.getItem("traku.themes.v1")
-  }));
-  expect(JSON.parse(storage.data).habits).toHaveLength(24);
-  expect(JSON.parse(storage.themes)[0].id).toBe("keep-theme");
-  expect(pageErrors).toEqual([]);
+const {test,expect}=require("@playwright/test");
+test("Native date and column freeze share the same table",async({page})=>{
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.addInitScript(()=>{
+  const habits=Array.from({length:40},(_,i)=>({id:"habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
+  localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
+  localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"keep-theme",name:"Keep theme"}]));
+ });
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ const tw=page.locator("#tw");await expect(tw).toBeVisible();
+ await tw.evaluate(e=>{e.scrollTop=250;e.scrollLeft=160});
+ await page.waitForTimeout(100);
+ const measure=()=>page.evaluate(()=>{
+  const t=document.querySelector("#tw"),r=t.querySelector("thead tr:last-child"),a=r.querySelector(".nm"),d=r.children[5],b=t.querySelector('tr[data-hid="habit-10"]');
+  const rect=e=>{const q=e.getBoundingClientRect();return {left:q.left,top:q.top,right:q.right,bottom:q.bottom}};
+  return {container:rect(t),a:rect(a),day:rect(d),body:rect(b.children[5]),scrollLeft:t.scrollLeft,scrollTop:t.scrollTop};
+ });
+ const m=await measure();expect(m.scrollTop).toBeGreaterThan(0);expect(m.scrollLeft).toBeGreaterThan(0);
+ expect(Math.abs(m.a.left-m.container.left)).toBeLessThan(1.5);
+ expect(Math.abs(m.a.top-m.container.top)).toBeLessThan(1.5);
+ expect(Math.abs(m.day.left-m.body.left)).toBeLessThan(1.5);
+ await tw.evaluate(e=>{e.scrollLeft=260;e.scrollTop=400});await page.waitForTimeout(100);
+ const n=await measure();
+ expect(Math.abs(n.a.left-m.a.left)).toBeLessThan(1.5);
+ expect(Math.abs(n.a.top-m.a.top)).toBeLessThan(1.5);
+ expect(Math.abs(n.day.left-n.body.left)).toBeLessThan(1.5);
+ expect(Math.abs((m.day.left-n.day.left)-(n.scrollLeft-m.scrollLeft))).toBeLessThan(1.5);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.length)).toBe(40);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
+ expect(errors).toEqual([]);
 });
