@@ -618,7 +618,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row>.setting-mini-font{grid-area:font}
 #ss #sb .setting-list-row>.setting-mini-color{grid-area:color}
 #ss #sb .setting-list-row>.setting-mini-opacity{grid-area:opacity}
-#ss #sb .setting-list-row.has-opacity-row{grid-template-areas:"name name" "font color" "opacity opacity"!important}
+#ss #sb .setting-list-row.has-opacity-row{grid-template-areas:"name name" "font color" "opacity ."!important}
 #ss #sb .setting-open,#ss #sb .setting-copy{
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   min-width:0!important;min-height:38px!important;height:38px!important;
