@@ -496,14 +496,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .lb,#ss .sub{color:var(--c-stx,var(--mute));font-size:var(--s-stx,13px)}
 #ss .mb,#ss .bkb{color:var(--c-sbt,var(--ink));font-size:var(--s-sbt,12px)}
 #ss .rw,#ss .nr{border-color:var(--c-sln,var(--line))}
-.setting-list-row{display:grid;grid-template-columns:minmax(76px,1fr) minmax(112px,1.15fr) minmax(112px,1.15fr);align-items:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
-.setting-name{font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}
-.setting-mini{display:grid;grid-template-columns:minmax(0,1fr) 30px 30px;align-items:center;gap:3px;min-width:0}
-.setting-open,.setting-copy{height:30px;min-width:0;padding:0 3px;border:1px solid var(--line);border-radius:8px;background:none;font-size:10px;font-weight:600;white-space:nowrap}
-.setting-open{overflow:hidden;text-overflow:ellipsis}
-.setting-copy:disabled{opacity:.3}
 .setting-empty{color:var(--mute);font-size:10px}
-@media(max-width:390px){.setting-list-row{grid-template-columns:minmax(60px,.8fr) minmax(104px,1fr) minmax(104px,1fr);gap:4px}.setting-mini{grid-template-columns:minmax(0,1fr) 34px 34px;gap:2px}.setting-open,.setting-copy{font-size:9px;padding:0 2px}}
+@media(max-width:390px){}
 /* Settings: plain vertical lists throughout every level; no tile/card grid */
 
 /* Settings navigation: left-aligned rows, no trailing arrows, tight dividers */
@@ -538,14 +532,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .fs button{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:44px!important;padding:10px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;text-align:left!important;font-size:13px!important}
 #ss .rw{padding:12px 4px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
 #ss .mb{height:auto!important;min-height:32px!important;padding:5px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;text-decoration:underline;text-underline-offset:3px}
-#ss .setting-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
-#ss .setting-name{font-size:13px;font-weight:500;min-width:0;overflow-wrap:anywhere}
-#ss .setting-mini{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-#ss .setting-open,#ss .setting-copy{height:auto;min-width:0;padding:2px 0;border:0;border-radius:0;background:transparent;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 #ss .setting-empty{font-size:11px;color:var(--mute);white-space:nowrap}
-#ss .setting-copy:disabled{opacity:.3}
 #ss .system-grid{display:flex!important;flex-direction:column!important}
-@media(max-width:390px){#ss .setting-list-row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#ss .setting-mini{gap:5px}#ss .setting-open,#ss .setting-copy{font-size:11px}}
+@media(max-width:390px){}
 
 /* FINAL OVERRIDE: force every Settings list label to the left edge */
 #ss #sb .nl .nr,
@@ -560,19 +549,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   height:auto!important;
   line-height:1.35!important;
 }
-#ss #sb .nl .nr span,
-#ss #sb .settings-grid .nr span,
-#ss #sb .fs button span,
-#ss #sb .setting-name{
-  display:block!important;
-  flex:1 1 auto!important;
-  width:100%!important;
-  min-width:0!important;
-  text-align:left!important;
-}
 #ss #sb .nl .nr::after,
 #ss #sb .settings-grid .nr::after{content:none!important;display:none!important}
-#ss #sb .setting-list-row{ text-align:left!important }
 
 
 /* Traku Settings UI/UX refresh — layout only; navigation/data branches untouched */
@@ -622,24 +600,12 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-shapes .shp-check{width:16px;height:16px;border:0;border-radius:0;background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 #ss #sb .tick-shapes .shp-box{width:16px;height:16px;border:2px solid var(--ink);border-radius:22%;background:transparent;clip-path:none}
 #ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
-/* Tick color and size controls use the same compact square C/P/reset buttons */
-#ss #sb .tick-control{display:flex;flex-direction:column;gap:10px}
 #ss #sb .tick-color-tools{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 28px 34px;align-items:center;gap:4px}
 #ss #sb .tick-size-tools{display:grid;grid-template-columns:42px minmax(50px,1fr) auto 28px 28px 28px;align-items:center;gap:4px}
-#ss #sb .tick-control .setting-copy,
-#ss #sb .tick-control .setting-copy:hover,
-#ss #sb .tick-control .setting-copy:focus,
-#ss #sb .tick-control .setting-copy:active{
- box-sizing:border-box;display:grid;place-items:center;width:28px;min-width:28px;height:28px;min-height:28px;padding:0;
- border:1px solid rgba(255,255,255,.42);border-radius:5px;background:transparent;color:rgba(255,255,255,.94);
- -webkit-text-fill-color:rgba(255,255,255,.94);font-size:11px;line-height:1;text-decoration:none!important;text-decoration-line:none!important
-}
-#ss #sb .tick-control .setting-copy:disabled{opacity:.3}
 #ss #sb .tick-size-tools input{min-width:0;width:100%}
 @media(max-width:390px){
  #ss #sb .tick-color-tools{grid-template-columns:minmax(0,1fr) 25px 25px 25px 30px;gap:3px}
  #ss #sb .tick-size-tools{grid-template-columns:36px minmax(35px,1fr) auto 25px 25px 25px;gap:3px}
- #ss #sb .tick-control .setting-copy{width:25px;min-width:25px;height:25px;min-height:25px}
 }
 
 
@@ -668,26 +634,11 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .sheet h2{
   font-size:16px!important; /* Page Label */
 }
-#ss #sb .nl .nr span,
-#ss #sb .settings-grid .nr span,
-#ss #sb .system-grid .nr span,
-#ss #sb .setting-name{
-  font-size:14px!important; /* Item's Label */
-  font-weight:500!important;
-  line-height:1.35!important;
-  color:var(--c-sit,var(--ink))!important;
-}
 #ss #sb .rh,
 #ss #sb .lb,
 #ss #sb .sub{
   font-size:12px!important; /* Sub-setting Label */
   line-height:1.4!important;
-}
-#ss #sb .setting-open{
-  font-size:13px!important; /* Font / Color Button */
-}
-#ss #sb .setting-copy{
-  font-size:11px!important; /* C / P / Reset */
 }
 #ss #sb .btn{
   font-size:12px!important; /* Action Button */
@@ -697,20 +648,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .system-grid .nr em,
 #ss #sb .setting-empty{
   font-size:12px!important; /* Status ON / OFF */
-}
-#ss #sb .setting-list-row{
-  box-sizing:border-box!important;
-  align-items:center!important;
-  row-gap:8px!important;
-  padding:13px 4px!important;
-  border-bottom:1px solid var(--c-sln,var(--line))!important;
-}
-#ss #sb .setting-name{
-  grid-area:name;
-  min-width:0!important;
-  margin:0!important;
-  overflow-wrap:anywhere!important;
-  text-align:left!important;
 }
 
 
@@ -732,15 +669,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss{position:fixed;inset:0;z-index:30}
 #ss .bk{z-index:0}
 #ss .sheet{z-index:1}
-
-
-/* Selected color indicator beside each Table setting name */
-#ss #sb .setting-name{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:10px!important;
-}
 #ss #sb .setting-color-preview{
   display:block!important;
   flex:0 0 12px!important;
@@ -750,17 +678,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   min-height:12px!important;
   margin-left:auto!important;
   border-radius:0!important;
-}
-
-/* SETTINGS DIVIDERS — single rule, visible on black even if saved divider color is dark */
-#ss #sb .nl > .nr,
-#ss #sb .settings-grid > .nr,
-#ss #sb .system-grid > .nr,
-#ss #sb .fs > button,
-#ss #sb .setting-list-row,
-#ss #sb .rw{
-  border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
-  box-shadow:inset 0 -1px 0 rgba(255,255,255,.24)!important;
 }
 
 
@@ -777,15 +694,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   font-weight:400!important;
   line-height:1!important;
   position:static!important;
-}
-#ss #sb .setting-list-row>.setting-name{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  gap:10px!important;
-  width:100%!important;
-  min-width:0!important;
 }
 #ss #sb .element-label-arrow{
   display:inline-flex!important;
@@ -811,119 +719,127 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   margin:0!important;
   text-align:left!important;
 }
-#ss #sb .setting-list-row>.setting-name>.setting-color-preview{
-  flex:0 0 12px!important;
-  margin-left:auto!important;
-}
 
-/* Traku navigation and unified subsetting layout */
+/* TRaku SETTINGS SUBSETTING GRID — canonical rules; replaces legacy conflicting rules */
 .nv{font-family:inherit;font-size:var(--s-ar,16px);font-weight:400;line-height:1;color:var(--c-ar,var(--ink))}
 .nv svg{display:none!important}
 .nv::before{content:attr(data-arrow);display:block}
-#ss #sb .element-label-arrow{font-family:inherit!important;font-size:var(--s-sbt,12px)!important}
 
-/* One consistent two-column table for every element's subsettings. */
 #ss #sb .setting-list-row.has-subsettings{
  display:grid!important;
  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
  grid-auto-flow:row!important;
- align-items:start!important;
+ align-items:center!important;
  align-content:start!important;
- column-gap:10px!important;
- row-gap:9px!important;
+ column-gap:8px!important;
+ row-gap:7px!important;
  width:100%!important;
  min-width:0!important;
  box-sizing:border-box!important;
+ padding:12px 4px!important;
+ border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+ box-shadow:inset 0 -1px 0 rgba(255,255,255,.24)!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-name{
  grid-column:1/-1!important;
- width:100%!important;
- min-width:0!important;
- white-space:normal!important;
- overflow-wrap:normal!important;
-}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini{
- display:grid!important;
- grid-template-columns:minmax(0,1fr) 20px 20px 20px!important;
- grid-template-rows:30px!important;
+ display:flex!important;
  align-items:center!important;
- justify-items:stretch!important;
- gap:3px!important;
+ justify-content:flex-start!important;
+ gap:9px!important;
  width:100%!important;
  min-width:0!important;
  margin:0!important;
- box-sizing:border-box!important;
- white-space:nowrap!important;
+ text-align:left!important;
+ white-space:normal!important;
+ overflow-wrap:normal!important;
+ font-size:14px!important;
+ line-height:1.3!important;
+}
+#ss #sb .setting-list-row.has-subsettings .element-label-arrow{
+ display:inline-flex!important;flex:0 0 14px!important;align-items:center!important;justify-content:flex-start!important;
+ width:14px!important;min-width:14px!important;margin:0!important;
+ color:var(--c-sbt,var(--ink))!important;font-size:var(--s-sbt,12px)!important;line-height:1!important;
+}
+#ss #sb .setting-list-row.has-subsettings .element-label-text{
+ display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;text-align:left!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-color-preview{
+ display:block!important;flex:0 0 12px!important;width:12px!important;min-width:12px!important;height:12px!important;min-height:12px!important;
+ margin-left:auto!important;border-radius:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 18px 18px 18px!important;
+ grid-template-rows:24px!important;
+ align-items:center!important;justify-items:stretch!important;
+ gap:2px!important;width:100%!important;min-width:0!important;margin:0!important;
+ box-sizing:border-box!important;white-space:nowrap!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{
  grid-template-columns:minmax(0,1fr)!important;
 }
 #ss #sb .setting-list-row.has-subsettings .setting-open{
- display:flex!important;
- align-items:center!important;
- justify-content:flex-start!important;
- width:100%!important;
- min-width:0!important;
- height:30px!important;
- min-height:30px!important;
- padding:0 2px!important;
- overflow:hidden!important;
- text-overflow:ellipsis!important;
- white-space:nowrap!important;
- font-size:10px!important;
- line-height:1!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-width:0!important;height:24px!important;min-height:24px!important;
+ padding:0 2px!important;border:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+ border-radius:4px!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ font-size:9px!important;font-weight:500!important;line-height:1!important;text-decoration:none!important;
 }
-#ss #sb .setting-list-row.has-subsettings .setting-copy{
- display:grid!important;
- place-items:center!important;
- box-sizing:border-box!important;
- width:20px!important;
- min-width:20px!important;
- max-width:20px!important;
- height:28px!important;
- min-height:28px!important;
- padding:0!important;
- font-size:10px!important;
- line-height:1!important;
+#ss #sb .setting-list-row.has-subsettings .setting-copy,
+#ss #sb .tick-control .setting-copy{
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ width:18px!important;min-width:18px!important;max-width:18px!important;
+ height:22px!important;min-height:22px!important;max-height:22px!important;
+ margin:0!important;padding:0!important;
+ border:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
+ border-radius:4px!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+ font-size:9px!important;font-weight:500!important;line-height:1!important;
+ text-decoration:none!important;text-decoration-line:none!important;
 }
+#ss #sb .setting-list-row.has-subsettings .setting-copy:disabled,
+#ss #sb .tick-control .setting-copy:disabled{opacity:.3!important}
+#ss #sb .setting-list-row.has-subsettings .setting-mini-plain .setting-open{
+ grid-column:1/-1!important;
+}
+
+/* One group uses the whole row; two groups occupy both cells on the same line. */
 #ss #sb .setting-list-row.has-subsettings:not(.has-size-row):not(.has-opacity-row):not(.tick-settings-row):has(>.setting-mini:nth-child(2):last-child)>.setting-mini{
  grid-column:1/-1!important;
 }
 
-/* Rows with Font, Size, Color and Opacity: two controls per row. */
-#ss #sb .setting-list-row.has-size-row{
- grid-template-areas:"name name" "font size" "color opacity"!important;
+/* Font + Color + Opacity: first two together, last group spans the next line. */
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row){
+ grid-template-areas:"name name" "font color" "opacity opacity"!important;
 }
-#ss #sb .setting-list-row.has-size-row>.setting-name{grid-area:name!important}
-#ss #sb .setting-list-row.has-size-row>.setting-mini-font{grid-area:font!important}
-#ss #sb .setting-list-row.has-size-row>.setting-mini-size{grid-area:size!important}
-#ss #sb .setting-list-row.has-size-row>.setting-mini-color{grid-area:color!important}
-#ss #sb .setting-list-row.has-size-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-name{grid-area:name!important}
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-font{grid-area:font!important}
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-opacity{grid-area:opacity!important}
 
-/* Rows with Font, Color and Opacity. */
-#ss #sb .setting-list-row.has-opacity-row{
- grid-template-areas:"name name" "font color" "opacity ."!important;
-}
-#ss #sb .setting-list-row.has-opacity-row>.setting-name{grid-area:name!important}
-#ss #sb .setting-list-row.has-opacity-row>.setting-mini-font{grid-area:font!important}
-#ss #sb .setting-list-row.has-opacity-row>.setting-mini-color{grid-area:color!important}
-#ss #sb .setting-list-row.has-opacity-row>.setting-mini-opacity{grid-area:opacity!important}
-
-/* A row may contain both Font/Opacity and Size controls. The four named cells
-   must be declared together; otherwise the missing "size" area creates an
-   unintended implicit grid column. */
+/* Four controls: Font | Size, then Color | Opacity. */
 #ss #sb .setting-list-row.has-size-row.has-opacity-row{
  grid-template-areas:"name name" "font size" "color opacity"!important;
 }
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-name{grid-area:name!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-font{grid-area:font!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-size{grid-area:size!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-color{grid-area:color!important}
 #ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-opacity{grid-area:opacity!important}
 
+/* Three controls without Font: Color | Size, then Opacity across the row. */
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row){
+ grid-template-areas:"name name" "color size" "opacity opacity"!important;
+}
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-name{grid-area:name!important}
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-size{grid-area:size!important}
+#ss #sb .setting-list-row.has-size-row:not(.has-opacity-row)>.setting-mini-opacity{grid-area:opacity!important}
 
-/* Tick order: Type | Size, Animation | Color, then Opacity. */
+/* Tick follows the same two-column table; its final Opacity control spans both cells. */
 #ss #sb .tick-settings-row{
- grid-template-areas:"name name" "type size" "animation color" "opacity ."!important;
+ grid-template-areas:"name name" "type size" "animation color" "opacity opacity"!important;
 }
 #ss #sb .tick-settings-row>.setting-name{grid-area:name!important}
 #ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
@@ -932,17 +848,18 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
 #ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
 
-@media(max-width:390px){
- #ss #sb .setting-list-row.has-subsettings{column-gap:9px!important;row-gap:9px!important}
- #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:minmax(0,1fr) 20px 20px 20px!important;gap:3px!important}
-}
-@media(max-width:360px){
- #ss #sb .setting-list-row.has-subsettings{column-gap:8px!important;row-gap:8px!important}
- #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:minmax(0,1fr) 18px 18px 18px!important;gap:2px!important}
- #ss #sb .setting-list-row.has-subsettings .setting-copy{width:18px!important;min-width:18px!important;max-width:18px!important}
-}
-
-/* Expanded color picker remains full width. */
+/* Legacy Tick element page uses exactly the same C / P / Reset button dimensions. */
+#ss #sb .tick-control{display:flex!important;flex-direction:column!important;gap:10px!important}
+#ss #sb .tick-color-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 18px 18px 18px 34px!important;align-items:center!important;gap:3px!important}
+#ss #sb .tick-size-tools{display:grid!important;grid-template-columns:36px minmax(35px,1fr) auto 18px 18px 18px!important;align-items:center!important;gap:3px!important}
+#ss #sb .tick-size-tools input{min-width:0!important;width:100%!important}
 #ss #sb .setting-list-row.has-subsettings>#pk{grid-column:1/-1!important;width:100%!important;min-width:0!important}
 #ss #sb .setting-open-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
 #ss #sb .setting-open-color i{display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:50%!important}
+@media(max-width:360px){
+ #ss #sb .setting-list-row.has-subsettings{column-gap:6px!important;row-gap:7px!important}
+ #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:minmax(0,1fr) 17px 17px 17px!important;gap:2px!important}
+ #ss #sb .setting-list-row.has-subsettings .setting-copy,#ss #sb .tick-control .setting-copy{width:17px!important;min-width:17px!important;max-width:17px!important;height:21px!important;min-height:21px!important}
+ #ss #sb .tick-color-tools{grid-template-columns:minmax(0,1fr) 17px 17px 17px 30px!important}
+ #ss #sb .tick-size-tools{grid-template-columns:32px minmax(28px,1fr) auto 17px 17px 17px!important}
+}
