@@ -28,7 +28,8 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
     expect(groupCount,path+" row "+i+" subsetting count").toBeGreaterThanOrEqual(1);
     const isTick=await row.evaluate(el=>el.classList.contains("tick-settings-row"));
     const hasFont=await row.locator(".setting-mini-font").count()>0;
-    if(!hasFont&&!isTick){
+    const hasSize=await row.evaluate(el=>el.classList.contains("has-size-row"));
+    if(!hasFont&&!isTick&&!hasSize){
      expect(groupCount,path+" no-font row "+i+" should have 1 or 2 subsettings").toBeLessThanOrEqual(2);
      const cells=await groups.evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {x:r.x,y:r.y,width:r.width,start:s.gridColumnStart,end:s.gridColumnEnd}}));
      if(groupCount===1){
@@ -40,13 +41,24 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
       expect(Math.abs(cells[0].width-cells[1].width),path+" no-font row "+i+" columns should be equal").toBeLessThanOrEqual(1);
      }
     }
-    if(await row.evaluate(el=>el.classList.contains("has-size-row"))){
-     const boxes={};for(const cls of ["font","size","color","opacity"]){boxes[cls]=await row.locator(".setting-mini-"+cls).boundingBox();}
-     expect(Math.abs(boxes.font.y-boxes.size.y),path+" size row font/size alignment").toBeLessThanOrEqual(1);
-     expect(boxes.size.x).toBeGreaterThan(boxes.font.x);
-     expect(Math.abs(boxes.color.y-boxes.opacity.y),path+" size row color/opacity alignment").toBeLessThanOrEqual(1);
-     expect(boxes.opacity.x).toBeGreaterThan(boxes.color.x);
-     expect(boxes.color.y).toBeGreaterThan(boxes.font.y);
+    if(hasSize){
+     if(hasFont){
+      const boxes={};for(const cls of ["font","size","color","opacity"]){boxes[cls]=await row.locator(".setting-mini-"+cls).boundingBox();}
+      expect(Math.abs(boxes.font.y-boxes.size.y),path+" size row font/size alignment").toBeLessThanOrEqual(1);
+      expect(boxes.size.x).toBeGreaterThan(boxes.font.x);
+      expect(Math.abs(boxes.color.y-boxes.opacity.y),path+" size row color/opacity alignment").toBeLessThanOrEqual(1);
+      expect(boxes.opacity.x).toBeGreaterThan(boxes.color.x);
+      expect(boxes.color.y).toBeGreaterThan(boxes.font.y);
+     }else{
+      const color=await row.locator(".setting-mini-color").boundingBox();
+      const size=await row.locator(".setting-mini-size").boundingBox();
+      const opacity=await row.locator(".setting-mini-opacity").boundingBox();
+      expect(Math.abs(color.y-size.y),path+" color/size alignment without Font").toBeLessThanOrEqual(1);
+      expect(size.x).toBeGreaterThan(color.x);
+      expect(opacity.y).toBeGreaterThan(color.y);
+      const span=await row.locator(".setting-mini-opacity").evaluate(el=>({start:getComputedStyle(el).gridColumnStart,end:getComputedStyle(el).gridColumnEnd}));
+      expect(span.start).toBe("1");expect(span.end).toBe("-1");
+     }
     }
     if(await row.evaluate(el=>el.classList.contains("has-opacity-row"))){
      const font=await row.locator(".setting-mini-font").boundingBox();
@@ -56,6 +68,8 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
      expect(color.x).toBeGreaterThan(font.x);
      expect(opacity.y).toBeGreaterThan(font.y);
     }
+    const copyMetrics=await row.locator(".setting-copy").evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
+    expect(new Set(copyMetrics).size,path+" row "+i+" Copy/Paste/Reset controls should match").toBeLessThanOrEqual(1);
     for(let g=0;g<groupCount;g++){
      const group=groups.nth(g);
      const isPlain=await group.evaluate(el=>el.classList.contains("setting-mini-plain"));
