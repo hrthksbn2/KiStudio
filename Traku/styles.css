@@ -731,7 +731,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  grid-template-areas:none!important;
  grid-auto-flow:row!important;
  grid-auto-rows:minmax(24px,auto)!important;
- align-items:center!important;align-content:start!important;
+ align-items:stretch!important;align-content:start!important;
  column-gap:8px!important;row-gap:7px!important;
  width:100%!important;min-width:0!important;box-sizing:border-box!important;
  padding:12px 4px!important;
