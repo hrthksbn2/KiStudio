@@ -1,0 +1,28 @@
+name: Traku table freeze regression
+
+on:
+  push:
+    paths:
+      - "Traku/**"
+      - "tests/traku-table-freeze.spec.js"
+      - "playwright.config.js"
+      - ".github/workflows/traku-table-freeze.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: npm install --no-save @playwright/test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Traku freeze pane tests
+        run: npx playwright test
