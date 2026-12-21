@@ -3,7 +3,7 @@ test("All settings sections render and return without errors",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
- for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick","popup"]){
+ for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:type","tick:animation","popup"]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   await expect(page.locator("#ss")).toBeVisible();
   if(section!=="system:backup") await expect(page.locator("#ss #sb")).not.toBeEmpty();
