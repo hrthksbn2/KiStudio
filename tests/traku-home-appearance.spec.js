@@ -22,7 +22,7 @@ test("Home appearance settings reflect requested controls",async({page})=>{
  await page.locator('#ss [data-bk]').first().click();
  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet()});
  for(const key of ["app","yr","mo","ar","hcf"]){
-  await page.locator('#ss [data-go="el:'+key+':font"]').click();
+  await page.locator('#ss [data-go="el:'+key+':'+(key==='ar'?'size':'font')+'"]').click();
   const slider=page.locator('#ss input[data-z="'+key+'"]');
   await expect(slider).toHaveAttribute("min","10");
   await expect(slider).toHaveAttribute("max","20");
