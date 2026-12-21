@@ -953,3 +953,22 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row:has(>.setting-mini-size) .setting-open,
 #ss #sb .tick-settings-row .setting-open{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;min-width:0!important}
 #ss #sb .tick-settings-row>.setting-name .element-label-text{width:auto!important;white-space:normal!important;overflow-wrap:normal!important}
+
+/* Element subsettings: fixed two-column table under each element label. */
+#ss #sb .setting-list-row.has-size-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"name name" "font color" "size opacity"!important;align-items:start!important;gap:8px 10px!important}
+#ss #sb .setting-list-row.has-size-row>.setting-name{grid-area:name!important;grid-column:1/-1!important;width:100%!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-font{grid-area:font!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini{width:100%!important;min-width:0!important}
+#ss #sb .tick-settings-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"name name" "type color" "size opacity" "animation ."!important;align-items:start!important;gap:8px 10px!important}
+#ss #sb .tick-settings-row>.setting-name{grid-area:name!important;grid-column:1/-1!important;width:100%!important}
+#ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
+#ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:animation!important}
+#ss #sb .tick-settings-row>.setting-mini{width:100%!important;min-width:0!important}
+#ss #sb .setting-mini-plain{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+#ss #sb .setting-mini-size .setting-open{white-space:nowrap!important}
