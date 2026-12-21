@@ -15,8 +15,8 @@ test("Home appearance settings use two-column subsettings tables",async({page})=
    await expect(group.locator(".setting-copy")).toHaveCount(3);
   }
   const areas=await r.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
-  expect(areas).toContain('"font color"');
-  expect(areas).toContain('"size opacity"');
+  expect(areas).toContain('"font size"');
+  expect(areas).toContain('"color opacity"');
   await r.locator('[data-go="el:'+key+':size"]').click();
   const slider=page.locator('#ss input[data-z="'+key+'"]');
   await expect(slider).toHaveAttribute("min","3");
@@ -31,9 +31,11 @@ test("Home appearance settings use two-column subsettings tables",async({page})=
  await expect(tick.locator('.setting-mini-animation')).toBeVisible();
  for(const control of ["color","size","opacity"]) await expect(tick.locator('.setting-mini-'+control+' .setting-copy')).toHaveCount(3);
  const tickAreas=await tick.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
- expect(tickAreas).toContain('"type color"');
- expect(tickAreas).toContain('"size opacity"');
- expect(tickAreas).toContain('"animation ."');
+ expect(tickAreas).toContain('"type size"');
+ expect(tickAreas).toContain('"animation color"');
+ expect(tickAreas).toContain('"opacity ."');
+ await expect(tick.locator(".setting-mini-type .setting-copy")).toHaveCount(0);
+ await expect(tick.locator(".setting-mini-animation .setting-copy")).toHaveCount(0);
  await tick.locator('[data-go="el:tk:size"]').click();
  await expect(page.locator('#ss input[data-z="tk"]')).toHaveAttribute("min","6");
  await expect(page.locator('#ss input[data-z="tk"]')).toHaveAttribute("max","26");
