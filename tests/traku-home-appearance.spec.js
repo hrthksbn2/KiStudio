@@ -20,7 +20,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
       const b=node.getBoundingClientRect(),st=getComputedStyle(node);
       return {x:b.x,y:b.y,width:b.width,gridColumn:st.gridColumn,gridRow:st.gridRow};
      });
-     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,groups};
+     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,groups};
     });
     expect(layout.display,path+" row "+i).toBe("grid");
     expect(layout.columns,path+" row "+i+" must have two columns").toBe(2);
