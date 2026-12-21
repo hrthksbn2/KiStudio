@@ -19,7 +19,7 @@ test("Installed Traku opens and retains edits offline",async({page,context})=>{
   expect(await page.evaluate(()=>localStorage.getItem("offline-test-marker"))).toBe("edited");
   const missing=await page.evaluate(async()=>{
     const sw=await (await fetch("./sw.js")).text();
-    const cacheName=sw.match(/CACHE_NAME\\s*=\\s*"([^"]+)"/)?.[1];
+    const cacheName=sw.match(/CACHE_NAME\s*=\s*"([^"]+)"/)?.[1];
     const c=await caches.open(cacheName);
     const paths=["index.html","styles.css","app.js","pwa.js","manifest.json","LOGO.jpeg","fonts/Square.ttf","fonts/Symtext.ttf","fonts/TT Octosquares Trial Bold.ttf"];
     return (await Promise.all(paths.map(async p=>await c.match(new URL(p,location.href))?null:p))).filter(Boolean);
