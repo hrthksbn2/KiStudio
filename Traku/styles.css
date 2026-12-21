@@ -1137,3 +1137,19 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  #ss #sb .setting-list-row.has-size-row .setting-copy,#ss #sb .tick-settings-row .setting-copy{width:20px!important;min-width:20px!important;max-width:20px!important}
  #ss #sb .setting-list-row.has-size-row .setting-open,#ss #sb .tick-settings-row .setting-open{font-size:11px!important}
 }
+
+
+/* Tick grid order requested: A1 Type, A2 Animation, B1 Size, B2 Color, C1 Opacity */
+#ss #sb .tick-settings-row{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-areas:"name name" "type size" "animation color" "opacity ."!important;
+ gap:12px 14px!important;
+ align-items:start!important;
+}
+#ss #sb .tick-settings-row>.setting-name{grid-area:name!important}
+#ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
+#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:animation!important}
+#ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
