@@ -43,18 +43,16 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
     }
     if(hasSize){
      if(hasFont){
-      console.log("GRID_DEBUG",JSON.stringify(await row.evaluate(el=>({row:{width:el.getBoundingClientRect().width,columns:getComputedStyle(el).gridTemplateColumns,rows:getComputedStyle(el).gridTemplateRows,align:getComputedStyle(el).alignItems},items:[...el.querySelectorAll(":scope > .setting-mini")].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {classes:n.className,x:r.x,y:r.y,w:r.width,h:r.height,col:[s.gridColumnStart,s.gridColumnEnd],row:[s.gridRowStart,s.gridRowEnd],align:s.alignSelf,margin:s.margin,display:s.display}})}))));
 
-      const boxes={};for(const cls of ["font","size","color","opacity"]){boxes[cls]=await row.locator(".setting-mini-"+cls).boundingBox();}
+      const boxes=await row.evaluate(el=>Object.fromEntries(["font","size","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
       expect(Math.abs(boxes.font.y-boxes.size.y),path+" size row font/size alignment").toBeLessThanOrEqual(1);
       expect(boxes.size.x).toBeGreaterThan(boxes.font.x);
       expect(Math.abs(boxes.color.y-boxes.opacity.y),path+" size row color/opacity alignment").toBeLessThanOrEqual(1);
       expect(boxes.opacity.x).toBeGreaterThan(boxes.color.x);
       expect(boxes.color.y).toBeGreaterThan(boxes.font.y);
      }else{
-      const color=await row.locator(".setting-mini-color").boundingBox();
-      const size=await row.locator(".setting-mini-size").boundingBox();
-      const opacity=await row.locator(".setting-mini-opacity").boundingBox();
+      const boxes=await row.evaluate(el=>Object.fromEntries(["color","size","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
+      const {color,size,opacity}=boxes;
       expect(Math.abs(color.y-size.y),path+" color/size alignment without Font").toBeLessThanOrEqual(1);
       expect(size.x).toBeGreaterThan(color.x);
       expect(opacity.y).toBeGreaterThan(color.y);
@@ -63,9 +61,8 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
      }
     }
     if(await row.evaluate(el=>el.classList.contains("has-opacity-row"))){
-     const font=await row.locator(".setting-mini-font").boundingBox();
-     const color=await row.locator(".setting-mini-color").boundingBox();
-     const opacity=await row.locator(".setting-mini-opacity").boundingBox();
+     const boxes=await row.evaluate(el=>Object.fromEntries(["font","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
+     const {font,color,opacity}=boxes;
      expect(Math.abs(font.y-color.y),path+" font/color alignment").toBeLessThanOrEqual(1);
      expect(color.x).toBeGreaterThan(font.x);
      expect(opacity.y).toBeGreaterThan(font.y);
@@ -95,7 +92,7 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
    const tick=page.locator('#ss #sb .tick-settings-row');
    const tickOrder=await tick.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith('setting-mini-')&&!['setting-mini','setting-mini-plain'].includes(c))));
    expect(tickOrder).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
-   const tickBoxes={};for(const cls of ["type","size","animation","color","opacity"]){tickBoxes[cls]=await tick.locator(".setting-mini-"+cls).boundingBox();}
+   const tickBoxes=await tick.evaluate(el=>Object.fromEntries(["type","size","animation","color","opacity"].map(cls=>{const r=el.querySelector(".setting-mini-"+cls).getBoundingClientRect();return [cls,{x:r.x,y:r.y,width:r.width,height:r.height}]})));
    expect(Math.abs(tickBoxes.type.y-tickBoxes.size.y)).toBeLessThanOrEqual(1);
    expect(tickBoxes.size.x).toBeGreaterThan(tickBoxes.type.x);
    expect(Math.abs(tickBoxes.animation.y-tickBoxes.color.y)).toBeLessThanOrEqual(1);
