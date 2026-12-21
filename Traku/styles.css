@@ -1231,3 +1231,82 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 #ss #sb .setting-list-row.has-size-row>.setting-mini,
 #ss #sb .tick-settings-row>.setting-mini{align-self:start!important}
+
+
+/* Universal mobile table layout for EVERY element's subsettings.
+   Rows use a two-column grid regardless of whether they contain 1–5 controls. */
+#ss #sb .setting-list-row.has-subsettings{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:none!important;
+  grid-auto-flow:row!important;
+  align-items:center!important;
+  align-content:start!important;
+  column-gap:12px!important;
+  row-gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-name{
+  grid-area:auto!important;
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+  white-space:normal!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+  grid-area:auto!important;
+  grid-column:auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 20px 20px 20px!important;
+  grid-template-rows:30px!important;
+  align-items:center!important;
+  gap:3px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  white-space:nowrap!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-open{
+  display:flex!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 2px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-copy{
+  display:grid!important;
+  place-items:center!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:28px!important;
+  min-height:28px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  font-size:10px!important;
+  line-height:1!important;
+}
+@media(max-width:360px){
+  #ss #sb .setting-list-row.has-subsettings{column-gap:8px!important;row-gap:8px!important}
+  #ss #sb .setting-list-row.has-subsettings>.setting-mini{
+    grid-template-columns:minmax(0,1fr) 18px 18px 18px!important;
+    gap:2px!important;
+  }
+  #ss #sb .setting-list-row.has-subsettings .setting-copy{
+    width:18px!important;min-width:18px!important;max-width:18px!important;
+  }
+}
