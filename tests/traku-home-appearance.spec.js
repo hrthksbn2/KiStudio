@@ -9,7 +9,11 @@ test("Home appearance settings use two-column subsettings tables",async({page})=
   const r=page.locator('#ss .setting-list-row.has-size-row').filter({has:page.locator('[data-go="el:'+key+':size"]')});
   await expect(r).toHaveCount(1);
   await expect(r.locator('.setting-name')).toBeVisible();
-  for(const control of ["font","color","size","opacity"]) await expect(r.locator('.setting-mini-'+control)).toBeVisible();
+  for(const control of ["font","color","size","opacity"]){
+   const group=r.locator('.setting-mini-'+control);
+   await expect(group).toBeVisible();
+   await expect(group.locator(".setting-copy")).toHaveCount(3);
+  }
   const areas=await r.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
   expect(areas).toContain('"font color"');
   expect(areas).toContain('"size opacity"');
@@ -25,6 +29,7 @@ test("Home appearance settings use two-column subsettings tables",async({page})=
  await expect(tick.locator('.setting-mini-size')).toBeVisible();
  await expect(tick.locator('.setting-mini-opacity')).toBeVisible();
  await expect(tick.locator('.setting-mini-animation')).toBeVisible();
+ for(const control of ["color","size","opacity"]) await expect(tick.locator('.setting-mini-'+control+' .setting-copy')).toHaveCount(3);
  const tickAreas=await tick.evaluate(el=>getComputedStyle(el).gridTemplateAreas);
  expect(tickAreas).toContain('"type color"');
  expect(tickAreas).toContain('"size opacity"');
