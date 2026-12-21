@@ -19,7 +19,7 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
      return {display:s.display,columns:s.gridTemplateColumns,nameStart:getComputedStyle(n).gridColumnStart,nameEnd:getComputedStyle(n).gridColumnEnd,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth};
     });
     expect(rowLayout.display,path+" row "+i).toBe("grid");
-    expect(rowLayout.columns.trim().split(/\\s+/).length,path+" row "+i+" should have two columns: "+rowLayout.columns).toBe(2);
+    expect(rowLayout.columns.trim().split(/\s+/).length,path+" row "+i+" should have two columns: "+rowLayout.columns).toBe(2);
     expect(rowLayout.nameStart).toBe("1");
     expect(rowLayout.nameEnd).toBe("-1");
     expect(rowLayout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(rowLayout.clientWidth+1);
