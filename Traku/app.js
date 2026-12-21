@@ -235,11 +235,13 @@ function playTickBurst(target){
   document.body.appendChild(el);window.setTimeout(()=>el.remove(),(life+delay)*1000+100);
  }
 }
-function pixelTick(){
+async function pixelTick(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   if(!pixelAudio)pixelAudio=new AC();
-  const c=pixelAudio;if(c.state==="suspended")c.resume();
+  const c=pixelAudio;
+  if(c.state==="suspended")await c.resume();
+  if(c.state!=="running")return;
   const now=c.currentTime;
   [[740,0],[988,.035]].forEach(([hz,delay])=>{
    const o=c.createOscillator(),g=c.createGain(),filter=c.createBiquadFilter();
