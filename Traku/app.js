@@ -24,7 +24,6 @@ function normalizeState(value){
  for(const [date,entry] of Object.entries(state.tm))if(!isRecord(entry))delete state.tm[date];
  if(!Array.isArray(state.cats))state.cats=null;
  if(!isRecord(state.ui))state.ui={};
- delete state.ui.vibrate;
  for(const key of ["col","sz","opacity","fonts"])if(!isRecord(state.ui[key]))state.ui[key]={};
  state.lang=state.lang==="ms"?"ms":"en";
  state.t=Number.isFinite(Number(state.t))?Number(state.t):0;
