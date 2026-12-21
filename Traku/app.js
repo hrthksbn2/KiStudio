@@ -84,29 +84,42 @@ const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
-/* Freeze the Day / Date header while the table scrolls vertically. */
+/* Freeze the Day / Date row until the bottom of the table. */
+function copyFreezeStyles(source,target){
+ if(source.nodeType!==1||target.nodeType!==1)return;
+ const cs=getComputedStyle(source);
+ for(let i=0;i<cs.length;i++){const p=cs[i];target.style.setProperty(p,cs.getPropertyValue(p),cs.getPropertyPriority(p))}
+ const a=source.children,b=target.children;
+ for(let i=0;i<a.length&&i<b.length;i++)copyFreezeStyles(a[i],b[i]);
+}
 function updateTableFreeze(){
  const tw=$("#tw"),sticky=$(".stk");
  let overlay=$("#twFreeze");
- if(!tw||!sticky||!tw.querySelector("thead tr:last-child")){if(overlay)overlay.remove();return}
- const row=tw.querySelector("thead tr:last-child"),first=row.querySelector("th.nm"),table=tw.querySelector("table");
- if(!first||!table){if(overlay)overlay.remove();return}
+ if(!tw||!sticky){if(overlay)overlay.remove();return}
+ const table=tw.querySelector("table"),row=tw.querySelector("thead tr:last-child");
+ if(!table||!row){if(overlay)overlay.remove();return}
+ const first=row.querySelector("th.nm");
+ if(!first){if(overlay)overlay.remove();return}
  if(!overlay){overlay=document.createElement("div");overlay.id="twFreeze";document.body.appendChild(overlay)}
- const top=sticky.getBoundingClientRect().bottom,rect=row.getBoundingClientRect();
- overlay.style.top=top+"px";
- overlay.hidden=!(rect.top<top&&rect.bottom>top);
+ const top=sticky.getBoundingClientRect().bottom;
+ const rowRect=row.getBoundingClientRect(),tableRect=table.getBoundingClientRect();
+ const height=Math.max(1,rowRect.height);
+ overlay.style.top=top+"px";overlay.style.height=height+"px";
+ overlay.hidden=!(rowRect.top<top&&tableRect.bottom>top);
  if(overlay.hidden)return;
  overlay.replaceChildren();
  const firstWrap=document.createElement("div");firstWrap.className="tw-freeze-first";
- const firstTable=document.createElement("table"),firstRow=document.createElement("tr");
- firstRow.appendChild(first.cloneNode(true));firstTable.appendChild(firstRow);firstTable.style.width=first.offsetWidth+"px";firstWrap.appendChild(firstTable);
+ const firstTable=document.createElement("table"),firstRow=document.createElement("tr"),firstClone=first.cloneNode(true);
+ copyFreezeStyles(first,firstClone);firstRow.appendChild(firstClone);firstTable.appendChild(firstRow);
+ firstTable.style.width=first.getBoundingClientRect().width+"px";firstWrap.appendChild(firstTable);
  const daysWrap=document.createElement("div");daysWrap.className="tw-freeze-days";
  const daysTable=document.createElement("table"),daysRow=row.cloneNode(true);
+ copyFreezeStyles(row,daysRow);
  const clonedFirst=daysRow.querySelector("th.nm");if(clonedFirst)clonedFirst.remove();
- daysTable.appendChild(daysRow);daysTable.style.width=Math.max(0,table.offsetWidth-first.offsetWidth)+"px";
+ daysTable.appendChild(daysRow);
+ daysTable.style.width=Math.max(0,table.getBoundingClientRect().width-first.getBoundingClientRect().width)+"px";
  daysTable.style.transform="translateX("+(-tw.scrollLeft)+"px)";
- daysWrap.appendChild(daysTable);
- overlay.append(firstWrap,daysWrap);
+ daysWrap.appendChild(daysTable);overlay.append(firstWrap,daysWrap);
 }
 let tableFreezeFrame=0;
 function scheduleTableFreeze(){
