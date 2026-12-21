@@ -573,7 +573,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 #ss .sheet h2{
   display:flex;align-items:center;min-height:44px;
-  margin:0 0 18px!important;font-size:clamp(17px,4.2vw,19px)!important;
+  margin:0 0 18px!important;font-size:16px!important;
   font-weight:700;letter-spacing:-.02em;
 }
 #ss #sb .nl,#ss #sb .settings-grid,#ss #sb .system-grid{
@@ -590,14 +590,17 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   gap:10px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;
   border-radius:0!important;background:transparent!important;
   text-align:left!important;white-space:normal!important;overflow:visible!important;
-  font-size:clamp(14px,3.7vw,15px)!important;line-height:1.35!important;
+  font-size:14px!important;line-height:1.35!important;
 }
 #ss #sb .nl .nr span,#ss #sb .settings-grid .nr span,#ss #sb .system-grid .nr span,
-#ss #sb .fs button span{
+ #ss #sb .fs button span{
   display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;
   text-align:left!important;overflow-wrap:anywhere;
 }
 #ss #sb .nl .nr em,#ss #sb .settings-grid .nr em{margin-left:auto;font-size:12px;text-align:right}
+#ss #sb .rh{font-size:12px!important;line-height:1.35!important}
+#ss #sb .fs button{font-size:13px!important}
+#ss #sb .btn{font-size:12px!important}
 #ss #sb .nl .nr::after,#ss #sb .settings-grid .nr::after{content:none!important;display:none!important}
 #ss #sb .setting-list-row{
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
@@ -608,7 +611,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 #ss #sb .setting-name{
   grid-area:name;display:block;width:100%;min-width:0;
-  font-size:clamp(13px,3.5vw,14px)!important;font-weight:600;
+  font-size:14px!important;font-weight:600;
   line-height:1.35;text-align:left!important;
 }
 #ss #sb .setting-mini{display:grid!important;grid-template-columns:minmax(0,1fr) 34px 34px!important;gap:4px!important;min-width:0}
@@ -619,19 +622,19 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   min-width:0!important;min-height:38px!important;height:38px!important;
   padding:0 5px!important;border:1px solid var(--c-sln,var(--line))!important;
   border-radius:8px!important;background:transparent!important;
-  font-size:12px!important;font-weight:600;white-space:nowrap;
+  font-size:13px!important;font-weight:600;white-space:nowrap;
 }
 #ss #sb .setting-open{width:100%;text-decoration:none;overflow:hidden;text-overflow:ellipsis}
-#ss #sb .setting-copy{width:34px!important;padding:0!important;font-size:10px!important}
+#ss #sb .setting-copy{width:34px!important;padding:0!important;font-size:11px!important}
 #ss #sb .setting-empty{font-size:11px;align-self:center}
 #ss #sb .rw{padding:14px 2px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important}
-#ss #sb .lb,#ss #sb .sub{display:block;margin:0 0 8px;font-size:13px!important;line-height:1.4}
+#ss #sb .lb,#ss #sb .sub{display:block;margin:0 0 8px;font-size:12px!important;line-height:1.4}
 #ss #sb input,#ss #sb select,#ss #sb textarea{max-width:100%;box-sizing:border-box}
-#ss #sb .mb{min-height:40px;padding:8px 4px!important;font-size:13px!important}
+#ss #sb .mb{min-height:40px;padding:8px 4px!important;font-size:12px!important}
 @media(max-width:360px){
   #ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:3px!important}
-  #ss #sb .setting-copy{width:30px!important;font-size:9px!important}
-  #ss #sb .setting-open{font-size:12px!important}
+  #ss #sb .setting-copy{width:30px!important;font-size:11px!important}
+  #ss #sb .setting-open{font-size:13px!important}
 }
 
 
