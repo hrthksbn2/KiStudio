@@ -934,3 +934,5 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .tick-settings-row{grid-template-columns:minmax(60px,.85fr) repeat(4,minmax(0,1fr))}
 #ss .tick-settings-row .setting-mini{grid-template-columns:minmax(0,1fr) 22px 22px}
 @media(max-width:390px){#ss .tick-settings-row{grid-template-columns:minmax(54px,.8fr) repeat(4,minmax(0,1fr))}#ss .tick-settings-row .setting-mini{grid-template-columns:minmax(0,1fr) 18px 18px}}
+
+#ss .tick-settings-row .setting-mini-plain{grid-template-columns:minmax(0,1fr)!important}
