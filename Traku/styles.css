@@ -874,7 +874,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   flex:0 0 auto!important;
   margin-left:auto!important;
   color:var(--c-sbt,var(--ink))!important;
-  font-size:26px!important;
+  font-size:var(--s-sbt,12px)!important;
   font-weight:400!important;
   line-height:1!important;
   position:static!important;
@@ -899,7 +899,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   margin:0!important;
   color:var(--c-sbt,var(--ink))!important;
   font-family:inherit!important;
-  font-size:26px!important;
+  font-size:var(--s-sbt,12px)!important;
   font-weight:400!important;
   line-height:1!important;
 }
