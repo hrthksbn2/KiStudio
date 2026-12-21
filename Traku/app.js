@@ -146,7 +146,7 @@ function applyUI(){
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
  if(u.col.bg){const dk=lum(u.col.bg)<=.18;r.setProperty("--ink",dk?"#ffffff":"#000000");r.setProperty("--mute",dk?"rgba(255,255,255,.6)":"rgba(0,0,0,.55)")}else{r.removeProperty("--ink");r.removeProperty("--mute")}
  for(const k of ["td","ad"])u.col[k]?r.setProperty("--on-"+k,lum(u.col[k])>.18?"#000":"#fff"):r.removeProperty("--on-"+k);
- {const bg=curHex("--bg"),v=u.wo!=null?u.wo:(lum(bg)>.4?47:56),g=mixh(bg,v<50?"#000000":"#ffffff",Math.abs(v-50)/50);r.setProperty("--c-we",g);if(u.wo!=null)r.setProperty("--on-we",lum(g)>.18?"#000":"#fff");else r.removeProperty("--on-we")}
+ /* Weekend Background now uses the standard color + opacity controls above. */
  if(u.lo!=null){r.setProperty("--gp",u.lo+"%");r.setProperty("--gv",u.lo*0.2+"%")}else{r.removeProperty("--gp");r.removeProperty("--gv")}
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
