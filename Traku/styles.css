@@ -615,8 +615,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   line-height:1.35;text-align:left!important;
 }
 #ss #sb .setting-mini{display:grid!important;grid-template-columns:minmax(0,1fr) 34px 34px!important;gap:4px!important;min-width:0}
-#ss #sb .setting-list-row>.setting-mini:nth-child(2){grid-area:font}
-#ss #sb .setting-list-row>.setting-mini:nth-child(3){grid-area:color}
+#ss #sb .setting-list-row>.setting-mini-font{grid-area:font}
+#ss #sb .setting-list-row>.setting-mini-color{grid-area:color}
+#ss #sb .setting-list-row>.setting-mini-opacity{grid-area:opacity}
 #ss #sb .setting-open,#ss #sb .setting-copy{
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   min-width:0!important;min-height:38px!important;height:38px!important;
