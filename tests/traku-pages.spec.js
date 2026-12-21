@@ -24,11 +24,11 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
  for(const path of ["ui","pages","home","home:table"]){
   await page.locator('#ss [data-go="'+path+'"]').click();
  }
- await expect(page.locator('#ss [data-go="tick"]')).toBeVisible();
- await page.locator('#ss [data-go="tick"]').click();
+ await expect(page.locator('#ss [data-go="tick:type"]')).toBeVisible();
+ await page.locator('#ss [data-go="tick:type"]').click();
  await expect(page.locator('#ss .tick-shapes button')).toHaveCount(5);
  await page.locator('#ss [data-bk]').first().click();
- await expect(page.locator('#ss [data-go="tick"]')).toBeVisible();
+ await expect(page.locator('#ss [data-go="tick:type"]')).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
 });
