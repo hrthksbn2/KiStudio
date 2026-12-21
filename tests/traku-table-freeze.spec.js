@@ -70,7 +70,6 @@ test("Day/Date freeze stays in sync and Column A remains pinned", async ({ page 
       };
     });
 
-    console.log("freeze metrics", scrollLeft, metrics);
     expect(Math.abs(metrics.frozenCellLeft - metrics.sourceCellLeft)).toBeLessThan(1.5);
     expect(Math.abs(metrics.columnLeft)).toBeLessThan(0.5);
     expect(Math.abs(metrics.columnRowTop - metrics.sourceRowTop)).toBeLessThan(1.5);
