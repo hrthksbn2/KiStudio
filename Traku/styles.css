@@ -791,34 +791,14 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 #ss #sb .setting-list-row.has-subsettings .setting-copy .szv{display:none!important}
 #ss #sb .setting-copy:disabled{opacity:.3!important}
-#ss #sb .setting-list-row.has-subsettings:not(.has-size-row):not(.has-opacity-row):not(.tick-settings-row):has(>.setting-mini:nth-child(2):last-child)>.setting-mini{grid-column:1/-1!important}
 
 /* Three controls: two share the first line; the last spans both cells below. */
-#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-font{grid-column:1!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-color{grid-column:2!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-opacity-row:not(.has-size-row)>.setting-mini-opacity{grid-column:1/-1!important;grid-row:3!important}
 
 /* Four controls: Font | Size, then Color | Opacity. */
-#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-font{grid-column:1!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-size{grid-column:2!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-color{grid-column:1!important;grid-row:3!important}
-#ss #sb .setting-list-row.has-size-row:has(>.setting-mini-font)>.setting-mini-opacity{grid-column:2!important;grid-row:3!important}
 
 /* Three controls without Font: Color | Size, then Opacity across both cells. */
-#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-color{grid-column:1!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-size{grid-column:2!important;grid-row:2!important}
-#ss #sb .setting-list-row.has-size-row:not(:has(>.setting-mini-font))>.setting-mini-opacity{grid-column:1/-1!important;grid-row:3!important}
 
 /* Tick: Type | Size, Animation | Color, then Opacity across both cells. */
-#ss #sb .tick-settings-row>.setting-name{grid-column:1/-1!important;grid-row:1!important}
-#ss #sb .tick-settings-row>.setting-mini-type{grid-column:1!important;grid-row:2!important}
-#ss #sb .tick-settings-row>.setting-mini-size{grid-column:2!important;grid-row:2!important}
-#ss #sb .tick-settings-row>.setting-mini-animation{grid-column:1!important;grid-row:3!important}
-#ss #sb .tick-settings-row>.setting-mini-color{grid-column:2!important;grid-row:3!important}
-#ss #sb .tick-settings-row>.setting-mini-opacity{grid-column:1/-1!important;grid-row:4!important}
 
 /* Legacy Tick element page uses the same compact C / P / Reset controls. */
 #ss #sb .tick-control{display:flex!important;flex-direction:column!important;gap:10px!important}
@@ -834,4 +814,17 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  #ss #sb .setting-copy{width:17px!important;min-width:17px!important;max-width:17px!important;height:21px!important;min-height:21px!important}
  #ss #sb .tick-color-tools{grid-template-columns:minmax(0,1fr) 17px 17px 17px 30px!important}
  #ss #sb .tick-size-tools{grid-template-columns:32px minmax(28px,1fr) auto 17px 17px 17px!important}
+}
+
+
+/* FINAL SUBSETTING ORDER: A1, A2, B1, B2, C1. Never span a single group. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ grid-column:auto!important;
+ grid-row:auto!important;
+ grid-column-start:auto!important;
+ grid-column-end:auto!important;
+ grid-row-start:auto!important;
+ grid-row-end:auto!important;
+ justify-self:stretch!important;
+ align-self:start!important;
 }
