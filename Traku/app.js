@@ -335,7 +335,7 @@ function renderSet(){
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
  else if(pg==="ui")h=list([nav("pages","Pages"),nav("themes","Save Themes")]);
- else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("settings","Settings"),nav("home:bar","Bottom Bar")]);
+ else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("home:bar","Bottom Bar"),nav("settings","Settings")]);
 
  else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table")]);
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(settingRow)]);
