@@ -771,8 +771,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
  font-size:9px!important;font-weight:500!important;line-height:1!important;text-decoration:none!important;
 }
-#ss #sb .setting-list-row.has-subsettings .setting-copy,
-#ss #sb .tick-control .setting-copy{
+#ss #sb .setting-copy{
  display:grid!important;place-items:center!important;box-sizing:border-box!important;
  width:18px!important;min-width:18px!important;max-width:18px!important;
  height:22px!important;min-height:22px!important;max-height:22px!important;
@@ -782,16 +781,15 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  font-size:9px!important;font-weight:500!important;line-height:1!important;
  text-decoration:none!important;text-decoration-line:none!important;
 }
-#ss #sb .setting-list-row.has-subsettings .setting-copy{position:relative!important}
-#ss #sb .setting-list-row.has-subsettings .setting-copy i,
-#ss #sb .setting-list-row.has-subsettings .setting-copy .szv{
+#ss #sb .setting-copy{position:relative!important}
+#ss #sb .setting-copy i,
+#ss #sb .setting-copy .szv{
  position:absolute!important;right:2px!important;bottom:2px!important;
  width:4px!important;height:4px!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings .setting-copy .szv{display:none!important}
-#ss #sb .setting-list-row.has-subsettings .setting-copy:disabled,
-#ss #sb .tick-control .setting-copy:disabled{opacity:.3!important}
+#ss #sb .setting-copy:disabled{opacity:.3!important}
 #ss #sb .setting-list-row.has-subsettings:not(.has-size-row):not(.has-opacity-row):not(.tick-settings-row):has(>.setting-mini:nth-child(2):last-child)>.setting-mini{grid-column:1/-1!important}
 
 /* Three controls: two share the first line; the last spans both cells below. */
@@ -832,7 +830,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 @media(max-width:360px){
  #ss #sb .setting-list-row.has-subsettings{column-gap:6px!important;row-gap:7px!important}
  #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:minmax(0,1fr) 17px 17px 17px!important;gap:2px!important}
- #ss #sb .setting-list-row.has-subsettings .setting-copy,#ss #sb .tick-control .setting-copy{width:17px!important;min-width:17px!important;max-width:17px!important;height:21px!important;min-height:21px!important}
+ #ss #sb .setting-copy{width:17px!important;min-width:17px!important;max-width:17px!important;height:21px!important;min-height:21px!important}
  #ss #sb .tick-color-tools{grid-template-columns:minmax(0,1fr) 17px 17px 17px 30px!important}
  #ss #sb .tick-size-tools{grid-template-columns:32px minmax(28px,1fr) auto 17px 17px 17px!important}
 }
