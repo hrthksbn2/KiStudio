@@ -763,15 +763,39 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 #ss #sb .tick-shapes .shp-check{border:0!important;border-radius:0!important;background:var(--ink)!important;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)!important}
 
-/* CONSISTENT SETTINGS ITEM TYPOGRAPHY — navigation items and editable rows share one scale */
+/* SETTINGS TYPOGRAPHY — single authoritative scale */
+#ss .sheet h2{
+  font-size:16px!important; /* Page Label */
+}
 #ss #sb .nl .nr span,
 #ss #sb .settings-grid .nr span,
 #ss #sb .system-grid .nr span,
 #ss #sb .setting-name{
-  font-size:15px!important;
+  font-size:14px!important; /* Item's Label */
   font-weight:500!important;
   line-height:1.35!important;
   color:var(--c-sit,var(--ink))!important;
+}
+#ss #sb .rh,
+#ss #sb .lb,
+#ss #sb .sub{
+  font-size:12px!important; /* Sub-setting Label */
+  line-height:1.4!important;
+}
+#ss #sb .setting-open{
+  font-size:13px!important; /* Font / Color Button */
+}
+#ss #sb .setting-copy{
+  font-size:11px!important; /* C / P / Reset */
+}
+#ss #sb .btn{
+  font-size:12px!important; /* Action Button */
+}
+#ss #sb .nl .nr em,
+#ss #sb .settings-grid .nr em,
+#ss #sb .system-grid .nr em,
+#ss #sb .setting-empty{
+  font-size:12px!important; /* Status ON / OFF */
 }
 #ss #sb .setting-list-row{
   box-sizing:border-box!important;
