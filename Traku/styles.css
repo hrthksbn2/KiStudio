@@ -841,3 +841,18 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini:nth-of-type(4){grid-column:1!important;grid-row:3!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini:nth-of-type(5){grid-column:2!important;grid-row:3!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini:nth-of-type(6){grid-column:1!important;grid-row:4!important}
+
+
+/* Tick animation choice: keep the selected control transparent and mark it with a pixel check. */
+#ss #sb button[data-tick-animation]{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ background:transparent!important;color:var(--ink)!important;
+}
+#ss #sb button[data-tick-animation][aria-pressed="true"]{
+ background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important;
+}
+#ss #sb button[data-tick-animation][aria-pressed="true"]::after{
+ content:"";display:block;flex:0 0 12px;width:12px;height:12px;
+ background:currentColor;image-rendering:pixelated;
+ clip-path:polygon(0 42%,22% 42%,22% 62%,42% 62%,42% 82%,62% 82%,62% 42%,82% 42%,82% 22%,100% 22%,100% 42%,82% 42%,82% 62%,62% 62%,62% 82%,42% 82%,42% 100%,22% 100%,22% 82%,0 82%);
+}
