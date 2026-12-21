@@ -6,7 +6,8 @@ test("All settings sections render and return without errors",async({page})=>{
  for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:type","tick:animation","popup"]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   await expect(page.locator("#ss")).toBeVisible();
-  if(section!=="system:backup") await expect(page.locator("#ss #sb"),"Empty settings section: "+section).not.toBeEmpty();
+  if(section==="tick:type") await expect(page.locator("#ss .tick-shapes button")).toHaveCount(5);
+  else if(section!=="system:backup") await expect(page.locator("#ss #sb"),"Empty settings section: "+section).not.toBeEmpty();
   const overflow=await page.locator("#ss .sheet").evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));
   expect(overflow.height).toBeGreaterThan(0);
   expect(overflow.scroll).toBeGreaterThanOrEqual(overflow.height);
