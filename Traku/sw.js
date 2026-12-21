@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v38";
+const CACHE_NAME = "traku-pages-v39";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -55,18 +55,13 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Serve the installed app shell locally, including fonts, without waiting for a network request.
   event.respondWith((async () => {
-    try {
-      const response = await fetch(request, { cache: "no-store" });
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      throw error;
-    }
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
   })());
 });
