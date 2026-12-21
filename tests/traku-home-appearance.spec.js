@@ -38,6 +38,15 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
     }
    }
   }
+  if(width===390){
+   const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name', {hasText:"Weekend Background"})});
+   await expect(weekend).toHaveCount(1);
+   await expect(weekend.locator('.setting-mini-font')).toHaveCount(0);
+   await expect(weekend.locator('.setting-mini')).toHaveCount(2);
+   const tick=page.locator('#ss #sb .tick-settings-row');
+   const tickOrder=await tick.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith('setting-mini-')&&!['setting-mini','setting-mini-plain'].includes(c))));
+   expect(tickOrder).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
+  }
   for(const path of ["popup:main","popup:secondary"]){
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
    const row=page.locator("#ss #sb .setting-list-row.has-subsettings");
