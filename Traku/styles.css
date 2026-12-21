@@ -863,3 +863,31 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   border-bottom:1px solid var(--c-sln,rgba(255,255,255,.24))!important;
   box-shadow:inset 0 -1px 0 rgba(255,255,255,.24)!important;
 }
+
+
+/* Element label marker: small white pixel arrow, visually separate from sub-settings */
+#ss #sb .setting-list-row>.setting-name{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#ss #sb .setting-list-row>.setting-name::before{
+  content:"";
+  display:block;
+  flex:0 0 2px;
+  width:2px;
+  height:2px;
+  background:#fff;
+  transform:translateY(-50%);
+  box-shadow:
+    4px -4px #fff,6px -4px #fff,
+    6px -2px #fff,8px -2px #fff,
+    0 0 #fff,2px 0 #fff,4px 0 #fff,6px 0 #fff,8px 0 #fff,
+    6px 2px #fff,8px 2px #fff,
+    4px 4px #fff,6px 4px #fff;
+}
+#ss #sb .setting-list-row>.setting-name>.setting-color-preview{
+  margin-left:auto!important;
+}
