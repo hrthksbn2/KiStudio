@@ -1315,3 +1315,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-subsettings:has(>.setting-mini:nth-child(2):last-child)>.setting-mini{grid-column:1/-1!important}
 #ss #sb .setting-open-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
 #ss #sb .setting-open-color i{display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:50%!important}
+
+/* Keep the popup colour-picker panel across the full subsetting table width. */
+#ss #sb .setting-list-row.has-subsettings>#pk{grid-column:1/-1!important;width:100%!important;min-width:0!important}
