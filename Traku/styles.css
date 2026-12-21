@@ -731,7 +731,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  grid-template-areas:none!important;
  grid-auto-flow:row!important;
  grid-auto-rows:minmax(24px,auto)!important;
- align-items:stretch!important;align-content:start!important;
+ align-items:start!important;align-content:start!important;
  column-gap:8px!important;row-gap:7px!important;
  width:100%!important;min-width:0!important;box-sizing:border-box!important;
  padding:12px 4px!important;
@@ -757,6 +757,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  height:12px!important;min-height:12px!important;margin-left:auto!important;border-radius:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ align-self:start!important;
  display:grid!important;grid-template-columns:minmax(0,1fr) 18px 18px 18px!important;
  grid-template-rows:24px!important;align-items:center!important;justify-items:stretch!important;
  gap:2px!important;width:100%!important;min-width:0!important;margin:0!important;
