@@ -107,6 +107,9 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
    await expect(row.locator(".setting-mini-color .setting-copy")).toHaveCount(3);
    expect(await row.evaluate(el=>getComputedStyle(el).display)).toBe("grid");
   }
+  const allCopyButtons=page.locator("#ss #sb .setting-copy");
+  const allCopyMetrics=await allCopyButtons.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
+  expect(new Set(allCopyMetrics).size).toBeLessThanOrEqual(1);
  }
  expect(errors).toEqual([]);
 });
