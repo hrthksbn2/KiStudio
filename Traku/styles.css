@@ -1318,3 +1318,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 
 /* Keep the popup colour-picker panel across the full subsetting table width. */
 #ss #sb .setting-list-row.has-subsettings>#pk{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+
+/* Plain subsettings (Tick Type/Animation) have one label track, no C/P/Reset tracks. */
+#ss #sb .setting-list-row.has-subsettings.tick-settings-row>.setting-mini.setting-mini-plain{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:30px!important;
+}
