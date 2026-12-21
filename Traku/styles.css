@@ -925,3 +925,12 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
   flex:0 0 12px!important;
   margin-left:auto!important;
 }
+
+/* Traku: matching pixel chevrons and Tick subsettings layout */
+.nv{font-family:inherit;font-size:var(--s-ar,16px);font-weight:400;line-height:1;color:var(--c-ar,var(--ink))}
+.nv svg{display:none!important}
+.nv::before{content:attr(data-arrow);display:block}
+#ss .element-label-arrow{font-family:inherit!important;font-size:var(--s-sbt,12px)!important}
+#ss .tick-settings-row{grid-template-columns:minmax(60px,.85fr) repeat(4,minmax(0,1fr))}
+#ss .tick-settings-row .setting-mini{grid-template-columns:minmax(0,1fr) 22px 22px}
+@media(max-width:390px){#ss .tick-settings-row{grid-template-columns:minmax(54px,.8fr) repeat(4,minmax(0,1fr))}#ss .tick-settings-row .setting-mini{grid-template-columns:minmax(0,1fr) 18px 18px}}
