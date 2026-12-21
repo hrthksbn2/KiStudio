@@ -23,6 +23,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
 .tw{overflow-x:auto;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
+.tw table th.nm{position:sticky;left:0;z-index:4;background:var(--bg)}
+#twFreeze{position:fixed;left:0;right:0;height:36px;z-index:12;overflow:hidden;pointer-events:none;background:var(--bg)}
+#twFreeze[hidden]{display:none!important}
+#twFreeze table{border-collapse:separate;border-spacing:0;margin:0;table-layout:fixed}
+#twFreeze th{height:36px;min-height:36px;padding:0}
+#twFreeze .tw-freeze-first{position:absolute;left:0;top:0;width:120px;height:36px;overflow:hidden;background:var(--bg);z-index:2}
+#twFreeze .tw-freeze-first table{width:120px}
+#twFreeze .tw-freeze-days{position:absolute;left:120px;right:0;top:0;height:36px;overflow:hidden}
+#twFreeze .tw-freeze-days table{will-change:transform}
+
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #ad{touch-action:none;-webkit-user-select:none;user-select:none}
