@@ -84,113 +84,7 @@ const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
-/* Freeze Day / Date and pin Column A without doing layout work on horizontal scroll. */
-function copyFreezeStyles(source,target){
- if(source.nodeType!==1||target.nodeType!==1)return;
- const cs=getComputedStyle(source);
- for(let i=0;i<cs.length;i++){const p=cs[i];target.style.setProperty(p,cs.getPropertyValue(p),cs.getPropertyPriority(p))}
- const a=source.children,b=target.children;
- for(let i=0;i<a.length&&i<b.length;i++)copyFreezeStyles(a[i],b[i]);
-}
-function syncTableFreezeHorizontal(tw){
- if(!tw||typeof tw.scrollLeft!=="number")tw=$("#tw");
- if(!tw)return;
- const daysTable=$("#twFreeze .tw-freeze-days table");
- if(daysTable)daysTable.style.transform="translate3d("+(-tw.scrollLeft)+"px,0,0)";
-}
-function updateColumnAFrozen(table,sticky,tableRect,firstWidth){
- let column=$("#twColumnA");
- if(!column){column=document.createElement("div");column.id="twColumnA";document.body.appendChild(column)}
- if(column._sourceTable!==table){
-  column.replaceChildren();
-  const columnTable=document.createElement("table");
-  copyFreezeStyles(table,columnTable);
-  columnTable.style.width=firstWidth+"px";columnTable.style.minWidth=firstWidth+"px";columnTable.style.maxWidth=firstWidth+"px";
-  columnTable.style.tableLayout="fixed";columnTable.style.borderCollapse="separate";columnTable.style.borderSpacing="0";columnTable.style.margin="0";
-  table.querySelectorAll("tr").forEach(sourceRow=>{
-   const rowClone=sourceRow.cloneNode(false);
-   const sourceCell=sourceRow.querySelector(":scope > th:first-child, :scope > td:first-child");
-   const rowHeight=sourceRow.getBoundingClientRect().height;
-   if(sourceCell){
-    const cellClone=sourceCell.cloneNode(true);
-    copyFreezeStyles(sourceCell,cellClone);
-    cellClone.colSpan=1;cellClone.rowSpan=1;
-    cellClone.style.width=firstWidth+"px";cellClone.style.minWidth=firstWidth+"px";cellClone.style.maxWidth=firstWidth+"px";cellClone.style.boxSizing="border-box";
-    cellClone.style.position="relative";cellClone.style.left="auto";cellClone.style.zIndex="1";
-    if(sourceRow.classList.contains("ch")){
-     cellClone.replaceChildren();cellClone.style.background="transparent";cellClone.style.borderRight="0";cellClone.style.padding="0";
-    }
-    rowClone.appendChild(cellClone);
-   }else{
-    const spacer=document.createElement("td");
-    spacer.style.width=firstWidth+"px";spacer.style.minWidth=firstWidth+"px";spacer.style.maxWidth=firstWidth+"px";
-    spacer.style.height=rowHeight+"px";spacer.style.padding="0";spacer.style.border="0";spacer.style.background="transparent";
-    rowClone.appendChild(spacer);
-   }
-   rowClone.style.height=rowHeight+"px";rowClone.style.minHeight=rowHeight+"px";rowClone.style.maxHeight=rowHeight+"px";
-   columnTable.appendChild(rowClone);
-  });
-  column.appendChild(columnTable);column._sourceTable=table;
- }
- const top=sticky.getBoundingClientRect().bottom;
- const visibleBottom=Math.min(tableRect.bottom,window.innerHeight);
- column.hidden=visibleBottom<=top||tableRect.top>=window.innerHeight||top>=window.innerHeight;
- if(column.hidden)return;
- column.style.top=top+"px";
- column.style.height=Math.max(0,visibleBottom-top)+"px";
- column.style.width=firstWidth+"px";
- const columnTable=column.querySelector("table");
- if(columnTable)columnTable.style.transform="translate3d(0,"+(tableRect.top-top)+"px,0)";
-}
-function updateTableFreeze(){
- const tw=$("#tw"),sticky=$(".stk");
- let overlay=$("#twFreeze"),column=$("#twColumnA");
- if(!tw||!sticky){if(overlay)overlay.remove();if(column)column.remove();return}
- const table=tw.querySelector("table"),row=tw.querySelector("thead tr:last-child");
- if(!table||!row){if(overlay)overlay.remove();if(column)column.remove();return}
- const first=row.querySelector("th.nm");
- if(!first){if(overlay)overlay.remove();if(column)column.remove();return}
- if(!overlay){overlay=document.createElement("div");overlay.id="twFreeze";document.body.appendChild(overlay)}
- const top=sticky.getBoundingClientRect().bottom;
- const rowRect=row.getBoundingClientRect(),tableRect=table.getBoundingClientRect();
- const firstWidth=first.getBoundingClientRect().width;
- updateColumnAFrozen(table,sticky,tableRect,firstWidth);
- overlay.style.top=top+"px";overlay.style.height=Math.max(1,rowRect.height)+"px";
- overlay.hidden=!(rowRect.top<top&&tableRect.bottom>top);
- if(overlay.hidden)return;
- if(overlay._sourceRow!==row){
-  overlay.replaceChildren();
-  const firstWrap=document.createElement("div");firstWrap.className="tw-freeze-first";
-  const firstTable=document.createElement("table"),firstRow=document.createElement("tr"),firstClone=first.cloneNode(true);
-  copyFreezeStyles(first,firstClone);
-  firstClone.style.width=firstWidth+"px";firstClone.style.minWidth=firstWidth+"px";firstClone.style.maxWidth=firstWidth+"px";
-  firstRow.appendChild(firstClone);firstTable.appendChild(firstRow);firstTable.style.width=firstWidth+"px";firstWrap.appendChild(firstTable);
-  const daysWrap=document.createElement("div");daysWrap.className="tw-freeze-days";
-  const daysTable=document.createElement("table"),daysRow=row.cloneNode(true);
-  copyFreezeStyles(row,daysRow);
-  const sourceCells=[...row.children],cloneCells=[...daysRow.children];
-  let daysWidth=0;
-  sourceCells.forEach((cell,i)=>{
-   const clone=cloneCells[i];if(!clone)return;
-   if(cell===first){clone.remove();return}
-   const w=cell.getBoundingClientRect().width;
-   clone.style.width=w+"px";clone.style.minWidth=w+"px";clone.style.maxWidth=w+"px";clone.style.boxSizing="border-box";
-   daysWidth+=w;
-  });
-  daysRow.style.width=daysWidth+"px";daysTable.appendChild(daysRow);daysTable.style.width=daysWidth+"px";
-  daysWrap.appendChild(daysTable);overlay.append(firstWrap,daysWrap);overlay._sourceRow=row;
- }
- const firstWrap=overlay.querySelector(".tw-freeze-first");
- const daysWrap=overlay.querySelector(".tw-freeze-days");
- if(firstWrap)firstWrap.style.width=firstWidth+"px";
- if(daysWrap)daysWrap.style.left=firstWidth+"px";
- syncTableFreezeHorizontal(tw);
-}
-function scheduleTableFreeze(){
- updateTableFreeze();
-}
-window.addEventListener("scroll",scheduleTableFreeze,{passive:true});
-window.addEventListener("resize",scheduleTableFreeze);
+
 function render(){
  applyUI();renderStats();
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),tk=key(new Date()),now=new Date();
@@ -223,7 +117,7 @@ function render(){
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  const tw=$("#tw");
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
- else tw.scrollLeft=sl;tw.addEventListener("scroll",syncTableFreezeHorizontal,{passive:true});updateTableFreeze();syncTableFreezeHorizontal(tw)}
+ else tw.scrollLeft=sl;}
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
 function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[d.getDay()]+", "+d.getDate()+" "+l.mo[d.getMonth()]+" "+d.getFullYear()}
