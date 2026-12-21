@@ -1310,3 +1310,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
     width:18px!important;min-width:18px!important;max-width:18px!important;
   }
 }
+
+/* Single-subsetting rows span the full table width instead of leaving an empty half. */
+#ss #sb .setting-list-row.has-subsettings:has(>.setting-mini:nth-child(2):last-child)>.setting-mini{grid-column:1/-1!important}
+#ss #sb .setting-open-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+#ss #sb .setting-open-color i{display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:50%!important}
