@@ -865,29 +865,69 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 
 
-/* Element label marker: small white pixel arrow, visually separate from sub-settings */
+/* Element labels: one shared pixel-arrow treatment across all Settings pages */
 #ss #sb .setting-list-row>.setting-name{
   display:flex!important;
+  flex-direction:row!important;
   align-items:center!important;
-  gap:8px!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
   width:100%!important;
   min-width:0!important;
 }
-#ss #sb .setting-list-row>.setting-name::before{
+#ss #sb .element-label-content{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#ss #sb .element-label-arrow{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 10px!important;
+  width:10px!important;
+  min-width:10px!important;
+  height:10px!important;
+  min-height:10px!important;
+  margin:0!important;
+}
+#ss #sb .element-label-arrow::before{
   content:"";
-  display:block;
-  flex:0 0 2px;
+  position:absolute;
+  left:0;
+  top:4px;
   width:2px;
   height:2px;
   background:#fff;
-  transform:translateY(-50%);
   box-shadow:
-    4px -4px #fff,6px -4px #fff,
-    6px -2px #fff,8px -2px #fff,
-    0 0 #fff,2px 0 #fff,4px 0 #fff,6px 0 #fff,8px 0 #fff,
-    6px 2px #fff,8px 2px #fff,
-    4px 4px #fff,6px 4px #fff;
+    2px 0 #fff,4px 0 #fff,6px 0 #fff,
+    4px -2px #fff,6px -2px #fff,6px -4px #fff,8px -2px #fff,
+    8px 0 #fff,8px 2px #fff,6px 2px #fff,6px 4px #fff;
+}
+#ss #sb .element-label-text{
+  display:block!important;
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
 }
 #ss #sb .setting-list-row>.setting-name>.setting-color-preview{
+  flex:0 0 12px!important;
   margin-left:auto!important;
+}
+#ss #sb .element-label-row{
+  justify-content:flex-start!important;
+}
+#ss #sb .element-label-row>.element-label-content{
+  flex:1 1 auto!important;
+}
+#ss #sb .element-label-row .element-label-text{
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1.35!important;
+  color:var(--c-sit,var(--ink))!important;
 }
