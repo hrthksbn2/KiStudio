@@ -19,7 +19,7 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
      return {display:s.display,columns:s.gridTemplateColumns,nameStart:getComputedStyle(n).gridColumnStart,nameEnd:getComputedStyle(n).gridColumnEnd,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth};
     });
     expect(rowLayout.display,path+" row "+i).toBe("grid");
-    expect(rowLayout.columns.split(" ").length,path+" row "+i+" should have two columns").toBe(2);
+    expect(rowLayout.columns.match(/(?:minmax\\([^)]*\\)|[^\\s]+)/g)?.length,path+" row "+i+" should have two columns: "+rowLayout.columns).toBe(2);
     expect(rowLayout.nameStart).toBe("1");
     expect(rowLayout.nameEnd).toBe("-1");
     expect(rowLayout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(rowLayout.clientWidth+1);
@@ -43,6 +43,9 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
    await expect(weekend).toHaveCount(1);
    await expect(weekend.locator('.setting-mini-font')).toHaveCount(0);
    await expect(weekend.locator('.setting-mini')).toHaveCount(2);
+   const weekendCells=await weekend.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
+   expect(Math.abs(weekendCells[0].y-weekendCells[1].y)).toBeLessThanOrEqual(1);
+   expect(weekendCells[1].x).toBeGreaterThan(weekendCells[0].x);
    const tick=page.locator('#ss #sb .tick-settings-row');
    const tickOrder=await tick.locator(':scope > .setting-mini').evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith('setting-mini-')&&!['setting-mini','setting-mini-plain'].includes(c))));
    expect(tickOrder).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
