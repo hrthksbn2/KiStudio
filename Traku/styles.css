@@ -1284,7 +1284,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  overflow:hidden!important;
  text-overflow:ellipsis!important;
  white-space:nowrap!important;
- font-size:11px!important;
+ font-size:10px!important;
  line-height:1!important;
 }
 #ss #sb .setting-list-row.has-subsettings .setting-copy{
