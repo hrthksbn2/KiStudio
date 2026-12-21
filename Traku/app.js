@@ -340,10 +340,10 @@ function renderSet(){
  else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table")]);
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(settingRow)]);
  else if(pg==="home:table")h=list([nav("tick",l.tc),nav("weekend","Weekend Background"),...SETTING_ELEMENTS[pg].map(settingRow)]);
- else if(pg==="home:bar")h=list([...SETTING_ELEMENTS[pg].map(elementNav),nav("popup","Popup Bubble")]);
- else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(elementNav));
- else if(pg==="dash")h=list([nav("dash:cards","Cards"),nav("dash:graph","Graph"),nav("dash:list","List")]);
- else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(elementNav));
+ else if(pg==="home:bar")h=list([...SETTING_ELEMENTS[pg].map(settingRow),nav("popup","Popup Bubble")]);
+ else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(settingRow));
+ else if(pg==="dash")h=`<div class="nl dashboard-settings"><p class="lb">Cards</p>${SETTING_ELEMENTS["dash:cards"].map(settingRow).join("")}<p class="lb">Graph</p>${SETTING_ELEMENTS["dash:graph"].map(settingRow).join("")}<p class="lb">List</p>${SETTING_ELEMENTS["dash:list"].map(settingRow).join("")}</div>`;
+ else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(settingRow));
  else if(pg==="popup")h=list([nav("popup:main","Main / Selected bubble"),nav("popup:secondary","Other bubbles")]);
  else if(pg==="popup:main"||pg==="popup:secondary"){const k=pg==="popup:main"?"holdMain":"holdSecond",v=u.col[k]||(k==="holdMain"?(u.col.ad||"#111111"):"#555555");h=`<div class="rw" id="r-${k}"><div class="rh"><span>Color</span><button class="swb" data-sw="${k}" style="background:${v}" aria-label="Color"></button></div></div>`;}
  else if(pg==="themes")h=renderThemes();
