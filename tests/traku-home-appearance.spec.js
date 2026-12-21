@@ -20,12 +20,13 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
       const b=node.getBoundingClientRect(),st=getComputedStyle(node);
       return {x:b.x,y:b.y,width:b.width,gridColumn:st.gridColumn,gridRow:st.gridRow};
      });
-     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,groups};
+     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,nameY:nr.y,nameHeight:nr.height,groups};
     });
     expect(layout.display,path+" row "+i).toBe("grid");
     expect(layout.columns,path+" row "+i+" must have two columns").toBe(2);
     expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
+    expect(layout.groups[0].y,path+" row "+i+" label must be above first subsetting").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
     for(let g=0;g<layout.groups.length;g++){
      const cell=layout.groups[g],column=g%2,rowIndex=Math.floor(g/2);
      expect(cell.width,path+" row "+i+" group "+g+" must occupy one column").toBeLessThan(layout.width*.65);
@@ -54,7 +55,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(weekendGroups).toHaveLength(2);
    expect(Math.abs(weekendGroups[0].y-weekendGroups[1].y)).toBeLessThanOrEqual(1);
    expect(weekendGroups[1].x).toBeGreaterThan(weekendGroups[0].x);
-   await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+   await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
    const tick=page.locator("#ss #sb .tick-settings-row");
    const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
    expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
