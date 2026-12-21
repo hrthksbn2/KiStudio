@@ -43,6 +43,8 @@ test("Every UI Pages subsetting uses the same mobile table layout",async({page})
     }
     if(hasSize){
      if(hasFont){
+      console.log("GRID_DEBUG",JSON.stringify(await row.evaluate(el=>({row:{width:el.getBoundingClientRect().width,columns:getComputedStyle(el).gridTemplateColumns,rows:getComputedStyle(el).gridTemplateRows,align:getComputedStyle(el).alignItems},items:[...el.querySelectorAll(":scope > .setting-mini")].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {classes:n.className,x:r.x,y:r.y,w:r.width,h:r.height,col:[s.gridColumnStart,s.gridColumnEnd],row:[s.gridRowStart,s.gridRowEnd],align:s.alignSelf,margin:s.margin,display:s.display}})}))));
+
       const boxes={};for(const cls of ["font","size","color","opacity"]){boxes[cls]=await row.locator(".setting-mini-"+cls).boundingBox();}
       expect(Math.abs(boxes.font.y-boxes.size.y),path+" size row font/size alignment").toBeLessThanOrEqual(1);
       expect(boxes.size.x).toBeGreaterThan(boxes.font.x);
