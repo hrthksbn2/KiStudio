@@ -972,3 +972,100 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .tick-settings-row>.setting-mini{width:100%!important;min-width:0!important}
 #ss #sb .setting-mini-plain{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 #ss #sb .setting-mini-size .setting-open{white-space:nowrap!important}
+
+
+/* FINAL SETTINGS GRID — consistent 2-column layout and C/P/Reset controls */
+#ss #sb .setting-list-row.has-size-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"name name" "font color" "size opacity"!important;
+ align-items:start!important;
+ column-gap:12px!important;
+ row-gap:10px!important;
+}
+#ss #sb .setting-list-row.has-size-row>.setting-name{grid-area:name!important;grid-column:1/-1!important;width:100%!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-font{grid-area:font!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .setting-list-row.has-size-row>.setting-mini-opacity{grid-area:opacity!important}
+
+#ss #sb .tick-settings-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"name name" "type color" "size opacity" "animation ."!important;
+ align-items:start!important;
+ column-gap:12px!important;
+ row-gap:10px!important;
+}
+#ss #sb .tick-settings-row>.setting-name{grid-area:name!important;grid-column:1/-1!important;width:100%!important}
+#ss #sb .tick-settings-row>.setting-mini-type{grid-area:type!important}
+#ss #sb .tick-settings-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .tick-settings-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:opacity!important}
+#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:animation!important}
+
+#ss #sb .setting-list-row.has-size-row>.setting-mini,
+#ss #sb .tick-settings-row>.setting-mini{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) repeat(3,22px)!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+ gap:4px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ white-space:normal!important;
+}
+#ss #sb .tick-settings-row>.setting-mini-plain{
+ grid-template-columns:minmax(0,1fr)!important;
+}
+#ss #sb .setting-list-row.has-size-row .setting-open,
+#ss #sb .tick-settings-row .setting-open{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-width:0!important;
+ height:30px!important;
+ min-height:30px!important;
+ padding:0 3px!important;
+ border:1px solid var(--c-sln,var(--line))!important;
+ border-radius:6px!important;
+ background:transparent!important;
+ font-size:12px!important;
+ line-height:1!important;
+ text-decoration:none!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ text-overflow:clip!important;
+}
+#ss #sb .setting-list-row.has-size-row .setting-copy,
+#ss #sb .tick-settings-row .setting-copy{
+ display:grid!important;
+ place-items:center!important;
+ box-sizing:border-box!important;
+ width:22px!important;
+ min-width:22px!important;
+ max-width:22px!important;
+ height:30px!important;
+ min-height:30px!important;
+ padding:0!important;
+ border:1px solid var(--c-sln,var(--line))!important;
+ border-radius:6px!important;
+ background:transparent!important;
+ font-size:11px!important;
+ line-height:1!important;
+ text-decoration:none!important;
+}
+#ss #sb .setting-list-row.has-size-row .setting-copy:disabled,
+#ss #sb .tick-settings-row .setting-copy:disabled{opacity:.3!important}
+@media(max-width:390px){
+ #ss #sb .setting-list-row.has-size-row,
+ #ss #sb .tick-settings-row{column-gap:9px!important;row-gap:9px!important}
+ #ss #sb .setting-list-row.has-size-row>.setting-mini,
+ #ss #sb .tick-settings-row>.setting-mini{grid-template-columns:minmax(0,1fr) repeat(3,20px)!important;gap:3px!important}
+ #ss #sb .setting-list-row.has-size-row .setting-copy,
+ #ss #sb .tick-settings-row .setting-copy{width:20px!important;min-width:20px!important;max-width:20px!important;height:28px!important;min-height:28px!important}
+ #ss #sb .setting-list-row.has-size-row .setting-open,
+ #ss #sb .tick-settings-row .setting-open{height:28px!important;min-height:28px!important;font-size:11px!important}
+}
