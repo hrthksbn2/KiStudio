@@ -105,7 +105,7 @@ function updateTableFreeze(){
  const rowRect=row.getBoundingClientRect(),tableRect=table.getBoundingClientRect();
  const firstWidth=first.getBoundingClientRect().width;
  overlay.style.top=top+"px";overlay.style.height=Math.max(1,rowRect.height)+"px";
- tw.style.setProperty("--tw-col-shift",tw.scrollLeft+"px");
+
  overlay.hidden=!(rowRect.top<top&&tableRect.bottom>top);
  if(overlay.hidden)return;
  if(overlay._sourceRow!==row){
@@ -137,10 +137,8 @@ function updateTableFreeze(){
  if(daysWrap)daysWrap.style.left=firstWidth+"px";
  if(daysTable)daysTable.style.transform="translate3d("+(-tw.scrollLeft)+"px,0,0)";
 }
-let tableFreezeFrame=0;
 function scheduleTableFreeze(){
- if(tableFreezeFrame)return;
- tableFreezeFrame=requestAnimationFrame(()=>{tableFreezeFrame=0;updateTableFreeze()});
+ updateTableFreeze();
 }
 window.addEventListener("scroll",scheduleTableFreeze,{passive:true});
 window.addEventListener("resize",scheduleTableFreeze);
