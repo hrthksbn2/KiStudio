@@ -611,116 +611,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .fs button{font-size:13px!important}
 #ss #sb .btn{font-size:12px!important}
 #ss #sb .nl .nr::after,#ss #sb .settings-grid .nr::after{content:none!important;display:none!important}
-#ss #sb .setting-list-row{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-areas:"name name" "font color";
-  align-items:center;gap:10px 12px!important;
-  padding:14px 2px!important;border:0!important;
-  border-bottom:1px solid var(--c-sln,var(--line))!important;
-}
-#ss #sb .setting-name{
-  grid-area:name;display:block;width:100%;min-width:0;
-  font-size:14px!important;font-weight:600;
-  line-height:1.35;text-align:left!important;
-}
-#ss #sb .setting-mini{display:grid!important;grid-template-columns:minmax(0,1fr) 34px 34px!important;gap:4px!important;min-width:0}
-#ss #sb .setting-list-row>.setting-mini-font{grid-area:font}
-#ss #sb .setting-list-row>.setting-mini-color{grid-area:color}
-#ss #sb .setting-list-row>.setting-mini-opacity{grid-area:opacity}
-#ss #sb .setting-list-row.has-opacity-row{grid-template-areas:"name name" "font color" "opacity ."!important}
-#ss #sb .setting-open,#ss #sb .setting-copy{
-  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
-  min-width:0!important;min-height:38px!important;height:38px!important;
-  padding:0 5px!important;border:1px solid var(--c-sln,var(--line))!important;
-  border-radius:8px!important;background:transparent!important;
-  font-size:13px!important;font-weight:600;white-space:nowrap;
-}
-#ss #sb .setting-open{width:100%;text-decoration:none;overflow:hidden;text-overflow:ellipsis}
-#ss #sb .setting-copy{width:34px!important;padding:0!important;font-size:11px!important}
-#ss #sb .setting-empty{font-size:11px;align-self:center}
-#ss #sb .rw{padding:14px 2px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important}
-#ss #sb .lb,#ss #sb .sub{display:block;margin:0 0 8px;font-size:12px!important;line-height:1.4}
-#ss #sb input,#ss #sb select,#ss #sb textarea{max-width:100%;box-sizing:border-box}
-#ss #sb .mb{min-height:40px;padding:8px 4px!important;font-size:12px!important}
-@media(max-width:360px){
-  #ss #sb .setting-mini{grid-template-columns:minmax(0,1fr) 30px 30px!important;gap:3px!important}
-  #ss #sb .setting-copy{width:30px!important;font-size:11px!important}
-  #ss #sb .setting-open{font-size:13px!important}
-}
-
-
-/* Keep font-family choices readable on the dark Settings background */
-#ss #sb .fs button{
-  color:rgba(255,255,255,.92)!important;
-  -webkit-text-fill-color:rgba(255,255,255,.92)!important;
-  background:transparent!important;
-}
-#ss #sb .fs button[aria-pressed="true"]{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:rgba(255,255,255,.10)!important;
-  border-bottom-color:rgba(255,255,255,.42)!important;
-}
-
-
-/* Settings element controls: keep Font/Color + C/P/Reset on one line */
-#ss #sb .setting-list-row{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-areas:"name name" "font color"!important;
-  column-gap:10px!important;
-}
-#ss #sb .setting-mini{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) 28px 28px 28px!important;
-  align-items:center!important;
-  gap:3px!important;
-  min-width:0!important;
-  width:100%!important;
-}
-#ss #sb .setting-open{
-  width:100%!important;
-  min-width:0!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
-}
-#ss #sb .setting-copy,
-#ss #sb .setting-copy:hover,
-#ss #sb .setting-copy:focus,
-#ss #sb .setting-copy:active{
-  text-decoration:none!important;
-  text-decoration-line:none!important;
-  text-underline-offset:0!important;
-}
-#ss #sb .setting-copy{
-  box-sizing:border-box!important;
-  display:grid!important;
-  place-items:center!important;
-  width:28px!important;
-  min-width:28px!important;
-  height:28px!important;
-  min-height:28px!important;
-  padding:0!important;
-  border:1px solid rgba(255,255,255,.42)!important;
-  border-radius:5px!important;
-  background:transparent!important;
-  color:rgba(255,255,255,.94)!important;
-  -webkit-text-fill-color:rgba(255,255,255,.94)!important;
-  font-size:11px!important;
-  line-height:1!important;
-}
-@media(max-width:390px){
-  #ss #sb .setting-list-row{column-gap:7px!important}
-  #ss #sb .setting-mini{
-    grid-template-columns:minmax(0,1fr) 25px 25px 25px!important;
-    gap:2px!important;
-  }
-  #ss #sb .setting-copy{
-    width:25px!important;min-width:25px!important;
-    height:25px!important;min-height:25px!important;
-  }
-}
-
-
 /* Tick type picker: five square choices; keep each preview icon at normal table size */
 #ss #sb .tick-shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
 #ss #sb .tick-shapes button{box-sizing:border-box;display:grid;place-items:center;width:100%;aspect-ratio:1/1;height:auto;min-width:0;min-height:0;padding:0;border:1px solid rgba(255,255,255,.38);border-radius:6px;background:transparent;color:var(--ink);font-size:0}
@@ -1018,6 +908,18 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-opacity-row>.setting-mini-font{grid-area:font!important}
 #ss #sb .setting-list-row.has-opacity-row>.setting-mini-color{grid-area:color!important}
 #ss #sb .setting-list-row.has-opacity-row>.setting-mini-opacity{grid-area:opacity!important}
+
+/* A row may contain both Font/Opacity and Size controls. The four named cells
+   must be declared together; otherwise the missing "size" area creates an
+   unintended implicit grid column. */
+#ss #sb .setting-list-row.has-size-row.has-opacity-row{
+ grid-template-areas:"name name" "font size" "color opacity"!important;
+}
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-font{grid-area:font!important}
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-size{grid-area:size!important}
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-color{grid-area:color!important}
+#ss #sb .setting-list-row.has-size-row.has-opacity-row>.setting-mini-opacity{grid-area:opacity!important}
+
 
 /* Tick order: Type | Size, Animation | Color, then Opacity. */
 #ss #sb .tick-settings-row{
