@@ -84,7 +84,7 @@ const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
-/* Freeze the Day / Date row until the bottom of the table. */
+/* Freeze Day / Date and keep Column A aligned with the horizontal scroll. */
 function copyFreezeStyles(source,target){
  if(source.nodeType!==1||target.nodeType!==1)return;
  const cs=getComputedStyle(source);
@@ -103,23 +103,39 @@ function updateTableFreeze(){
  if(!overlay){overlay=document.createElement("div");overlay.id="twFreeze";document.body.appendChild(overlay)}
  const top=sticky.getBoundingClientRect().bottom;
  const rowRect=row.getBoundingClientRect(),tableRect=table.getBoundingClientRect();
- const height=Math.max(1,rowRect.height);
- overlay.style.top=top+"px";overlay.style.height=height+"px";
+ const firstWidth=first.getBoundingClientRect().width;
+ overlay.style.top=top+"px";overlay.style.height=Math.max(1,rowRect.height)+"px";
+ tw.style.setProperty("--tw-col-shift",tw.scrollLeft+"px");
  overlay.hidden=!(rowRect.top<top&&tableRect.bottom>top);
  if(overlay.hidden)return;
- overlay.replaceChildren();
- const firstWrap=document.createElement("div");firstWrap.className="tw-freeze-first";
- const firstTable=document.createElement("table"),firstRow=document.createElement("tr"),firstClone=first.cloneNode(true);
- copyFreezeStyles(first,firstClone);firstRow.appendChild(firstClone);firstTable.appendChild(firstRow);
- firstTable.style.width=first.getBoundingClientRect().width+"px";firstWrap.appendChild(firstTable);
- const daysWrap=document.createElement("div");daysWrap.className="tw-freeze-days";
- const daysTable=document.createElement("table"),daysRow=row.cloneNode(true);
- copyFreezeStyles(row,daysRow);
- const clonedFirst=daysRow.querySelector("th.nm");if(clonedFirst)clonedFirst.remove();
- daysTable.appendChild(daysRow);
- daysTable.style.width=Math.max(0,table.getBoundingClientRect().width-first.getBoundingClientRect().width)+"px";
- daysTable.style.transform="translateX("+(-tw.scrollLeft)+"px)";
- daysWrap.appendChild(daysTable);overlay.append(firstWrap,daysWrap);
+ if(overlay._sourceRow!==row){
+  overlay.replaceChildren();
+  const firstWrap=document.createElement("div");firstWrap.className="tw-freeze-first";
+  const firstTable=document.createElement("table"),firstRow=document.createElement("tr"),firstClone=first.cloneNode(true);
+  copyFreezeStyles(first,firstClone);
+  firstClone.style.width=firstWidth+"px";firstClone.style.minWidth=firstWidth+"px";firstClone.style.maxWidth=firstWidth+"px";
+  firstRow.appendChild(firstClone);firstTable.appendChild(firstRow);firstTable.style.width=firstWidth+"px";firstWrap.appendChild(firstTable);
+  const daysWrap=document.createElement("div");daysWrap.className="tw-freeze-days";
+  const daysTable=document.createElement("table"),daysRow=row.cloneNode(true);
+  copyFreezeStyles(row,daysRow);
+  const sourceCells=[...row.children],cloneCells=[...daysRow.children];
+  let daysWidth=0;
+  sourceCells.forEach((cell,i)=>{
+   const clone=cloneCells[i];if(!clone)return;
+   if(cell===first){clone.remove();return}
+   const w=cell.getBoundingClientRect().width;
+   clone.style.width=w+"px";clone.style.minWidth=w+"px";clone.style.maxWidth=w+"px";clone.style.boxSizing="border-box";
+   daysWidth+=w;
+  });
+  daysRow.style.width=daysWidth+"px";daysTable.appendChild(daysRow);daysTable.style.width=daysWidth+"px";
+  daysWrap.appendChild(daysTable);overlay.append(firstWrap,daysWrap);overlay._sourceRow=row;
+ }
+ const firstWrap=overlay.querySelector(".tw-freeze-first");
+ const daysWrap=overlay.querySelector(".tw-freeze-days");
+ const daysTable=daysWrap&&daysWrap.querySelector("table");
+ if(firstWrap)firstWrap.style.width=firstWidth+"px";
+ if(daysWrap)daysWrap.style.left=firstWidth+"px";
+ if(daysTable)daysTable.style.transform="translate3d("+(-tw.scrollLeft)+"px,0,0)";
 }
 let tableFreezeFrame=0;
 function scheduleTableFreeze(){
