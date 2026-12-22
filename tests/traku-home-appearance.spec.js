@@ -167,7 +167,7 @@ test("Header Month and Year font sizes can be adjusted from 7px to 40px",async({
   await expect(size).toHaveAttribute("max","40");
   await expect(size).toHaveValue(String(expectedDefault));
   await size.evaluate(el=>{el.value="40";el.dispatchEvent(new Event("input",{bubbles:true}))});
-  await expect(page.locator('#ss #sb .rw output').first()).toHaveText("40px");
+  await expect(size.locator("xpath=following-sibling::output")).toHaveText("40px");
   const applied=await page.evaluate(k=>getComputedStyle(document.documentElement).getPropertyValue("--s-"+k).trim(),key);
   expect(applied).toBe("40px");
  }
