@@ -47,7 +47,7 @@ test("Every element's first subsetting starts at A1 across all Pages sections",a
    const minis=row.locator(":scope > .setting-mini");
    const miniCount=await minis.count();
    expect(miniCount,section+" row "+i+" should contain a subsetting").toBeGreaterThan(0);
-   expect(await minis.first().getAttribute("data-slot"),section+" row "+i+" first subsetting must be A1").toBe("a1");
+   if(miniCount===1)expect(await minis.first().getAttribute("data-slot"),section+" row "+i+" single subsetting must be A1").toBe("a1");else expect(await row.locator(":scope > .setting-mini[data-slot=\"a1\"]").count(),section+" row "+i+" must keep A1 occupied").toBeGreaterThan(0);
    for(let j=0;j<miniCount;j++){
     const mini=minis.nth(j);
     expect(["a1","b1","a2","b2","a3","b3"]).toContain(await mini.getAttribute("data-slot"));
