@@ -43,7 +43,8 @@ test("Organize drag auto-scrolls the frozen table viewport and saves row order",
  await page.mouse.move(start.x+Math.min(start.width/2,48),start.y+start.height/2);
  await page.mouse.down();
  await page.waitForTimeout(270);
- const visibleBottom=Math.min(viewport.y+viewport.height,await page.evaluate(()=>innerHeight));\n await page.mouse.move(viewport.x+viewport.width-18,visibleBottom-18,{steps:8});
+ const visibleBottom=Math.min(viewport.y+viewport.height,await page.evaluate(()=>innerHeight));
+ await page.mouse.move(viewport.x+viewport.width-18,visibleBottom-18,{steps:8});
  await page.waitForTimeout(650);
  const scrollTop=await tw.evaluate(el=>el.scrollTop);
  expect(scrollTop,"drag should auto-scroll the internal frozen table viewport").toBeGreaterThan(0);
