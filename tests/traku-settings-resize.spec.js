@@ -35,3 +35,25 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
   expect(m.sleep.bottom).toBeLessThanOrEqual(m.t.bottom+2);
  }
 });
+
+test("Every element's first subsetting starts at A1 across all Pages sections",async({page})=>{
+ await page.goto("/Traku/index.html");
+ for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings","popup:main","popup:secondary"]){
+  await page.evaluate(s=>{setStack=[s];renderSet()},section);
+  const rows=page.locator("#ss .setting-list-row.has-subsettings");
+  const count=await rows.count();
+  for(let i=0;i<count;i++){
+   const row=rows.nth(i);
+   const minis=row.locator(":scope > .setting-mini");
+   const miniCount=await minis.count();
+   expect(miniCount,section+" row "+i+" should contain a subsetting").toBeGreaterThan(0);
+   expect(await minis.first().getAttribute("data-slot"),section+" row "+i+" first subsetting must be A1").toBe("a1");
+   for(let j=0;j<miniCount;j++){
+    const mini=minis.nth(j);
+    expect(["a1","b1","a2","b2","a3","b3"]).toContain(await mini.getAttribute("data-slot"));
+    const buttons=mini.locator("button");
+    for(let k=0;k<await buttons.count();k++)expect(await buttons.nth(k).evaluate(b=>b.parentElement===mini.elementHandle())).toBeTruthy();
+   }
+  }
+ }
+});
