@@ -15,13 +15,13 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
     const last=el.querySelector("tfoot tr:last-child"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
-    return {lastBottom:r.bottom,containerBottom:c.bottom,barTop:b.top,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerHeight:spacer.height};
+    return {lastBottom:r.bottom,containerBottom:c.bottom,barTop:b.top,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
    });
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.containerBottom+2);
-   expect(m.lastBottom).toBeLessThanOrEqual(m.barTop+2);
-   expect(m.spacerHeight).toBe("44px");
+   expect(Math.abs(m.lastBottom-m.barTop),"Final table border should meet bottom bar border").toBeLessThan(2);
+   expect(m.spacerContent).toBe("none");
    expect(m.barColor).toBe("rgb(18, 52, 86)");
    expect(m.barOpacity).toBe("1");
   }
