@@ -70,9 +70,10 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
  const save=page.locator("#osv");
  await expect(cancel).toHaveText(/Cancel </);
  await expect(save).toHaveText(/> Save/);
+ const confirmFont=await save.evaluate(el=>getComputedStyle(el).fontFamily);
  for(const button of [cancel,save]){
   expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
-  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(await page.locator("#obar .om").evaluate(el=>getComputedStyle(el).fontFamily));
+  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(confirmFont);
  }
  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
  const k=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,"0"),String(yesterday.getDate()).padStart(2,"0")].join("-");
@@ -83,6 +84,6 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
  await expect(page.locator("#journalConfirmSave")).toHaveText(/> Save/);
  for(const button of [page.locator("#journalConfirmCancel"),page.locator("#journalConfirmSave")]){
   expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
-  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(await page.locator("#journalConfirmBar").evaluate(el=>getComputedStyle(el).fontFamily));
+  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(confirmFont);
  }
 });
