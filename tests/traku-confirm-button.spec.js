@@ -107,3 +107,25 @@ test("Home > Table > Background Color control is positioned in A1",async({page})
  const colorCell=await colorGroup.evaluate(el=>getComputedStyle(el).gridArea);
  expect(colorCell).toContain("2 / 1");
 });
+
+
+test("Reset to Default requires two confirmations and preserves habit data",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[{id:"h1",name:"Read"}],logs:{"2026-12-22":["h1"]},journals:{"2026-12-22":{text:"Keep this"}},tm:{},cats:[],lang:"en",t:1,ui:{col:{bg:"#123456"},sz:{app:22},opacity:{},fonts:{},hc:[],hcards:false,hl:{}}})));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["system"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#rs")).toHaveText("Reset to default");
+ const before=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
+ await page.locator("#rs").click();
+ await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
+ await page.locator("[data-reset-next]").click();
+ await expect(page.getByText("Proceed to reset")).toBeVisible();
+ await page.locator("[data-reset-no]").click();
+ await expect(page.locator("#rs")).toBeVisible();
+ await page.locator("#rs").click();
+ await page.locator("[data-reset-next]").click();
+ await page.locator("[data-reset-yes]").click();
+ const after=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
+ expect(after.habits).toEqual(before.habits);expect(after.logs).toEqual(before.logs);expect(after.journals).toEqual(before.journals);
+ expect(after.ui.col).toEqual({});expect(after.ui.sz).toEqual({});
+});
