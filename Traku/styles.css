@@ -57,7 +57,7 @@ thead th.td i,thead th.td b{color:var(--on-td,var(--bg))}
 thead th.td i{opacity:.7}
 th.nm{position:sticky;left:0;z-index:2;background:var(--bg);width:120px;min-width:120px;max-width:120px;text-align:left;border-right:1.5px solid var(--th)}
 th.nm button{display:block;width:100%;height:35px;text-align:left;padding:0 8px 0 16px;background:none;border:0;font-size:var(--s-nm,11px);color:var(--c-nm);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
-.tw table th.nm .cl2,.tw table th.nm .tl{font-size:var(--s-di,11px);color:var(--c-di,var(--ink))}
+
 td{width:36px;min-width:36px;max-width:36px;height:36px}
 .c{display:block;width:calc(36px - var(--ln));height:calc(36px - var(--ln));padding:0;border:0;background:none;font-size:var(--s-tk,26px);color:var(--c-tk);line-height:1;cursor:pointer}
 .c:disabled{opacity:.2;cursor:default}
