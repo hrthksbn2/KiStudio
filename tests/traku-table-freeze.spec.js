@@ -65,3 +65,28 @@ test("Organize drag auto-scrolls the frozen table viewport and saves row order",
  expect(afterReload).toEqual(saved);
 });
 
+
+
+test("Bottom bar stays solid and the final Write Journal row remains tappable",async({page})=>{
+ await page.addInitScript(()=>{
+  const habits=Array.from({length:40},(_,i)=>({id:"bottom-habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
+  localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{bar:"#123456"},sz:{},opacity:{bar:25},fonts:{}}}));
+ });
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ const bar=await page.locator(".bar").evaluate(el=>({background:getComputedStyle(el).backgroundColor,opacity:getComputedStyle(el).opacity}));
+ expect(bar.background).toBe("rgb(18, 52, 86)");expect(bar.opacity).toBe("1");
+ const tw=page.locator("#tw");
+ const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").height}));
+ expect(parseFloat(space.after)).toBeGreaterThanOrEqual(88);
+ expect(space.scrollHeight).toBeGreaterThan(space.height);
+ await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
+ const today=await page.locator("#tw [data-journal-edit]").evaluateAll(buttons=>{
+  const now=new Date(),key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  return buttons.find(button=>button.dataset.journalEdit===key)?.dataset.journalEdit||null;
+ });
+ expect(today).not.toBeNull();
+ const write=page.locator("#tw [data-journal-edit]").filter({has:page.locator("svg")}).last();
+ const todayButton=page.locator("#tw [data-journal-edit=\""+today+"\"]");
+ await expect(todayButton).toBeVisible();await todayButton.click();
+ await expect(page.locator("#journalPage")).toBeVisible();
+});
