@@ -776,6 +776,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 /* Organize height is measured from the visible table top to its fixed action bar. */
 html.org #tw{max-height:none;overflow:auto}
 
+/* Keep the last table row reachable above the fixed bottom bar. */
+html:not(.org) #tw::after{content:"";display:block;height:88px;min-height:88px;pointer-events:none}
+
 /* Shared confirmation controls: Organize and edited past journals. */
 .confirm-button{font-family:inherit!important;font-size:var(--s-confirmBtn,12px)!important;line-height:1.2!important;color:var(--on-confirmBtn,#fff)!important;background:var(--c-confirmBtn,#222)!important;border:0!important;cursor:pointer}
 #obar #ocn.confirm-button,#obar #osv.confirm-button{color:var(--on-confirmBtn,#fff)!important;background:var(--c-confirmBtn,#222)!important;border:0!important}
