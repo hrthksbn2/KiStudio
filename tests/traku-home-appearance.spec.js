@@ -49,7 +49,8 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
     expect(new Set(copyMetrics).size,path+" row "+i+" Copy/Paste/Reset controls must match").toBeLessThanOrEqual(1);
     for(const group of await row.locator(".setting-mini").all()){
      const plain=await group.evaluate(el=>el.classList.contains("setting-mini-plain"));
-     expect(await group.locator(".setting-copy").count()).toBe(plain?0:3);
+     const resetOnly=await group.evaluate(el=>el.classList.contains("setting-mini-reset-only"));
+     expect(await group.locator(".setting-copy").count()).toBe(resetOnly?1:plain?0:3);
      expect(await group.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
     }
    }
