@@ -178,7 +178,7 @@ const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
 function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button><button type="button" class="cat-settings-entry" data-cat-settings="1"><span>${L().se}</span><em>›</em></button>`}
-function pkUI(){const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
+function pkUI(){const mode=pk.querySelector("[data-au]");if(mode){mode.hidden=pkK!=="tk";mode.setAttribute("aria-pressed",String(!S.ui.col.tk));}const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
  k[0].style.left=H/360*100+"%";k[0].style.top="50%";k[1].style.left=Sv*100+"%";k[1].style.top="50%";k[2].style.left=V*100+"%";k[2].style.top="50%"}
 function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))};
  el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);mv(e);el.onpointermove=mv});
@@ -194,6 +194,7 @@ function openPk(k){
  const v=(EL.find(e=>e[0]===k)||[])[1],cc=catOf(k);
  const saved=cc?cc.col:S.ui.col[k];if(saved&&/^#[0-9a-fA-F]{6}$/.test(saved)){[H,Sv,V]=x2h(saved)}else{H=Math.random()*360;Sv=1;V=.5}pkUI()}
 pk.addEventListener("change",e=>{if(e.target.id!=="pkCC")return;const v=e.target.value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){[H,Sv,V]=x2h(v.startsWith("#")?v:"#"+v);setC()}else pkUI()});
+const tickCategoryMode=document.createElement("button");tickCategoryMode.type="button";tickCategoryMode.className="mb";tickCategoryMode.dataset.au="tk";tickCategoryMode.hidden=true;tickCategoryMode.textContent=L().au;pk.prepend(tickCategoryMode);
 let pixelAudio=null;
 /* 06 — Tick feedback and sound */
 function wiggleTick(target){
@@ -268,7 +269,7 @@ function rowHTML(k){
  if(k==="ar")h+=`<div class="sz"><span class="sl">${l.lt}</span><input type="range" min="0.8" max="4" step="0.1" value="${u.aw!=null?u.aw:1.5}" data-aw="1" aria-label="${l.lt}"><output>${u.aw!=null?u.aw:1.5}</output></div>`;
  if(k==="ln")h+=`<div class="sz"><span class="sl">${l.lt}</span><input type="range" min="0.5" max="4" step="0.5" value="${u.ln||1}" data-z="ln" aria-label="${l.lt}"><output>${u.ln||1}px</output></div><div class="sz"><span class="sl">${l.lo}</span><input type="range" min="0" max="100" step="5" value="${u.lo!=null?u.lo:100}" data-lo="1" aria-label="${l.lo}"><output>${u.lo!=null?u.lo:100}%</output></div>`;
  if(k==="jline")h+=`<div class="sz"><span class="sl">${l.lo}</span><input type="range" min="0" max="100" step="5" value="${u.jlo!=null?u.jlo:35}" data-jlo="1" aria-label="${l.lo}"><output>${u.jlo!=null?u.jlo:35}%</output></div>`;
- if(k==="tk")h+=`<div class="sz"><button class="mb" data-au="tk">${l.au}</button></div>`;
+
  return h+"</div>"}
 const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
 
