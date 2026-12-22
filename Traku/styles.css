@@ -771,3 +771,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .org tbody.grp tr.ch>th{touch-action:none;cursor:grab}
 .org tbody.grp tr>th.nm{cursor:grab}
 .org tbody.grp tr>th.dg{cursor:grabbing}
+
+/* Organize uses the same table, with room reserved for its action bar. */
+.org #tw{height:var(--org-table-height,calc(100dvh - 200px));max-height:none;box-sizing:border-box;overflow:auto}
+.org #app{padding-bottom:0}
+.org #obar{z-index:20}
