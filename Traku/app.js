@@ -721,20 +721,14 @@ function renderStats(){
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 /* 12 — Table organisation and drag-and-drop */
-let orgOn=false,dragging=false,orgFitCleanup=null;
+let orgOn=false,dragging=false;
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
  $("#omt").textContent=l.og;$("#ocn").textContent=l.cx;$("#osv").textContent=l.save;$("#obar").hidden=false;
- // Fit the existing scrollable table between the header and Organize actions.
- const fit=()=>{const tw=$("#tw"),bar=$("#obar");if(!orgOn||!tw)return;
-  const top=tw.getBoundingClientRect().top, bottom=bar.getBoundingClientRect().top;
-  tw.style.setProperty("--org-table-height",Math.max(80,bottom-top)+"px")};
- window.scrollTo(0,0);fit();window.addEventListener("resize",fit);
- window.visualViewport?.addEventListener("resize",fit);
- orgFitCleanup=()=>{window.removeEventListener("resize",fit);window.visualViewport?.removeEventListener("resize",fit);$("#tw")?.style.removeProperty("--org-table-height")};
+ 
 }
-function exitOrg(){orgFitCleanup?.();orgFitCleanup=null;orgOn=false;document.documentElement.classList.remove("org");$("#obar").hidden=true}
+function exitOrg(){orgOn=false;document.documentElement.classList.remove("org");$("#obar").hidden=true}
 function cancelOrg(){exitOrg();render()}
 function saveOrg(){
  const ids=[...document.querySelectorAll("#tw tbody.grp")].map(x=>x.dataset.cid).filter(Boolean);
