@@ -773,5 +773,5 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .org tbody.grp tr>th.dg{cursor:grabbing}
 
 
-/* Organize uses a full-height internal table viewport; keep header and frozen cells untouched. */
-html.org #tw{height:calc(100dvh - 150px);max-height:none;overflow:auto}
+/* Organize height is measured from the visible table top to its fixed action bar. */
+html.org #tw{max-height:none;overflow:auto}
