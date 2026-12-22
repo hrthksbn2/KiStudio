@@ -87,3 +87,20 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
   expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(confirmFont);
  }
 });
+
+
+test("Home > Table > Background Color control is positioned in A1",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
+ await page.locator('#ss [data-go="ui"]').click();
+ await page.locator('#ss [data-go="pages"]').click();
+ await page.locator('#ss [data-go="home"]').click();
+ await page.locator('#ss [data-go="home:table"]').click();
+ const row=page.locator("#r-bg");
+ await expect(row).toBeVisible();
+ await expect(row.locator('.setting-mini[data-slot="a1"] .setting-open')).toHaveText("Color");
+ await expect(row.locator('.setting-mini[data-slot="b1"] .setting-reset')).toHaveCount(1);
+ const colorCell=await row.locator('.setting-mini[data-slot="a1"]').evaluate(el=>getComputedStyle(el).gridArea);
+ expect(colorCell).toContain("2 / 1");
+});
