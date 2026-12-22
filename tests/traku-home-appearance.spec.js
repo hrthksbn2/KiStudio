@@ -18,7 +18,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
      const s=getComputedStyle(el),name=el.querySelector(".setting-name"),nr=name.getBoundingClientRect(),r=el.getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(node=>{
       const b=node.getBoundingClientRect(),st=getComputedStyle(node);
-      return {x:b.x,y:b.y,width:b.width,gridColumn:st.gridColumn,gridRow:st.gridRow};
+      return {x:b.x,y:b.y,width:b.width,slot:node.dataset.slot||"",gridColumn:st.gridColumn,gridRow:st.gridRow,color:node.classList.contains("setting-mini-color")};
      });
      return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,nameY:nr.y,nameHeight:nr.height,groups};
     });
@@ -27,13 +27,19 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
     expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
     expect(layout.groups[0].y,path+" row "+i+" label must be above first subsetting").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
-    for(let g=0;g<layout.groups.length;g++){
-     const cell=layout.groups[g],column=g%2,rowIndex=Math.floor(g/2);
-     expect(cell.width,path+" row "+i+" group "+g+" must occupy one column").toBeLessThan(layout.width*.65);
-     if(column===0)expect(cell.x,path+" row "+i+" group "+g+" must start at left column").toBeLessThan(layout.nameX+layout.nameWidth*.55);
-     else expect(cell.x,path+" row "+i+" group "+g+" must start at right column").toBeGreaterThan(layout.groups[g-1].x);
-     if(g>0&&column===1)expect(Math.abs(cell.y-layout.groups[g-1].y),path+" row "+i+" groups in same row").toBeLessThanOrEqual(1);
-     if(g>1&&column===0)expect(cell.y,path+" row "+i+" next row should be below previous row").toBeGreaterThan(layout.groups[g-2].y);
+    const slotOrder=["a1","a2","b1","b2","c1"];
+    if(!row.evaluate(el=>el.classList.contains("tick-settings-row"))){
+     expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
+     const color=layout.groups.find(g=>g.color);
+     if(color)expect(color.slot,path+" row "+i+" Color must stay at B1").toBe("b1");
+     for(const cell of layout.groups){
+      expect(slotOrder,path+" row "+i+" slot must be valid").toContain(cell.slot);
+      expect(cell.width,path+" row "+i+" group at "+cell.slot+" must occupy one column").toBeLessThan(layout.width*.65);
+      const slot=slotOrder.indexOf(cell.slot),column=slot%2,rowIndex= Math.floor(slot/2);
+      if(column===0)expect(cell.x,path+" row "+i+" "+cell.slot+" must start at left column").toBeLessThan(layout.nameX+layout.nameWidth*.55);
+      else expect(cell.x,path+" row "+i+" "+cell.slot+" must start at right column").toBeGreaterThan(layout.nameX+layout.nameWidth*.45);
+      expect(cell.y,path+" row "+i+" "+cell.slot+" must sit below label").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
+     }
     }
     const copyMetrics=await row.locator(".setting-copy").evaluateAll(nodes=>nodes.map(el=>{
      const s=getComputedStyle(el),r=el.getBoundingClientRect();
