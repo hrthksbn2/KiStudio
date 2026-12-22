@@ -765,18 +765,18 @@ function beginDrag(tr,isCh,x0,y0,tw){
   setTimeout(()=>{const par=unit.parentNode,anc=items[hi].nextSibling,arr=items.filter(x=>x!==unit);arr.splice(i0+up-dn,0,unit);arr.forEach(x=>par.insertBefore(x,anc));
    cs.forEach(a=>a.forEach(q=>{q.style.transition="none";q.style.transform="";q.classList.remove("dg")}));
    requestAnimationFrame(()=>cs.forEach(a=>a.forEach(q=>{q.style.transition=""})))},230)};
- document.addEventListener("pointermove",mv,true);document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",end,true)}
-document.addEventListener("pointerdown",e=>{
+ addEventListener("pointermove",mv);addEventListener("pointerup",end);addEventListener("pointercancel",end)}
+$("#v").addEventListener("pointerdown",e=>{
  if(!orgOn||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
- const handle=e.target instanceof Element?e.target.closest("th.nm, tbody.grp tr.ch > th"):null;if(!handle)return;
+ const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle)return;
  const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
- if(e.pointerType==="mouse"){beginDrag(tr,tr.classList.contains("ch"),e.clientX,e.clientY,$("#tw"));return;}
  const isCh=tr.classList.contains("ch");if(isCh&&!e.target.closest(".cl"))return;if(!isCh&&!tr.dataset.hid)return;
- const x0=e.clientX,y0=e.clientY,tw=$("#tw");
- const off=()=>{clearTimeout(tm);document.removeEventListener("pointermove",chk,true);document.removeEventListener("pointerup",off,true);document.removeEventListener("pointercancel",off,true)};
+ const x0=e.clientX,y0=e.clientY,tw=$("#tw"),root=e.currentTarget;
+ if(root.setPointerCapture&&e.pointerId!=null){try{root.setPointerCapture(e.pointerId)}catch(err){}}
+ const off=()=>{clearTimeout(tm);removeEventListener("pointermove",chk);removeEventListener("pointerup",off);removeEventListener("pointercancel",off)};
  const chk=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>9)off()};
  const tm=setTimeout(()=>{off();beginDrag(tr,isCh,x0,y0,tw)},230);
- document.addEventListener("pointermove",chk,true);document.addEventListener("pointerup",off,true);document.addEventListener("pointercancel",off,true)},true);
+ addEventListener("pointermove",chk);addEventListener("pointerup",off);addEventListener("pointercancel",off)});
 document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{passive:false});
 // iOS Safari pinch policy: disable zoom on Dashboard, Calendar and Journal only.
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
