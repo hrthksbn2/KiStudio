@@ -784,6 +784,3 @@ html.org #tw{max-height:none;overflow:auto}
 #journalConfirmBar[hidden]{display:none!important}
 #journalConfirmBar .confirm-button{height:40px;min-width:84px;padding:0 18px;border-radius:999px;font-weight:600}
 
-
-/* Home > Table > Background: put its Color control in cell A1. */
-#ss #sb #r-bg>.setting-mini-reset-only{grid-area:2/2!important;grid-template-columns:18px!important;justify-content:start!important}
