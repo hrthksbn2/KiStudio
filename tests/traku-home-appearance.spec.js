@@ -42,9 +42,11 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
      for(const cell of layout.groups){
       expect(slotOrder,path+" row "+i+" slot must be valid").toContain(cell.slot);
       expect(cell.width,path+" row "+i+" group at "+cell.slot+" must occupy one column").toBeLessThan(layout.width*.65);
-      const slot=slotOrder.indexOf(cell.slot),column=slot%2,rowIndex= Math.floor(slot/2);
+      const slot=slotOrder.indexOf(cell.slot),column=slot%2,rowIndex=Math.floor(slot/2);
       if(column===0)expect(cell.x,path+" row "+i+" "+cell.slot+" must start at left column").toBeLessThan(layout.nameX+layout.nameWidth*.55);
       else expect(cell.x,path+" row "+i+" "+cell.slot+" must start at right column").toBeGreaterThan(layout.nameX+layout.nameWidth*.45);
+      const sameRow=layout.groups.filter(g=>Math.floor(slotOrder.indexOf(g.slot)/2)===rowIndex);
+      for(const peer of sameRow)expect(Math.abs(cell.y-peer.y),path+" row "+i+" cells in grid row "+(rowIndex+1)+" must align").toBeLessThanOrEqual(1);
       expect(cell.y,path+" row "+i+" "+cell.slot+" must sit below label").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
      }
     }
