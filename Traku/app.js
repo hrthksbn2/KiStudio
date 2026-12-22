@@ -401,7 +401,7 @@ const SETTING_ELEMENTS={
 };
 const FONT_KEYS=new Set(["confirmBtn","timePicker","catlist","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","di","shd","sit","stx","sbt"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
-const OPACITY_KEYS=new Set(["confirmBtn","catlist","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","bar","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di","sbg","shd","sit","stx","sbt","sln"]);
+const OPACITY_KEYS=new Set(["confirmBtn","catlist","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","di","sbg","shd","sit","stx","sbt","sln"]);
 /* 07 — Settings navigation and controls */
 const FONT_OPTIONS=FONTS;
 function renderSet(){
