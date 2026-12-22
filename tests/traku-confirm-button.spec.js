@@ -1,0 +1,49 @@
+const {test,expect}=require("@playwright/test");
+
+test("Confirm Button settings and past journal edits require explicit confirmation",async({page})=>{
+ const errors=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+ const k=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,"0"),String(yesterday.getDate()).padStart(2,"0")].join("-");
+ await page.addInitScript(dateKey=>{
+  localStorage.setItem("tabiat.v1",JSON.stringify({
+   habits:[],logs:{},journals:{[dateKey]:{title:"Old title",text:"Original journal text",createdAt:"2026-12-01T10:00:00.000Z"}},
+   tm:{},cats:[],lang:"en",t:1,ui:{col:{},sz:{},opacity:{},fonts:{},hc:[],hcards:false,hl:{}}
+  }));
+ },k);
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+
+ await page.evaluate(dateKey=>openJournal(dateKey,false),k);
+ await expect(page.locator("#journalEdit")).toBeVisible();
+ await page.locator("#journalEdit").click();
+ await page.locator("#journalText").fill("Unsaved edit");
+ await expect(page.locator("#journalConfirmBar")).toBeVisible();
+ let stored=await page.evaluate(dateKey=>JSON.parse(localStorage.getItem("tabiat.v1")).journals[dateKey].text,k);
+ expect(stored).toBe("Original journal text");
+
+ await page.locator("#journalConfirmCancel").click();
+ stored=await page.evaluate(dateKey=>JSON.parse(localStorage.getItem("tabiat.v1")).journals[dateKey].text,k);
+ expect(stored).toBe("Original journal text");
+ await expect(page.locator("#journalPage")).toBeHidden();
+
+ await page.evaluate(dateKey=>openJournal(dateKey,false),k);
+ await page.locator("#journalEdit").click();
+ await page.locator("#journalText").fill("Confirmed journal edit");
+ await expect(page.locator("#journalConfirmBar")).toBeVisible();
+ await page.locator("#journalConfirmSave").click();
+ stored=await page.evaluate(dateKey=>JSON.parse(localStorage.getItem("tabiat.v1")).journals[dateKey].text,k);
+ expect(stored).toBe("Confirmed journal edit");
+ await expect(page.locator("#journalPage")).toBeHidden();
+
+ await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
+ await page.locator('#ss [data-go="ui"]').click();
+ await page.locator('#ss [data-go="pages"]').click();
+ await page.locator('#ss [data-go="settings"]').click();
+ await expect(page.locator('#ss [data-go="el:confirmBtn"]')).toBeVisible();
+ await page.locator('#ss [data-go="el:confirmBtn"]').click();
+ for(const key of ["font","color","size","opacity"]){
+  await expect(page.locator('#ss [data-go="el:confirmBtn:'+key+'"]')).toBeVisible();
+ }
+ expect(errors).toEqual([]);
+});
