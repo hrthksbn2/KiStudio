@@ -737,7 +737,7 @@ function saveOrg(){
  const pos=new Map([...document.querySelectorAll("#tw tr[data-hid]")].map((x,i)=>[x.dataset.hid,i]));
  S.habits.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9));
  exitOrg();save();render()}
-function beginDrag(tr,isCh,x0,y0,tw){
+function beginDrag(tr,isCh,x0,y0,tw){console.log("TRAKU_DRAG_BEGIN",!!tr,tr&&tr.dataset.hid,isCh,tw&&tw.clientHeight,tw&&tw.scrollHeight);
  const g=tr.closest("tbody.grp");let items,unit,cellsOf;
  if(isCh){if(!g.dataset.cid)return;items=[...$("#tw table").querySelectorAll("tbody.grp")].filter(x=>x.dataset.cid);unit=g;cellsOf=x=>[...x.querySelectorAll("th,td")]}
  else{const k=tr.dataset.es;items=[...g.children].filter(x=>x.dataset&&x.dataset.hid&&x.dataset.es===k);unit=tr;cellsOf=x=>[...x.children]}
@@ -768,8 +768,8 @@ function beginDrag(tr,isCh,x0,y0,tw){
  document.addEventListener("pointermove",mv,true);document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",end,true)}
 $("#v").addEventListener("pointerdown",e=>{
  if(!orgOn||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
- const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle)return;
- const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
+ const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle){console.log("TRAKU_NO_HANDLE",e.target&&e.target.tagName);return;}
+ const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs")){console.log("TRAKU_NO_ROW",!!tr,tr&&tr.className);return;}console.log("TRAKU_POINTERDOWN",e.pointerType,tr.dataset.hid,tr.className);
  if(e.pointerType==="mouse"){beginDrag(tr,tr.classList.contains("ch"),e.clientX,e.clientY,$("#tw"));return;}
  const isCh=tr.classList.contains("ch");if(isCh&&!e.target.closest(".cl"))return;if(!isCh&&!tr.dataset.hid)return;
  const x0=e.clientX,y0=e.clientY,tw=$("#tw");
