@@ -750,6 +750,7 @@ function scheduleTableViewportFit(){
 }
 addEventListener("resize",scheduleTableViewportFit,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+document.fonts?.ready.then(scheduleTableViewportFit);
 if(typeof ResizeObserver!=="undefined"){
  const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
  const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
