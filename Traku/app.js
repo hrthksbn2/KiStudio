@@ -737,7 +737,7 @@ function saveOrg(){
  const pos=new Map([...document.querySelectorAll("#tw tr[data-hid]")].map((x,i)=>[x.dataset.hid,i]));
  S.habits.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9));
  exitOrg();save();render()}
-function beginDrag(tr,isCh,x0,y0,tw){console.log("TRAKU_DRAG_BEGIN",!!tr,tr&&tr.dataset.hid,isCh,tw&&tw.clientHeight,tw&&tw.scrollHeight);
+function beginDrag(tr,isCh,x0,y0,tw){
  const g=tr.closest("tbody.grp");let items,unit,cellsOf;
  if(isCh){if(!g.dataset.cid)return;items=[...$("#tw table").querySelectorAll("tbody.grp")].filter(x=>x.dataset.cid);unit=g;cellsOf=x=>[...x.querySelectorAll("th,td")]}
  else{const k=tr.dataset.es;items=[...g.children].filter(x=>x.dataset&&x.dataset.hid&&x.dataset.es===k);unit=tr;cellsOf=x=>[...x.children]}
@@ -766,17 +766,17 @@ function beginDrag(tr,isCh,x0,y0,tw){console.log("TRAKU_DRAG_BEGIN",!!tr,tr&&tr.
    cs.forEach(a=>a.forEach(q=>{q.style.transition="none";q.style.transform="";q.classList.remove("dg")}));
    requestAnimationFrame(()=>cs.forEach(a=>a.forEach(q=>{q.style.transition=""})))},230)};
  document.addEventListener("pointermove",mv,true);document.addEventListener("pointerup",end,true);document.addEventListener("pointercancel",end,true)}
-$("#v").addEventListener("pointerdown",e=>{
+document.addEventListener("pointerdown",e=>{
  if(!orgOn||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
- const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle){console.log("TRAKU_NO_HANDLE",e.target&&e.target.tagName);return;}
- const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs")){console.log("TRAKU_NO_ROW",!!tr,tr&&tr.className);return;}console.log("TRAKU_POINTERDOWN",e.pointerType,tr.dataset.hid,tr.className);
+ const handle=e.target instanceof Element?e.target.closest("th.nm, tbody.grp tr.ch > th"):null;if(!handle)return;
+ const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
  if(e.pointerType==="mouse"){beginDrag(tr,tr.classList.contains("ch"),e.clientX,e.clientY,$("#tw"));return;}
  const isCh=tr.classList.contains("ch");if(isCh&&!e.target.closest(".cl"))return;if(!isCh&&!tr.dataset.hid)return;
  const x0=e.clientX,y0=e.clientY,tw=$("#tw");
  const off=()=>{clearTimeout(tm);document.removeEventListener("pointermove",chk,true);document.removeEventListener("pointerup",off,true);document.removeEventListener("pointercancel",off,true)};
  const chk=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>9)off()};
  const tm=setTimeout(()=>{off();beginDrag(tr,isCh,x0,y0,tw)},230);
- document.addEventListener("pointermove",chk,true);document.addEventListener("pointerup",off,true);document.addEventListener("pointercancel",off,true)});
+ document.addEventListener("pointermove",chk,true);document.addEventListener("pointerup",off,true);document.addEventListener("pointercancel",off,true)},true);
 document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{passive:false});
 // iOS Safari pinch policy: disable zoom on Dashboard, Calendar and Journal only.
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
