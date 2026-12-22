@@ -137,7 +137,7 @@ test("Header Arrows exposes Font control and opens its font choices",async({page
 
 test("Uploaded fonts are selectable and available as offline app assets",async({page,request})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar","font"];renderSet();document.querySelector("#ss").hidden=false});
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar:font"];renderSet();document.querySelector("#ss").hidden=false});
  const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital"];
  const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf"];
  await expect(page.locator("#ss #sb .font-preview")).toHaveCount(11);
