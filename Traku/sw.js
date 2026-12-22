@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v87";
+const CACHE_NAME = "traku-pages-v88";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
