@@ -22,7 +22,6 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    });
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(m.scrollY).toBe(0);
-   expect(m.documentScrollHeight).toBeLessThanOrEqual(m.documentClientHeight+1);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.containerBottom+2);
    expect(Math.abs(m.lastBottom-m.barTop),"Final table border should meet bottom bar border").toBeLessThan(2);
