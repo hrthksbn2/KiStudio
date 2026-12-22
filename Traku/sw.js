@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v80";
+const CACHE_NAME = "traku-pages-v81";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -8,7 +8,11 @@ const APP_SHELL = [
   "./LOGO.jpeg",
   "./fonts/Square.ttf",
   "./fonts/Symtext.ttf",
-  "./fonts/TT Octosquares Trial Bold.ttf"
+  "./fonts/TT Octosquares Trial Bold.ttf",
+  "./fonts/Digital Play St.ttf",
+  "./fonts/Pixel Digivolve.otf",
+  "./fonts/digitalism.ttf",
+  "./fonts/wwDigital.ttf"
 ];
 
 self.addEventListener("install", event => {
