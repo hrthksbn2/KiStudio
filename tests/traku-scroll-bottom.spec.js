@@ -5,7 +5,7 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   await page.setViewportSize({width,height});
   await page.addInitScript(()=>{
    const habits=Array.from({length:40},(_,i)=>({id:"habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
-   localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
+   localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{bar:"#123456"},sz:{},opacity:{bar:10},fonts:{}}}));
    localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"keep-theme",name:"Keep theme"}]));
   });
   await page.goto("/Traku/index.html");
@@ -14,14 +14,21 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    await tw.evaluate((el,i)=>{el.scrollTop=el.scrollHeight;el.scrollLeft=i%2?0:200},i);
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
-    const last=el.querySelector("tfoot tr:last-child"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect();
-    return {lastBottom:r.bottom,containerBottom:c.bottom,barTop:b.top,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight};
+    const last=el.querySelector("tfoot tr:last-child"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
+    return {lastBottom:r.bottom,containerBottom:c.bottom,barTop:b.top,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerHeight:spacer.height};
    });
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.containerBottom+2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.barTop+2);
+   expect(m.spacerHeight).toBe("44px");
+   expect(m.barColor).toBe("rgb(18, 52, 86)");
+   expect(m.barOpacity).toBe("1");
   }
+  const write=tw.locator("tfoot [data-journal-edit]").first();
+  await expect(write).toBeVisible();
+  await write.click();
+  await expect(page.locator("#journalPage")).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.length)).toBe(40);
   expect(errors).toEqual([]);
  });
