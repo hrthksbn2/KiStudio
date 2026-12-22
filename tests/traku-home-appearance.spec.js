@@ -231,3 +231,22 @@ test("Every font-controlled element across all Pages has its own Size subsetting
  }
  expect(report).toEqual(pages);
 });
+
+test("Font normalization remains isolated between separate elements",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
+ await page.evaluate(()=>{
+  S.ui.fonts.jdate="Symtext";
+  S.ui.fonts.jhint="ARCADECLASSIC";
+  S.ui.fonts.rl="Symtext";
+  applyUI();
+ });
+ const actual=await page.evaluate(()=>({
+  journalDate:getComputedStyle(document.querySelector("#journalDate")).fontFamily,
+  journalHint:getComputedStyle(document.querySelector("#journalSwipeHint")).fontFamily,
+  rowLabel:getComputedStyle(document.querySelector(".tl")).fontFamily
+ }));
+ expect(actual.journalDate).toContain("Symtext");
+ expect(actual.journalHint).toContain("ARCADECLASSIC");
+ expect(actual.rowLabel).toContain("Symtext");
+});
