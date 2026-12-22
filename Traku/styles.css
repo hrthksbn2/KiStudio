@@ -784,3 +784,8 @@ html.org #tw{max-height:none;overflow:auto}
 #journalConfirmBar[hidden]{display:none!important}
 #journalConfirmBar .confirm-button{height:40px;min-width:84px;padding:0 18px;border-radius:999px;font-weight:600}
 
+
+/* Two-step reset confirmation */
+#ss #sb .reset-confirm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:64px;padding:12px 2px;border-bottom:1px solid var(--c-sln,var(--line));box-sizing:border-box}
+#ss #sb .reset-confirm-row>span{text-align:center;font-size:12px;line-height:1.35;color:var(--c-sit,var(--ink));min-width:0}
+#ss #sb .reset-confirm-row>button{border:0;background:transparent;color:var(--c-sbt,var(--ink));font:inherit;font-size:13px;font-weight:600;padding:8px 4px;white-space:nowrap;cursor:pointer}
