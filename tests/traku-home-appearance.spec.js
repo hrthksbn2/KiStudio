@@ -27,7 +27,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
     expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
     expect(layout.groups[0].y,path+" row "+i+" label must be above first subsetting").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
-    const slotOrder=["a1","a2","b1","b2","c1"];
+    const slotOrder=["a1","b1","a2","b2","a3","b3"];
     const isTick=await row.evaluate(el=>el.classList.contains("tick-settings-row"));
     if(!isTick){
      expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
@@ -71,7 +71,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(weekendGroups.find(g=>g.color).slot).toBe("b1");
    expect(weekendGroups.find(g=>g.slot==="a1")).toBeTruthy();
    expect(weekendGroups.find(g=>g.slot==="a1").x).toBeLessThan(weekendGroups.find(g=>g.color).x+1);
-   expect(weekendGroups.find(g=>g.slot==="a1").y).toBeLessThan(weekendGroups.find(g=>g.color).y);
+   expect(Math.abs(weekendGroups.find(g=>g.slot==="a1").y-weekendGroups.find(g=>g.color).y)).toBeLessThanOrEqual(1);
    for(const label of ["Grid Lines","Today Column"]){
     const target=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:label})});
     await expect(target).toHaveCount(1);
@@ -83,8 +83,11 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
    expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
    const tickSlots=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({cls:[...n.classList],area:getComputedStyle(n).gridArea})));
-   expect(tickSlots.find(x=>x.cls.includes("setting-mini-color")).area).toBe("3 / 1");
-   expect(tickSlots.find(x=>x.cls.includes("setting-mini-opacity")).area).toBe("4 / 1");
+   expect(await tick.locator(":scope > .setting-mini-type").getAttribute("data-slot")).toBe("a1");
+   expect(await tick.locator(":scope > .setting-mini-color").getAttribute("data-slot")).toBe("b1");
+   expect(await tick.locator(":scope > .setting-mini-size").getAttribute("data-slot")).toBe("a2");
+   expect(await tick.locator(":scope > .setting-mini-animation").getAttribute("data-slot")).toBe("b2");
+   expect(await tick.locator(":scope > .setting-mini-opacity").getAttribute("data-slot")).toBe("a3");
   }
   for(const path of ["popup:main","popup:secondary"]){
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
