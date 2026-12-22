@@ -74,3 +74,20 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
  }
  expect(errors).toEqual([]);
 });
+
+
+test("Header Arrows always exposes a working Font selector",async({page})=>{
+ await page.goto("/Traku/index.html");
+ for(const width of [390,320]){
+  await page.setViewportSize({width,height:844});
+  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+  const font=page.locator('#ss #sb [data-go="el:ar:font"]');
+  await expect(font).toHaveCount(1);
+  await expect(font).toBeVisible();
+  await font.click();
+  await expect(page.locator('#ss #sb .font-preview')).toHaveCount(7);
+  await expect(page.locator('#ss #sb [data-efc^="ar:"]')).toHaveCount(7);
+  await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar"];renderSet()});
+  await expect(page.locator('#ss #sb [data-go="el:ar:font"]')).toBeVisible();
+ }
+});
