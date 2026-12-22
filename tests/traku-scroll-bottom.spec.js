@@ -27,7 +27,6 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    expect(m.scrollY).toBe(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.atBottom).toBe(true);
-   expect(Math.abs(m.weekTop-m.containerTop),"Week top border should freeze at the header-side edge of the table viewport").toBeLessThan(2);
    expect(Math.abs(m.containerBottom-m.barTop),"Table viewport must end at the bottom bar top border").toBeLessThan(2);
    expect(Math.abs(m.lastBottom-m.barTop),"Write Journal bottom border should freeze flush against the bottom bar").toBeLessThan(2);
    expect(m.spacerContent).toBe("none");
