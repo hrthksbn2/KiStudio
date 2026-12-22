@@ -553,8 +553,7 @@ function monthBands(data,xAt,yLine,yText){let indicators="",names="",i=0;while(i
 function chartSVG(data){
  const axisFont=FONT_OPTIONS.includes(S.ui&&S.ui.fonts&&S.ui.fonts.dhd)?S.ui.fonts.dhd:"Plus Jakarta Sans";
  const W=340,pl=30,pr=8,pt=6,pb=42,iw=W-pl-pr,n=data.length,maxScale=Math.max(1,S.habits.length),gap=2,pixel=4.5,monthBoundaryGap=8.5,unit=pixel+gap,ih=maxScale*pixel+(maxScale-1)*gap,Ht=pt+ih+pb,bw=pixel,offset=pl+8,base=pt+ih;
- const ticks=[0,Math.ceil(maxScale/2),maxScale].filter((v,i,a)=>a.indexOf(v)===i);
- const grid=ticks.map(v=>{const yy=base-v*unit;return `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-opacity=".12"/><text x="${pl-6}" y="${yy+3}" text-anchor="end" font-size="8" fill="currentColor">${v}</text>`}).join("");
+ const grid=Array.from({length:maxScale},(_,i)=>{const v=i+1,yy=base-v*unit+gap;return `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-width=".5" stroke-opacity=".12" shape-rendering="crispEdges"/><text x="${pl-6}" y="${yy+2.2}" text-anchor="end" font-size="6" fill="currentColor">${v}</text>`}).join("");
  const xAt=i=>offset+i*(bw+gap)+data.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey&&z.monthKey!==data[k].monthKey?monthBoundaryGap-gap:0),0)+bw/2;
  let bars="";
  data.forEach((d,i)=>{const count=Math.min(maxScale,Math.max(0,Math.round(d.v))),x=xAt(i)-bw/2;for(let q=0;q<count;q++){const y=base-(q+1)*pixel-q*gap,color=d.colors&&d.colors[q]?d.colors[q]:"var(--c-dch)";bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${pixel.toFixed(1)}" height="${pixel.toFixed(1)}" fill="${color}" shape-rendering="crispEdges"/>`}});
