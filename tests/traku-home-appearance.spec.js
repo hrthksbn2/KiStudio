@@ -116,8 +116,8 @@ test("Header Arrows always exposes a working Font selector",async({page})=>{
   await expect(font).toHaveCount(1);
   await expect(font).toBeVisible();
   await font.click();
-  await expect(page.locator('#ss #sb .font-preview')).toHaveCount(11);
-  await expect(page.locator('#ss #sb [data-efc^="ar:"]')).toHaveCount(11);
+  await expect(page.locator('#ss #sb .font-preview')).toHaveCount(12);
+  await expect(page.locator('#ss #sb [data-efc^="ar:"]')).toHaveCount(12);
   await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar"];renderSet()});
   await expect(page.locator('#ss #sb [data-go="el:ar:font"]')).toBeVisible();
  }
@@ -131,16 +131,16 @@ test("Header Arrows exposes Font control and opens its font choices",async({page
  const font=arrows.locator(':scope > .setting-mini-font [data-go="el:ar:font"]');
  await expect(font).toBeVisible();
  await font.click();
- await expect(page.locator('#ss [data-efc^="ar:"]')).toHaveCount(11);
+ await expect(page.locator('#ss [data-efc^="ar:"]')).toHaveCount(12);
 });
 
 
 test("Uploaded fonts are selectable and available as offline app assets",async({page,request})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar:font"];renderSet();document.querySelector("#ss").hidden=false});
- const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital"];
- const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf"];
- await expect(page.locator("#ss #sb .font-preview")).toHaveCount(11);
+ const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC"];
+ const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","ARCADECLASSIC.TTF"];
+ await expect(page.locator("#ss #sb .font-preview")).toHaveCount(12);
  for(let n=0;n<names.length;n++){
   const option=page.locator("#ss #sb [data-efc]").filter({hasText:names[n]});
   await expect(option).toHaveCount(1);
