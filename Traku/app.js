@@ -766,7 +766,7 @@ function enterOrg(){if(pgN!=="table")setPage("table");
   const visibleBottom=vv?Math.min(b.top,vv.offsetTop+vv.height):Math.min(b.top,innerHeight);
   const sticky=$(".stk"),visibleTop=Math.max(r.top,sticky?sticky.getBoundingClientRect().bottom:r.top);
   const h=Math.max(120,Math.floor(visibleBottom-visibleTop));
-  tw.style.height=h+"px";
+  tw.style.height=h+"px";tw.style.maxHeight="none";
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
  schedule();addEventListener("resize",schedule,{passive:true});
