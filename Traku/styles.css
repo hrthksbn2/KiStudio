@@ -721,9 +721,10 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 }
 
 /* TRaku SETTINGS SUBSETTING GRID — canonical numeric cell placement */
-.nv{font-family:inherit;font-size:var(--s-ar,16px);font-weight:400;line-height:1;color:var(--c-ar,var(--ink))}
+.nv{font-size:var(--s-ar,16px);color:var(--c-ar,var(--ink))}
 .nv svg{display:none!important}
-.nv::before{content:attr(data-arrow);display:block}
+.nv::before{content:"";display:block;width:1em;height:1em;background:currentColor;image-rendering:pixelated;clip-path:polygon(60% 0,80% 0,80% 20%,60% 20%,60% 40%,40% 40%,40% 60%,60% 60%,60% 80%,80% 80%,80% 100%,60% 100%,60% 80%,40% 80%,40% 60%,20% 60%,20% 40%,40% 40%,40% 20%,60% 20%);}
+.nv#nx::before{transform:scaleX(-1)}
 
 #ss #sb .setting-list-row.has-subsettings{
  display:grid!important;
