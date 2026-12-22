@@ -10,14 +10,19 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   });
   await page.goto("/Traku/index.html");
   const tw=page.locator("#tw");await expect(tw).toBeVisible();
+  await expect(page.locator("html")).toHaveClass(/table-page/);
+  await page.evaluate(()=>window.scrollTo(0,300));
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
   for(let i=0;i<5;i++){
    await tw.evaluate((el,i)=>{el.scrollTop=el.scrollHeight;el.scrollLeft=i%2?0:200},i);
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
     const last=el.querySelector("tfoot tr:last-child"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
-    return {lastBottom:r.bottom,containerTop:c.top,containerBottom:c.bottom,containerHeight:c.height,clientHeight:el.clientHeight,maxHeight:getComputedStyle(el).maxHeight,barTop:b.top,viewport:innerHeight,scrollY,appBottom:document.querySelector("#app").getBoundingClientRect().bottom,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
+    return {lastBottom:r.bottom,containerTop:c.top,containerBottom:c.bottom,containerHeight:c.height,clientHeight:el.clientHeight,maxHeight:getComputedStyle(el).maxHeight,barTop:b.top,viewport:innerHeight,scrollY,documentScrollHeight:document.scrollingElement.scrollHeight,documentClientHeight:document.scrollingElement.clientHeight,appBottom:document.querySelector("#app").getBoundingClientRect().bottom,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
    });
    expect(m.scrollTop).toBeGreaterThan(0);
+   expect(m.scrollY).toBe(0);
+   expect(m.documentScrollHeight).toBeLessThanOrEqual(m.documentClientHeight+1);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.containerBottom+2);
    expect(Math.abs(m.lastBottom-m.barTop),"Final table border should meet bottom bar border").toBeLessThan(2);
