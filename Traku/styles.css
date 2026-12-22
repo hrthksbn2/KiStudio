@@ -6,6 +6,7 @@
 @font-face{font-family:"Pixel Digivolve";src:url("./fonts/Pixel Digivolve.otf") format("opentype");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"digitalism";src:url("./fonts/digitalism.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"wwDigital";src:url("./fonts/wwDigital.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"ARCADECLASSIC";src:url("./fonts/ARCADECLASSIC.TTF") format("truetype");font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{--bg:#fff;--ink:#000;--line:rgba(0,0,0,.16);--mute:rgba(0,0,0,.55);--sb:#fff;--si:#000;--sm:rgba(0,0,0,.55);--sl:rgba(0,0,0,.16);--c-app:var(--ink);--c-yr:var(--ink);--c-mo:var(--ink);--c-ar:var(--ink);--c-nm:var(--ink);--c-dt:var(--ink);--c-wd:var(--mute);--c-tk:var(--ink);--c-td:var(--ink);--c-ad:var(--ink);--c-lg:var(--ink);--c-st:var(--ink);--c-bar:var(--bg);--ln:1px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
