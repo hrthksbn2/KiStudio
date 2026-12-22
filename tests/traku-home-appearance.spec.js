@@ -32,7 +32,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
     if(!isTick){
      expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
      const color=layout.groups.find(g=>g.color);
-     if(color){const isTableBackground=path==="home:table"&&await row.getAttribute("id")==="r-bg";expect(color.slot,path+" row "+i+" Color position").toBe(isTableBackground?"a1":"b1");}
+     if(color){const isTableBackground=path==="home:table"&&await row.getAttribute("id")==="r-bg";const isSingleSubsetting=layout.groups.length===1;expect(color.slot,path+" row "+i+" Color position").toBe(isSingleSubsetting||isTableBackground?"a1":"b1");}
      if(await row.locator(":scope > .setting-mini-opacity").count()){
       const opacitySlot=await row.locator(":scope > .setting-mini-opacity").getAttribute("data-slot");
       expect(opacitySlot,path+" row "+i+" Opacity must never occupy B1").not.toBe("b1");
