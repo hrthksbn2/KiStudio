@@ -770,8 +770,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-subsettings .setting-copy:disabled{opacity:.3!important}
 #ss #sb .tick-settings-row>.setting-mini-type{grid-area:2/1!important}
 #ss #sb .tick-settings-row>.setting-mini-size{grid-area:2/2!important}
-#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:3/1!important}
-#ss #sb .tick-settings-row>.setting-mini-color{grid-area:3/2!important}
+#ss #sb .tick-settings-row>.setting-mini-color{grid-area:3/1!important}
+#ss #sb .tick-settings-row>.setting-mini-animation{grid-area:3/2!important}
 #ss #sb .tick-settings-row>.setting-mini-opacity{grid-area:4/1!important}
 #ss #sb .tick-control{display:flex!important;flex-direction:column!important;gap:10px!important}
 #ss #sb .tick-color-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 18px 18px 18px 34px!important;align-items:center!important;gap:3px!important}
