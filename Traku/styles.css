@@ -856,3 +856,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
  background:currentColor;image-rendering:pixelated;
  clip-path:polygon(0 42%,22% 42%,22% 62%,42% 62%,42% 82%,62% 82%,62% 42%,82% 42%,82% 22%,100% 22%,100% 42%,82% 42%,82% 62%,62% 62%,62% 82%,42% 82%,42% 100%,22% 100%,22% 82%,0 82%);
 }
+
+/* Tick-only category mode in the color picker. */
+#ss [data-au][hidden]{display:none!important}
+#ss [data-au][aria-pressed="true"]{border-color:currentColor;font-weight:700}
