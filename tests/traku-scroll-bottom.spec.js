@@ -11,6 +11,9 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   await page.goto("/Traku/index.html");
   const tw=page.locator("#tw");await expect(tw).toBeVisible();
   await expect(page.locator("html")).toHaveClass(/table-page/);
+  const viewportStyle=await tw.evaluate(el=>({maxHeight:getComputedStyle(el).maxHeight,inlineMaxHeight:el.style.maxHeight}));
+  expect(viewportStyle.maxHeight).toBe("none");
+  expect(viewportStyle.inlineMaxHeight).toBe("");
   await page.evaluate(()=>window.scrollTo(0,300));
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
   for(let i=0;i<5;i++){
@@ -18,9 +21,8 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
     const last=el.querySelector("tfoot tr:last-child"),week=el.querySelector("thead tr.wkr"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),w=week.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
-    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),heightStyle:el.style.height,computedHeight:getComputedStyle(el).height,rectHeight:c.height,clientHeight:el.clientHeight,maxHeight:getComputedStyle(el).maxHeight,inlineMaxHeight:el.style.maxHeight,inlineStyle:el.getAttribute("style"),matchedMaxRules:[...document.styleSheets].flatMap(sheet=>{try{return [...sheet.cssRules]}catch(e){return []}}).filter(rule=>rule.selectorText&&rule.style&&rule.style.maxHeight&&el.matches(rule.selectorText)).map(rule=>({selector:rule.selectorText,value:rule.style.maxHeight})),paddingBottom:getComputedStyle(el).paddingBottom,marginBottom:getComputedStyle(el).marginBottom,appRect:(()=>{const q=document.querySelector("#app").getBoundingClientRect();return {top:q.top,bottom:q.bottom,height:q.height}})(),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content,weekPosition:getComputedStyle(week).position,weekTopCss:getComputedStyle(week).top,theadPosition:getComputedStyle(week.parentElement).position,footPosition:getComputedStyle(el.querySelector("tfoot")).position,footCellPosition:getComputedStyle(last.children[0]).position,footCellBottomCss:getComputedStyle(last.children[0]).bottom};
+    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
    });
-   console.log("TABLE_EDGE_METRICS",JSON.stringify(m));
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(m.scrollY).toBe(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
