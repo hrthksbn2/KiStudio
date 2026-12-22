@@ -118,7 +118,9 @@ function render(){
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  const tw=$("#tw");
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
- else tw.scrollLeft=sl;}
+ else tw.scrollLeft=sl;
+ fitTableViewport();
+}
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
 function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[d.getDay()]+", "+d.getDate()+" "+l.mo[d.getMonth()]+" "+d.getFullYear()}
@@ -727,6 +729,25 @@ function renderStats(){
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
+let tableFitFrame=0;
+function fitTableViewport(){
+ const tw=$("#tw"),bar=$(".bar");
+ if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
+ const top=tw.getBoundingClientRect().top,bottom=bar.getBoundingClientRect().top;
+ tw.style.height=Math.max(0,bottom-top)+"px";
+ tw.style.maxHeight="none";
+}
+function scheduleTableViewportFit(){
+ cancelAnimationFrame(tableFitFrame);
+ tableFitFrame=requestAnimationFrame(fitTableViewport);
+}
+addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+if(typeof ResizeObserver!=="undefined"){
+ const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
+ const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
+ if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
+}
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
