@@ -45,3 +45,18 @@ test("Confirm Button settings and past journal edits require explicit confirmati
  }
  expect(errors).toEqual([]);
 });
+
+
+test("Organize bar shows only a screen-centered three-line icon",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ const icon=page.locator("#obar .om");
+ await expect(icon).toBeVisible();
+ await expect(icon).toHaveAttribute("aria-label","Organize list");
+ await expect(icon).toHaveText("");
+ const center=await icon.evaluate(el=>{const r=el.getBoundingClientRect();return r.left+r.width/2});
+ expect(center).toBeCloseTo(195,0);
+ await expect(page.locator("#ocn")).toBeVisible();
+ await expect(page.locator("#osv")).toBeVisible();
+});
