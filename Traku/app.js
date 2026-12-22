@@ -197,7 +197,8 @@ function applyUI(){
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
  document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
- const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:"Plus Jakarta Sans";
+ const inheritedSettingsFont=["shd","sit","stx","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
+ const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedSettingsFont;
  const scale=FONT_NORMALIZATION[font]||1,entry=EL.find(e=>e[0]===k);
  if(k==="timePicker")return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;--ts-font-scale:calc(var(--s-timePicker,16px)/16*${scale})!important}`;
  const sizeRule=entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";
