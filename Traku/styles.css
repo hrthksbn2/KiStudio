@@ -20,7 +20,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hd h1{font-size:var(--s-mo,20px);color:var(--c-mo);line-height:1.1;font-weight:800;margin:0 2px;letter-spacing:-.01em}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.app{font-size:var(--s-app,27px);color:var(--c-app);font-weight:800;letter-spacing:.02em;line-height:1;text-transform:uppercase}
 .nv{width:40px;height:40px;border:0;background:none;color:var(--c-ar);display:grid;place-items:center;cursor:pointer;padding:0}
-.nv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
 .tw{overflow-x:auto;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
 /* Frozen header row: preserve exact source-column widths while scrolling. */
@@ -107,7 +107,7 @@ body{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",
 
 .app{font-weight:500;letter-spacing:.01em}
 .yr,.hd h1{font-weight:400;letter-spacing:-.04em}
-.nv svg{stroke-width:1.6}
+
 .stk{border-bottom:1px solid var(--ink)}
 .tw{margin-top:0}
 thead th{font-weight:500;border-bottom:var(--ln) solid var(--th)}
@@ -134,7 +134,7 @@ body::before{background:var(--c-hd)}
 .app{font-size:var(--s-app,13px);letter-spacing:.1em;font-weight:500}
 .yr{font-size:var(--s-yr,15px);font-weight:500;letter-spacing:-.01em;margin:0 0 2px}
 .hd h1{font-size:var(--s-mo,48px);line-height:.95;letter-spacing:-.055em;margin:0 4px}
-.nv svg{width:var(--s-ar,28px);height:var(--s-ar,28px);stroke-width:var(--arw,1.5)}
+
 th,td{border-bottom:var(--ln) solid var(--th)}
 .c{position:relative;font-size:0;color:transparent}
 .c::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--s-tk,26px)*.62);height:calc(var(--s-tk,26px)*.62);transform:translate(-50%,-50%);border-radius:50%;background:color-mix(in srgb,var(--ac) 24%,transparent)}
@@ -722,7 +722,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 
 /* TRaku SETTINGS SUBSETTING GRID — canonical numeric cell placement */
 .nv{font-size:var(--s-ar,16px);color:var(--c-ar,var(--ink))}
-.nv svg{display:none!important}
+
 
 #ss #sb .setting-list-row.has-subsettings{
  display:grid!important;
@@ -859,3 +859,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 /* Tick-only category mode in the color picker. */
 #ss [data-au][hidden]{display:none!important}
 #ss [data-au][aria-pressed="true"]{border-color:currentColor;font-weight:700}
+
+/* Header month arrows are text glyphs; font is controlled by Settings > Arrows > Font. */
+.nv span{display:block;line-height:1;font:inherit}
