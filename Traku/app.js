@@ -10,6 +10,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const uid=()=>Math.random().toString(36).slice(2,9);
 /* 02 — Persistent state, backup and restore */
 const LS="tabiat.v1";
+let resetConfirmStep=0;
 const THEME_LS="traku.themes.v1";
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
@@ -432,7 +433,7 @@ function renderSet(){
  else if(pg==="popup")h=list([nav("popup:main","Main / Selected bubble"),nav("popup:secondary","Other bubbles")]);
  else if(pg==="popup:main"||pg==="popup:secondary"){const k=pg==="popup:main"?"holdMain":"holdSecond",v=u.col[k]||(k==="holdMain"?(u.col.ad||"#111111"):"#555555");h=`<div class="setting-list-row has-subsettings" id="r-${k}"><span class="setting-name">Color</span><span class="setting-mini setting-mini-color"><button type="button" class="setting-open setting-open-color" data-sw="${k}">Color <i style="background:${v}" aria-hidden="true"></i></button><button type="button" class="setting-copy" data-cp="${k}" aria-label="Copy color">C</button><button type="button" class="setting-copy" data-ps="${k}" ${clipC?"":"disabled"} aria-label="Paste color">P</button><button type="button" class="setting-copy setting-reset" data-creset="${k}" aria-label="Reset color">↺</button></span></div>`;}
  else if(pg==="themes")h=renderThemes();
- else if(pg==="system")h=`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
+ else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><button type="button" data-reset-cancel>Cancel</button><span>Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><button type="button" data-reset-next>Reset</button></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><button type="button" data-reset-no>No</button><span>Proceed to reset</span><button type="button" data-reset-yes>Yes</button></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
  else if(pg==="system:backup")h="";
  
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
@@ -865,7 +866,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-ymv],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#ad,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(d.assignCat){finishSaveSheet(d.assignCat);return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
@@ -934,7 +935,10 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.efc){const q=d.efc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;if(["shd","sit","stx","sbt"].includes(id))S.ui.fonts.settings=font;applyUI();save();renderSet();return}
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
  if(d.f){S.ui.font=d.f;applyUI();save();document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===d.f));return}
- if(t.id==="rs"){S.ui={col:{},sz:{}};applyUI();save();renderSet();return}
+ if(t.id==="rs"){resetConfirmStep=1;renderSet();return}
+  if(d.resetCancel||d.resetNo){resetConfirmStep=0;renderSet();return}
+  if(d.resetNext){resetConfirmStep=2;renderSet();return}
+  if(d.resetYes){S.ui={col:{},sz:{}};applyUI();save();resetConfirmStep=0;renderSet();return}
  if(t.id==="pv"||t.id==="nx"){cur=new Date(cur.getFullYear(),cur.getMonth()+(t.id==="pv"?-1:1),1);scr=true;render();return}
   if(t.id==="ad"){if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")return openSheet(null);setPage("table");return}
  if(d.dsort){dashSort=(dashSort+1)%4;renderDash();return}
