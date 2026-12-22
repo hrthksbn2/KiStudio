@@ -59,3 +59,15 @@ test("Organize drag auto-scrolls the frozen table viewport and saves row order",
  const afterReload=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.map(h=>h.id));
  expect(afterReload).toEqual(saved);
 });
+
+test("Organize fills the available viewport above its actions",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ const m=await page.evaluate(()=>{const t=document.querySelector("#tw").getBoundingClientRect(),b=document.querySelector("#obar").getBoundingClientRect();return {top:t.top,bottom:t.bottom,bar:b.top}});
+ expect(m.bottom).toBeLessThanOrEqual(m.bar+1);
+ expect(m.bar-m.bottom).toBeLessThan(3);
+ expect(m.bottom-m.top).toBeGreaterThan(400);
+ await page.locator("#ocn").click();
+ expect(await page.locator("#tw").evaluate(e=>e.style.getPropertyValue("--org-table-height"))).toBe("");
+});
