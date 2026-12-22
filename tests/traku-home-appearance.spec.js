@@ -72,13 +72,19 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(weekendGroups.find(g=>g.slot==="a1")).toBeTruthy();
    expect(weekendGroups.find(g=>g.slot==="a1").x).toBeLessThan(weekendGroups.find(g=>g.color).x+1);
    expect(weekendGroups.find(g=>g.slot==="a1").y).toBeLessThan(weekendGroups.find(g=>g.color).y);
+   for(const label of ["Grid Lines","Today Column"]){
+    const target=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:label})});
+    await expect(target).toHaveCount(1);
+    await expect(target.locator(":scope > .setting-mini-color")).toHaveAttribute("data-slot","b1");
+    await expect(target.locator(":scope > .setting-mini-opacity")).toHaveAttribute("data-slot","a1");
+   }
    await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
    const tick=page.locator("#ss #sb .tick-settings-row");
    const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
    expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
    const tickSlots=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({cls:[...n.classList],area:getComputedStyle(n).gridArea})));
-   expect(tickSlots.find(x=>x.cls.includes("setting-mini-color")).area).toBe("3 / 1 / auto / auto");
-   expect(tickSlots.find(x=>x.cls.includes("setting-mini-opacity")).area).toBe("4 / 1 / auto / auto");
+   expect(tickSlots.find(x=>x.cls.includes("setting-mini-color")).area).toBe("3 / 1");
+   expect(tickSlots.find(x=>x.cls.includes("setting-mini-opacity")).area).toBe("4 / 1");
   }
   for(const path of ["popup:main","popup:secondary"]){
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
