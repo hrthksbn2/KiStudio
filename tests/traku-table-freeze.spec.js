@@ -32,6 +32,7 @@ test("Native date and column freeze share the same table",async({page})=>{
 test("Organize drag auto-scrolls the frozen table viewport and saves row order",async({page})=>{
  const habits=Array.from({length:40},(_,i)=>({id:"habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
  await page.addInitScript(data=>{
+  if(localStorage.getItem("tabiat.v1"))return;
   localStorage.setItem("tabiat.v1",JSON.stringify({habits:data,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
  },habits);
  await page.setViewportSize({width:390,height:844});
