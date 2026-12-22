@@ -60,3 +60,29 @@ test("Organize bar shows only a screen-centered three-line icon",async({page})=>
  await expect(page.locator("#ocn")).toBeVisible();
  await expect(page.locator("#osv")).toBeVisible();
 });
+
+
+test("Confirm Button uses font-matched arrow labels without button borders",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ const cancel=page.locator("#ocn");
+ const save=page.locator("#osv");
+ await expect(cancel).toHaveText(/Cancel </);
+ await expect(save).toHaveText(/> Save/);
+ for(const button of [cancel,save]){
+  expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
+  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(await page.locator("#obar .om").evaluate(el=>getComputedStyle(el).fontFamily));
+ }
+ const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+ const k=[yesterday.getFullYear(),String(yesterday.getMonth()+1).padStart(2,"0"),String(yesterday.getDate()).padStart(2,"0")].join("-");
+ await page.evaluate(dateKey=>{S.journals[dateKey]={title:"T",text:"Before",createdAt:new Date().toISOString()};save();openJournal(dateKey,false);},k);
+ await page.locator("#journalEdit").click();
+ await page.locator("#journalText").fill("After");
+ await expect(page.locator("#journalConfirmCancel")).toHaveText(/Cancel </);
+ await expect(page.locator("#journalConfirmSave")).toHaveText(/> Save/);
+ for(const button of [page.locator("#journalConfirmCancel"),page.locator("#journalConfirmSave")]){
+  expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
+  expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(await page.locator("#journalConfirmBar").evaluate(el=>getComputedStyle(el).fontFamily));
+ }
+});
