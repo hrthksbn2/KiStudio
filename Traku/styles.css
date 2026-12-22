@@ -817,3 +817,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-area:2/1!important;grid-template-columns:18px!important;justify-content:start!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only .setting-copy{grid-column:1!important}
 @media(max-width:360px){#ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-template-columns:17px!important}}
+
+#ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:minmax(0,1fr) 18px 18px!important}
+@media(max-width:360px){#ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:minmax(0,1fr) 17px 17px!important}}
