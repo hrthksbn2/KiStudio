@@ -777,7 +777,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 html.org #tw{max-height:none;overflow:auto}
 
 /* Keep the last table row reachable above the fixed bottom bar. */
-html:not(.org) #tw::after{content:"";display:block;height:88px;min-height:88px;pointer-events:none}
+html:not(.org) #tw::after{content:"";display:block;height:44px;min-height:44px;pointer-events:none}
+.bar{background-color:var(--c-bar)!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 
 /* Shared confirmation controls: Organize and edited past journals. */
 .confirm-button{font-family:inherit!important;font-size:var(--s-confirmBtn,12px)!important;line-height:1.2!important;color:var(--on-confirmBtn,#fff)!important;background:var(--c-confirmBtn,#222)!important;border:0!important;cursor:pointer}
