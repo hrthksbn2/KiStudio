@@ -770,6 +770,7 @@ $("#v").addEventListener("pointerdown",e=>{
  if(!orgOn||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
  const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle)return;
  const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
+ if(e.pointerType==="mouse"){beginDrag(tr,tr.classList.contains("ch"),e.clientX,e.clientY,$("#tw"));return;}
  const isCh=tr.classList.contains("ch");if(isCh&&!e.target.closest(".cl"))return;if(!isCh&&!tr.dataset.hid)return;
  const x0=e.clientX,y0=e.clientY,tw=$("#tw");
  const off=()=>{clearTimeout(tm);document.removeEventListener("pointermove",chk,true);document.removeEventListener("pointerup",off,true);document.removeEventListener("pointercancel",off,true)};
