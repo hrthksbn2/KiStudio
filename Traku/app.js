@@ -729,7 +729,7 @@ let orgOn=false,dragging=false,orgFitCleanup=null;
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
- $("#omt").textContent=l.og;$("#ocn").textContent=l.cx;$("#osv").textContent=l.save;$("#obar").hidden=false;
+ $("#ocn").textContent=l.cx;$("#osv").textContent=l.save;$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
  let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
  const fit=()=>{if(!orgOn||!tw||!bar)return;
