@@ -130,38 +130,52 @@ function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journal
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}const ms=S.lang==="ms";$("#journalPromptTitle").textContent=ms?"Simpan perubahan journal?":"Save journal changes?";$("#journalSaveYes").textContent=ms?"Ya, simpan":"Yes, save";$("#journalSaveNo").textContent=ms?"Tidak, buang":"No, discard";$("#journalPrompt").hidden=false}
 
 /* 04 — Appearance tokens and UI preferences */
-const EL=[["bg","--bg"],["catlist","--c-catlist",13,7,40],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["sln","--c-sln"]];
+const EL=[["bg","--bg"],["timePicker","--c-timePicker",16,7,40],["catlist","--c-catlist",13,7,40],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["sln","--c-sln"]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext","Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
 const FONT_GLYPHS="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const FONT_WEIGHTS=Object.freeze({"TT Octosquares Trial Bold":700});
+let FONT_GLYPH_METRICS={};
 let FONT_NORMALIZATION={};
+let FONT_NORMALIZATION_ERROR=null;
 let FONT_NORMALIZATION_PROMISE=null;
 async function buildFontNormalization(){
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
- if(!ctx)return {};
- await Promise.all(FONTS.map(name=>document.fonts.load('11px "'+name.replace(/"/g,'\\\"')+'"')));
+ if(!ctx)throw new Error("Canvas text metrics are unavailable");
+ await Promise.all(FONTS.map(name=>document.fonts.load((FONT_WEIGHTS[name]||400)+' 11px "'+name.replace(/"/g,'\\\"')+'"')));
  await document.fonts.ready;
- const areas={};
+ const areas={},metrics={};
  for(const name of FONTS){
-  ctx.font='11px "'+name.replace(/"/g,'\\\"')+'",system-ui,sans-serif';
+  const weight=FONT_WEIGHTS[name]||400;
+  ctx.font=weight+' 11px "'+name.replace(/"/g,'\\\"')+'",system-ui,sans-serif';
   const glyphAreas={};
   for(const glyph of FONT_GLYPHS){
-   const m=ctx.measureText(glyph),w=Math.abs(m.actualBoundingBoxLeft||0)+Math.abs(m.actualBoundingBoxRight||0),h=Math.max(0,(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0));
-   if(w>0&&h>0)glyphAreas[glyph]=w*h;
+   const m=ctx.measureText(glyph);
+   let w=Math.abs(m.actualBoundingBoxLeft||0)+Math.abs(m.actualBoundingBoxRight||0);
+   let h=Math.max(0,(m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0));
+   if(!(w>0))w=Math.abs(m.width||0);
+   if(!(h>0))h=Math.max(0,(m.fontBoundingBoxAscent||0)+(m.fontBoundingBoxDescent||0));
+   if(!(w>0&&h>0))throw new Error('Unable to measure '+glyph+' in '+name);
+   glyphAreas[glyph]=w*h;
   }
-  areas[name]=glyphAreas;
+  if(Object.keys(glyphAreas).length!==FONT_GLYPHS.length)throw new Error('Incomplete alphabet metrics for '+name);
+  areas[name]=glyphAreas;metrics[name]=glyphAreas;
  }
- const reference=areas.Symtext||{},scales={Symtext:1};
+ const reference=areas.Symtext;
+ if(!reference||Object.keys(reference).length!==52)throw new Error("Symtext reference metrics are incomplete");
+ const scales={Symtext:1};
  for(const name of FONTS){
   if(name==="Symtext")continue;
   const ratios=[];
   for(const glyph of FONT_GLYPHS){
-   const ref=reference[glyph],sample=(areas[name]||{})[glyph];
-   if(ref>0&&sample>0)ratios.push(Math.sqrt(ref/sample));
+   const ref=reference[glyph],sample=areas[name]&&areas[name][glyph];
+   if(!(ref>0&&sample>0))throw new Error('Missing '+glyph+' metrics for '+name);
+   ratios.push(Math.sqrt(ref/sample));
   }
-  scales[name]=ratios.length?Math.exp(ratios.reduce((sum,value)=>sum+Math.log(value),0)/ratios.length):1;
+  scales[name]=Math.exp(ratios.reduce((sum,value)=>sum+Math.log(value),0)/ratios.length);
  }
+ FONT_GLYPH_METRICS=metrics;
  return scales;
 }
 function applyUI(){
@@ -181,7 +195,37 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={sbg:"#ss .sheet",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb",sln:"#ss .rw,#ss .nr",timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl"};const fontRules=Object.entries(u.fonts).filter(([k,v])=>targets[k]&&FONT_OPTIONS.includes(v)).map(([k,v])=>{const entry=EL.find(e=>e[0]===k),scale=FONT_NORMALIZATION[v]||1,sizeRule=entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";return `${targets[k]}{font-family:"${v}",system-ui,sans-serif!important;${sizeRule}}`}).join("\n");fs.textContent=fontRules+`\n.sb small{font-size:calc(var(--s-hcf,13px)*.58*${FONT_NORMALIZATION[u.fonts.hcf]||1})!important}.sb b{font-size:calc(var(--s-hcf,13px)*${FONT_NORMALIZATION[u.fonts.hcf]||1})!important}\n#ss .sheet,#ss .sheet :not(.font-preview){font-family:"${FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans"}",system-ui,sans-serif!important}`;if(!FONT_NORMALIZATION_PROMISE){FONT_NORMALIZATION_PROMISE=buildFontNormalization().then(scales=>{FONT_NORMALIZATION=scales;FONT_NORMALIZATION_PROMISE=true;applyUI()}).catch(()=>{FONT_NORMALIZATION_PROMISE=true})}}
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
+const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
+ const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:"Plus Jakarta Sans";
+ const scale=FONT_NORMALIZATION[font]||1,entry=EL.find(e=>e[0]===k);
+ if(k==="timePicker")return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;--ts-font-scale:calc(var(--s-timePicker,16px)/16*${scale})!important}`;
+ const sizeRule=entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";
+ return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;${sizeRule}}`;
+}).join("\n");
+const hcfFont=FONT_OPTIONS.includes(u.fonts.hcf)?u.fonts.hcf:"Plus Jakarta Sans",hcfScale=FONT_NORMALIZATION[hcfFont]||1;
+const settingsFont=FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
+fs.textContent=fontRules+`
+.sb small{font-size:calc(var(--s-hcf,13px)*.58*${hcfScale})!important}
+.sb b{font-size:calc(var(--s-hcf,13px)*${hcfScale})!important}
+#ss .sheet{font-family:"${settingsFont}",system-ui,sans-serif!important}
+#tsh .sheet h2{font-size:calc(14px*var(--ts-font-scale,1))!important}
+#tsh .ts-wheel-item{font-size:calc(16px*var(--ts-font-scale,1))!important}
+#tsh .ts-wheel-item[aria-selected=true]{font-size:calc(20px*var(--ts-font-scale,1))!important}
+#tsh .ts-date-wheels .ts-wheel-item{font-size:calc(14px*var(--ts-font-scale,1))!important}
+#tsh .ts-date-wheels .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
+#tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
+#tsh .ts-actions .btn{font-size:calc(10px*var(--ts-font-scale,1))!important}
+`;
+if(!FONT_NORMALIZATION_PROMISE){
+ FONT_NORMALIZATION_PROMISE=buildFontNormalization().then(scales=>{
+  FONT_NORMALIZATION=scales;FONT_NORMALIZATION_ERROR=null;FONT_NORMALIZATION_PROMISE=true;applyUI();
+ }).catch(error=>{
+  FONT_NORMALIZATION_ERROR=String(error&&error.message||error);
+  FONT_NORMALIZATION=Object.fromEntries(FONTS.map(name=>[name,1]));
+  FONT_NORMALIZATION_PROMISE=true;applyUI();
+ });
+}}
 function curHex(v){const e=document.createElement("i");e.style.color="var("+v+")";document.body.appendChild(e);const cs=getComputedStyle(e).color,m=cs.match(/[\d.]+/g),sc=cs.startsWith("color(")?255:1;e.remove();return "#"+m.slice(0,3).map(x=>Math.max(0,Math.min(255,Math.round(+x*sc))).toString(16).padStart(2,"0")).join("")}
 function h2x(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
 function x2h(x){const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,mx?d/mx:0,mx]}
