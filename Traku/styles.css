@@ -28,13 +28,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nv{width:40px;height:40px;border:0;background:none;color:var(--c-ar);display:grid;place-items:center;cursor:pointer;padding:0}
 
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
-.tw{overflow-x:auto;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
+.tw{margin:0 -16px;-webkit-overflow-scrolling:touch}
 /* Frozen header row: preserve exact source-column widths while scrolling. */
 /* One native scroll surface: the date row and column share the table's coordinates. */
 #tw{overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}
-#tw thead tr:last-child>th{position:sticky;top:0;z-index:10;background:var(--bg)}
+#tw thead tr.wkr>th{position:sticky;top:0;z-index:14;background:var(--bg)}
+#tw thead tr.wkr>th.nm{z-index:16}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
-#tw thead tr:last-child>th.nm{z-index:12}
+#tw.at-bottom tfoot{position:sticky;bottom:0;z-index:14;background:var(--bg)}
+#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{background:var(--bg)}
+#tw.at-bottom tfoot th.nm{z-index:16}
 
 
 
@@ -115,7 +118,6 @@ body{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",
 .yr,.hd h1{font-weight:400;letter-spacing:-.04em}
 
 .stk{border-bottom:1px solid var(--ink)}
-.tw{margin-top:0}
 thead th{font-weight:500;border-bottom:var(--ln) solid var(--th)}
 th.nm button{font-weight:500}
 .lg{font-weight:500;letter-spacing:.06em}
@@ -215,7 +217,6 @@ th.nm{z-index:3}
 .nr em{display:inline-flex;align-items:center;gap:8px}
 .nr.lr::after{content:""}
 .nr.lr[aria-pressed=true]::after{content:"\2713";font-size:18px;color:var(--ink)}
-.bar{grid-template-columns:1fr}
 .stk{z-index:8}
 .nr.act::after{content:""}
 .obar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--c-bar);border-top:var(--ln) solid var(--th);color:var(--c-st)}
@@ -772,9 +773,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .org tbody.grp tr>th.nm{cursor:grab}
 .org tbody.grp tr>th.dg{cursor:grabbing}
 
-
-/* Organize height is measured from the visible table top to its fixed action bar. */
-html.org #tw{max-height:none;overflow:auto}
 
 
 /* Shared confirmation controls: Organize and edited past journals. */
