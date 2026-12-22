@@ -754,7 +754,7 @@ function beginDrag(tr,isCh,x0,y0,tw){
   items.forEach((x,j)=>{if(j===i0)return;let offset=0;
    if(j>i0&&center>tp[j]+hh[j]/2){offset=-H0;up++;fin+=hh[j]}
    else if(j<i0&&center<tp[j]+hh[j]/2){offset=H0;dn++;fin-=hh[j]}
-   cs[j].forEach(q=>{q.style.transform=offset?`translateY(${offset}px)`):""})})};
+   cs[j].forEach(q=>{q.style.transform=offset?`translateY(${offset}px)`:""})})};
  const mv=ev=>{py=ev.clientY;place()};
  const tick=()=>{const r=tw.getBoundingClientRect();if(py<r.top+50)tw.scrollTop=Math.max(0,tw.scrollTop-10);else if(py>r.bottom-90)tw.scrollTop=Math.min(tw.scrollHeight-tw.clientHeight,tw.scrollTop+10);place();raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);
