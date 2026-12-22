@@ -18,13 +18,15 @@ test("Native date and column freeze share the same table",async({page})=>{
  const m=await measure();expect(m.scrollTop).toBeGreaterThan(0);expect(m.scrollLeft).toBeGreaterThan(0);
  expect(Math.abs(m.a.left-m.container.left)).toBeLessThan(1.5);
  expect(Math.abs(m.a.top-m.container.top)).toBeLessThan(1.5);
- expect(Math.abs(m.week.top-m.container.top),"Week row must freeze at the top edge of the table viewport").toBeLessThan(1.5);
+ expect(Math.abs(m.day.top-m.container.top),"Day & Date row must freeze at the top edge of the table viewport").toBeLessThan(1.5);
+ expect(m.week.top).toBeLessThan(m.container.top-1.5);
  expect(Math.abs(m.day.left-m.body.left)).toBeLessThan(1.5);
  await tw.evaluate(e=>{e.scrollLeft=260;e.scrollTop=400});await page.waitForTimeout(100);
  const n=await measure();
  expect(Math.abs(n.a.left-m.a.left)).toBeLessThan(1.5);
  expect(Math.abs(n.a.top-m.a.top)).toBeLessThan(1.5);
- expect(Math.abs(n.week.top-m.week.top),"Week row must remain frozen while vertical scrolling").toBeLessThan(1.5);
+ expect(Math.abs(n.day.top-m.day.top),"Day & Date row must remain frozen while vertical scrolling").toBeLessThan(1.5);
+ expect(n.week.top).toBeLessThan(m.week.top-100,"Week row must scroll away instead of freezing");
  expect(Math.abs(n.day.left-n.body.left)).toBeLessThan(1.5);
  expect(Math.abs((m.day.left-n.day.left)-(n.scrollLeft-m.scrollLeft))).toBeLessThan(1.5);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.length)).toBe(40);
