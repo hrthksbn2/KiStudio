@@ -756,7 +756,7 @@ function beginDrag(tr,isCh,x0,y0,tw){
    else if(j<i0&&center<tp[j]+hh[j]/2){offset=H0;dn++;fin-=hh[j]}
    cs[j].forEach(q=>{q.style.transform=offset?`translateY(${offset}px)`:""})})};
  const mv=ev=>{py=ev.clientY;place()};
- const tick=()=>{const r=tw.getBoundingClientRect(),head=$(".stk").getBoundingClientRect(),top=Math.max(r.top,Math.min(innerHeight,head.bottom)),bottom=Math.min(r.bottom,innerHeight);if(py<top+50)tw.scrollTop=Math.max(0,tw.scrollTop-10);else if(py>bottom-90)tw.scrollTop=Math.min(tw.scrollHeight-tw.clientHeight,tw.scrollTop+10);place();raf=requestAnimationFrame(tick)};
+ const tick=()=>{const r=tw.getBoundingClientRect(),head=$(".stk"),bottom=Math.min(r.bottom,innerHeight),top=Math.min(bottom,Math.max(r.top,head?head.getBoundingClientRect().bottom:r.top));if(py>bottom-90)tw.scrollTop=Math.min(tw.scrollHeight-tw.clientHeight,tw.scrollTop+12);else if(py<top+50)tw.scrollTop=Math.max(0,tw.scrollTop-12);place();raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);
  const end=()=>{dragging=false;cancelAnimationFrame(raf);removeEventListener("pointermove",mv);removeEventListener("pointerup",end);removeEventListener("pointercancel",end);
   cs[i0].forEach(q=>{q.style.transition="transform .22s cubic-bezier(.2,.8,.2,1)";q.style.transform=`translateY(${fin}px)`});
