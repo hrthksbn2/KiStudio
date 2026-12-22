@@ -52,7 +52,7 @@ test("Every element's first subsetting starts at A1 across all Pages sections",a
     const mini=minis.nth(j);
     expect(["a1","b1","a2","b2","a3","b3"]).toContain(await mini.getAttribute("data-slot"));
     const buttons=mini.locator("button");
-    for(let k=0;k<await buttons.count();k++)expect(await buttons.nth(k).evaluate(b=>b.parentElement===mini.elementHandle())).toBeTruthy();
+    for(let k=0;k<await buttons.count();k++)expect(await buttons.nth(k).evaluate(b=>b.parentElement.classList.contains("setting-mini"))).toBeTruthy();
    }
   }
  }
