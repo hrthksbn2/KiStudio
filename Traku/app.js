@@ -936,9 +936,9 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
  if(d.f){S.ui.font=d.f;applyUI();save();document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===d.f));return}
  if(t.id==="rs"){resetConfirmStep=1;renderSet();return}
-  if(d.resetCancel||d.resetNo){resetConfirmStep=0;renderSet();return}
-  if(d.resetNext){resetConfirmStep=2;renderSet();return}
-  if(d.resetYes){S.ui={col:{},sz:{}};applyUI();save();resetConfirmStep=0;renderSet();return}
+  if("resetCancel" in d||"resetNo" in d){resetConfirmStep=0;renderSet();return}
+  if("resetNext" in d){resetConfirmStep=2;renderSet();return}
+  if("resetYes" in d){S.ui={col:{},sz:{}};applyUI();save();resetConfirmStep=0;renderSet();return}
  if(t.id==="pv"||t.id==="nx"){cur=new Date(cur.getFullYear(),cur.getMonth()+(t.id==="pv"?-1:1),1);scr=true;render();return}
   if(t.id==="ad"){if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")return openSheet(null);setPage("table");return}
  if(d.dsort){dashSort=(dashSort+1)%4;renderDash();return}
