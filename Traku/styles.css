@@ -32,12 +32,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Frozen header row: preserve exact source-column widths while scrolling. */
 /* One native scroll surface: the date row and column share the table's coordinates. */
 #tw{overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}
-#tw thead tr.wkr>th{position:sticky;top:0;z-index:14;background:var(--bg)}
-#tw thead tr.wkr>th.nm{z-index:16}
+#tw thead{position:sticky;top:0;z-index:14;background:var(--bg)}
+#tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
-#tw.at-bottom tfoot{position:sticky;bottom:0;z-index:14;background:var(--bg)}
-#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{background:var(--bg)}
-#tw.at-bottom tfoot th.nm{z-index:16}
+#tw thead th.nm{z-index:16}
+#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
+#tw.at-bottom tfoot>tr>th.nm{z-index:16}
 
 
 
@@ -774,6 +774,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .org tbody.grp tr>th.dg{cursor:grabbing}
 
 
+
+/* Organize mode keeps its own measured table viewport. */
+html.org #tw{max-height:none;overflow:auto}
 
 /* Shared confirmation controls: Organize and edited past journals. */
 .confirm-button{font-family:inherit!important;font-size:var(--s-confirmBtn,12px)!important;line-height:1.2!important;color:var(--on-confirmBtn,#fff)!important;background:var(--c-confirmBtn,#222)!important;border:0!important;cursor:pointer}
