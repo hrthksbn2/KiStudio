@@ -78,6 +78,7 @@ test("Bottom bar stays solid and the final Write Journal row remains tappable",a
  const tw=page.locator("#tw");
  const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").height}));
  expect(parseFloat(space.after)).toBe(44);
+ expect(await tw.evaluate(el=>getComputedStyle(el).paddingBottom)).toBe("0px");
  expect(space.scrollHeight).toBeGreaterThan(space.height);
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
  const today=await page.locator("#tw [data-journal-edit]").evaluateAll(buttons=>{
