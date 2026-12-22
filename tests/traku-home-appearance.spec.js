@@ -33,6 +33,12 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
      expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
      const color=layout.groups.find(g=>g.color);
      if(color)expect(color.slot,path+" row "+i+" Color must stay at B1").toBe("b1");
+     if(await row.locator(":scope > .setting-mini-opacity").count()){
+      const opacitySlot=await row.locator(":scope > .setting-mini-opacity").getAttribute("data-slot");
+      expect(opacitySlot,path+" row "+i+" Opacity must never occupy B1").not.toBe("b1");
+     }
+     const occupied=layout.groups.map(g=>g.slot);
+     expect(new Set(occupied).size,path+" row "+i+" subsettings must not overlap grid slots").toBe(occupied.length);
      for(const cell of layout.groups){
       expect(slotOrder,path+" row "+i+" slot must be valid").toContain(cell.slot);
       expect(cell.width,path+" row "+i+" group at "+cell.slot+" must occupy one column").toBeLessThan(layout.width*.65);
@@ -70,6 +76,9 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    const tick=page.locator("#ss #sb .tick-settings-row");
    const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
    expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
+   const tickSlots=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({cls:[...n.classList],area:getComputedStyle(n).gridArea})));
+   expect(tickSlots.find(x=>x.cls.includes("setting-mini-color")).area).toBe("3 / 1 / auto / auto");
+   expect(tickSlots.find(x=>x.cls.includes("setting-mini-opacity")).area).toBe("4 / 1 / auto / auto");
   }
   for(const path of ["popup:main","popup:secondary"]){
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
