@@ -18,8 +18,9 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
     const last=el.querySelector("tfoot tr:last-child"),week=el.querySelector("thead tr.wkr"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),w=week.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
-    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
+    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content,weekPosition:getComputedStyle(week).position,weekTopCss:getComputedStyle(week).top,theadPosition:getComputedStyle(week.parentElement).position,footPosition:getComputedStyle(el.querySelector("tfoot")).position,footCellPosition:getComputedStyle(last.children[0]).position,footCellBottomCss:getComputedStyle(last.children[0]).bottom};
    });
+   console.log("TABLE_EDGE_METRICS",JSON.stringify(m));
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(m.scrollY).toBe(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
