@@ -195,7 +195,7 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div,#journalSwipeHint",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2,.tw table th.nm .tl",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
  const inheritedSettingsFont=["shd","sit","stx","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
  const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedSettingsFont;
@@ -213,9 +213,10 @@ fs.textContent=fontRules+`
 #tsh .sheet h2{font-size:calc(14px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-item{font-size:calc(16px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-item[aria-selected=true]{font-size:calc(20px*var(--ts-font-scale,1))!important}
-#tsh .ts-date-wheels .ts-wheel-item{font-size:calc(14px*var(--ts-font-scale,1))!important}
-#tsh .ts-date-wheels .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
+#tsh #tsDayWheel .ts-wheel-item,#tsh #tsMonthWheel .ts-wheel-item,#tsh #tsYearWheel .ts-wheel-item{font-size:calc(14px*var(--ts-font-scale,1))!important}
+#tsh #tsDayWheel .ts-wheel-item[aria-selected=true],#tsh #tsMonthWheel .ts-wheel-item[aria-selected=true],#tsh #tsYearWheel .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
+#tsh #tsErr{font-size:calc(11px*var(--ts-font-scale,1))!important}
 #tsh .ts-actions .btn{font-size:calc(10px*var(--ts-font-scale,1))!important}
 `;
 if(!FONT_NORMALIZATION_PROMISE){
