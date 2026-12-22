@@ -480,6 +480,7 @@ function renderSet(){
   if(setting==="color"){const color=u.col[key]||(key==="holdMain"?(u.col.ad||"#111111"):key==="holdSecond"?"#555555":e[1]?curHex(e[1]):"#555555");h=`<div class="rw" id="r-${key}"><div class="rh"><span>Color</span><button class="swb" data-sw="${key}" style="background:${color}" aria-label="Color"></button><button type="button" class="setting-copy" data-cp="${key}" aria-label="${l.cp} color" title="${l.cp}">C</button><button type="button" class="setting-copy" data-ps="${key}" ${clipC?"":"disabled"} aria-label="${l.ps} color" title="${l.ps}">P<i style="background:${clipC||"transparent"}"></i></button></div></div>`;}
  }
  $("#sb").innerHTML=h;
+ if(pg==="theme-installer"&&themeOpenRole!==null)themeSyncPicker(themeOpenRole);
  const resetButton=$("#rs");if(resetButton){resetButton.textContent=l.rs;resetButton.hidden=pg!=="system";}
  if(setting==="color"&&EL.some(e=>e[0]===key))openPk(key);
  if(pg==="popup:main"||pg==="popup:secondary")openPk(pg==="popup:main"?"holdMain":"holdSecond");
