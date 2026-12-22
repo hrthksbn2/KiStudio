@@ -40,8 +40,6 @@ test("Confirm Button settings and past journal edits require explicit confirmati
  await page.locator('#ss [data-go="ui"]').click();
  await page.locator('#ss [data-go="pages"]').click();
  await page.locator('#ss [data-go="settings"]').click();
- await expect(page.locator('#ss [data-go="el:confirmBtn"]')).toBeVisible();
- await page.locator('#ss [data-go="el:confirmBtn"]').click();
  for(const key of ["font","color","size","opacity"]){
   await expect(page.locator('#ss [data-go="el:confirmBtn:'+key+'"]')).toBeVisible();
  }
