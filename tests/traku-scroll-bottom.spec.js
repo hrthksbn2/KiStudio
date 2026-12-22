@@ -17,6 +17,7 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
     const last=el.querySelector("tfoot tr:last-child"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
     return {lastBottom:r.bottom,containerTop:c.top,containerBottom:c.bottom,containerHeight:c.height,clientHeight:el.clientHeight,maxHeight:getComputedStyle(el).maxHeight,barTop:b.top,viewport:innerHeight,scrollY,appBottom:document.querySelector("#app").getBoundingClientRect().bottom,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
    });
+   console.log("TABLE_SEAM_GEOMETRY",JSON.stringify(m));
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.lastBottom).toBeLessThanOrEqual(m.containerBottom+2);
