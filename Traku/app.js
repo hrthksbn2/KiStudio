@@ -765,10 +765,10 @@ function beginDrag(tr,isCh,x0,y0,tw){
    requestAnimationFrame(()=>cs.forEach(a=>a.forEach(q=>{q.style.transition=""})))},230)};
  addEventListener("pointermove",mv);addEventListener("pointerup",end);addEventListener("pointercancel",end)}
 $("#v").addEventListener("pointerdown",e=>{
- if(!orgOn||(e.pointerType==="mouse"&&e.button!==0))return;
- const handle=e.target.closest("th.nm");if(!handle)return;
+ if(!orgOn||dragging||(e.pointerType==="mouse"&&e.button!==0))return;
+ const handle=e.target.closest("th.nm, tbody.grp tr.ch > th");if(!handle)return;
  const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
- const isCh=tr.classList.contains("ch");if(!isCh&&!tr.dataset.hid)return;
+ const isCh=tr.classList.contains("ch");if(isCh&&!e.target.closest(".cl"))return;if(!isCh&&!tr.dataset.hid)return;
  const x0=e.clientX,y0=e.clientY,tw=$("#tw"),root=e.currentTarget;
  if(root.setPointerCapture&&e.pointerId!=null){try{root.setPointerCapture(e.pointerId)}catch(err){}}
  const off=()=>{clearTimeout(tm);removeEventListener("pointermove",chk);removeEventListener("pointerup",off);removeEventListener("pointercancel",off)};
