@@ -800,3 +800,9 @@ html.org #tw{max-height:none;overflow:auto}
 #ss #sb .reset-confirm-warning{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 2px!important;box-sizing:border-box!important;text-align:center!important;overflow-wrap:anywhere!important;font-size:var(--s-sit,14px)!important;line-height:1.45!important;color:var(--c-sit,var(--ink))!important}
 #ss #sb .reset-confirm-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 #ss #sb .reset-confirm-actions>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:36px!important;margin:0!important;padding:6px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sbt,12px)!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important;cursor:pointer!important}
+
+
+/* Table is the only vertical scroll surface on the table page. Keep the document fixed so swipes cannot slide the final rows behind the fixed bottom bar. */
+html.table-page,html.table-page body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.table-page body{min-height:0}
+html.table-page #tw{overscroll-behavior:contain;touch-action:pan-x pan-y}
