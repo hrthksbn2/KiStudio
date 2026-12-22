@@ -99,8 +99,11 @@ test("Home > Table > Background Color control is positioned in A1",async({page})
  await page.locator('#ss [data-go="home:table"]').click();
  const row=page.locator("#r-bg");
  await expect(row).toBeVisible();
- await expect(row.locator('.setting-mini[data-slot="a1"] .setting-open')).toHaveText("Color");
- await expect(row.locator('.setting-mini[data-slot="b1"] .setting-reset')).toHaveCount(1);
- const colorCell=await row.locator('.setting-mini[data-slot="a1"]').evaluate(el=>getComputedStyle(el).gridArea);
+ const colorGroup=row.locator('.setting-mini[data-slot="a1"]');
+ await expect(colorGroup.locator(".setting-open")).toHaveText("Color");
+ await expect(colorGroup.locator(".setting-copy")).toHaveCount(3);
+ await expect(row.locator('.setting-mini[data-slot="b1"]')).toHaveCount(0);
+ await expect(row.locator(".setting-mini")).toHaveCount(1);
+ const colorCell=await colorGroup.evaluate(el=>getComputedStyle(el).gridArea);
  expect(colorCell).toContain("2 / 1");
 });
