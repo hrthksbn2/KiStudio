@@ -158,17 +158,33 @@ test("Uploaded fonts are selectable and available as offline app assets",async({
 });
 
 
-test("Header Month and Year font sizes can be adjusted from 10px to 40px",async({page})=>{
+test("Header Month and Year font sizes can be adjusted from 7px to 40px",async({page})=>{
  await page.goto("/Traku/index.html");
  for(const [key,expectedDefault] of [["yr",15],["mo",20]]){
   await page.evaluate(k=>{setStack=["ui","pages","home","home:header","el:"+k,"size"];renderSet();document.querySelector("#ss").hidden=false},key);
   const size=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
-  await expect(size).toHaveAttribute("min","10");
+  await expect(size).toHaveAttribute("min","7");
   await expect(size).toHaveAttribute("max","40");
   await expect(size).toHaveValue(String(expectedDefault));
   await size.evaluate(el=>{el.value="40";el.dispatchEvent(new Event("input",{bubbles:true}))});
   await expect(page.locator('#ss #sb .rw output').first()).toHaveText("40px");
   const applied=await page.evaluate(k=>getComputedStyle(document.documentElement).getPropertyValue("--s-"+k).trim(),key);
   expect(applied).toBe("40px");
+ }
+});
+
+test("Font families are calibrated against Symtext across all 52 letters",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
+ const calibration=await page.evaluate(()=>({glyphCount:FONT_GLYPHS.length,scales:FONT_NORMALIZATION}));
+ expect(calibration.glyphCount).toBe(52);
+ expect(Object.keys(calibration.scales)).toHaveLength(13);
+ expect(calibration.scales.Symtext).toBe(1);
+ for(const scale of Object.values(calibration.scales))expect(Number.isFinite(scale)&&scale>0).toBeTruthy();
+ for(const [path,key] of [[["ui","pages","home","home:table","el:nm","size"],"nm"],[["ui","pages","home","home:header","el:yr","size"],"yr"]]){
+  await page.evaluate(p=>{setStack=p;renderSet();document.querySelector("#ss").hidden=false},path);
+  const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
+  await expect(slider).toHaveAttribute("min","7");
+  await expect(slider).toHaveAttribute("max","40");
  }
 });
