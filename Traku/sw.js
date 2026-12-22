@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v124";
+const CACHE_NAME = "traku-pages-v125";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -20,7 +20,13 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    await Promise.all(APP_SHELL.map(async path => {
+      const url = new URL(path, self.registration.scope);
+      const request = new Request(url.href, { cache: "reload" });
+      const response = await fetch(request);
+      if (!response.ok) throw new Error("Failed to refresh app shell: " + path);
+      await cache.put(url.href, response);
+    }));
     await self.skipWaiting();
   })());
 });
