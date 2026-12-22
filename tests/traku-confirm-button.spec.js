@@ -118,6 +118,10 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
  await page.locator("#rs").click();
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
+ await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
+ await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","flex");
+ await expect(page.locator("[data-reset-cancel]")).toHaveText("< Cancel");
+ await expect(page.locator("[data-reset-next]")).toHaveText("Reset >");
  await page.locator("[data-reset-next]").click();
  await expect(page.getByText("Proceed to reset")).toBeVisible();
  await page.locator("[data-reset-no]").click();
@@ -128,4 +132,12 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
  expect(after.habits).toEqual(before.habits);expect(after.logs).toEqual(before.logs);expect(after.journals).toEqual(before.journals);
  expect(after.ui.col).toEqual({});expect(after.ui.sz).toEqual({});
+});
+
+
+test("Reset to Default label matches System navigation font size",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["system"];renderSet();document.querySelector("#ss").hidden=false});
+ const sizes=await page.locator("#ss .system-grid .nr span").evaluateAll(es=>es.map(e=>getComputedStyle(e).fontSize));
+ expect(new Set(sizes).size).toBe(1);
 });
