@@ -68,6 +68,13 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
    const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name',{hasText:"Weekend Background"})});
    await expect(weekend).toHaveCount(1);
+   const background=page.locator("#ss #sb #r-bg");
+   await expect(background).toHaveCount(1);
+   const backgroundGroups=background.locator(":scope > .setting-mini");
+   await expect(backgroundGroups).toHaveCount(1);
+   await expect(backgroundGroups.first()).toHaveAttribute("data-slot","a1");
+   await expect(backgroundGroups.first().locator(".setting-copy")).toHaveCount(3);
+   await expect(background.locator(".setting-mini-reset-only")).toHaveCount(0);
    const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,slot:n.dataset.slot,color:n.classList.contains("setting-mini-color")}}));
    expect(weekendGroups).toHaveLength(2);
    expect(weekendGroups.find(g=>g.color).slot).toBe("b1");
