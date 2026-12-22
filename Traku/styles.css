@@ -812,3 +812,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 /* Arrows Font control: explicit visibility safeguard */
 #ss #sb [data-go="el:ar:font"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #ss #sb .setting-list-row [data-go="el:ar:font"]{min-width:0!important;width:100%!important}
+
+/* A color-only row uses A1 for its standalone Reset action; Color stays in B1. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-area:2/1!important;grid-template-columns:18px!important;justify-content:start!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only .setting-copy{grid-column:1!important}
+@media(max-width:360px){#ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-template-columns:17px!important}}
