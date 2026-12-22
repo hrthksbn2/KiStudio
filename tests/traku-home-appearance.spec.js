@@ -184,6 +184,17 @@ test("Font families are calibrated against Symtext across all 52 letters",async(
  expect(Object.keys(calibration.scales)).toHaveLength(13);
  expect(calibration.scales.Symtext).toBe(1);
  for(const scale of Object.values(calibration.scales))expect(Number.isFinite(scale)&&scale>0).toBeTruthy();
+ const defaultMetrics=await page.evaluate(()=>{
+  const scale=FONT_NORMALIZATION["Plus Jakarta Sans"]||1;
+  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:15*scale};
+ });
+ expect(Math.abs(defaultMetrics.size-defaultMetrics.expected)).toBeLessThan(.15);
+ await page.evaluate(()=>{S.ui.fonts.yr="Digital Play St";applyUI()});
+ const selectedMetrics=await page.evaluate(()=>{
+  const scale=FONT_NORMALIZATION["Digital Play St"]||1;
+  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:15*scale};
+ });
+ expect(Math.abs(selectedMetrics.size-selectedMetrics.expected)).toBeLessThan(.15);
  for(const [path,key] of [[["ui","pages","home","home:table","el:nm:size"],"nm"],[["ui","pages","home","home:header","el:yr:size"],"yr"]]){
   await page.evaluate(p=>{setStack=p;renderSet();document.querySelector("#ss").hidden=false},path);
   const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
