@@ -121,6 +121,8 @@ function render(){
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
  fitTableViewport();
+ tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
+ updateTableEdgeLock(tw);
 }
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
@@ -731,13 +733,16 @@ addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck"
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
 let tableFitFrame=0;
+function updateTableEdgeLock(tw){
+ const max=tw.scrollHeight-tw.clientHeight;
+ tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
+}
 function fitTableViewport(){
  const tw=$("#tw"),bar=$(".bar");
  if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
  const top=tw.getBoundingClientRect().top,bottom=bar.getBoundingClientRect().top;
- // The table has an 8px trailing layout inset; include it in the scrollport height so the final row border lands exactly on the bar edge at max scroll.
- tw.style.height=Math.max(0,bottom-top+8)+"px";
- tw.style.maxHeight="none";
+ tw.style.height=Math.max(0,bottom-top)+"px";
+ updateTableEdgeLock(tw);
 }
 function scheduleTableViewportFit(){
  cancelAnimationFrame(tableFitFrame);
@@ -761,7 +766,7 @@ function enterOrg(){if(pgN!=="table")setPage("table");
   const visibleBottom=vv?Math.min(b.top,vv.offsetTop+vv.height):Math.min(b.top,innerHeight);
   const sticky=$(".stk"),visibleTop=Math.max(r.top,sticky?sticky.getBoundingClientRect().bottom:r.top);
   const h=Math.max(120,Math.floor(visibleBottom-visibleTop));
-  tw.style.height=h+"px";tw.style.maxHeight="none";
+  tw.style.height=h+"px";
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
  schedule();addEventListener("resize",schedule,{passive:true});
