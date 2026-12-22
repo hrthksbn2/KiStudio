@@ -188,7 +188,7 @@ function applyUI(){
  if(!isRecord(u.col))u.col={};if(!isRecord(u.sz))u.sz={};if(!isRecord(u.opacity))u.opacity={};if(!isRecord(u.fonts))u.fonts={};
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
  if(!u.hl)u.hl={ym:"c",a:1,b:2,c:5,d:6,e:3,f:4};if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}document.documentElement.dataset.hy=u.hl.ym;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
- if(!u.opacity)u.opacity={};if(!u.fonts)u.fonts={};for(const [k,v,d] of EL){const op=u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
+ if(!u.opacity)u.opacity={};if(!u.fonts)u.fonts={};for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
  u.col.hd?r.setProperty("--on-hd",lum(u.col.hd)>.18?"#000":"#fff"):r.removeProperty("--on-hd");
  u.col.confirmBtn?r.setProperty("--on-confirmBtn",lum(u.col.confirmBtn)>.18?"#000":"#fff"):r.removeProperty("--on-confirmBtn");
