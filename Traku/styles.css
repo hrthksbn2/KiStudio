@@ -766,3 +766,8 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss #sb [data-go="el:ar:font"]{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #ss #sb .setting-list-row [data-go="el:ar:font"]{min-width:0!important;width:100%!important}
 @media(max-width:360px){#ss #sb .setting-list-row.has-subsettings{column-gap:6px!important;row-gap:7px!important}#ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:minmax(0,1fr) 17px 17px 17px!important;gap:2px!important}#ss #sb .setting-list-row.has-subsettings .setting-copy{width:17px!important;min-width:17px!important;max-width:17px!important;height:21px!important;min-height:21px!important}#ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-template-columns:17px!important}#ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:minmax(0,1fr) 17px 17px!important}#ss #sb .tick-color-tools{grid-template-columns:minmax(0,1fr) 17px 17px 17px 30px!important}#ss #sb .tick-size-tools{grid-template-columns:32px minmax(28px,1fr) auto 17px 17px 17px!important}}
+
+/* Organize: keep category drag handles usable inside the frozen table. */
+.org tbody.grp tr.ch>th{touch-action:none;cursor:grab}
+.org tbody.grp tr>th.nm{cursor:grab}
+.org tbody.grp tr>th.dg{cursor:grabbing}
