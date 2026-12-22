@@ -29,3 +29,32 @@ test("Native date and column freeze share the same table",async({page})=>{
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
 });
+test("Organize drag auto-scrolls the frozen table viewport and saves row order",async({page})=>{
+ const habits=Array.from({length:40},(_,i)=>({id:"habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
+ await page.addInitScript(data=>{
+  localStorage.setItem("tabiat.v1",JSON.stringify({habits:data,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
+ },habits);
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ const tw=page.locator("#tw"),first=page.locator('#tw tr[data-hid="habit-0"] th.nm');
+ const start=await first.boundingBox(),viewport=await tw.boundingBox();
+ expect(start).not.toBeNull();expect(viewport).not.toBeNull();
+ await page.mouse.move(start.x+Math.min(start.width/2,48),start.y+start.height/2);
+ await page.mouse.down();
+ await page.waitForTimeout(270);
+ await page.mouse.move(viewport.x+viewport.width-18,viewport.y+viewport.height-18,{steps:8});
+ await page.waitForTimeout(650);
+ const scrollTop=await tw.evaluate(el=>el.scrollTop);
+ expect(scrollTop,"drag should auto-scroll the internal frozen table viewport").toBeGreaterThan(0);
+ await page.mouse.up();
+ await page.waitForTimeout(280);
+ const order=await page.locator("#tw tbody.grp tr[data-hid]").evaluateAll(rows=>rows.map(row=>row.dataset.hid));
+ expect(order.indexOf("habit-0"),"dragged habit should move down the table").toBeGreaterThan(0);
+ await page.locator("#osv").click();
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.map(h=>h.id));
+ expect(saved.indexOf("habit-0")).toBeGreaterThan(0);
+ await page.reload();
+ const afterReload=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.map(h=>h.id));
+ expect(afterReload).toEqual(saved);
+});
