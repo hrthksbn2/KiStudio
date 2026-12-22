@@ -31,7 +31,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tw{overflow-x:auto;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
 /* Frozen header row: preserve exact source-column widths while scrolling. */
 /* One native scroll surface: the date row and column share the table's coordinates. */
-#tw{max-height:calc(100dvh - 194px);overflow:auto;isolation:isolate;overscroll-behavior-x:contain}
+#tw{max-height:calc(100dvh - 202px);overflow:auto;isolation:isolate;overscroll-behavior-x:contain}
 #tw thead tr:last-child>th{position:sticky;top:0;z-index:10;background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child>th.nm{z-index:12}
