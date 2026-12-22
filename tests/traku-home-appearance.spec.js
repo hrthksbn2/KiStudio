@@ -28,7 +28,8 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
     expect(layout.groups[0].y,path+" row "+i+" label must be above first subsetting").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
     const slotOrder=["a1","a2","b1","b2","c1"];
-    if(!row.evaluate(el=>el.classList.contains("tick-settings-row"))){
+    const isTick=await row.evaluate(el=>el.classList.contains("tick-settings-row"));
+    if(!isTick){
      expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
      const color=layout.groups.find(g=>g.color);
      if(color)expect(color.slot,path+" row "+i+" Color must stay at B1").toBe("b1");
@@ -57,10 +58,12 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
    const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name',{hasText:"Weekend Background"})});
    await expect(weekend).toHaveCount(1);
-   const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
+   const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,slot:n.dataset.slot,color:n.classList.contains("setting-mini-color")}}));
    expect(weekendGroups).toHaveLength(2);
-   expect(Math.abs(weekendGroups[0].y-weekendGroups[1].y)).toBeLessThanOrEqual(1);
-   expect(weekendGroups[1].x).toBeGreaterThan(weekendGroups[0].x);
+   expect(weekendGroups.find(g=>g.color).slot).toBe("b1");
+   expect(weekendGroups.find(g=>g.slot==="a1")).toBeTruthy();
+   expect(weekendGroups.find(g=>g.slot==="a1").x).toBeLessThan(weekendGroups.find(g=>g.color).x+1);
+   expect(weekendGroups.find(g=>g.slot==="a1").y).toBeLessThan(weekendGroups.find(g=>g.color).y);
    await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
    const tick=page.locator("#ss #sb .tick-settings-row");
    const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
