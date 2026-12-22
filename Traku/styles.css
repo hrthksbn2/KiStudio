@@ -228,6 +228,7 @@ th.nm{z-index:3}
 .org .nv{opacity:.35}
 .org .c,.org th.nm button{pointer-events:none}
 .org *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.org tbody.grp tr>th.nm{touch-action:none}
 .org th.nm button::before{content:"\2261";margin-right:8px;color:var(--mute)}
 .org .cl::after{content:"\2261";margin-left:10px;opacity:.6}
 td.dg{position:relative;z-index:6}
