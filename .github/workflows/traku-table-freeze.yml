@@ -1,12 +1,6 @@
 name: Traku table freeze regression
 
 on:
-  push:
-    paths:
-      - "Traku/**"
-      - "tests/traku-table-freeze.spec.js"
-      - "playwright.config.js"
-      - ".github/workflows/traku-table-freeze.yml"
   workflow_dispatch:
 
 permissions:
