@@ -188,3 +188,32 @@ test("Font families are calibrated against Symtext across all 52 letters",async(
   await expect(slider).toHaveAttribute("max","40");
  }
 });
+
+test("Every font-controlled element across all Pages has its own Size subsetting",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const pages=["home:header","home:table","home:bar","dash","journal","calendar","settings"];
+ const report=[];
+ for(const path of pages){
+  await page.evaluate(p=>{setStack=["ui","pages",p];renderSet();document.querySelector("#ss").hidden=false},path);
+  const rows=page.locator("#ss #sb .setting-list-row.has-subsettings");
+  for(const row of await rows.all()){
+   const name=await row.locator(".element-label-text").innerText().catch(()=> "");
+   const hasFont=await row.locator('[data-go$=":font"]').count();
+   const hasSize=await row.locator('[data-go$=":size"]').count();
+   if(hasFont){expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);}
+  }
+  const keys=await page.evaluate(()=>[...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
+  for(const key of keys){
+   const exists=await page.locator('#ss #sb [data-go="el:'+key+':size"]').count();
+   if(exists){
+    await page.locator('#ss #sb [data-go="el:'+key+':size"]').click();
+    const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
+    await expect(slider,path+" / "+key).toHaveAttribute("min","7");
+    await expect(slider,path+" / "+key).toHaveAttribute("max","40");
+    await page.evaluate(p=>{setStack=["ui","pages",p];renderSet()},path);
+   }
+  }
+  report.push(path);
+ }
+ expect(report).toEqual(pages);
+});
