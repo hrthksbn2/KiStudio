@@ -38,8 +38,9 @@ test("Organize drag auto-scrolls the frozen table viewport and saves row order",
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>enterOrg());
  const tw=page.locator("#tw"),first=page.locator('#tw tr[data-hid="habit-0"] th.nm');
- const orgViewport=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,maxHeight:getComputedStyle(el).maxHeight}));
- expect(orgViewport.height,"Organize table should fill the available viewport").toBeGreaterThan(500);
+ const orgViewport=await tw.evaluate(el=>{const bar=document.querySelector("#obar"),r=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),head=document.querySelector(".stk"),top=Math.max(r.top,head.getBoundingClientRect().bottom);return {height:el.clientHeight,expected:Math.floor(b.top-top),scrollHeight:el.scrollHeight,maxHeight:getComputedStyle(el).maxHeight}});
+ expect(Math.abs(orgViewport.height-orgViewport.expected),"Organize table height must match the actual space above its action bar").toBeLessThan(3);
+ expect(orgViewport.height,"Organize table should fill the available viewport").toBeGreaterThan(300);
  expect(orgViewport.scrollHeight,"Organize table should retain internal scrolling").toBeGreaterThan(orgViewport.height);
  const start=await first.boundingBox(),viewport=await tw.boundingBox();
  expect(start).not.toBeNull();expect(viewport).not.toBeNull();
