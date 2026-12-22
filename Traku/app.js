@@ -735,26 +735,28 @@ function saveOrg(){
  const pos=new Map([...document.querySelectorAll("#tw tr[data-hid]")].map((x,i)=>[x.dataset.hid,i]));
  S.habits.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9));
  exitOrg();save();render()}
-function beginDrag(tr,isCh,x0,y0){
+function beginDrag(tr,isCh,x0,y0,tw){
  const g=tr.closest("tbody.grp");let items,unit,cellsOf;
  if(isCh){if(!g.dataset.cid)return;items=[...$("#tw table").querySelectorAll("tbody.grp")].filter(x=>x.dataset.cid);unit=g;cellsOf=x=>[...x.querySelectorAll("th,td")]}
  else{const k=tr.dataset.es;items=[...g.children].filter(x=>x.dataset&&x.dataset.hid&&x.dataset.es===k);unit=tr;cellsOf=x=>[...x.children]}
  const i0=items.indexOf(unit);if(i0<0||items.length<2)return;
- const sy0=window.scrollY,tp=items.map(x=>x.getBoundingClientRect().top+sy0),hh=items.map(x=>x.getBoundingClientRect().height),cs=items.map(cellsOf),H0=hh[i0],hi=items.length-1;
+ const viewport=tw.getBoundingClientRect(),scrollTop=tw.scrollTop;
+ const tp=items.map(x=>x.getBoundingClientRect().top-viewport.top+scrollTop),hh=items.map(x=>x.getBoundingClientRect().height),cs=items.map(cellsOf),H0=hh[i0],hi=items.length-1;
+ const pointerOrigin=y0-viewport.top+scrollTop;
  let py=y0,up=0,dn=0,fin=0,raf=0;dragging=true;
  cs.forEach((a,j)=>a.forEach(q=>{q.style.transition=j===i0?"none":"transform .22s cubic-bezier(.2,.8,.2,1)"}));
  cs[i0].forEach(q=>q.classList.add("dg"));
  const place=()=>{
-  let dy=py+window.scrollY-(y0+sy0);
-  dy=Math.max(tp[0]-tp[i0],Math.min(dy,tp[hi]+hh[hi]-tp[i0]-H0));
-  cs[i0].forEach(q=>{q.style.transform=`translateY(${dy}px)`});
-  const c=tp[i0]+H0/2+dy;up=0;dn=0;fin=0;
-  items.forEach((x,j)=>{if(j===i0)return;let t=0;
-   if(j>i0&&c>tp[j]+hh[j]/2){t=-H0;up++;fin+=hh[j]}
-   else if(j<i0&&c<tp[j]+hh[j]/2){t=H0;dn++;fin-=hh[j]}
-   cs[j].forEach(q=>{q.style.transform=t?`translateY(${t}px)`:""})})};
+  const dy=py-viewport.top+tw.scrollTop-pointerOrigin;
+  const bounded=Math.max(tp[0]-tp[i0],Math.min(dy,tp[hi]+hh[hi]-tp[i0]-H0));
+  cs[i0].forEach(q=>{q.style.transform=`translateY(${bounded}px)`});
+  const center=tp[i0]+H0/2+bounded;up=0;dn=0;fin=0;
+  items.forEach((x,j)=>{if(j===i0)return;let offset=0;
+   if(j>i0&&center>tp[j]+hh[j]/2){offset=-H0;up++;fin+=hh[j]}
+   else if(j<i0&&center<tp[j]+hh[j]/2){offset=H0;dn++;fin-=hh[j]}
+   cs[j].forEach(q=>{q.style.transform=offset?`translateY(${offset}px`):""})})};
  const mv=ev=>{py=ev.clientY;place()};
- const tick=()=>{const hb=$(".stk").getBoundingClientRect().bottom;if(py<hb+50)scrollBy(0,-10);else if(py>innerHeight-130)scrollBy(0,10);place();raf=requestAnimationFrame(tick)};
+ const tick=()=>{const r=tw.getBoundingClientRect();if(py<r.top+50)tw.scrollTop=Math.max(0,tw.scrollTop-10);else if(py>r.bottom-90)tw.scrollTop=Math.min(tw.scrollHeight-tw.clientHeight,tw.scrollTop+10);place();raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);
  const end=()=>{dragging=false;cancelAnimationFrame(raf);removeEventListener("pointermove",mv);removeEventListener("pointerup",end);removeEventListener("pointercancel",end);
   cs[i0].forEach(q=>{q.style.transition="transform .22s cubic-bezier(.2,.8,.2,1)";q.style.transform=`translateY(${fin}px)`});
@@ -764,12 +766,14 @@ function beginDrag(tr,isCh,x0,y0){
  addEventListener("pointermove",mv);addEventListener("pointerup",end);addEventListener("pointercancel",end)}
 $("#v").addEventListener("pointerdown",e=>{
  if(!orgOn||(e.pointerType==="mouse"&&e.button!==0))return;
- const tr=e.target.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
+ const handle=e.target.closest("th.nm");if(!handle)return;
+ const tr=handle.closest("tbody.grp tr");if(!tr||tr.classList.contains("cs"))return;
  const isCh=tr.classList.contains("ch");if(!isCh&&!tr.dataset.hid)return;
- const x0=e.clientX,y0=e.clientY;
+ const x0=e.clientX,y0=e.clientY,tw=$("#tw"),root=e.currentTarget;
+ if(root.setPointerCapture&&e.pointerId!=null){try{root.setPointerCapture(e.pointerId)}catch(err){}}
  const off=()=>{clearTimeout(tm);removeEventListener("pointermove",chk);removeEventListener("pointerup",off);removeEventListener("pointercancel",off)};
  const chk=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>9)off()};
- const tm=setTimeout(()=>{off();beginDrag(tr,isCh,x0,y0)},230);
+ const tm=setTimeout(()=>{off();beginDrag(tr,isCh,x0,y0,tw)},230);
  addEventListener("pointermove",chk);addEventListener("pointerup",off);addEventListener("pointercancel",off)});
 document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{passive:false});
 // iOS Safari pinch policy: disable zoom on Dashboard, Calendar and Journal only.
