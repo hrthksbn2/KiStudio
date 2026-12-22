@@ -124,7 +124,7 @@ function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[
 function journalCurrentValue(){return JSON.stringify([$("#journalTitle").value.trim(),$("#journalText").value])}
 function journalHasChanges(){return activeJournalEditable&&journalCurrentValue()!==journalInitialValue}
 function journalIsToday(){return activeJournalKey===key(new Date())}
-function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=journalIsToday()||!journalHasChanges();$("#journalConfirmCancel").textContent=S.lang==="ms"?"Batal":"Cancel";$("#journalConfirmSave").textContent=S.lang==="ms"?"Simpan":"Save"}
+function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=journalIsToday()||!journalHasChanges();$("#journalConfirmCancel").textContent=(S.lang==="ms"?"Batal":"Cancel")+" <";$("#journalConfirmSave").textContent="> "+(S.lang==="ms"?"Simpan":"Save")}
 function cancelJournalEdit(){closeJournal();render()}
 function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");$("#journalDate").textContent=journalDateLabel(k)+(isToday?" · TODAY":"");$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);$("#journalSwipeHint").textContent=S.lang==="ms"?"← Semalam · SWIPE · Esok →":"← Yesterday · SWIPE · Tomorrow →";const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
 function editJournal(){activeJournalEditable=true;$("#journalTitle").readOnly=false;const area=$("#journalText");area.readOnly=false;area.placeholder=L().writeJournal;$("#journalEdit").hidden=true;updateJournalConfirmBar();$("#journalTitle").focus({preventScroll:true})}
@@ -729,7 +729,7 @@ let orgOn=false,dragging=false,orgFitCleanup=null;
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
- $("#ocn").textContent=l.cx;$("#osv").textContent=l.save;$("#obar").hidden=false;
+ $("#ocn").textContent=l.cx+" <";$("#osv").textContent="> "+l.save;$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
  let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
  const fit=()=>{if(!orgOn||!tw||!bar)return;
