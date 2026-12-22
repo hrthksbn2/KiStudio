@@ -31,7 +31,7 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
    return {t:rect(t),last:rect(last),sleep:rect(sleep),foot:rect(foot),bar:rect(bar)};
   });
   expect(m.last.top).toBeGreaterThanOrEqual(m.t.top-2);
-  expect(m.foot.bottom).toBeLessThanOrEqual(Math.min(m.t.bottom,m.bar.top)+2);
+  expect(Math.abs(m.foot.bottom-m.bar.top),"Write Journal border should meet the bottom bar after viewport resizes").toBeLessThan(2);
   expect(m.sleep.bottom).toBeLessThanOrEqual(m.t.bottom+2);
  }
 });
