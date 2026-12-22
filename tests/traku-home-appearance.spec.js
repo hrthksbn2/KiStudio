@@ -91,3 +91,14 @@ test("Header Arrows always exposes a working Font selector",async({page})=>{
   await expect(page.locator('#ss #sb [data-go="el:ar:font"]')).toBeVisible();
  }
 });
+
+test("Header Arrows exposes Font control and opens its font choices",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+ const arrows=page.locator('#ss #sb .setting-list-row').filter({has:page.locator('.setting-name .element-label-text',{hasText:"Arrows"})});
+ await expect(arrows).toHaveCount(1);
+ const font=arrows.locator(':scope > .setting-mini-font [data-go="el:ar:font"]');
+ await expect(font).toBeVisible();
+ await font.click();
+ await expect(page.locator('#ss [data-efc^="ar:"]')).toHaveCount(7);
+});
