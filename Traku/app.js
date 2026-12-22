@@ -735,7 +735,8 @@ function fitTableViewport(){
  const tw=$("#tw"),bar=$(".bar");
  if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
  const top=tw.getBoundingClientRect().top,bottom=bar.getBoundingClientRect().top;
- tw.style.height=Math.max(0,bottom-top)+"px";
+ // The table has an 8px trailing layout inset; include it in the scrollport height so the final row border lands exactly on the bar edge at max scroll.
+ tw.style.height=Math.max(0,bottom-top+8)+"px";
  tw.style.maxHeight="none";
 }
 function scheduleTableViewportFit(){
