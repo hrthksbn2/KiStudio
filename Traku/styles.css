@@ -836,7 +836,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 }
 #catPrompt #catPromptChoices .category-choice,
 #catPrompt .category-add-toggle,
-#catPrompt .category-settings-row{
+/* removed obsolete category settings row */{
  box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
  width:100%;min-width:0;min-height:0;height:auto;padding:11px 4px;margin:0;gap:9px;
  border:0;border-bottom:1px solid var(--c-sln,var(--line));border-radius:0;
@@ -847,7 +847,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Category chooser arrows: one fixed Symtext glyph box for every row. */
 #catPrompt #catPromptChoices .category-choice::before,
 #catPrompt .category-add-toggle::before,
-#catPrompt .category-settings-row::before{
+/* removed obsolete category settings row */::before{
  content:">"!important;box-sizing:border-box;display:grid;place-items:center;
  flex:0 0 12px;width:12px;height:12px;min-width:12px;min-height:12px;
  margin:0 9px 0 0;padding:0;
@@ -859,7 +859,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-add-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
 #catPrompt #catPromptChoices .category-choice span,
 #catPrompt .category-add-toggle span,
-#catPrompt .category-settings-row span{
+/* removed obsolete category settings row */ span{
  flex:1 1 auto;min-width:0;text-align:left;color:var(--c-sit,var(--ink));
  font-size:var(--s-sit,14px)
 }
@@ -870,7 +870,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt #catPromptChoices .category-choice[aria-pressed="true"]{font-weight:700}
 #catPrompt #catPromptChoices .category-choice::after,
 #catPrompt .category-add-toggle::after,
-#catPrompt .category-settings-row::after{content:none!important;display:none!important}
+/* removed obsolete category settings row */::after{content:none!important;display:none!important}
 
 #catPrompt .category-add-subsetting{
  display:flex;flex-wrap:nowrap;align-items:center;gap:6px;
