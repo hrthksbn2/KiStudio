@@ -903,3 +903,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .font-preview[aria-pressed="true"]::before{content:">"!important}
 
 :root{--c-twd:var(--c-wd);--c-tdd:var(--c-dt)}
+
+/* Keep ordinary navigation rows the same divider-to-divider height as collapsed expandable rows. */
+#ss #sb .nr{height:40px!important;min-height:40px!important;aspect-ratio:auto!important}
