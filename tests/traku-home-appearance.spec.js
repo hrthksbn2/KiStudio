@@ -287,6 +287,11 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await page.locator("#sv").click();
  await expect(page.locator("#catPrompt .category-chooser")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(1);
+ await expect(page.locator("#catPromptAddLabel")).toHaveText("Add New Category");
+ const sheetBox=await page.locator("#catPrompt .category-chooser").boundingBox();
+ expect(sheetBox.y).toBeGreaterThanOrEqual(0.40*page.viewportSize().height);
+ await page.locator("[data-cat-add-toggle]").click();
+ await expect(page.locator("#catPromptInput")).toBeVisible();
  await expect(page.locator("#catPromptAdd")).toBeVisible();
  await expect(page.locator("#catPromptSettings")).toBeVisible();
  await expect(page.locator("#catPromptSave")).toBeVisible();
