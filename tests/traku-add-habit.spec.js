@@ -1,7 +1,8 @@
 const {test,expect}=require("@playwright/test");
 
+test.use({serviceWorkers:"block"});
+
 async function openAppWithoutServiceWorker(page){
- await page.addInitScript(()=>{Object.defineProperty(navigator,"serviceWorker",{configurable:true,value:undefined})});
  await page.goto("/Traku/index.html");
 }
 
