@@ -156,3 +156,38 @@ test("Selected options across Settings use Item Names color and leading marker",
  expect(shapeStyle.marker).toBe('">"');
  expect(shapeStyle.color).toBe("rgb(255, 0, 0)");
 });
+
+test("Home Table settings are grouped and ordered as requested",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:table"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ss #sb .lb")).toHaveText(["Table","Label","Journal Icon","Clock"]);
+ const labels=await page.locator("#ss #sb .setting-list-row .element-label-text").allTextContents();
+ expect(labels).toEqual(["Tick","Background","Weekend Background","Today Cell","Grid Line","Week Border","Row","Habit","Category","Weekday Letters","Week Number","Dates","Today Letter","Today Date","Wake up Time","Sleep Time","Empty","Written","Time & Date"]);
+ await expect(page.locator("#ss #sb [data-go='el:timePicker:font']")).toHaveCount(1);
+});
+test("Today Cell keeps independent weekday and date colors with inherited defaults",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};delete S.ui.col.twd;delete S.ui.col.tdd;applyUI();render();
+ });
+ const defaults=await page.locator("thead th.td").evaluate(el=>({
+  letter:getComputedStyle(el.querySelector("i")).color,
+  weekday:getComputedStyle(document.querySelector("thead th:not(.td) i")).color,
+  date:getComputedStyle(el.querySelector("b")).color,
+  dateDefault:getComputedStyle(document.querySelector("thead th:not(.td) b")).color
+ }));
+ expect(defaults.letter).toBe(defaults.weekday);
+ expect(defaults.date).toBe(defaults.dateDefault);
+ await page.evaluate(()=>{S.ui.col.twd="#ff0000";S.ui.col.tdd="#0000ff";applyUI()});
+ await expect(page.locator("thead th.td i")).toHaveCSS("color","rgb(255, 0, 0)");
+ await expect(page.locator("thead th.td b")).toHaveCSS("color","rgb(0, 0, 255)");
+ await page.evaluate(()=>{delete S.ui.col.twd;delete S.ui.col.tdd;applyUI()});
+ const reset=await page.locator("thead th.td").evaluate(el=>({
+  letter:getComputedStyle(el.querySelector("i")).color,
+  weekday:getComputedStyle(document.querySelector("thead th:not(.td) i")).color,
+  date:getComputedStyle(el.querySelector("b")).color,
+  dateDefault:getComputedStyle(document.querySelector("thead th:not(.td) b")).color
+ }));
+ expect(reset.letter).toBe(reset.weekday);
+ expect(reset.date).toBe(reset.dateDefault);
+});
