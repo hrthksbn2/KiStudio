@@ -938,7 +938,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  if(d.assignCat){pendingCatId=d.assignCat;renderCategoryChoices();return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
  if(t.id==="catPromptSave"){saveCategoryPrompt();return}
- if(t.id==="catPromptSettings"){categorySettingsFromAdd=true;setStack=["cats"];renderSet();$("#ss").hidden=false;$("#ss .sheet").scrollTop=0;return}
+ if(t.id==="catPromptSettings"){categorySettingsFromAdd=true;setStack=["cats"];renderSet();$("#catPrompt").hidden=true;$("#ss").hidden=false;$("#ss .sheet").scrollTop=0;return}
  if(t.id==="catPromptCancel"){$("#catPrompt").hidden=true;return}
  if(d.t){const a=S.logs[d.k]||[],i=a.indexOf(d.t);i<0?a.push(d.t):a.splice(i,1);S.logs[d.k]=a;
   t.setAttribute("aria-pressed",i<0);t.textContent=i<0?"•":"";wiggleTick(t);if(i<0){playTickBurst(t);pixelTick()}save();renderStats();return}
@@ -946,7 +946,7 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  if(d.ts){S.ui.tick=d.ts;applyUI();save();document.querySelectorAll("[data-ts]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ts===d.ts));return}
  if(d.catSettings){categorySettingsFromAdd=true;setStack=["cats"];renderSet();$("#ss").hidden=false;$("#ss .sheet").scrollTop=0;return}
  if(d.go){setStack.push(d.go);renderSet();$("#ss .sheet").scrollTop=0;return}
- if(d.bk){if(categorySettingsFromAdd&&setStack.length===1){categorySettingsFromAdd=false;$("#ss").hidden=true;return}setStack.pop();renderSet();return}
+ if(d.bk){if(categorySettingsFromAdd&&setStack.length===1){categorySettingsFromAdd=false;$("#ss").hidden=true;$("#catPrompt").hidden=false;return}setStack.pop();renderSet();return}
  if(d.ssa){const c=S.cats.find(x=>x.id===d.ssa);if(c){c.subs=c.subs||[];c.subs.push({id:uid(),s:Math.max(20,100-20*(c.subs.length+1))});save();render();renderSet()}return}
  if(d.ssx){const q=d.ssx.split(":"),c=S.cats.find(x=>x.id===q[0]);if(c){c.subs=(c.subs||[]).filter(x=>x.id!==q[1]);save();render();renderSet()}return}
  if(d.edit)return openSheet(d.edit);
@@ -1016,7 +1016,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  
  if(t.id==="sv")return saveSheet();
  if(t.id==="dl")return ed?delHabit():closeSheet();
- if(t.classList.contains("bk")){if(t.parentElement&&t.parentElement.id==="ss"&&categorySettingsFromAdd){categorySettingsFromAdd=false;$("#ss").hidden=true;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
+ if(t.classList.contains("bk")){if(t.parentElement&&t.parentElement.id==="ss"&&categorySettingsFromAdd){categorySettingsFromAdd=false;$("#ss").hidden=true;$("#catPrompt").hidden=false;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
