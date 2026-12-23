@@ -860,24 +860,29 @@ document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{pas
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
 const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gesturestart",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gesturechange",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gestureend",blockSafariPinch,{capture:true,passive:false});document.addEventListener("touchmove",ev=>{if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{capture:true,passive:false});
 /* 13 — Habit and category dialogs */
+let pendingHabitName="",pendingCatId=null;
 function openSheet(id){
- const l=L(),h=S.habits.find(x=>x.id===id);
+ const l=L(),h=S.habits.find(x=>x.id===id),isNew=!h;
  ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
  $("#shT").textContent=h?l.ed:l.nw;$("#in").value=h?h.n:"";$("#in").placeholder=l.ph;$("#in").setAttribute("aria-label",l.ph);
- $("#er").textContent="";$("#sv").textContent="> "+(S.lang==="ms"?"Simpan":"Save");$("#sv").classList.add("confirm-button");$("#dl").textContent=h?l.del:(S.lang==="ms"?"Batal <":"Cancel <");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
+ $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
+ $("#sv").textContent=isNew?"> "+(S.lang==="ms"?"Teruskan":"Proceed"): "> "+(S.lang==="ms"?"Simpan":"Save");$("#sv").classList.add("confirm-button");
+ $("#dl").textContent=h?l.del:(S.lang==="ms"?"Batal <":"Cancel <");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
  $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
- const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}
- if(ed){const h=S.habits.find(x=>x.id===ed);h.n=n;h.cat=catId;h.sub=catId&&sCat===catId?sSub:null}else S.habits.push({id:uid(),n,cat:catId,sub:null});
- save();$("#catPrompt").hidden=true;closeSheet();render()}
+ const n=pendingHabitName||$("#in").value.trim();if(!n)return;
+ if(ed){const h=S.habits.find(x=>x.id===ed);if(!h)return;h.n=n;h.cat=catId;h.sub=catId&&sCat===catId?sSub:null}else S.habits.push({id:uid(),n,cat:catId,sub:null});
+ pendingHabitName="";pendingCatId=null;save();$("#catPrompt").hidden=true;closeSheet();render()}
 function openCategoryPrompt(){
- const ms=S.lang==="ms";$("#catPromptTitle").textContent=ms?"Masukkan habit ini ke kategori mana?":"Which category should this habit go in?";
- $("#catPromptChoices").innerHTML=S.cats.map(c=>`<button type="button" class="nr" data-assign-cat="${c.id}"><i class="dotc" style="background:${c.col}"></i><span>${esc(c.n)}</span></button>`).join("")||`<p class="sub">${ms?"Belum ada kategori. Tambah kategori baharu di bawah.":"No categories yet. Add a new category below."}</p>`;
- $("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAdd").textContent=ms?"> Tambah & Simpan":"> Add & Save";$("#catPromptCancel").textContent=ms?"Batal <":"Cancel <";$("#catPromptInput").value="";$("#catPrompt").hidden=false;
-}
-function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!sCat){openCategoryPrompt();return}finishSaveSheet(sCat)}
-function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);save();finishSaveSheet(c.id)}
+ const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;
+ $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
+ renderCategoryChoices();$("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAdd").textContent=ms?"> Tambah Kategori":"> Add Category";$("#catPromptSettings").textContent="Settings";$("#catPromptSave").textContent=ms?"> Simpan":"> Save";$("#catPromptCancel").textContent=ms?"Batal <":"Cancel <";$("#catPromptInput").value="";$("#catPrompt").hidden=false}
+function renderCategoryChoices(){
+ $("#catPromptChoices").innerHTML=S.cats.map(c=>'<button type="button" class="nr" data-assign-cat="'+c.id+'" aria-pressed="'+(pendingCatId===c.id)+'"><i class="dotc" style="background:'+c.col+'"></i><span>'+esc(c.n)+'</span></button>').join("")||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+'</p>'}
+function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
+function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);pendingCatId=c.id;$("#catPromptInput").value="";save();renderCategoryChoices()}
+function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}finishSaveSheet(pendingCatId)}
 function delHabit(){
  if(!dz){dz=true;$("#dl").textContent=L().del2;return}
  S.habits=S.habits.filter(h=>h.id!==ed);
@@ -930,8 +935,10 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
- if(d.assignCat){finishSaveSheet(d.assignCat);return}
+ if(d.assignCat){pendingCatId=d.assignCat;renderCategoryChoices();return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
+ if(t.id==="catPromptSave"){saveCategoryPrompt();return}
+ if(t.id==="catPromptSettings"){categorySettingsFromAdd=true;setStack=["cats"];renderSet();$("#ss").hidden=false;$("#ss .sheet").scrollTop=0;return}
  if(t.id==="catPromptCancel"){$("#catPrompt").hidden=true;return}
  if(d.t){const a=S.logs[d.k]||[],i=a.indexOf(d.t);i<0?a.push(d.t):a.splice(i,1);S.logs[d.k]=a;
   t.setAttribute("aria-pressed",i<0);t.textContent=i<0?"•":"";wiggleTick(t);if(i<0){playTickBurst(t);pixelTick()}save();renderStats();return}
