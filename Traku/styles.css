@@ -109,7 +109,7 @@ tr.jr{height:36px!important}tr.jr>th,tr.jr>td{height:36px!important;min-height:3
 .acts{display:grid;gap:10px;margin-top:16px}
 .acts .btn{width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-:root{--ac:#FF8A1F;--c-td:var(--ac);--c-ad:var(--ac);--on-td:#000;--on-ad:#000}
+:root{--ac:#FF8A1F;--c-td:var(--ac);--c-ad:var(--ac);--on-ad:#000}
 button,input{letter-spacing:inherit}
 body{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.02em}
 
@@ -139,7 +139,7 @@ th.nm button{font-weight:500}
 .rw{padding:14px 0;border-bottom:1px solid var(--ink)}
 .rh{font-weight:500}
 .swb{border-radius:50%;border-width:1px}
-:root{--c-hd:var(--ac);--gl:var(--ink);--gp:100%;--gv:20%;--tv:color-mix(in srgb,var(--gl) var(--gv),transparent);--th:color-mix(in srgb,var(--gl) var(--gp),transparent);--c-app:#000;--c-yr:#000;--c-mo:#000;--c-ar:#000;--c-bar:#000;--c-lg:#fff;--c-st:#fff;--c-td:var(--ink);--on-td:var(--bg)}
+:root{--c-hd:var(--ac);--gl:var(--ink);--gp:100%;--gv:20%;--tv:color-mix(in srgb,var(--gl) var(--gv),transparent);--th:color-mix(in srgb,var(--gl) var(--gp),transparent);--c-app:#000;--c-yr:#000;--c-mo:#000;--c-ar:#000;--c-bar:#000;--c-lg:#fff;--c-st:#fff;--c-td:var(--ink);}
 #app{padding-top:0}
 .stk{background:var(--c-hd);padding:14px 16px 12px;border-bottom:1px solid var(--th)}
 body::before{background:var(--c-hd)}
