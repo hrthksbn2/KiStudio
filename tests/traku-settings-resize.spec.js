@@ -38,7 +38,7 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
 
 test("Every element's first subsetting starts at A1 across all Pages sections",async({page})=>{
  await page.goto("/Traku/index.html");
- for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]]){
+ for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   const rows=page.locator("#ss .setting-list-row.has-subsettings");
   const count=await rows.count();
@@ -133,12 +133,11 @@ test("Settings navigation arrows appear before item names",async({page})=>{
  expect(layoutArrow.before).toBe('"›"');
  expect(layoutArrow.after).toBe("none");
  expect(layoutArrow.margin).toBe("9px");
- await page.evaluate(()=>{setStack=["popup"];renderSet()});
- const popup=page.locator('#ss #sb [data-go="popup:main"]');
- await expect(popup).toContainText("Main / Selected bubble");
- const popupArrow=await popup.evaluate(el=>({before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content}));
- expect(popupArrow.before).toBe('"›"');
- expect(popupArrow.after).toBe("none");
+ await page.evaluate(()=>{setStack=["home:bar"];renderSet()});
+ const popup=page.locator("#ss #sb #r-holdMain .setting-layer-toggle");
+ await expect(popup).toContainText("Selected Bubble");
+ const popupArrow=await popup.locator(".element-label-arrow").evaluate(el=>getComputedStyle(el).display);
+ expect(popupArrow).toBe("inline-flex");
 });
 test("Selected options across Settings use Item Names color and leading marker",async({page})=>{
  await page.goto("/Traku/index.html");
