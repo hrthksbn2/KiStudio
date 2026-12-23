@@ -871,7 +871,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 #catPrompt .category-add-subsetting{
  display:flex;flex-wrap:nowrap;align-items:center;gap:6px;
- width:100%;margin:0;padding:9px 4px 11px 28px;
+ width:100%;margin:0;padding:11px 4px 11px 28px;
  border-bottom:1px solid var(--c-sln,var(--line))
 }
 #catPrompt .category-add-subsetting[hidden]{display:none!important}
