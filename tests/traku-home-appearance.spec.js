@@ -14,6 +14,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    for(let i=0;i<count;i++){
     const row=rows.nth(i);
     await expect(row.locator(".setting-name")).toBeVisible();
+    await row.locator(".setting-layer-toggle").click();
     const layout=await row.evaluate(el=>{
      const s=getComputedStyle(el),name=el.querySelector(".setting-name"),nr=name.getBoundingClientRect(),r=el.getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(node=>{
@@ -102,6 +103,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
    const row=page.locator("#ss #sb .setting-list-row.has-subsettings");
    await expect(row).toHaveCount(1);
+   await row.locator(".setting-layer-toggle").click();
    const single=await row.locator(":scope > .setting-mini").evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {x:r.x,width:r.width,parentX:p.x,parentWidth:p.width}});
    expect(single.x).toBeLessThan(single.parentX+single.parentWidth*.55);
    expect(single.width).toBeLessThan(single.parentWidth*.65);
@@ -119,6 +121,7 @@ test("Header Arrows always exposes a working Font selector",async({page})=>{
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});
   await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+  await page.locator("#r-ar .setting-layer-toggle").click();
   const font=page.locator('#ss #sb [data-go="el:ar:font"]');
   await expect(font).toHaveCount(1);
   await expect(font).toBeVisible();
@@ -133,6 +136,7 @@ test("Header Arrows always exposes a working Font selector",async({page})=>{
 test("Header Arrows exposes Font control and opens its font choices",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+ await page.locator("#r-ar .setting-layer-toggle").click();
  const arrows=page.locator('#ss #sb .setting-list-row').filter({has:page.locator('.setting-name .element-label-text',{hasText:"Arrows"})});
  await expect(arrows).toHaveCount(1);
  const font=arrows.locator(':scope > .setting-mini-font [data-go="el:ar:font"]');
@@ -219,6 +223,7 @@ test("Every font-controlled element across all Pages has its own Size subsetting
   const rows=page.locator("#ss #sb .setting-list-row.has-subsettings");
   for(const row of await rows.all()){
    const name=await row.locator(".element-label-text").innerText().catch(()=> "");
+   await row.locator(".setting-layer-toggle").click();
    const hasFont=await row.locator('[data-go$=":font"]').count();
    const hasSize=await row.locator('[data-go$=":size"]').count();
    if(hasFont){expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);}
@@ -227,7 +232,7 @@ test("Every font-controlled element across all Pages has its own Size subsetting
   for(const key of keys){
    const exists=await page.locator('#ss #sb [data-go="el:'+key+':size"]').count();
    if(exists){
-    await page.locator('#ss #sb [data-go="el:'+key+':size"]').click();
+    await page.evaluate(({p,k})=>{setStack=["ui","pages",p,"el:"+k+":size"];renderSet();document.querySelector("#ss").hidden=false},{p:path,k:key});
     const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
     await expect(slider,path+" / "+key).toHaveAttribute("min","7");
     await expect(slider,path+" / "+key).toHaveAttribute("max","40");
