@@ -121,6 +121,23 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(page.locator("#ss #sb [data-hs]")).toHaveCount(7*6);
 });
 
+
+test("Settings navigation arrows appear before item names",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:header"];renderSet();document.querySelector("#ss").hidden=false});
+ const layout=page.locator('#ss #sb [data-go="hl"]');
+ await expect(layout).toHaveText("Layout");
+ let layoutArrow=await layout.evaluate(el=>({before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content,margin:getComputedStyle(el,"::before").marginRight}));
+ expect(layoutArrow.before).toBe('"›"');
+ expect(layoutArrow.after).toBe("none");
+ expect(layoutArrow.margin).toBe("9px");
+ await page.evaluate(()=>{setStack=["popup"];renderSet()});
+ const popup=page.locator('#ss #sb [data-go="popup:main"]');
+ await expect(popup).toContainText("Main / Selected bubble");
+ const popupArrow=await popup.evaluate(el=>({before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content}));
+ expect(popupArrow.before).toBe('"›"');
+ expect(popupArrow.after).toBe("none");
+});
 test("Selected options across Settings use Item Names color and leading marker",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
