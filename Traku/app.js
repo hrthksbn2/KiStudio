@@ -206,7 +206,7 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={timePicker:"#tsh .sheet",catlist:"#sh #cp button,#catPrompt #catPromptChoices .nr",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2",sit:"#ss .nr span",stx:"#ss .lb,#ss .sub",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
  const inheritedSettingsFont=["shd","sit","stx","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
  const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedSettingsFont;
@@ -854,7 +854,7 @@ function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id);
  ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
  $("#shT").textContent=h?l.ed:l.nw;$("#in").value=h?h.n:"";$("#in").placeholder=l.ph;$("#in").setAttribute("aria-label",l.ph);
- $("#er").textContent="";$("#sv").textContent=l.save;$("#dl").textContent=l.del;$("#dl").hidden=!h;
+ $("#er").textContent="";$("#sv").textContent="> "+(S.lang==="ms"?"Simpan":"Save");$("#sv").classList.add("confirm-button");$("#dl").textContent=h?l.del:(S.lang==="ms"?"Batal <":"Cancel <");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
  $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
@@ -864,7 +864,7 @@ function finishSaveSheet(catId){
 function openCategoryPrompt(){
  const ms=S.lang==="ms";$("#catPromptTitle").textContent=ms?"Masukkan habit ini ke kategori mana?":"Which category should this habit go in?";
  $("#catPromptChoices").innerHTML=S.cats.map(c=>`<button type="button" class="nr" data-assign-cat="${c.id}"><i class="dotc" style="background:${c.col}"></i><span>${esc(c.n)}</span></button>`).join("")||`<p class="sub">${ms?"Belum ada kategori. Tambah kategori baharu di bawah.":"No categories yet. Add a new category below."}</p>`;
- $("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAdd").textContent=ms?"Tambah & simpan":"Add & save";$("#catPromptCancel").textContent=ms?"Batal":"Cancel";$("#catPromptInput").value="";$("#catPrompt").hidden=false;
+ $("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAdd").textContent=ms?"> Tambah & Simpan":"> Add & Save";$("#catPromptCancel").textContent=ms?"Batal <":"Cancel <";$("#catPromptInput").value="";$("#catPrompt").hidden=false;
 }
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!sCat){openCategoryPrompt();return}finishSaveSheet(sCat)}
 function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);save();finishSaveSheet(c.id)}
@@ -997,7 +997,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.dh){dashHabit=dashHabit===d.dh?null:d.dh;renderDash();return}
  
  if(t.id==="sv")return saveSheet();
- if(t.id==="dl")return delHabit();
+ if(t.id==="dl")return ed?delHabit():closeSheet();
  if(t.classList.contains("bk")){if(t.parentElement&&t.parentElement.id==="ss"&&categorySettingsFromAdd){categorySettingsFromAdd=false;$("#ss").hidden=true;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
