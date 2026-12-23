@@ -421,7 +421,6 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #tsh .ts-secondary-actions .btn{height:42px;min-width:64px;padding:0 10px;border-radius:11px;font-size:11px}
 #tsh .ts-secondary-actions #tcl[hidden]{display:none}
 @media(max-width:360px){
- #tsh .sheet{padding-left:20px;padding-right:20px}
  #tsh .ts-group{padding:12px 8px;margin-bottom:0}
   #tsh .ts-picker-grid{gap:10px}
  #tsh .ts-picker-col{gap:34px}
