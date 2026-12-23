@@ -1020,3 +1020,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-chooser-actions{grid-template-columns:1fr 1fr}
 #catPrompt #catPromptCancel{grid-column:1;grid-row:1}
 #catPrompt #catPromptSave{grid-column:2;grid-row:1}
+
+#catPrompt #catPromptChoices .category-choice::before,
+#catPrompt .category-add-toggle::before{
+  font-family:"Symtext",sans-serif!important;font-weight:400!important;
+}
