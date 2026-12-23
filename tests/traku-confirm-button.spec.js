@@ -122,7 +122,7 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
  await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","flex");
  await expect(page.locator("[data-reset-cancel]")).toHaveText("Cancel <");
- await expect(page.locator("[data-reset-next]")).toHaveText("Reset >");
+ await expect(page.locator("[data-reset-next]")).toHaveText("> Reset");
  await page.locator("[data-reset-next]").click();
  await expect(page.getByText("Proceed to reset")).toBeVisible();
  await page.locator("[data-reset-no]").click();
