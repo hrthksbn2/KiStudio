@@ -355,6 +355,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 #ss .sheet,#themeDeletePrompt .sheet{text-transform:capitalize}
 #ss input,#ss textarea,#themeDeletePrompt input,#themeDeletePrompt textarea{text-transform:none}
 #ss input::placeholder,#themeDeletePrompt input::placeholder{text-transform:capitalize}
+input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!important}
 /* Compact, balanced Settings navigation */
 #ss .nl,#ss .settings-grid{
   width:100%;max-width:420px;margin:8px auto 0;
