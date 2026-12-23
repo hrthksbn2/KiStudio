@@ -94,3 +94,32 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(marker.background).toBe("rgba(0, 0, 0, 0)");
  expect(await page.evaluate(()=>SETTING_ELEMENTS.settings.includes("sit")&&!SETTING_ELEMENTS.settings.includes("stx"))).toBeTruthy();
 });
+
+
+test("Header Card has no Year & Month alignment controls",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:header"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ssT")).toContainText("Header Card");
+ await expect(page.locator("#ss #sb")).not.toContainText("Year & Month");
+ await expect(page.locator("#ss #sb [data-ymv]")).toHaveCount(0);
+ await expect(page.locator("#ss #sb [data-hs]")).toHaveCount(7*6);
+});
+
+test("Selected options across Settings use Item Names color and leading marker",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.sit="#ff0000";applyUI();
+  setStack=["system:lang"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const language=page.locator('#ss #sb .nr[aria-pressed="true"]');
+ await expect(language).toHaveCount(1);
+ const langStyle=await language.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el.querySelector("span")).color,expected:getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim()}));
+ expect(langStyle.marker).toBe('">"');
+ expect(langStyle.color).toBe("rgb(255, 0, 0)");
+ await page.evaluate(()=>{setStack=["tick:type"];renderSet()});
+ const shape=page.locator('#ss #sb .fs button[aria-pressed="true"]');
+ await expect(shape).toHaveCount(1);
+ const shapeStyle=await shape.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el).color}));
+ expect(shapeStyle.marker).toBe('">"');
+ expect(shapeStyle.color).toBe("rgb(255, 0, 0)");
+});
