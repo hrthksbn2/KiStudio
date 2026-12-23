@@ -85,4 +85,12 @@ test("Settings Item Names controls apply consistently to navigation and element 
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
  expect(itemColor).toMatch(/(?:rgba?\(255,\s*0,\s*0|color\(srgb 1 0 0)/g);
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit"))).toContain("50%");
+ await page.evaluate(()=>{setStack=["ui","pages","settings","el:sit:font"];renderSet()});
+ const selected=page.locator('#ss .font-preview[data-efc="sit:IBM Plex Mono"]');
+ await expect(selected).toHaveAttribute("aria-pressed","true");
+ const marker=await selected.evaluate(el=>({content:getComputedStyle(el,"::before").content,color:getComputedStyle(el,"::before").color,text:getComputedStyle(el.querySelector("span")).color,background:getComputedStyle(el).backgroundColor}));
+ expect(marker.content).toBe('" > "'.trim());
+ expect(marker.color).toBe(marker.text);
+ expect(marker.background).toBe("rgba(0, 0, 0, 0)");
+ expect(await page.evaluate(()=>SETTING_ELEMENTS.settings.includes("sit")&&!SETTING_ELEMENTS.settings.includes("stx"))).toBeTruthy();
 });
