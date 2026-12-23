@@ -40,6 +40,7 @@ test("Confirm Button settings and past journal edits require explicit confirmati
  await page.locator('#ss [data-go="ui"]').click();
  await page.locator('#ss [data-go="pages"]').click();
  await page.locator('#ss [data-go="settings"]').click();
+ await page.locator("#r-confirmBtn .setting-layer-toggle").click();
  for(const key of ["font","color","size","opacity"]){
   await expect(page.locator('#ss [data-go="el:confirmBtn:'+key+'"]')).toBeVisible();
  }
