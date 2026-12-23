@@ -391,7 +391,8 @@ const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</sp
     return '<label class="theme-row theme-pick"><input type="checkbox" data-tpick="'+esc(t.id)+'" '+(selectedThemeDeletes.has(t.id)?'checked':'')+'><span class="theme-name">'+esc(t.name)+'</span></label>';
    }
    const selected=themeSelectedId===t.id;
-   return '<div class="theme-row'+(selected?' is-selected':'')+'"><button type="button" class="theme-select" data-tselect="'+esc(t.id)+'" aria-expanded="'+String(selected)+'"><span class="theme-name">'+esc(t.name)+'</span></button>'+(selected?'<div class="theme-actions"><button type="button" class="setting-copy theme-symbol-action" data-tload="'+esc(t.id)+'" aria-label="Apply theme" title="Apply">A</button><button type="button" class="setting-copy theme-symbol-action" data-tover="'+esc(t.id)+'" aria-label="Overwrite theme" title="Overwrite">O</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-trename="'+esc(t.id)+'" aria-label="Rename theme" title="Rename">R</button>':'')+'<button type="button" class="setting-copy theme-symbol-action" data-tunselect="1" aria-label="Cancel" title="Cancel">X</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-tdelete="'+esc(t.id)+'" aria-label="Delete theme" title="Delete">D</button>':'')+'</div>':'')+'</div>';
+    const renaming=themeRenameId===t.id;
+    return '<div class="theme-row'+(selected?' is-selected':'')+'"><button type="button" class="theme-select" data-tselect="'+esc(t.id)+'" aria-expanded="'+String(selected)+'"><span class="theme-name">'+esc(t.name)+'</span></button>'+(renaming?'<div class="theme-rename-subsetting"><input id="themeRenameName" maxlength="32" placeholder="Rename theme" aria-label="Rename theme" value="'+esc(t.name)+'"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-trename-save="'+esc(t.id)+'" aria-label="Save renamed theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-trename-cancel="1" aria-label="Cancel rename" title="Cancel">X</button></div></div>':(selected?'<div class="theme-actions"><button type="button" class="setting-copy theme-symbol-action" data-tload="'+esc(t.id)+'" aria-label="Apply theme" title="Apply">A</button><button type="button" class="setting-copy theme-symbol-action" data-tover="'+esc(t.id)+'" aria-label="Overwrite theme" title="Overwrite">O</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-trename="'+esc(t.id)+'" aria-label="Rename theme" title="Rename">R</button>':'')+'<button type="button" class="setting-copy theme-symbol-action" data-tunselect="1" aria-label="Cancel" title="Cancel">X</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-tdelete="'+esc(t.id)+'" aria-label="Delete theme" title="Delete">D</button>':'')+'</div>':''))+'</div>';
   }).join("");
   let html='<div class="theme-add-row"><button type="button" class="nr theme-add-toggle" data-theme-add-toggle="1" aria-expanded="'+String(themeAddOpen)+'"><span>Add New Theme</span></button><div class="theme-add-subsetting" '+(themeAddOpen?'':'hidden')+'><input id="themeName" maxlength="32" placeholder="New theme name" aria-label="New theme name"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-tnew="1" aria-label="Save theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-theme-add-cancel="1" aria-label="Cancel" title="Cancel">X</button></div></div></div>';
   html+='<div class="theme-list">'+rows+'</div>';
@@ -410,12 +411,11 @@ const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</sp
   theme.snapshot=themeSnapshot();theme.updatedAt=Date.now();writeThemes(themes);renderSet();
  }
 
- function renameTheme(id){
-  const themes=readThemes(),theme=themes.find(t=>t.id===id);if(!theme)return;
-  const next=prompt("Rename Theme",theme.name);if(next===null)return;
-  const name=next.trim();if(!name){alert("Theme name cannot be empty.");return}
-  if(themes.some(t=>t.id!==id&&String(t.name||"").trim().toLowerCase()===name.toLowerCase())){alert("A theme with this name already exists.");return}
-  theme.name=name;theme.updatedAt=Date.now();writeThemes(themes);renderSet();
+ function saveRenamedTheme(id){
+  const themes=readThemes(),theme=themes.find(t=>t.id===id),input=$("#themeRenameName");if(!theme||!input)return;
+  const name=input.value.trim();if(!name){input.focus();return}
+  if(themes.some(t=>t.id!==id&&String(t.name||"").trim().toLowerCase()===name.toLowerCase())){input.focus();return}
+  theme.name=name;theme.updatedAt=Date.now();writeThemes(themes);themeRenameId=null;renderSet();
  }
 const SETTING_ELEMENTS={
  "home:header":["hd","app","yr","mo","ar"],
@@ -910,7 +910,7 @@ function delHabit(){
 document.querySelector("#v").addEventListener("click",e=>{const b=e.target.closest("[data-journal],[data-journal-edit]");if(!b)return;if(b.dataset.journalEdit){openJournal(b.dataset.journalEdit,true);return}openJournal(b.dataset.journal,false)});
 
 /* 14 — Saved themes and journal interactions */
-let themeDeleteMode=false,themeDeleteConfirm=false,themeAddOpen=false,themeSelectedId=null;
+let themeDeleteMode=false,themeDeleteConfirm=false,themeAddOpen=false,themeSelectedId=null,themeRenameId=null;
 const selectedThemeDeletes=new Set();
 
  $("#journalEdit").addEventListener("click",editJournal);$("#journalSaveYes").addEventListener("click",saveJournal);$("#journalSaveNo").addEventListener("click",()=>{closeJournal();render()});$("#journalConfirmSave").addEventListener("click",saveJournal);$("#journalConfirmCancel").addEventListener("click",cancelJournalEdit);["journalTitle","journalText"].forEach(id=>$("#"+id).addEventListener("input",updateJournalConfirmBar));
@@ -949,7 +949,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptSettings,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptSettings,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
@@ -989,7 +989,9 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.tnew){saveThemeAsNew();return}
  if(d.tload){const theme=allThemes().find(x=>x.id===d.tload);if(theme){applyTheme(theme);themeSelectedId=null;alert("Theme opened.");renderSet();}return}
  if(d.tover){overwriteTheme(d.tover);return}
-  if(d.trename){renameTheme(d.trename);return}
+  if(d.trename){themeRenameId=d.trename;themeSelectedId=d.trename;renderSet();$("#themeRenameName")?.focus();$("#themeRenameName")?.select();return}
+  if(d.trenameSave){saveRenamedTheme(d.trenameSave);return}
+  if(d.trenameCancel){themeRenameId=null;renderSet();return}
  if(d.bu==="export"){exportBackup();return}
  if(d.bu==="import"){$("#backupFile").click();return}
  if(d.stat){cyc[d.stat]=(cyc[d.stat]||0)+1;renderStats();return}
