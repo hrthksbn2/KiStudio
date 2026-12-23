@@ -284,9 +284,8 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  expect(input).toEqual({border:"solid",width:"1px",color:"rgb(0, 255, 0)",radius:"8px",shadow:"none"});
  await page.locator("#in").fill("Read");
  expect(await page.locator("#in").inputValue()).toBe("Read");
- const flowState=await page.evaluate(()=>{ed=null;saveSheet();return {ed,value:$("#in").value,hidden:$("#catPrompt").hidden,error:$("#er").textContent}});
- console.log("ADD_HABIT_FLOW_STATE",flowState);
- await expect(page.locator("#catPrompt")).toBeVisible();
+ await page.locator("#sv").click();
+ await expect(page.locator("#catPrompt .category-chooser")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(1);
  await expect(page.locator("#catPromptAdd")).toBeVisible();
  await expect(page.locator("#catPromptSettings")).toBeVisible();
@@ -302,7 +301,7 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await category.locator(".setting-open-color").click();
  await expect(category.locator("#pkCC")).toBeVisible();
  await page.locator("#ss #ssT [data-bk]").click();
- await expect(page.locator("#catPrompt")).toBeVisible();
+ await expect(page.locator("#catPrompt .category-chooser")).toBeVisible();
  await page.locator("#catPromptChoices [data-assign-cat]").click();
  await page.locator("#catPromptSave").click();
  await expect(page.locator("#sh")).toBeHidden();
