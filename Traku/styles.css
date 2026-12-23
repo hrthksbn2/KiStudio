@@ -929,7 +929,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt{position:fixed;inset:0;z-index:11}
 #catPrompt[hidden]{display:none!important}
 #catPrompt .bk{background:rgba(0,0,0,.12)}
-#catPrompt .category-chooser{top:50vh;top:50dvh;bottom:0;height:auto;max-height:none;max-width:480px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#catPrompt .category-chooser{top:50vh;top:50dvh;bottom:0;height:auto;max-height:none;max-width:480px;transform:none;border:0;border-top:1px solid var(--ink);border-radius:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 #catPrompt #catPromptChoices{display:flex;flex-direction:column;gap:0;max-height:25vh;overflow:auto;margin:0 0 10px}
 #catPrompt #catPromptChoices .category-choice{width:100%;min-height:46px;height:auto;display:flex;align-items:center;gap:9px;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);text-align:left;font:inherit}
 #catPrompt #catPromptChoices .category-choice .element-label-arrow{color:var(--ink);font-size:18px}
