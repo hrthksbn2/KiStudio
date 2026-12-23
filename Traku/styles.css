@@ -692,19 +692,22 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 /* Expand/collapse arrow appearance defaults and navigation arrow styling. */
 :root{--c-expandArrow:var(--c-sbt,var(--ink))}
 /* Settings navigation arrows: reuse the same simple chevron shape as the page back control */
-#ss #sb .nl .nr:not(.lr):not(#rs)::after,
-#ss #sb .settings-grid .nr:not(.lr):not(#rs)::after,
-#ss #sb .system-grid .nr:not(.lr):not(#rs)::after{
+#ss #sb .nl .nr:not(.lr):not(#rs)::before,
+#ss #sb .settings-grid .nr:not(.lr):not(#rs)::before,
+#ss #sb .system-grid .nr:not(.lr):not(#rs)::before{
   content:"›"!important;
   display:block!important;
   flex:0 0 auto!important;
-  margin-left:auto!important;
+  margin:0 9px 0 0!important;
   color:var(--c-sbt,var(--ink))!important;
   font-size:var(--s-sbt,12px)!important;
   font-weight:400!important;
   line-height:1!important;
   position:static!important;
 }
+#ss #sb .nl .nr:not(.lr):not(#rs)::after,
+#ss #sb .settings-grid .nr:not(.lr):not(#rs)::after,
+#ss #sb .system-grid .nr:not(.lr):not(#rs)::after{content:none!important;display:none!important}
 #ss #sb .element-label-arrow{
   display:inline-flex!important;
   flex:0 0 14px!important;
