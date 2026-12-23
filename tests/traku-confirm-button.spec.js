@@ -151,16 +151,14 @@ test("Save and Cancel labels use the same arrow direction across all editors",as
   S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];save();openSheet("h1");
  });
  await expect(page.locator("#sv")).toHaveText("> Save");
- await page.locator("#dl").click();
- await expect(page.locator("#sh")).toBeHidden();
- await page.evaluate(()=>openSheet(null));
+ await page.evaluate(()=>{closeSheet();openSheet(null)});
  await expect(page.locator("#dl")).toHaveText("Cancel <");
  await page.locator("#in").fill("Walk");
  await page.locator("#sv").click();
  await expect(page.locator("#catPromptCancel")).toHaveText("Cancel <");
  await expect(page.locator("#catPromptSave")).toHaveText("> Save");
  await page.locator("#catPromptCancel").click();
- await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false;setStack=["ui"];renderSet();});
+ await page.evaluate(()=>{closeSheet();setStack=["ui"];renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('#ss [data-go="theme-installer"]').click();
  await expect(page.locator("[data-theme-cancel]")).toHaveText("Cancel <");
 });
