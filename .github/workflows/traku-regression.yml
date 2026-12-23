@@ -1,4 +1,5 @@
 name: Traku regression
+# Keep browser regression coverage aligned with expandable settings-row interactions.
 on:
   push:
     paths:
