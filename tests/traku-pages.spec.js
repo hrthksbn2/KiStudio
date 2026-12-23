@@ -34,3 +34,30 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
 });
+
+test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Label Card","Card Time Values","Swipe Indicator"]);
+ await page.evaluate(()=>{setStack=["calendar"];renderSet()});
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline"]);
+ await page.evaluate(()=>{setStack=["home:bar"];renderSet()});
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Settings Icon","Add Button","Selected Bubble","Other Bubble"]);
+ await expect(page.locator("#ss #sb #r-holdMain .setting-mini")).toHaveCount(1);
+ await expect(page.locator("#ss #sb #r-holdSecond .setting-mini")).toHaveCount(1);
+ await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
+ await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
+ await page.evaluate(()=>{setStack=["settings"];renderSet()});
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
+});
+
+test("Settings navigation rows match collapsed expandable row height",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false});
+ const nav=page.locator("#ss #sb .nr").first();
+ const navHeight=await nav.evaluate(el=>el.getBoundingClientRect().height);
+ await page.evaluate(()=>{setStack=["home:bar"];renderSet()});
+ const row=page.locator("#ss #sb #r-holdMain");
+ const rowHeight=await row.evaluate(el=>el.getBoundingClientRect().height);
+ expect(Math.abs(navHeight-rowHeight)).toBeLessThanOrEqual(1);
+});
