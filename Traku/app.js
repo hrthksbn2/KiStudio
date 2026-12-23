@@ -883,6 +883,7 @@ function renderCategoryChoices(){
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
 function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);pendingCatId=c.id;$("#catPromptInput").value="";save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}finishSaveSheet(pendingCatId)}
+$("#sv").addEventListener("click",e=>{e.stopPropagation();saveSheet()});
 function delHabit(){
  if(!dz){dz=true;$("#dl").textContent=L().del2;return}
  S.habits=S.habits.filter(h=>h.id!==ed);
@@ -1014,7 +1015,6 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.dr){dashRange=["30d","12w","12m"][((["30d","12w","12m"].indexOf(dashRange))+1)%3];renderDash();return}
  if(d.dh){dashHabit=dashHabit===d.dh?null:d.dh;renderDash();return}
  
- if(t.id==="sv")return saveSheet();
  if(t.id==="dl")return ed?delHabit():closeSheet();
  if(t.classList.contains("bk")){if(t.parentElement&&t.parentElement.id==="ss"&&categorySettingsFromAdd){categorySettingsFromAdd=false;$("#ss").hidden=true;$("#catPrompt").hidden=false;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
