@@ -899,6 +899,7 @@ const selectedThemeDeletes=new Set();
 let journalTouchX=0,journalTouchY=0;const journalPage=$("#journalPage");journalPage.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;journalTouchX=e.touches[0].clientX;journalTouchY=e.touches[0].clientY},{passive:true});journalPage.addEventListener("touchend",e=>{if(e.changedTouches.length!==1||journalPage.hidden)return;const dx=e.changedTouches[0].clientX-journalTouchX,dy=e.changedTouches[0].clientY-journalTouchY;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;if(activeJournalEditable&&journalHasChanges()){updateJournalConfirmBar();return}activeJournalEditable=false;const d=new Date(activeJournalKey+"T00:00:00");d.setDate(d.getDate()+(dx>0?-1:1));openJournal(key(d),false)},{passive:true});
 /* 15 — Floating navigation and delegated actions */
 let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOrigin=null,holdTargets={},holdMoved=false;
+function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")openSheet(null);else setPage("table")}
  const closeHoldMenu=()=>{holdMenu.forEach(b=>b.remove());holdMenu=[];holdTargets={};holdOrigin=null;holdMoved=false};
  const updateHoldMenu=(x,y)=>{
   if(!holdMenu.length)return;
@@ -927,7 +928,6 @@ let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOri
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){setStack=[];renderSet();$("#ss").hidden=false}else if(chosen==="organize"){if(pgN!=="table")setPage("table");enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard")setPage("dash");else if(chosen==="calendar")setPage("cal")}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
-$("#ad").addEventListener("click",()=>{if(addHoldConsumed){addHoldConsumed=false;return}if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")openSheet(null);else setPage("table")});
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
