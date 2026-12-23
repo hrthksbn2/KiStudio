@@ -57,3 +57,29 @@ test("Every element's first subsetting starts at A1 across all Pages sections",a
   }
  }
 });
+
+
+test("Settings Item Names controls apply consistently to navigation and element labels",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};
+  S.ui.sz=S.ui.sz||{};S.ui.col=S.ui.col||{};S.ui.opacity=S.ui.opacity||{};S.ui.fonts=S.ui.fonts||{};
+  S.ui.sz.sit=23;S.ui.col.sit="#ff0000";S.ui.opacity.sit=50;S.ui.fonts.sit="IBM Plex Mono";
+  applyUI();
+  setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const nav=page.locator("#ss .nr span").first();
+ await expect(nav).toHaveCSS("font-size","23px");
+ await expect(nav).toHaveCSS("font-family",/IBM Plex Mono/);
+ const navColor=await nav.evaluate(el=>getComputedStyle(el).color);
+ expect(navColor).toMatch(/rgba?\(255,\s*0,\s*0/);
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet()});
+ const item=page.locator("#ss .setting-name .element-label-text").first();
+ await expect(item).toBeVisible();
+ await expect(item).toHaveCSS("font-size","23px");
+ await expect(item).toHaveCSS("font-family",/IBM Plex Mono/);
+ const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
+ expect(itemColor).toMatch(/rgba?\(255,\s*0,\s*0/);
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit"))).toContain("50%");
+});
