@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 test.use({serviceWorkers:"block"});
 
 async function openAppWithoutServiceWorker(page){
+ await page.route("**/Traku/pwa.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:""}));
  await page.goto("/Traku/index.html");
  await page.waitForTimeout(1000); // Let the PWA build-marker refresh finish before interacting.
 }
