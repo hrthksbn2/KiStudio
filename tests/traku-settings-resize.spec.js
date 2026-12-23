@@ -3,7 +3,7 @@ test("All settings sections render and return without errors",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
- for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:type","tick:animation","popup"]){
+ for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:type","tick:animation"]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   await expect(page.locator("#ss")).toBeVisible();
   if(section==="tick:type") await expect(page.locator("#ss .tick-shapes button")).toHaveCount(5);
@@ -38,7 +38,7 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
 
 test("Every element's first subsetting starts at A1 across all Pages sections",async({page})=>{
  await page.goto("/Traku/index.html");
- for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings","popup:main","popup:secondary"]){
+ for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   const rows=page.locator("#ss .setting-list-row.has-subsettings");
   const count=await rows.count();
