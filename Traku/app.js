@@ -416,7 +416,7 @@ const SETTING_ELEMENTS={
 };
 const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","habitTitle","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
-const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
+const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
 /* Theme Installer draft palette — separate from active UI customisations. */
 const THEME_DRAFT_KEY="traku_theme_installer_draft_v1";
 const THEME_ROLE_DEFS=[
