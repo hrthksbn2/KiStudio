@@ -261,3 +261,48 @@ test("Font normalization remains isolated between separate elements",async({page
  expect(actual.journalHint).toContain("ARCADECLASSIC");
  expect(actual.rowLabel).toContain("Symtext");
 });
+
+
+test("Add Habit uses Item Names and Grid Line appearance, then proceeds to category selection",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.sz=S.ui.sz||{};S.ui.fonts=S.ui.fonts||{};
+  S.ui.col.nm="#ff0000";S.ui.sz.nm=18;S.ui.fonts.nm="IBM Plex Mono";S.ui.col.ln="#00ff00";
+  S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
+  applyUI();openSheet(null);
+ });
+ await expect(page.locator("#shT")).toHaveText("New Habit");
+ await expect(page.locator("#cp")).toBeHidden();
+ await expect(page.locator("#cl")).toBeHidden();
+ await expect(page.locator("#sv")).toHaveText("> Proceed");
+ const heading=await page.locator("#shT").evaluate(el=>({font:getComputedStyle(el).fontFamily,color:getComputedStyle(el).color,size:getComputedStyle(el).fontSize}));
+ expect(heading.font).toContain("IBM Plex Mono");
+ expect(heading.color).toBe("rgb(255, 0, 0)");
+ expect(heading.size).toBe("18px");
+ const input=await page.locator("#in").evaluate(el=>{const s=getComputedStyle(el);return {border:s.borderTopStyle,width:s.borderTopWidth,color:s.borderTopColor,radius:s.borderRadius,shadow:s.boxShadow}});
+ expect(input).toEqual({border:"solid",width:"1px",color:"rgb(0, 255, 0)",radius:"8px",shadow:"none"});
+ await page.locator("#in").fill("Read");
+ await page.locator("#sv").click();
+ await expect(page.locator("#catPrompt")).toBeVisible();
+ await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(1);
+ await expect(page.locator("#catPromptAdd")).toBeVisible();
+ await expect(page.locator("#catPromptSettings")).toBeVisible();
+ await expect(page.locator("#catPromptSave")).toBeVisible();
+ await expect(page.locator("#catPromptCancel")).toBeVisible();
+ await page.locator("#catPromptSettings").click();
+ await expect(page.locator("#ss")).toBeVisible();
+ const category=page.locator("#ss #sb #r-cat_catA");
+ await expect(category).toBeVisible();
+ await category.locator(".setting-layer-toggle").click();
+ await expect(category.locator(".setting-open-color")).toBeVisible();
+ await expect(category.locator('[data-go$=":font"],[data-go$=":size"],[data-go$=":opacity"]')).toHaveCount(0);
+ await category.locator(".setting-open-color").click();
+ await expect(category.locator("#pkCC")).toBeVisible();
+ await page.locator("#ss #ssT [data-bk]").click();
+ await expect(page.locator("#catPrompt")).toBeVisible();
+ await page.locator("#catPromptChoices [data-assign-cat]").click();
+ await page.locator("#catPromptSave").click();
+ await expect(page.locator("#sh")).toBeHidden();
+ const saved=await page.evaluate(()=>S.habits.map(h=>({name:h.n,cat:h.cat})));
+ expect(saved).toEqual([{name:"Read",cat:"catA"}]);
+});
