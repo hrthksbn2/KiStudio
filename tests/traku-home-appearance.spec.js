@@ -101,9 +101,9 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(await tick.locator(":scope > .setting-mini-animation").getAttribute("data-slot")).toBe("b2");
    expect(await tick.locator(":scope > .setting-mini-opacity").getAttribute("data-slot")).toBe("a3");
   }
-  for(const path of ["popup:main","popup:secondary"]){
-   await page.evaluate(p=>{setStack=["ui","pages","home","home:bar","popup",p];renderSet();document.querySelector("#ss").hidden=false},path);
-   const row=page.locator("#ss #sb .setting-list-row.has-subsettings");
+  for(const id of ["r-holdMain","r-holdSecond"]){
+   await page.evaluate(()=>{setStack=["ui","pages","home:bar"];renderSet();document.querySelector("#ss").hidden=false});
+   const row=page.locator("#ss #sb #"+id);
    await expect(row).toHaveCount(1);
    await row.locator(".setting-layer-toggle").click();
    const single=await row.locator(":scope > .setting-mini").evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {x:r.x,width:r.width,parentX:p.x,parentWidth:p.width}});
