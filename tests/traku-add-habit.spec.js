@@ -8,7 +8,7 @@ async function openAppWithoutServiceWorker(page){
 
 test("Add Habit flow and appearance",async({page})=>{
  await openAppWithoutServiceWorker(page);
- await page.locator("#ad").evaluate(el=>el.click());
+ const debug=await page.locator("#ad").evaluate(el=>{const before={onclick:typeof el.onclick,fn:typeof addHabitClick,pgN,orgOn,addHoldConsumed,journalHidden:document.querySelector("#journalPage").hidden};el.click();return {...before,afterHidden:document.querySelector("#sh").hidden,consumedAfter:addHoldConsumed}}); console.log("ADD_BUTTON_DEBUG",JSON.stringify(debug));
  await expect(page.locator("#sh")).toBeVisible();
  await expect(page.locator("#shT")).toHaveText(/New habit/i);
  await expect(page.locator("#cp")).toBeHidden();
