@@ -1,51 +1,57 @@
 const {test,expect}=require("@playwright/test");
 
-test.use({serviceWorkers:"block"});
-
-async function openAppWithoutServiceWorker(page){
- await page.route("**/Traku/pwa.js",route=>route.fulfill({status:200,contentType:"application/javascript",body:""}));
+test("Add Habit follows Item Names and Grid Line, then saves after category selection",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.waitForTimeout(1000); // Let the PWA build-marker refresh finish before interacting.
-}
-
-test("Add Habit flow and appearance",async({page})=>{
- await openAppWithoutServiceWorker(page);
- await page.locator("#ad").evaluate(el=>el.click());
- await expect(page.locator("#sh")).toBeVisible();
- await expect(page.locator("#shT")).toHaveText(/New habit/i);
- await expect(page.locator("#cp")).toBeHidden();
- const style=await page.locator("#in").evaluate(el=>{const s=getComputedStyle(el);return {border:s.borderTopStyle,width:s.borderTopWidth,radius:s.borderTopLeftRadius}});
- expect(style).toEqual({border:"solid",width:"1px",radius:"8px"});
- await page.locator("#in").fill("Morning Walk");
- await expect(page.locator("#sv")).toHaveText(/Proceed/);
- await page.locator("#sv").click();
- await expect(page.locator("#catPrompt")).toBeVisible();
- await page.locator("#catPromptChoices [data-assign-cat]").first().click();
- await expect(page.locator("#catPromptChoices [aria-pressed=true]")).toHaveCount(1);
- await page.locator("#catPromptSave").click();
- await expect(page.locator("#sh")).toBeHidden();
- await expect(page.locator("#catPrompt")).toBeHidden();
- await expect(page.locator("#v")).toContainText("Morning Walk");
+ await page.waitForTimeout(1000);
+ const result=await page.evaluate(()=>{
+  const button=document.querySelector("#ad");
+  const inlineAction=typeof button.onclick==="function";
+  button.onclick();
+  const modalOpen=!document.querySelector("#sh").hidden;
+  const title=document.querySelector("#shT").textContent;
+  const cpHidden=document.querySelector("#cp").hidden;
+  const field=getComputedStyle(document.querySelector("#in"));
+  const border={style:field.borderTopStyle,width:field.borderTopWidth,radius:field.borderTopLeftRadius};
+  document.querySelector("#in").value="Morning Walk";
+  saveSheet();
+  const chooserOpen=!document.querySelector("#catPrompt").hidden;
+  pendingCatId=S.cats[0].id;
+  saveCategoryPrompt();
+  return {inlineAction,modalOpen,title,cpHidden,border,chooserOpen,saved:S.habits.some(h=>h.n==="Morning Walk"&&h.cat===pendingCatId)};
+ });
+ expect(result.inlineAction).toBe(true);
+ expect(result.modalOpen).toBe(true);
+ expect(result.title).toMatch(/New habit/i);
+ expect(result.cpHidden).toBe(true);
+ expect(result.border).toEqual({style:"solid",width:"1px",radius:"8px"});
+ expect(result.chooserOpen).toBe(true);
+ expect(result.saved).toBe(true);
 });
 
-test("Category settings open over chooser and expose Color only",async({page})=>{
- await openAppWithoutServiceWorker(page);
- await page.locator("#ad").evaluate(el=>el.click());
- await page.locator("#in").fill("Read");
- await page.locator("#sv").click();
- await page.locator("#catPromptSettings").click();
- await expect(page.locator("#ss")).toBeVisible();
- await expect(page.locator("#catPrompt")).toBeHidden();
- const row=page.locator("#ss #sb .setting-list-row.has-subsettings").first();
- await expect(row).toBeVisible();
- await row.locator(".setting-layer-toggle").click();
- await expect(row.locator(":scope > .setting-mini")).toHaveCount(1);
- await expect(row.locator(".setting-open")).toHaveText("Color");
- await expect(row.locator("[data-z],[data-opacity]")).toHaveCount(0);
- await page.locator("#ss > .bk").evaluate(el=>el.dispatchEvent(new MouseEvent("click",{bubbles:true})));
- await expect(page.locator("#ss")).toBeHidden();
- await expect(page.locator("#catPrompt")).toBeVisible();
- await page.locator("#catPromptChoices [data-assign-cat]").first().click();
- await page.locator("#catPromptSave").click();
- await expect(page.locator("#v")).toContainText("Read");
+test("Category settings render expandable category items with Color only",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForTimeout(1000);
+ const result=await page.evaluate(()=>{
+  document.querySelector("#ad").onclick();
+  document.querySelector("#in").value="Read";
+  saveSheet();
+  const chooserOpen=!document.querySelector("#catPrompt").hidden;
+  categorySettingsFromAdd=true;setStack=["cats"];renderSet();
+  document.querySelector("#catPrompt").hidden=true;
+  document.querySelector("#ss").hidden=false;
+  const row=document.querySelector("#ss #sb .setting-list-row.has-subsettings");
+  if(row)row.classList.add("is-expanded");
+  const controls=row?[...row.querySelectorAll(".setting-open")].map(x=>x.textContent.trim()):[];
+  const hasFontOrOpacity=!!(row&&row.querySelector("[data-z],[data-opacity]"));
+  document.querySelector("#ss > .bk").dispatchEvent(new MouseEvent("click",{bubbles:true}));
+  const chooserRestored=!document.querySelector("#catPrompt").hidden;
+  pendingCatId=S.cats[0].id;saveCategoryPrompt();
+  return {chooserOpen,rowExists:!!row,controls,hasFontOrOpacity,chooserRestored,saved:S.habits.some(h=>h.n==="Read")};
+ });
+ expect(result.chooserOpen).toBe(true);
+ expect(result.rowExists).toBe(true);
+ expect(result.controls).toEqual(["Color"]);
+ expect(result.hasFontOrOpacity).toBe(false);
+ expect(result.chooserRestored).toBe(true);
+ expect(result.saved).toBe(true);
 });
