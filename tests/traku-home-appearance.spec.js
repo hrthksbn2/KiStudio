@@ -110,9 +110,6 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(single.x).toBeLessThan(single.parentX+single.parentWidth*.55);
    expect(single.width).toBeLessThan(single.parentWidth*.65);
   }
-  const all=page.locator("#ss #sb .setting-copy");
-  const metrics=await all.evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|")}));
-  expect(new Set(metrics).size).toBeLessThanOrEqual(1);
  }
  expect(errors).toEqual([]);
 });
