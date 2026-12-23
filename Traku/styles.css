@@ -279,11 +279,7 @@ th.dg{z-index:7}
 .ap button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ap button:disabled{opacity:.25;cursor:default}
 #tsErr{min-height:0;margin:0 0 8px;color:#b42318;font-size:12px;text-align:center}#tsErr:empty{display:none}
-:root{--nvw:max(40px,calc(var(--s-ar,28px) + 12px));--on-hd:#000}
-html[data-hy=l] .yr{text-align:left;padding-left:calc(var(--nvw) + 4px)}
-html[data-hy=l] .hd{justify-content:flex-start}
-html[data-hy=r] .yr{text-align:right;padding-right:calc(var(--nvw) + 4px)}
-html[data-hy=r] .hd{justify-content:flex-end}
+:root{--on-hd:#000}
 .stk{border-bottom-color:transparent}
 .stk.stuck{border-bottom-color:var(--th)}
 .hst{background:var(--c-hd);margin:0 -16px;padding:8px 16px 14px;border-bottom:1px solid var(--th)}
@@ -867,3 +863,38 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
   border-bottom: 1px solid var(--c-sln, var(--line)) !important;
   box-shadow: none !important;
 }
+
+
+/* Settings choice states: use the same Item Names color and a leading > marker. */
+#ss #sb .nl .nr[aria-pressed="true"],
+#ss #sb .fs button[aria-pressed="true"]{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  color:var(--c-sit,var(--ink))!important;
+  -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
+  background:transparent!important;
+  border-color:var(--c-sln,var(--line))!important;
+  box-shadow:none!important;
+}
+#ss #sb .nl .nr[aria-pressed="true"]::before,
+#ss #sb .fs button[aria-pressed="true"]::before{
+  content:">"!important;
+  display:inline-block!important;
+  flex:0 0 10px!important;
+  width:10px!important;
+  min-width:10px!important;
+  color:var(--c-sit,var(--ink))!important;
+  -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
+  font:inherit!important;
+  line-height:1!important;
+  text-align:center!important;
+}
+#ss #sb .nl .nr[aria-pressed="true"] span,
+#ss #sb .fs button[aria-pressed="true"] span{
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+#ss #sb .fs button[aria-pressed="true"] .shp{flex:none!important}
+#ss #sb .font-preview[aria-pressed="true"]::before{content:">"!important}
