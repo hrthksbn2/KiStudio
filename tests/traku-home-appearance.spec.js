@@ -84,7 +84,7 @@ test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=
    expect(weekendGroups.find(g=>g.slot==="a1")).toBeTruthy();
    expect(weekendGroups.find(g=>g.slot==="a1").x).toBeLessThan(weekendGroups.find(g=>g.color).x+1);
    expect(Math.abs(weekendGroups.find(g=>g.slot==="a1").y-weekendGroups.find(g=>g.color).y)).toBeLessThanOrEqual(1);
-   for(const label of ["Grid Lines","Today Column"]){
+   for(const label of ["Grid Line","Today Cell"]){
     const target=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:label})});
     await expect(target).toHaveCount(1);
     await expect(target.locator(":scope > .setting-mini-color")).toHaveAttribute("data-slot","b1");
