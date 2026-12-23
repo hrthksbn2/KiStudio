@@ -943,3 +943,55 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-settings-row{width:100%;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
 #catPrompt .category-chooser-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 #catPrompt #catPrompt .category-chooser-actions .btn{width:100%;height:48px;border-radius:999px}
+
+/* Choose Category reuses Settings sheet dimensions, header and item-row template. */
+#catPrompt .category-chooser{
+ top:50vh;top:50dvh;bottom:0;height:auto;max-height:none;max-width:480px;
+ transform:none;border:0;border-top:1.5px solid var(--ink);
+ border-radius:24px 24px 0 0;overflow-y:auto;overscroll-behavior:contain;
+ padding:clamp(18px,5vw,24px) clamp(16px,5vw,24px) calc(20px + env(safe-area-inset-bottom,0px))!important;
+ display:block;gap:0;
+}
+#catPrompt .category-chooser h2{
+ display:flex;align-items:center;min-height:44px;margin:0 0 18px!important;
+ color:var(--c-shd,var(--ink))!important;font-size:var(--s-shd,16px)!important;
+ font-weight:700;letter-spacing:-.02em;
+}
+#catPrompt #catPromptChoices{display:flex;flex-direction:column;gap:0;max-height:none;overflow:visible;margin:0;padding:0}
+#catPrompt #catPromptChoices .category-choice,
+#catPrompt .category-add-toggle,
+#catPrompt .category-settings-row{
+ box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+ width:100%;min-width:0;min-height:52px;height:auto;padding:13px 4px;margin:0;gap:10px;
+ border:0;border-bottom:1px solid var(--c-sln,var(--line));border-radius:0;background:transparent;
+ color:var(--c-sit,var(--ink));text-align:left;font-family:inherit;font-size:var(--s-sit,14px);
+ line-height:1.35;white-space:normal;overflow:visible;
+}
+#catPrompt #catPromptChoices .category-choice::before,
+#catPrompt .category-add-toggle::before,
+#catPrompt .category-settings-row::before{
+ content:">";display:block;flex:0 0 14px;width:14px;margin:0;
+ color:var(--c-sbt,var(--ink));font-size:var(--s-sbt,12px);font-weight:400;line-height:1;
+}
+#catPrompt #catPromptChoices .category-choice span,
+#catPrompt .category-add-toggle span,
+#catPrompt .category-settings-row span{flex:1 1 auto;min-width:0;text-align:left;color:var(--c-sit,var(--ink));font-size:var(--s-sit,14px)}
+#catPrompt #catPromptChoices .category-choice .setting-color-preview{
+ display:block;flex:0 0 12px;width:12px;min-width:12px;height:12px;min-height:12px;
+ margin-left:auto;border-radius:0;border:1px solid var(--c-sln,var(--line));
+}
+#catPrompt .category-add-row{display:block;margin:0;padding:0}
+#catPrompt .category-add-subsetting{display:flex;align-items:center;gap:5px;padding:8px 4px 12px 28px;border-bottom:1px solid var(--c-sln,var(--line))}
+#catPrompt .category-add-subsetting[hidden]{display:none!important}
+#catPrompt .category-add-subsetting input{
+ flex:1;min-width:0;height:34px;padding:0 8px;border:1px solid var(--c-sln,var(--line));
+ border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--s-sit,14px)
+}
+#catPrompt .category-inline-action{
+ display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:0;
+ border:1px solid var(--c-sln,var(--line));border-radius:3px;background:transparent;
+ color:var(--c-sbt,var(--ink));font-family:monospace;font-size:16px;line-height:1;font-weight:700
+}
+#catPrompt .category-chooser-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+#catPrompt .category-chooser-actions .btn{width:100%;height:48px;border-radius:999px}
+#catPrompt .category-choice[aria-pressed="true"]{font-weight:700}
