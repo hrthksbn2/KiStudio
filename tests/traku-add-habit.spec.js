@@ -15,9 +15,9 @@ test("Add Habit follows Item Names and Grid Line, then saves after category sele
   document.querySelector("#in").value="Morning Walk";
   saveSheet();
   const chooserOpen=!document.querySelector("#catPrompt").hidden;
-  pendingCatId=S.cats[0].id;
+  const chosen=S.cats[0].id;pendingCatId=chosen;
   saveCategoryPrompt();
-  return {inlineAction,modalOpen,title,cpHidden,border,chooserOpen,saved:S.habits.some(h=>h.n==="Morning Walk"&&h.cat===pendingCatId)};
+  return {inlineAction,modalOpen,title,cpHidden,border,chooserOpen,saved:S.habits.some(h=>h.n==="Morning Walk"&&h.cat===chosen)};
  });
  expect(result.inlineAction).toBe(true);
  expect(result.modalOpen).toBe(true);
