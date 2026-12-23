@@ -32,7 +32,7 @@ function normalizeState(value){
 }
 S=normalizeState(S);
 const L=()=>T[S.lang==="ms"?"ms":"en"];
-const actionText=(kind,label)=>{const word=label||(kind==="save"?L().save:L().cx);return kind==="save"?"> "+word:word+" <"};
+const actionText=(kind,label)=>{const word=label||(kind==="save"?L().save:L().cx);return kind==="save"?'<span class="action-arrow">&gt;</span> '+word:word+' <span class="action-arrow">&lt;</span>'};
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 
@@ -131,13 +131,13 @@ function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[
 function journalCurrentValue(){return JSON.stringify([$("#journalTitle").value.trim(),$("#journalText").value])}
 function journalHasChanges(){return activeJournalEditable&&journalCurrentValue()!==journalInitialValue}
 function journalIsToday(){return activeJournalKey===key(new Date())}
-function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=journalIsToday()||!journalHasChanges();$("#journalConfirmCancel").textContent=actionText("cancel");$("#journalConfirmSave").textContent=actionText("save")}
+function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=journalIsToday()||!journalHasChanges();$("#journalConfirmCancel").innerHTML=actionText("cancel");$("#journalConfirmSave").innerHTML=actionText("save")}
 function cancelJournalEdit(){closeJournal();render()}
 function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");$("#journalDate").textContent=journalDateLabel(k)+(isToday?" · TODAY":"");$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);$("#journalSwipeHint").textContent=S.lang==="ms"?"← Semalam · SWIPE · Esok →":"← Yesterday · SWIPE · Tomorrow →";const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
 function editJournal(){activeJournalEditable=true;$("#journalTitle").readOnly=false;const area=$("#journalText");area.readOnly=false;area.placeholder=L().writeJournal;$("#journalEdit").hidden=true;updateJournalConfirmBar();$("#journalTitle").focus({preventScroll:true})}
 function closeJournal(){$("#journalPrompt").hidden=true;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");document.body.style.overflow="";barUI()}
 function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journals[k]||{createdAt:new Date().toISOString()};if(!entry.createdAt)entry.createdAt=new Date().toISOString();entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[k]=entry;save();closeJournal();render()}
-function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}if(!journalIsToday()){updateJournalConfirmBar();return}const ms=S.lang==="ms";$("#journalPromptTitle").textContent=ms?"Simpan perubahan journal?":"Save journal changes?";$("#journalSaveYes").textContent=actionText("save");$("#journalSaveNo").textContent=actionText("cancel");$("#journalPrompt").hidden=false}
+function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}if(!journalIsToday()){updateJournalConfirmBar();return}const ms=S.lang==="ms";$("#journalPromptTitle").textContent=ms?"Simpan perubahan journal?":"Save journal changes?";$("#journalSaveYes").innerHTML=actionText("save");$("#journalSaveNo").innerHTML=actionText("cancel");$("#journalPrompt").hidden=false}
 
 /* 04 — Appearance tokens and UI preferences */
 const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40]];
@@ -546,7 +546,7 @@ function openTime(w,k){
  tsHour=h%12||12;tsAp=h<12?"am":"pm";tsMinute=m;
  $("#tsErr").textContent="";
  $("#tsT").textContent=w==="w"?l.tmw:l.tms;
- $("#tsv").textContent=actionText("save");$("#tcl").textContent=l.tcl;$("#tcn").textContent=actionText("cancel");$("#tcl").hidden=!t;
+ $("#tsv").innerHTML=actionText("save");$("#tcl").textContent=l.tcl;$("#tcn").innerHTML=actionText("cancel");$("#tcl").hidden=!t;
  $("#tsh").hidden=false;$("#tsh").getBoundingClientRect();tsInitWheels()}
 function saveTime(){
  ["tsDayWheel","tsMonthWheel","tsYearWheel","tsHourWheel","tsMinuteWheel","tsApWheel"].forEach(id=>tsWheelPaint($("#"+id)));
@@ -867,7 +867,7 @@ function openSheet(id){
  pendingHabitName="";pendingCatId=null;ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
  $("#shT").textContent=h?l.ed:l.nw;$("#in").value=h?h.n:"";$("#in").placeholder=l.ph;$("#in").setAttribute("aria-label",l.ph);
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
- $("#sv").textContent=isNew?"> "+(S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");
+ $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");
  $("#dl").textContent=h?l.del:actionText("cancel");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
  $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
@@ -879,7 +879,7 @@ function openCategoryPrompt(){
  const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
  $("#catPrompt").querySelector(".category-add-toggle span").textContent=ms?"Tambah Kategori":"Add Category";
- $("#catPromptCancel").textContent=actionText("cancel");$("#catPromptSave").textContent=actionText("save");
+ $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save");
  renderCategoryChoices();$("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";
  $("#catPromptInput").value="";$("#catPromptInput").closest(".category-add-subsetting").hidden=true;
  $("#catPrompt").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");
