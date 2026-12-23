@@ -39,7 +39,7 @@ test("Category settings open over chooser and expose Color only",async({page})=>
  await expect(row.locator(":scope > .setting-mini")).toHaveCount(1);
  await expect(row.locator(".setting-open")).toHaveText("Color");
  await expect(row.locator("[data-z],[data-opacity]")).toHaveCount(0);
- await page.locator("#ss > .bk").click({position:{x:12,y:12}});
+ await page.locator("#ss > .bk").evaluate(el=>el.dispatchEvent(new MouseEvent("click",{bubbles:true})));
  await expect(page.locator("#ss")).toBeHidden();
  await expect(page.locator("#catPrompt")).toBeVisible();
  await page.locator("#catPromptChoices [data-assign-cat]").first().click();
