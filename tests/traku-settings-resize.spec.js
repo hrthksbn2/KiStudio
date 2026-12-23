@@ -75,7 +75,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(navSize-expectedSize)).toBeLessThan(.2);
  await expect(nav).toHaveCSS("font-family",/IBM Plex Mono/);
  const navColor=await nav.evaluate(el=>getComputedStyle(el).color);
- expect(navColor).toMatch(/rgba?\(255,\s*0,\s*0/);
+ expect(navColor).toMatch(/(?:rgba?\\(255,\\s*0,\\s*0|color\\(srgb 1 0 0)/g);
  await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet()});
  const item=page.locator("#ss .setting-name .element-label-text").first();
  await expect(item).toBeVisible();
@@ -83,6 +83,6 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(itemSize-expectedSize)).toBeLessThan(.2);
  await expect(item).toHaveCSS("font-family",/IBM Plex Mono/);
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
- expect(itemColor).toMatch(/rgba?\(255,\s*0,\s*0/);
+ expect(itemColor).toMatch(/(?:rgba?\\(255,\\s*0,\\s*0|color\\(srgb 1 0 0)/g);
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit"))).toContain("50%");
 });
