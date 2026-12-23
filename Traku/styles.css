@@ -922,3 +922,12 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt #catPromptCancel{grid-column:1/-1;width:100%}
 #ss #sb .setting-open-color{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #ss #sb .setting-open-color .swatch{display:block;width:16px;height:16px;border:1px solid var(--c-sln,var(--line));border-radius:50%;flex:0 0 16px}
+
+
+/* Add Habit category selection is a full page, matching the Settings page surface. */
+#catPrompt{position:fixed!important;inset:0!important;z-index:30!important;display:block!important;overflow:hidden!important;background:var(--bg)!important;color:var(--ink)!important}
+#catPrompt[hidden]{display:none!important}
+#catPrompt .category-chooser{position:absolute!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;min-height:100%!important;margin:0!important;padding:calc(22px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain!important;border:0!important;border-radius:0!important;background:var(--bg)!important;animation:none!important}
+#catPrompt #catPromptChoices{max-height:none!important;overflow:visible!important;margin:0!important}
+#catPrompt .category-chooser-actions{margin-top:auto!important;padding-top:18px!important}
+#catPrompt .category-chooser h2{margin-top:0!important}
