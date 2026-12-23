@@ -906,7 +906,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 
-/* Add Habit and its category chooser — single source of truth, aligned with Settings. */
+/* Add Habit and category chooser — consolidated, single-source styling. */
 #sh .sheet h2,#sh .sheet .lb,#sh #in{font-family:inherit!important}
 #sh #shT{color:var(--c-nm,var(--ink))!important;font-size:var(--s-nm,14px)!important}
 #sh #in{
@@ -919,6 +919,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #sh .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #sh .acts .btn{width:100%}
 #sh .acts .confirm-button{height:40px;min-width:84px;padding:0 18px;border-radius:999px;font-weight:600}
+#sh #dl{grid-column:1;grid-row:1}
+#sh #sv{grid-column:2;grid-row:1}
 
 #catPrompt{position:fixed;inset:0;z-index:11}
 #catPrompt[hidden]{display:none!important}
@@ -942,11 +944,11 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-add-toggle,
 #catPrompt .category-settings-row{
  box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
- width:100%;min-width:0;min-height:52px;height:auto;padding:13px 4px;margin:0;gap:10px;
+ width:100%;min-width:0;min-height:0;height:auto;padding:11px 4px;margin:0;gap:9px;
  border:0;border-bottom:1px solid var(--c-sln,var(--line));border-radius:0;
  background:transparent;color:var(--c-sit,var(--ink));text-align:left;
- font-family:inherit;font-size:var(--s-sit,14px);line-height:1.35;
- white-space:normal;overflow:visible;cursor:pointer
+ font-family:inherit;font-size:var(--s-sit,14px);line-height:1.3;
+ white-space:normal;overflow:visible;box-shadow:none;cursor:pointer
 }
 #catPrompt #catPromptChoices .category-choice::before,
 #catPrompt .category-add-toggle::before,
@@ -965,94 +967,54 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  margin-left:auto;border:0;border-radius:0
 }
 #catPrompt #catPromptChoices .category-choice[aria-pressed="true"]{font-weight:700}
+#catPrompt #catPromptChoices .category-choice::after,
+#catPrompt .category-add-toggle::after,
+#catPrompt .category-settings-row::after{content:none!important;display:none!important}
+
 #catPrompt .category-add-row{display:block;margin:0;padding:0}
+#catPrompt .category-add-toggle::before{
+ box-sizing:border-box;width:12px;height:12px;flex:0 0 12px;
+ display:grid;place-items:center;margin:0 9px 0 0;
+ font-family:"Symtext",sans-serif!important;font-size:var(--s-sbt,12px)!important;
+ font-weight:400!important;line-height:1;transform:rotate(0deg);transform-origin:center;
+ transition:transform .16s ease
+}
+#catPrompt .category-add-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
 #catPrompt .category-add-subsetting{
- display:flex;align-items:center;gap:5px;padding:8px 4px 12px 28px;
+ display:flex;flex-wrap:nowrap;align-items:center;gap:6px;
+ width:100%;margin:0;padding:9px 4px 11px 28px;
  border-bottom:1px solid var(--c-sln,var(--line))
 }
 #catPrompt .category-add-subsetting[hidden]{display:none!important}
 #catPrompt .category-add-subsetting input{
- flex:1;min-width:0;height:34px;padding:0 8px;border:1px solid var(--c-sln,var(--line));
- border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--s-sit,14px)
+ flex:1 1 auto;min-width:0;height:34px;padding:0 8px;
+ border:1px solid var(--c-sln,var(--line));border-radius:0;
+ background:transparent;color:var(--ink);font:inherit;font-size:var(--s-sit,14px)
 }
 #catPrompt .category-inline-action{
  display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:0;
  border:1px solid var(--c-sln,var(--line));border-radius:3px;background:transparent;
- color:var(--c-sbt,var(--ink));font-family:monospace;font-size:16px;line-height:1;font-weight:700;
- cursor:pointer
+ color:var(--c-sbt,var(--ink));font-family:"Symtext","Pixel Digivolve",monospace!important;
+ font-size:16px!important;font-weight:400!important;line-height:1;cursor:pointer
 }
 #catPrompt .category-inline-action[hidden]{display:none!important}
+
 #catPrompt .category-chooser-actions{
- display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ direction:ltr!important;gap:8px;margin-top:18px
 }
 #catPrompt .category-chooser-actions .btn{
- box-sizing:border-box;width:100%;height:40px;min-height:40px;min-width:84px;
- padding:0 18px;border-radius:999px;font-weight:600
+ box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:5px;
+ width:100%;height:40px;min-height:40px;min-width:84px;padding:0 18px;
+ border-radius:999px;font-weight:600;white-space:nowrap;text-align:center;direction:ltr!important
 }
 #catPrompt .category-chooser-actions .confirm-button{font-family:inherit!important}
-
-
-/* Category chooser: match Settings row rhythm and expandable Add Category layer. */
-#catPrompt #catPromptChoices .category-choice,
-#catPrompt .category-add-toggle,
-#catPrompt .category-settings-row{
-  min-height:0!important;height:auto!important;padding:11px 4px!important;
-  gap:9px!important;line-height:1.3!important;
-  border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;
-  border-radius:0!important;box-shadow:none!important;
-}
-#catPrompt #catPromptChoices .category-choice::after{content:none!important;display:none!important}
-#catPrompt #catPromptChoices .category-choice .setting-color-preview{margin-left:auto!important}
-/* Add Category arrow rotates in place beside its label; the input remains on its own row. */
-#catPrompt .category-add-toggle::before{
-  box-sizing:border-box;width:12px;height:12px;flex:0 0 12px;
-  display:grid;place-items:center;margin:0 9px 0 0;
-  font-family:"Symtext",sans-serif!important;font-size:var(--s-sbt,12px)!important;
-  line-height:1;transform:rotate(0deg);transform-origin:center;
-  transition:transform .16s ease;
-}
-#catPrompt .category-add-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
-#catPrompt .category-add-subsetting{
-  display:flex!important;flex-wrap:nowrap;align-items:center;gap:6px;
-  width:100%;margin:0;padding:9px 4px 11px 28px;
-}
-#catPrompt .category-add-subsetting[hidden]{display:none!important}
-#catPrompt .category-add-subsetting input{flex:1 1 auto;min-width:0}
-#catPrompt .category-inline-action{
-  font-family:"Symtext","Pixel Digivolve",monospace!important;
-  font-size:16px!important;font-weight:400!important;line-height:1;
-}
-#catPrompt .category-add-toggle::after,
-#catPrompt .category-settings-row::after{content:none!important;display:none!important}
-
-/* Action arrows use the dedicated Symtext glyph font without changing label typography. */
-.action-arrow{font-family:"Symtext",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
-#sh .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
-#sh #dl{grid-column:1;grid-row:1}
-#sh #sv{grid-column:2;grid-row:1}
-#catPrompt .category-chooser-actions{grid-template-columns:1fr 1fr}
-#catPrompt #catPromptCancel{grid-column:1;grid-row:1}
-#catPrompt #catPromptSave{grid-column:2;grid-row:1}
-
-#catPrompt #catPromptChoices .category-choice::before,
-#catPrompt .category-add-toggle::before{
-  font-family:"Symtext",sans-serif!important;font-weight:400!important;
-}
-
-/* Keep Choose Category actions in the requested fixed order and arrow placement. */
-#catPrompt .category-chooser-actions{
-  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  direction:ltr!important;gap:8px!important;
-}
 #catPrompt #catPromptCancel{grid-column:1!important;grid-row:1!important}
 #catPrompt #catPromptSave{grid-column:2!important;grid-row:1!important}
-#catPrompt .category-chooser-actions .btn{
-  display:flex!important;align-items:center;justify-content:center;gap:5px;
-  direction:ltr!important;white-space:nowrap;text-align:center;
-}
 #catPrompt #catPromptCancel .action-arrow{order:2}
 #catPrompt #catPromptSave .action-arrow{order:0}
 #catPrompt .category-chooser-actions .action-arrow{
-  display:inline-block;flex:0 0 auto;font-family:"Symtext",sans-serif!important;
-  font-weight:400!important;line-height:1;
+ display:inline-block;flex:0 0 auto;font-family:"Symtext",sans-serif!important;
+ font-weight:400!important;line-height:1
 }
+.action-arrow{font-family:"Symtext",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
