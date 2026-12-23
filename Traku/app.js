@@ -203,6 +203,7 @@ function applyUI(){
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
  r.setProperty("--placeholder-opacity",((u.opacity.placeholderText!=null?u.opacity.placeholderText:60)/100).toString());
+ r.setProperty("--confirmBtn-opacity",(u.opacity.confirmBtn!=null?u.opacity.confirmBtn:100)+"%");
  r.setProperty("--placeholder-size",(u.sz.placeholderText||14)+"px");
  r.setProperty("--placeholder-font",FONT_OPTIONS.includes(u.fonts.placeholderText)?'"'+u.fonts.placeholderText+'",system-ui,sans-serif':"inherit");
  if(u.col.placeholderText)r.setProperty("--placeholder-color",u.col.placeholderText);else r.removeProperty("--placeholder-color");
@@ -223,7 +224,8 @@ const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
  const scale=FONT_NORMALIZATION[font]||1,entry=EL.find(e=>e[0]===k);
  if(k==="timePicker")return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;--ts-font-scale:calc(var(--s-timePicker,16px)/16*${scale})!important}`;
  const sizeRule=entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";
- return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;${sizeRule}}`;
+ const fixedFont=k==="confirmBtn"?"Symtext":font;
+ return `${targets[k]}{font-family:"${fixedFont}",system-ui,sans-serif!important;${sizeRule}}`;
 }).join("\n");
 const hcfFont=FONT_OPTIONS.includes(u.fonts.hcf)?u.fonts.hcf:"Plus Jakarta Sans",hcfScale=FONT_NORMALIZATION[hcfFont]||1;
 const settingsFont=FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
@@ -238,7 +240,6 @@ fs.textContent=fontRules+`
 #tsh #tsDayWheel .ts-wheel-item[aria-selected=true],#tsh #tsMonthWheel .ts-wheel-item[aria-selected=true],#tsh #tsYearWheel .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
 #tsh #tsErr{font-size:calc(11px*var(--ts-font-scale,1))!important}
-#tsh .ts-actions .btn{font-size:calc(10px*var(--ts-font-scale,1))!important}
 `;
 if(!FONT_NORMALIZATION_PROMISE){
  FONT_NORMALIZATION_PROMISE=buildFontNormalization().then(scales=>{
@@ -384,23 +385,26 @@ const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</sp
  }
  function renderThemes(){
   const themes=allThemes(),deletable=themes.filter(t=>t.id!=="__original__");
-  const rows=themes.map(t=>themeDeleteMode
-   ?(t.id==="__original__"?'':'<label class="theme-row theme-pick"><input type="checkbox" data-tpick="'+esc(t.id)+'" '+(selectedThemeDeletes.has(t.id)?'checked':'')+'><span class="theme-name">'+esc(t.name)+'</span></label>')
-   :'<div class="theme-row"><span class="theme-name">'+esc(t.name)+'</span><button type="button" class="btn ghost" data-tload="'+esc(t.id)+'">Apply</button><button type="button" class="btn ghost" data-tover="'+esc(t.id)+'">Overwrite</button></div>'
-  ).join("");
-  let html='<div class="theme-create"><input id="themeName" maxlength="32" placeholder="New theme name" aria-label="New theme name"><button type="button" class="btn" data-tnew="1">'+actionText("save","Save as New")+'</button></div>';
+  const rows=themes.map(t=>{
+   if(themeDeleteMode){
+    if(t.id==="__original__")return '<div class="theme-row theme-row-original"><span class="theme-name">'+esc(t.name)+'</span></div>';
+    return '<label class="theme-row theme-pick"><input type="checkbox" data-tpick="'+esc(t.id)+'" '+(selectedThemeDeletes.has(t.id)?'checked':'')+'><span class="theme-name">'+esc(t.name)+'</span></label>';
+   }
+   return '<div class="theme-row"><span class="theme-name">'+esc(t.name)+'</span><div class="theme-actions"><button type="button" class="btn ghost" data-tload="'+esc(t.id)+'">Apply</button><button type="button" class="btn ghost" data-tover="'+esc(t.id)+'">Overwrite</button></div></div>';
+  }).join("");
+  let html='<div class="theme-add-row"><button type="button" class="nr theme-add-toggle" data-theme-add-toggle="1" aria-expanded="'+String(themeAddOpen)+'"><span>Add New Theme</span></button><div class="theme-add-subsetting" '+(themeAddOpen?'':'hidden')+'><input id="themeName" maxlength="32" placeholder="New theme name" aria-label="New theme name"><div class="theme-add-actions"><button type="button" class="btn confirm-button" data-tnew="1">'+actionText("save","Save")+'</button><button type="button" class="btn confirm-button" data-theme-add-cancel="1">'+actionText("cancel")+'</button></div></div></div>';
+  html+='<div class="theme-list">'+rows+'</div>';
   html+='<div class="theme-delete-tools">'+(themeDeleteMode
-   ?'<button type="button" class="btn ghost" data-tcancelselect="1">'+actionText("cancel")+'</button><button type="button" class="btn" data-tproceed="1" '+(selectedThemeDeletes.size?'':'disabled')+'>Delete Selected ('+selectedThemeDeletes.size+')</button>'
+   ?'<button type="button" class="btn confirm-button" data-tcancelselect="1">'+actionText("cancel")+'</button><button type="button" class="btn confirm-button" data-tproceed="1" '+(selectedThemeDeletes.size?'':'disabled')+'>Delete Selected ('+selectedThemeDeletes.size+')</button>'
    :'<button type="button" class="btn ghost" data-tmode="1" '+(deletable.length?'':'disabled')+'>Delete Themes</button>')+'</div>';
-  html+='<div class="theme-list">'+(rows||'<p class="sub">No Themes Saved</p>')+'</div>';
-  if(themeDeleteConfirm)html+='<div class="theme-confirm-backdrop"><div class="theme-confirm-card" role="dialog" aria-modal="true" aria-labelledby="themeConfirmTitle"><h3 id="themeConfirmTitle">Are You Sure?</h3><p>Delete '+selectedThemeDeletes.size+' Selected Theme'+(selectedThemeDeletes.size===1?'':'s')+'? This Cannot Be Undone.</p><div class="acts"><button type="button" class="btn" data-tyes="1">YES</button><button type="button" class="btn ghost" data-tno="1">NO</button></div></div></div>';
+  if(themeDeleteConfirm)html+='<div class="theme-confirm-backdrop"><div class="theme-confirm-card" role="dialog" aria-modal="true" aria-labelledby="themeConfirmTitle"><h3 id="themeConfirmTitle">Are You Sure?</h3><p>Delete '+selectedThemeDeletes.size+' Selected Theme'+(selectedThemeDeletes.size===1?'':'s')+'? This Cannot Be Undone.</p><div class="acts"><button type="button" class="btn confirm-button" data-tyes="1">YES</button><button type="button" class="btn confirm-button" data-tno="1">NO</button></div></div></div>';
   return html;
  }
  function saveThemeAsNew(){
   const input=$("#themeName"),name=input.value.trim();if(!name){input.focus();return}
   const themes=readThemes(),id=uid();
   themes.push({id,name,snapshot:themeSnapshot(),updatedAt:Date.now()});
-  writeThemes(themes);input.value="";renderSet();
+  writeThemes(themes);themeAddOpen=false;renderSet();
  }
  function overwriteTheme(id){
   const themes=readThemes();let theme=themes.find(t=>t.id===id);if(!theme&&id==="__original__"){theme=originalTheme();themes.unshift(theme)}if(!theme)return;
@@ -435,7 +439,7 @@ function saveThemeDraft(){try{localStorage.setItem(THEME_DRAFT_KEY,JSON.stringif
 function themeSetDraft(i,value){if(i<0||i>=themeDraft.length)return;const v=String(value||"").trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){themeDraft[i]=(v.startsWith("#")?v:"#"+v).toUpperCase();saveThemeDraft();themeUpdateRow(i)}}
 function themeUpdateRow(i){const row=document.querySelector('[data-theme-role-row="'+i+'"]');if(!row)return;const color=themeDraft[i];const input=row.querySelector("[data-theme-cc]"),preview=row.querySelector(".theme-color-preview");if(input&&document.activeElement!==input)input.value=color;if(preview)preview.style.background=color||"transparent";if(themeOpenRole===i)themeSyncPicker(i)}
 function themeSyncPicker(i){const row=document.querySelector('[data-theme-role-row="'+i+'"]');if(!row)return;const color=themeDraft[i]||"#808080",[h,s,v]=x2h(color);const hue=row.querySelector("[data-theme-h]"),sat=row.querySelector("[data-theme-s]"),bri=row.querySelector("[data-theme-b]");if(!hue||!sat||!bri)return;hue.value=Math.round(h);sat.value=Math.round(s*100);bri.value=Math.round(v*100);const gray=h2x(h,0,v),full=h2x(h,1,v),bright=h2x(h,s,1);row.querySelector(".theme-sat-track").style.background="linear-gradient(to right,"+gray+","+full+")";row.querySelector(".theme-bri-track").style.background="linear-gradient(to right,#000,"+bright+")";row.querySelector('[data-theme-h-out]').textContent=Math.round(h)+"°";row.querySelector('[data-theme-s-out]').textContent=Math.round(s*100)+"%";row.querySelector('[data-theme-b-out]').textContent=Math.round(v*100)+"%"}
-function themeInstallerMarkup(){return '<div class="theme-installer">'+THEME_ROLE_DEFS.map((role,i)=>{const color=themeDraft[i]||"",open=themeOpenRole===i;return '<div class="theme-role-row" data-theme-role-row="'+i+'"><div class="theme-role-head"><span class="theme-role-name" data-theme-toggle="'+i+'">'+role.name+'</span><input class="theme-cc-input" type="text" maxlength="7" placeholder="#______" value="'+color+'" data-theme-cc="'+i+'" aria-label="'+role.name+' color code" spellcheck="false" autocapitalize="characters"><i class="theme-color-preview" style="background:'+(color||"transparent")+'" aria-label="Color preview"></i><button class="theme-role-toggle" type="button" data-theme-toggle="'+i+'" aria-expanded="'+open+'" aria-label="'+(open?"Close":"Open")+' '+role.name+' color picker">'+(open?"⌄":">")+'</button></div>'+(open?'<div class="theme-role-picker"><label>Hue <output data-theme-h-out>0°</output></label><div class="theme-hue-track"><input type="range" min="0" max="360" step="1" value="0" data-theme-h="'+i+'" aria-label="'+role.name+' hue"></div><label>Saturation <output data-theme-s-out>0%</output></label><div class="theme-sat-track"><input type="range" min="0" max="100" step="1" value="0" data-theme-s="'+i+'" aria-label="'+role.name+' saturation"></div><label>Brightness <output data-theme-b-out>50%</output></label><div class="theme-bri-track"><input type="range" min="0" max="100" step="1" value="50" data-theme-b="'+i+'" aria-label="'+role.name+' brightness"></div><p class="theme-role-hint">'+role.hint+'</p></div>':"")+'</div>'}).join("")+'</div><div class="theme-installer-actions"><button type="button" class="btn ghost" data-theme-cancel>'+actionText("cancel")+'</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Preview Layout</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Install Theme</button></div><p class="theme-installer-note">Preview Layout and Install Theme will be enabled after Color Mapping and Full UI Preview are completed.</p>'}
+function themeInstallerMarkup(){return '<div class="theme-installer">'+THEME_ROLE_DEFS.map((role,i)=>{const color=themeDraft[i]||"",open=themeOpenRole===i;return '<div class="theme-role-row" data-theme-role-row="'+i+'"><div class="theme-role-head"><span class="theme-role-name" data-theme-toggle="'+i+'">'+role.name+'</span><input class="theme-cc-input" type="text" maxlength="7" placeholder="#______" value="'+color+'" data-theme-cc="'+i+'" aria-label="'+role.name+' color code" spellcheck="false" autocapitalize="characters"><i class="theme-color-preview" style="background:'+(color||"transparent")+'" aria-label="Color preview"></i><button class="theme-role-toggle" type="button" data-theme-toggle="'+i+'" aria-expanded="'+open+'" aria-label="'+(open?"Close":"Open")+' '+role.name+' color picker">'+(open?"⌄":">")+'</button></div>'+(open?'<div class="theme-role-picker"><label>Hue <output data-theme-h-out>0°</output></label><div class="theme-hue-track"><input type="range" min="0" max="360" step="1" value="0" data-theme-h="'+i+'" aria-label="'+role.name+' hue"></div><label>Saturation <output data-theme-s-out>0%</output></label><div class="theme-sat-track"><input type="range" min="0" max="100" step="1" value="0" data-theme-s="'+i+'" aria-label="'+role.name+' saturation"></div><label>Brightness <output data-theme-b-out>50%</output></label><div class="theme-bri-track"><input type="range" min="0" max="100" step="1" value="50" data-theme-b="'+i+'" aria-label="'+role.name+' brightness"></div><p class="theme-role-hint">'+role.hint+'</p></div>':"")+'</div>'}).join("")+'</div><div class="theme-installer-actions"><button type="button" class="btn confirm-button" data-theme-cancel>'+actionText("cancel")+'</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Preview Layout</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Install Theme</button></div><p class="theme-installer-note">Preview Layout and Install Theme will be enabled after Color Mapping and Full UI Preview are completed.</p>'}
 /* 07 — Settings navigation and controls */
 const FONT_OPTIONS=FONTS;
 function renderSet(){
@@ -468,7 +472,7 @@ function renderSet(){
 
  else if(pg==="theme-installer")h=themeInstallerMarkup();
  else if(pg==="themes")h=renderThemes();
- else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions"><button type="button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" data-reset-next>Reset &gt;</button></div></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions"><button type="button" data-reset-no>'+actionText("cancel")+'</button><button type="button" data-reset-yes>Yes &gt;</button></div></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
+ else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next><span class="action-arrow">&gt;</span> Reset</button></div></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>Yes <span class="action-arrow">&gt;</span></button></div></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
  else if(pg==="system:backup")h="";
  
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
@@ -790,7 +794,7 @@ if(typeof ResizeObserver!=="undefined"){
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
- $("#ocn").textContent=l.cx+" <";$("#osv").textContent="> "+l.save;$("#obar").hidden=false;
+ $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
  let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
  const fit=()=>{if(!orgOn||!tw||!bar)return;
@@ -900,7 +904,7 @@ function delHabit(){
 document.querySelector("#v").addEventListener("click",e=>{const b=e.target.closest("[data-journal],[data-journal-edit]");if(!b)return;if(b.dataset.journalEdit){openJournal(b.dataset.journalEdit,true);return}openJournal(b.dataset.journal,false)});
 
 /* 14 — Saved themes and journal interactions */
-let themeDeleteMode=false,themeDeleteConfirm=false;
+let themeDeleteMode=false,themeDeleteConfirm=false,themeAddOpen=false;
 const selectedThemeDeletes=new Set();
 
  $("#journalEdit").addEventListener("click",editJournal);$("#journalSaveYes").addEventListener("click",saveJournal);$("#journalSaveNo").addEventListener("click",()=>{closeJournal();render()});$("#journalConfirmSave").addEventListener("click",saveJournal);$("#journalConfirmCancel").addEventListener("click",cancelJournalEdit);["journalTitle","journalText"].forEach(id=>$("#"+id).addEventListener("input",updateJournalConfirmBar));
@@ -939,7 +943,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptSettings,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tload],[data-tover],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-settings],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptSettings,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
@@ -966,7 +970,9 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.sb!==undefined){sSub=d.sb||null;subUI();return}
  if(d.sa){const c=S.cats.find(x=>x.id===sCat);if(c){c.subs=c.subs||[];const n={id:uid(),s:Math.max(20,100-20*(c.subs.length+1))};c.subs.push(n);sSub=n.id;save();render();subUI()}return}
  if(t.id==="sdl"){const c=S.cats.find(x=>x.id===sCat);if(c){c.subs=(c.subs||[]).filter(x=>x.id!==sSub);sSub=null;save();render();subUI()}return}
- if(d.tmode){themeDeleteMode=true;themeDeleteConfirm=false;selectedThemeDeletes.clear();renderSet();return}
+ if(d.themeAddToggle){themeAddOpen=!themeAddOpen;renderSet();if(themeAddOpen)$("#themeName")?.focus();return}
+ if(d.themeAddCancel){themeAddOpen=false;renderSet();return}
+ if(d.tmode){themeDeleteMode=true;themeAddOpen=false;themeDeleteConfirm=false;selectedThemeDeletes.clear();renderSet();return}
  if(d.tpick){if(t.checked)selectedThemeDeletes.add(d.tpick);else selectedThemeDeletes.delete(d.tpick);renderSet();return}
  if(d.tcancelselect){themeDeleteMode=false;themeDeleteConfirm=false;selectedThemeDeletes.clear();renderSet();return}
  if(d.tproceed){if(selectedThemeDeletes.size){themeDeleteConfirm=true;renderSet()}return}
