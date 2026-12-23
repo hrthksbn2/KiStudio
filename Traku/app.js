@@ -878,7 +878,7 @@ function openCategoryPrompt(){
  const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
  $("#catPrompt").querySelector(".category-add-toggle span").textContent=ms?"Tambah Kategori":"Add Category";
- $("#catPromptCancel").textContent=ms?"Batal":"Cancel";$("#catPromptSave").textContent=ms?"Simpan":"Save";
+ $("#catPromptCancel").textContent=ms?"Batal <":"Cancel <";$("#catPromptSave").textContent=ms?"> Simpan":"> Save";
  renderCategoryChoices();$("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";
  $("#catPromptInput").value="";$("#catPromptInput").closest(".category-add-subsetting").hidden=true;
  $("#catPrompt").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");
