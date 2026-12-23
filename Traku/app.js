@@ -883,7 +883,6 @@ function renderCategoryChoices(){
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
 function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);pendingCatId=c.id;$("#catPromptInput").value="";save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}finishSaveSheet(pendingCatId)}
-$("#sv").addEventListener("click",e=>{e.stopPropagation();saveSheet()});
 function delHabit(){
  if(!dz){dz=true;$("#dl").textContent=L().del2;return}
  S.habits=S.habits.filter(h=>h.id!==ed);
