@@ -868,7 +868,7 @@ function openSheet(id){
  $("#shT").textContent=h?l.ed:l.nw;$("#in").value=h?h.n:"";$("#in").placeholder=l.ph;$("#in").setAttribute("aria-label",l.ph);
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
  $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");
- $("#dl").textContent=h?l.del:actionText("cancel");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
+ $("#dl").innerHTML=h?l.del:actionText("cancel");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",!h);
  $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
