@@ -445,7 +445,7 @@ function renderSet(){
 
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
- else if(pg==="ui")h=list([nav("pages","Pages"),nav("item-names","Item Names"),nav("placeholder-text","Placeholder Text"),nav("theme-installer","Theme Installer"),nav("themes","Save Themes")]);
+ else if(pg==="ui")h=list([nav("pages","Pages"),nav("theme-installer","Theme Installer"),nav("themes","Save Themes")]);
  else if(pg==="item-names")h=list(["habitTitle","categoriesLabel"].map(settingRow));
  else if(pg==="placeholder-text")h=list([settingRow("placeholderText")]);
  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("home:bar","Bottom Bar"),nav("settings","Settings")]);
@@ -454,7 +454,7 @@ function renderSet(){
  else if(pg==="home:header")h=list([nav("hl",l.hl),...SETTING_ELEMENTS[pg].map(settingRow)]);
  else if(pg==="home:table")h=list(SETTING_ELEMENTS[pg].map(settingRow));
  else if(pg==="home:bar")h=list([...SETTING_ELEMENTS[pg].map(settingRow),nav("popup","Popup Bubble")]);
- else if(pg==="settings")h=list(SETTING_ELEMENTS[pg].map(settingRow));
+ else if(pg==="settings")h=list([...SETTING_ELEMENTS[pg].map(settingRow),nav("item-names","Item Names"),nav("placeholder-text","Placeholder Text")]);
  else if(pg==="dash")h=`<div class="nl dashboard-settings"><p class="lb">Cards</p>${SETTING_ELEMENTS["dash:cards"].map(settingRow).join("")}<p class="lb">Graph</p>${SETTING_ELEMENTS["dash:graph"].map(settingRow).join("")}<p class="lb">List</p>${SETTING_ELEMENTS["dash:list"].map(settingRow).join("")}</div>`;
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(settingRow));
  else if(pg==="popup")h=list([nav("popup:main","Main / Selected bubble"),nav("popup:secondary","Other bubbles")]);
