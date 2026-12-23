@@ -753,6 +753,13 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-area:2/1!important;grid-template-columns:18px!important;justify-content:start!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only .setting-copy{grid-column:1!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:minmax(0,1fr) 18px 18px!important}
+/* Settings item layers: keep each item collapsed until its existing arrow is opened. */
+#ss #sb .setting-list-row.has-subsettings:not(.is-expanded){grid-template-rows:auto!important;padding-top:11px!important;padding-bottom:11px!important}
+#ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>.setting-mini{display:none!important}
+#ss #sb .setting-list-row.has-subsettings.is-expanded>.setting-mini{display:grid!important}
+#ss #sb .setting-list-row.has-subsettings .setting-layer-toggle{cursor:pointer!important;user-select:none!important}
+#ss #sb .setting-list-row.has-subsettings .setting-layer-toggle:focus-visible{outline:1px solid var(--c-sbt,var(--ink));outline-offset:3px}
+#ss #sb .setting-list-row.has-subsettings .element-label-arrow{font-size:16px!important}
 #ss #sb .tick-control{display:flex!important;flex-direction:column!important;gap:10px!important}
 #ss #sb .tick-color-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 18px 18px 18px 34px!important;align-items:center!important;gap:3px!important}
 #ss #sb .tick-size-tools{display:grid!important;grid-template-columns:36px minmax(35px,1fr) auto 18px 18px 18px!important;align-items:center!important;gap:3px!important}
