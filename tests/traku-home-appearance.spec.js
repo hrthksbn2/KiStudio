@@ -287,12 +287,16 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await page.locator("#sv").click();
  await expect(page.locator("#catPrompt .category-chooser")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(1);
- await expect(page.locator("#catPromptAddLabel")).toHaveText("Add New Category");
+ await expect(page.locator("#catPrompt .category-chooser h2")).toHaveText("Choose Category");
+ await expect(page.locator("#catPromptChoices .category-choice .setting-color-preview")).toBeVisible();
  const sheetBox=await page.locator("#catPrompt .category-chooser").boundingBox();
+ const settingsRadius=await page.locator("#ss .sheet").evaluate(el=>getComputedStyle(el).borderRadius);
  expect(sheetBox.y).toBeGreaterThanOrEqual(0.40*page.viewportSize().height);
+ expect(await page.locator("#catPrompt .category-chooser").evaluate(el=>getComputedStyle(el).borderRadius)).toBe(settingsRadius);
  await page.locator("[data-cat-add-toggle]").click();
  await expect(page.locator("#catPromptInput")).toBeVisible();
- await expect(page.locator("#catPromptAdd")).toBeVisible();
+ await expect(page.locator("#catPromptAdd")).toHaveText("✓");
+ await expect(page.locator("#catPromptAddCancel")).toHaveText("×");
  await expect(page.locator("#catPromptSettings")).toBeVisible();
  await expect(page.locator("#catPromptSave")).toBeVisible();
  await expect(page.locator("#catPromptCancel")).toBeVisible();
