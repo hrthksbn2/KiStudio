@@ -105,6 +105,7 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(header).toHaveCount(5);
  await expect(page.locator("#ss #sb #r-hd .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-app .element-label-text")).toHaveText("App Name");
+ await page.locator("#ss #sb #r-app .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-app [data-slot=\"b3\"] [data-app-toggle]")).toBeVisible();
  await expect(page.locator("#ss #sb #r-hcb .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-hcf .element-label-text")).toHaveText("Text");
@@ -113,6 +114,7 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await page.locator("#ss #sb #r-app [data-app-toggle]").click();
  await expect(page.locator(".app")).toBeHidden();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(false);
+ await page.locator("#ss #sb #r-app .setting-layer-toggle").click();
  await page.locator("#ss #sb #r-app [data-app-toggle]").click();
  await expect(page.locator(".app")).toBeVisible();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(true);
