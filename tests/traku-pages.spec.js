@@ -29,6 +29,7 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
  await page.locator('#ss [data-go="tick:type"]').click();
  await expect(page.locator('#ss .tick-shapes button')).toHaveCount(5);
  await page.locator('#ss [data-bk]').first().click();
+ await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
  await expect(page.locator('#ss [data-go="tick:type"]')).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
