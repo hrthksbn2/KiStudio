@@ -877,11 +877,16 @@ function finishSaveSheet(catId){
 function openCategoryPrompt(){
  const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
-  renderCategoryChoices();$("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";$("#catPromptAddLabel").textContent=ms?"Tambah Kategori Baharu":"Add New Category";$("#catPromptAdd").textContent=ms?"Tambah":"Add";$("#catPromptSettings").textContent="Settings";$("#catPromptSave").textContent=ms?"> Simpan":"> Save";$("#catPromptCancel").textContent=ms?"Batal <":"Cancel <";$("#catPromptInput").value="";$("#catPromptAdd").closest(".category-add-row").querySelector(".category-add-subsetting").hidden=true;$("#catPromptAdd").closest(".category-add-row").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");$("#catPrompt").hidden=false}
+ renderCategoryChoices();$("#catPromptInput").placeholder=ms?"Nama kategori baharu":"New category name";
+ $("#catPromptInput").value="";$("#catPromptInput").closest(".category-add-subsetting").hidden=true;
+ $("#catPrompt").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");
+ $("#catPrompt").hidden=false;
+}
 function renderCategoryChoices(){
-  $("#catPromptChoices").innerHTML=S.cats.map(c=>'<button type="button" class="category-choice" data-assign-cat="'+c.id+'" aria-pressed="'+(pendingCatId===c.id)+'"><span class="element-label-arrow">›</span><i class="dotc" style="background:'+c.col+'"></i><span>'+esc(c.n)+'</span><em>'+(pendingCatId===c.id?"✓":"")+'</em></button>').join("")||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+'</p>'}
+ $("#catPromptChoices").innerHTML=S.cats.map(c=>'<button type="button" class="nr category-choice" data-assign-cat="'+c.id+'" aria-pressed="'+(pendingCatId===c.id)+'"><span>'+esc(c.n)+'</span><i class="setting-color-preview" style="background:'+c.col+'" aria-hidden="true"></i></button>').join("")||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+"</p>";
+}
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
-function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);pendingCatId=c.id;$("#catPromptInput").value="";save();renderCategoryChoices()}
+function addPromptCategory(){const n=$("#catPromptInput").value.trim();if(!n){$("#catPromptInput").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length],subs:[]};S.cats.push(c);pendingCatId=c.id;$("#catPromptInput").value="";$("#catPromptInput").closest(".category-add-subsetting").hidden=true;$("#catPrompt").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}finishSaveSheet(pendingCatId)}
 function delHabit(){
  if(!dz){dz=true;$("#dl").textContent=L().del2;return}
@@ -939,6 +944,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.assignCat){pendingCatId=d.assignCat;renderCategoryChoices();return}
  if(d.catAddToggle){const row=t.closest(".category-add-row"),sub=row&&row.querySelector(".category-add-subsetting"),open=sub&&sub.hidden;if(sub){sub.hidden=!open;t.setAttribute("aria-expanded",String(!!open));if(open)$("#catPromptInput").focus()}return}
  if(t.id==="catPromptAdd"){addPromptCategory();return}
+ if(t.id==="catPromptAddCancel"){$("#catPromptInput").value="";$("#catPromptInput").closest(".category-add-subsetting").hidden=true;$("#catPrompt").querySelector("[data-cat-add-toggle]").setAttribute("aria-expanded","false");return}
  if(t.id==="catPromptSave"){saveCategoryPrompt();return}
  if(t.id==="catPromptSettings"){categorySettingsFromAdd=true;setStack=["cats"];renderSet();$("#catPrompt").hidden=true;$("#ss").hidden=false;$("#ss .sheet").scrollTop=0;return}
  if(t.id==="catPromptCancel"){$("#catPrompt").hidden=true;return}
