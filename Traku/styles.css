@@ -948,7 +948,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  padding:0 5px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:4px!important;
  background:transparent!important;color:var(--c-sbt,var(--ink))!important;
  -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
- font:10px inherit!important;opacity:1!important;visibility:visible!important
+ font-family:inherit!important;font-size:10px!important;font-weight:500!important;line-height:1!important;opacity:1!important;visibility:visible!important
 }
 #ss #sb .category-settings-color .swatch{
  display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;
