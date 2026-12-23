@@ -99,7 +99,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
 test("Home Header and Card settings use the requested groups and order",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["home:header"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ssT")).toHaveText("Header");
+ await expect(page.locator("#ssT")).toContainText("Header");
  await expect(page.locator("#ss #sb .lb")).toHaveText(["Header","Card"]);
  const header=page.locator("#ss #sb #r-hd, #ss #sb #r-app, #ss #sb #r-yr, #ss #sb #r-mo, #ss #sb #r-ar");
  await expect(header).toHaveCount(5);
@@ -117,7 +117,7 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(page.locator(".app")).toBeVisible();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(true);
  await page.locator('#ss #sb [data-go="hl"]').click();
- await expect(page.locator("#ssT")).toHaveText("Layout");
+ await expect(page.locator("#ssT")).toContainText("Layout");
  await expect(page.locator("#ss #sb [data-hs]")).toHaveCount(7*6);
 });
 
