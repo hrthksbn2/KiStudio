@@ -236,8 +236,8 @@ test("Every font-controlled element across all Pages has its own Size subsetting
    if(exists){
     await page.evaluate(({p,k})=>{setStack=["ui","pages",p,"el:"+k+":size"];renderSet();document.querySelector("#ss").hidden=false},{p:path,k:key});
     const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
-    await expect(slider,path+" / "+key).toHaveAttribute("min","7");
-    await expect(slider,path+" / "+key).toHaveAttribute("max","40");
+    await expect(slider,path+" / "+key).toHaveAttribute("min",key==="expandArrow"?"8":"7");
+    await expect(slider,path+" / "+key).toHaveAttribute("max",key==="expandArrow"?"32":"40");
     await page.evaluate(p=>{setStack=["ui","pages",p];renderSet()},path);
    }
   }
