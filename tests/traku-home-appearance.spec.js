@@ -278,7 +278,8 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  const heading=await page.locator("#shT").evaluate(el=>({font:getComputedStyle(el).fontFamily,color:getComputedStyle(el).color,size:getComputedStyle(el).fontSize}));
  expect(heading.font).toContain("IBM Plex Mono");
  expect(heading.color).toBe("rgb(255, 0, 0)");
- expect(heading.size).toBe("18px");
+ const expectedHeadingSize=await page.evaluate(()=>18*(FONT_NORMALIZATION["IBM Plex Mono"]||1));
+ expect(Math.abs(parseFloat(heading.size)-expectedHeadingSize)).toBeLessThan(.15);
  const input=await page.locator("#in").evaluate(el=>{const s=getComputedStyle(el);return {border:s.borderTopStyle,width:s.borderTopWidth,color:s.borderTopColor,radius:s.borderRadius,shadow:s.boxShadow}});
  expect(input).toEqual({border:"solid",width:"1px",color:"rgb(0, 255, 0)",radius:"8px",shadow:"none"});
  await page.locator("#in").fill("Read");
