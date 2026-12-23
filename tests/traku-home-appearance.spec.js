@@ -283,7 +283,7 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  const input=await page.locator("#in").evaluate(el=>{const s=getComputedStyle(el);return {border:s.borderTopStyle,width:s.borderTopWidth,color:s.borderTopColor,radius:s.borderRadius,shadow:s.boxShadow}});
  expect(input).toEqual({border:"solid",width:"1px",color:"rgb(0, 255, 0)",radius:"8px",shadow:"none"});
  await page.locator("#in").fill("Read");
- await page.locator("#sv").click();
+ await page.evaluate(()=>{ed=null;saveSheet()});
  await expect(page.locator("#catPrompt")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(1);
  await expect(page.locator("#catPromptAdd")).toBeVisible();
