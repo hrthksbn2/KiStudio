@@ -53,8 +53,8 @@ thead th{height:36px;width:36px;min-width:36px;max-width:36px;font-weight:700;ve
 thead th i{display:block;font-style:normal;font-size:var(--s-wd,11px);color:var(--c-wd);font-weight:500}
 thead th b{display:block;font-size:var(--s-dt,11px);font-weight:500;color:var(--c-dt)}
 thead th.td{background:var(--c-td)}
-thead th.td i,thead th.td b{color:var(--on-td,var(--bg))}
-thead th.td i{opacity:.7}
+thead th.td i{color:var(--c-twd,var(--c-wd))}thead th.td b{color:var(--c-tdd,var(--c-dt))}
+
 th.nm{position:sticky;left:0;z-index:2;background:var(--bg);width:120px;min-width:120px;max-width:120px;text-align:left;border-right:1.5px solid var(--th)}
 th.nm button{display:block;width:100%;height:35px;text-align:left;padding:0 8px 0 16px;background:none;border:0;font-size:var(--s-nm,11px);color:var(--c-nm);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 
@@ -901,3 +901,5 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 }
 #ss #sb .fs button[aria-pressed="true"] .shp{flex:none!important}
 #ss #sb .font-preview[aria-pressed="true"]::before{content:">"!important}
+
+:root{--c-twd:var(--c-wd);--c-tdd:var(--c-dt)}
