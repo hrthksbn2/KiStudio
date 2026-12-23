@@ -137,7 +137,7 @@ test("Settings navigation arrows appear before item names",async({page})=>{
  const popup=page.locator("#ss #sb #r-holdMain .setting-layer-toggle");
  await expect(popup).toContainText("Selected Bubble");
  const popupArrow=await popup.locator(".element-label-arrow").evaluate(el=>getComputedStyle(el).display);
- expect(popupArrow).toBe("inline-flex");
+ expect(popupArrow).toBe("flex");
 });
 test("Selected options across Settings use Item Names color and leading marker",async({page})=>{
  await page.goto("/Traku/index.html");
