@@ -1016,6 +1016,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  
  if(t.id==="dl")return ed?delHabit():closeSheet();
  if(t.classList.contains("bk")){if(t.parentElement&&t.parentElement.id==="ss"&&categorySettingsFromAdd){categorySettingsFromAdd=false;$("#ss").hidden=true;$("#catPrompt").hidden=false;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
+document.addEventListener("click",e=>{const button=e.target.closest&&e.target.closest("#sv");if(!button)return;e.preventDefault();e.stopImmediatePropagation();saveSheet()},true);
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
