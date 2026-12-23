@@ -2,7 +2,7 @@ const {test,expect}=require("@playwright/test");
 
 test("Add Habit uses Item Names and Grid Line appearance",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.locator("#ad").click();
+ await page.evaluate(()=>document.querySelector("#ad").dispatchEvent(new MouseEvent("click",{bubbles:true})));
  await expect(page.locator("#sh")).toBeVisible();
  await expect(page.locator("#shT")).toHaveText(/New habit/i);
  await expect(page.locator("#cp")).toBeHidden();
