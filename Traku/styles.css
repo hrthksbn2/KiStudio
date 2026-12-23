@@ -835,3 +835,20 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #sh .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #sh .acts .confirm-button,#catPrompt .confirm-button{height:40px;min-width:84px;padding:0 18px;border-radius:999px;font-weight:600}
 #catPrompt #catPromptCancel{width:100%;margin-top:8px}
+
+
+/* FINAL SETTINGS DIVIDER NORMALIZATION: one consistent 1px rule across every Settings page and nested section. */
+#ss #sb .nl .nr,
+#ss #sb .settings-grid .nr,
+#ss #sb .system-grid .nr,
+#ss #sb .fs button,
+#ss #sb .rw,
+#ss #sb .setting-list-row,
+#ss #sb .theme-role-row,
+#ss #sb .theme-row,
+#ss #sb .srw,
+#ss #sb .oh,
+#ss #sb .reset-confirm-row {
+  border-bottom:1px solid var(--c-sln,var(--line))!important;
+  box-shadow:none!important;
+}
