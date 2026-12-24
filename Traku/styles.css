@@ -670,7 +670,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #ss #sb .tick-color-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 18px 18px 18px 34px!important;align-items:center!important;gap:3px!important}
 #ss #sb .tick-size-tools{display:grid!important;grid-template-columns:36px minmax(35px,1fr) auto 18px 18px 18px!important;align-items:center!important;gap:3px!important}
 #ss #sb .tick-size-tools input{min-width:0!important;width:100%!important}
-/* Tick animation choices: plain text rows with a Selected Item-colored leading marker. */
+/* Tick animation choices: plain text rows; both markers stay neutral and selected text uses Selected Item color. */
 #ss #sb .tick-animation-options{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important}
 #ss #sb .tick-animation-options button[data-tick-animation]{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-height:38px!important;padding:8px 0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;text-align:left!important;text-transform:lowercase!important}
 #ss #sb .tick-animation-options button[data-tick-animation]::before{content:">"!important;display:inline-block!important;flex:0 0 10px!important;width:10px!important;min-width:10px!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
