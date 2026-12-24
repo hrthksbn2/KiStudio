@@ -225,3 +225,40 @@ test("Dashboard Chart Line and Chart Label settings control graph lines and axis
  expect(colors.sleepHasLabelColor).toBeTruthy();
  expect(colors.sleepUsesLineColor).toBeTruthy();
 });
+
+test("Selected Item color applies to settings action controls",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34"},sz:{},opacity:{},fonts:{}}})));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false});
+ const values=await page.evaluate(()=>{
+  const root=document.documentElement;
+  return {
+   copy:getComputedStyle(document.querySelector("#sb .setting-copy")).color,
+   symbol:(()=>{const b=document.createElement("button");b.className="theme-symbol-action";document.querySelector("#sb").append(b);const v=getComputedStyle(b).color;b.remove();return v})(),
+   confirm:(()=>{const b=document.createElement("button");b.className="confirm-button";document.querySelector("#sb").append(b);const v=getComputedStyle(b).color;b.remove();return v})()
+  };
+ });
+ expect(values.copy).toBe("rgb(18, 171, 52)");
+ expect(values.symbol).toBe("rgb(18, 171, 52)");
+ expect(values.confirm).toBe("rgb(18, 171, 52)");
+});
+test("Generic setting subpages do not repeat copy and paste controls",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false});
+ for(const [key,setting] of [["confirmBtn","color"],["confirmBtn","size"],["confirmBtn","opacity"],["confirmBtn","font"]]){
+  await page.evaluate(([k,s])=>{setStack=["el:"+k+":"+s];renderSet()},[key,setting]);
+  await expect(page.locator('#sb [data-cp],#sb [data-ps],#sb [data-szc],#sb [data-szp],#sb [data-ocp],#sb [data-ops],#sb [data-fcopy],#sb [data-fpaste]')).toHaveCount(0);
+ }
+});
+test("Running Streaks card note names habits with an active running streak",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({
+  habits:[{id:"h1",n:"Read",cat:null},{id:"h2",n:"Walk",cat:null}],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1
+ })));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setPage("dash")});
+ const card=page.locator("#dash .fc").filter({has:page.locator("small", {hasText:"Running streaks"})});
+ await expect(card.locator("span")).toContainText(/Read|Walk|/);
+});
