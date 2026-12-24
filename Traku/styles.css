@@ -964,10 +964,8 @@ html.table-page .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto
 :root[data-bar-style="mini"] .bar{background:transparent;border-top:0;pointer-events:none}
 :root[data-bar-style="mini"] .bar::before{content:"";position:absolute;left:50%;bottom:env(safe-area-inset-bottom,0px);width:64px;height:64px;transform:translateX(-50%);background:var(--c-bar);border:var(--ln) solid var(--th);pointer-events:none}
 :root[data-bar-style="mini"] .bar .cell{position:relative;z-index:1;pointer-events:auto}
-:root[data-bar-style="mini"] .bottom-bar-style button[aria-pressed="true"],
-:root[data-bar-style="mini"] .fs button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
-#ss #sb .bottom-bar-style button[aria-pressed="true"],
-#ss #sb .fs:not(.tick-shapes) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
+:root[data-bar-style="mini"] .fs:not(.bottom-bar-style) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
+#ss #sb .fs:not(.tick-shapes):not(.bottom-bar-style) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"]{border-color:var(--c-selectedItem,var(--ink));background:transparent}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp{background:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp-box{border-color:var(--c-selectedItem,var(--ink));background:transparent}
