@@ -136,7 +136,7 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
 });
 
 
-test("Write Journal stays flush with the Full Bottom Bar at the table's lower edge",async({page})=>{
+test("Write Journal stays at the bottom of the pre-Mini table scroll viewport",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   S.habits=Array.from({length:20},(_,i)=>({id:"anchor-"+i,n:"Habit "+i,cat:null,sub:null}));
@@ -150,10 +150,17 @@ test("Write Journal stays flush with the Full Bottom Bar at the table's lower ed
   const tw=document.querySelector("#tw"),bar=document.querySelector(".bar");
   const write=tw.querySelector("tfoot>tr.write-journal-anchor");
   const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
-  const habit=tw.querySelector("tbody.grp tr.bottom-anchor-habit");
-  return {atBottom:tw.classList.contains("at-bottom"),writeToBar:Math.abs(write.getBoundingClientRect().bottom-bar.getBoundingClientRect().top),sleepToWrite:Math.abs(sleep.getBoundingClientRect().bottom-write.getBoundingClientRect().top),habitToSleep:Math.abs(habit.getBoundingClientRect().bottom-sleep.getBoundingClientRect().top)};
+  const habit=tw.querySelector("tbody.grp tr[data-hid]:last-child");
+  return {
+   atBottom:tw.classList.contains("at-bottom"),
+   writePosition:getComputedStyle(write).position,
+   writeToBar:Math.abs(write.getBoundingClientRect().bottom-bar.getBoundingClientRect().top),
+   sleepToWrite:Math.abs(sleep.getBoundingClientRect().bottom-write.getBoundingClientRect().top),
+   habitToSleep:Math.abs(habit.getBoundingClientRect().bottom-sleep.getBoundingClientRect().top)
+  };
  });
  expect(geometry.atBottom).toBe(true);
+ expect(geometry.writePosition).toBe("sticky");
  expect(geometry.writeToBar).toBeLessThan(1.5);
  expect(geometry.sleepToWrite).toBeLessThan(1.5);
  expect(geometry.habitToSleep).toBeLessThan(1.5);
