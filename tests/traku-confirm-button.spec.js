@@ -69,8 +69,8 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
  await page.evaluate(()=>enterOrg());
  const cancel=page.locator("#ocn");
  const save=page.locator("#osv");
- await expect(cancel).toHaveText(/Cancel </);
- await expect(save).toHaveText(/> Save/);
+ await expect(cancel).toHaveText(">Cancel<");
+ await expect(save).toHaveText(">Save<");
  const confirmFont=await save.evaluate(el=>getComputedStyle(el).fontFamily);
  for(const button of [cancel,save]){
   expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
@@ -81,8 +81,8 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
  await page.evaluate(dateKey=>{S.journals[dateKey]={title:"T",text:"Before",createdAt:new Date().toISOString()};save();openJournal(dateKey,false);},k);
  await page.locator("#journalEdit").click();
  await page.locator("#journalText").fill("After");
- await expect(page.locator("#journalConfirmCancel")).toHaveText(/Cancel </);
- await expect(page.locator("#journalConfirmSave")).toHaveText(/> Save/);
+ await expect(page.locator("#journalConfirmCancel")).toHaveText(">Cancel<");
+ await expect(page.locator("#journalConfirmSave")).toHaveText(">Save<");
  for(const button of [page.locator("#journalConfirmCancel"),page.locator("#journalConfirmSave")]){
   expect(await button.evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe("0px");
   expect(await button.evaluate(el=>getComputedStyle(el).fontFamily)).toBe(confirmFont);
@@ -121,8 +121,8 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
  await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
  await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","flex");
- await expect(page.locator("[data-reset-cancel]")).toHaveText("Cancel <");
- await expect(page.locator("[data-reset-next]")).toHaveText("> Reset");
+ await expect(page.locator("[data-reset-cancel]")).toHaveText(">Cancel<");
+ await expect(page.locator("[data-reset-next]")).toHaveText(">Reset<");
  await page.locator("[data-reset-next]").click();
  await expect(page.getByText("Proceed to reset")).toBeVisible();
  await page.locator("[data-reset-no]").click();
@@ -150,15 +150,15 @@ test("Save and Cancel labels use the same arrow direction across all editors",as
   S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
   S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];save();openSheet("h1");
  });
- await expect(page.locator("#sv")).toHaveText("> Save");
+ await expect(page.locator("#sv")).toHaveText(">Save<");
  await page.evaluate(()=>{closeSheet();openSheet(null)});
- await expect(page.locator("#dl")).toHaveText("Cancel <");
+ await expect(page.locator("#dl")).toHaveText(">Cancel<");
  await page.locator("#in").fill("Walk");
  await page.locator("#sv").click();
- await expect(page.locator("#catPromptCancel")).toHaveText("Cancel <");
- await expect(page.locator("#catPromptSave")).toHaveText("> Save");
+ await expect(page.locator("#catPromptCancel")).toHaveText(">Cancel<");
+ await expect(page.locator("#catPromptSave")).toHaveText(">Save<");
  await page.locator("#catPromptCancel").click();
  await page.evaluate(()=>{closeSheet();setStack=["ui"];renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('#ss [data-go="theme-installer"]').click();
- await expect(page.locator("[data-theme-cancel]")).toHaveText("Cancel <");
+ await expect(page.locator("[data-theme-cancel]")).toHaveText(">Cancel<");
 });
