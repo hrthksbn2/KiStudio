@@ -783,7 +783,7 @@ function updateTableEdgeLock(tw){
  const clearance=bar?bar.getBoundingClientRect().height:0;
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
  const max=tw.scrollHeight-tw.clientHeight;
- const atBottom=!orgOn&&max>1&&tw.scrollTop>=max-1;
+ const atBottom=!orgOn&&(max<=1||tw.scrollTop>=max-1);
  tw.classList.toggle("at-bottom",atBottom);
  const write=tw.querySelector("tfoot>tr.write-journal-anchor");
  const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
