@@ -226,22 +226,31 @@ test("Dashboard Chart Line and Chart Label settings control graph lines and axis
  expect(colors.sleepUsesLineColor).toBeTruthy();
 });
 
-test("Selected Item color applies to settings action controls",async({page})=>{
+test("Selected Item color highlights only the active copy or paste button",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34"},sz:{},opacity:{},fonts:{}}})));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false});
- const values=await page.evaluate(()=>{
-  const root=document.documentElement;
-  return {
-   copy:getComputedStyle(document.querySelector("#sb .setting-copy")).color,
-   symbol:(()=>{const b=document.createElement("button");b.className="theme-symbol-action";document.querySelector("#sb").append(b);const v=getComputedStyle(b).color;b.remove();return v})(),
-   confirm:(()=>{const b=document.createElement("button");b.className="confirm-button";document.querySelector("#sb").append(b);const v=getComputedStyle(b).color;b.remove();return v})()
-  };
- });
- expect(values.copy).toBe("rgb(18, 171, 52)");
- expect(values.symbol).toBe("rgb(18, 171, 52)");
- expect(values.confirm).toBe("rgb(18, 171, 52)");
+ const row=page.locator("#r-confirmBtn");
+ await row.locator(".setting-layer-toggle").click();
+ const copy=row.locator(".setting-copy[data-cp]");
+ const paste=row.locator(".setting-copy[data-ps]");
+ const colors=async()=>Promise.all([copy.evaluate(el=>getComputedStyle(el).color),paste.evaluate(el=>getComputedStyle(el).color)]);
+ const selected="rgb(18, 171, 52)";
+ const defaults=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sbt").trim());
+ const defaultColor=await copy.evaluate(el=>getComputedStyle(el).color);
+ expect(defaultColor).not.toBe(selected);
+ await copy.click();
+ expect(await copy.evaluate(el=>getComputedStyle(el).color)).toBe(selected);
+ expect(await paste.evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
+ await paste.click();
+ expect(await paste.evaluate(el=>getComputedStyle(el).color)).toBe(selected);
+ expect(await copy.evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
+ expect(await page.locator("#ss #sb .theme-symbol-action").count()).toBeGreaterThan(0);
+ const themeActions=page.locator("#ss #sb .theme-symbol-action");
+ for(let i=0;i<await themeActions.count();i++){
+  expect(await themeActions.nth(i).evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
+ }
 });
 test("Generic setting subpages do not repeat copy and paste controls",async({page})=>{
  await page.setViewportSize({width:390,height:844});
