@@ -72,22 +72,19 @@ test("Bottom bar stays solid and the final Write Journal row remains tappable",a
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  const bar=await page.locator(".bar").evaluate(el=>({background:getComputedStyle(el).backgroundColor,opacity:getComputedStyle(el).opacity}));
  expect(bar.background).toBe("rgb(18, 52, 86)");expect(bar.opacity).toBe("1");
- const tw=page.locator("#tw");
+ const tw=page.locator("#tw"),dock=page.locator("#bottomDock");
  const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").content}));
- expect(space.after).toBe("none");
- const clearance=await tw.evaluate(el=>({padding:parseFloat(getComputedStyle(el).paddingBottom),bar:document.querySelector(".bar").getBoundingClientRect().height}));
- expect(Math.abs(clearance.padding-clearance.bar)).toBeLessThan(1);
- expect(space.scrollHeight).toBeGreaterThan(space.height);
+ expect(space.after).toBe("none");expect(space.scrollHeight).toBeGreaterThan(space.height);
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
- const seam=await page.evaluate(()=>({tableBottom:document.querySelector("#tw tfoot tr:last-child").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top}));
- expect(Math.abs(seam.tableBottom-seam.barTop)).toBeLessThan(2);
- const today=await page.locator("#tw [data-journal-edit]").evaluateAll(buttons=>{
+ const seam=await page.evaluate(()=>({last:document.querySelector("#tw tbody.grp tr[data-hid]:last-of-type")?.getBoundingClientRect().bottom,dockTop:document.querySelector("#bottomDock").getBoundingClientRect().top,dockBottom:document.querySelector("#bottomDock").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top}));
+ expect(Math.abs(seam.last-seam.dockTop)).toBeLessThan(2);
+ expect(Math.abs(seam.dockBottom-seam.barTop)).toBeLessThan(2);
+ const today=await dock.locator("[data-journal-edit]").evaluateAll(buttons=>{
   const now=new Date(),key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   return buttons.find(button=>button.dataset.journalEdit===key)?.dataset.journalEdit||null;
  });
  expect(today).not.toBeNull();
- const write=page.locator("#tw [data-journal-edit]").filter({has:page.locator("svg")}).last();
- const todayButton=page.locator("#tw [data-journal-edit=\""+today+"\"]");
+ const todayButton=dock.locator('[data-journal-edit="'+today+'"]');
  await expect(todayButton).toBeVisible();await todayButton.click();
  await expect(page.locator("#journalPage")).toBeVisible();
 });
