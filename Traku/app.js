@@ -658,7 +658,7 @@ function renderDash(){
  const bw=bestWd();cards+=card(l.dbw,H?l.wdf[bw[0]]:"\u2013",H?bw[1]+"%":"",true);
  const hr=S.habits.map(h=>[h,hPct(h,3)]).sort((a,b)=>b[1]-a[1]);
  const bd0=bestDay(),bm0=bestMonth(),dd0=bd0?new Date(bd0.k+"T00:00:00"):null;
- cards+=card(l.d_bd,dd0?l.wdf[dd0.getDay()]+" "+dd0.getDate()+" "+l.mo[dd0.getMonth()].slice(0,3):"\u2013",bd0?bd0.p+"%":"",true);
+ cards+=card(l.d_bd,dd0?dd0.getDate()+" "+l.mo[dd0.getMonth()].slice(0,3):"\u2013",bd0?l.wdf[dd0.getDay()]+" · "+bd0.p+"%":"",true);
  cards+=card(l.d_bm,bm0?l.mo[bm0.m]:"\u2013",bm0?bm0.p+"% \u00b7 "+bm0.y:"",true);
  cards+=card(l.dtp,hr.length?esc(hr[0][0].n):"\u2013",hr.length?hr[0][1]+"%":"",true);
  cards+=card(l.dlh,hr.length?esc(hr[hr.length-1][0].n):"\u2013",hr.length?hr[hr.length-1][1]+"%":"",true);
