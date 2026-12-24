@@ -14,11 +14,11 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
  }
  const count=await page.evaluate(()=>trendData("30d").at(-1).v);
  expect(count).toBe(1);
- await page.locator("#tw button[data-t='h1'][aria-pressed='true']").click();
+ await page.locator("#bottomDock button[data-t='h1'][aria-pressed='true']").click();
  expect(await page.evaluate(()=>trendData("30d").at(-1).v)).toBe(0);
  await page.evaluate(()=>setPage("dash"));await expect(page.locator("#dash")).toBeVisible();
  await page.evaluate(()=>setPage("table"));
- await page.locator("#tw button[data-t='h1'][aria-pressed='false']:not([disabled])").last().click();
+ await page.locator("#bottomDock button[data-t='h1'][aria-pressed='false']:not([disabled])").last().click();
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss")).toBeVisible();
  for(const path of ["ui","pages","home","home:table"]){
