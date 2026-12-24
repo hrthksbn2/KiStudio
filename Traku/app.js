@@ -782,10 +782,13 @@ function updateTableEdgeLock(tw){
  tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
 }
 function fitTableViewport(){
- const tw=$("#tw"),bar=$(".bar");
+ const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
  if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
- const top=tw.getBoundingClientRect().top,bottom=bar.getBoundingClientRect().top;
- tw.style.height=Math.max(0,bottom-top)+"px";
+ const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
+ // iOS can move the visual viewport without firing a window resize. Keep the
+ // table's scroll viewport inside both the visible screen and the fixed bar.
+ const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
  updateTableEdgeLock(tw);
 }
 function scheduleTableViewportFit(){
@@ -794,6 +797,7 @@ function scheduleTableViewportFit(){
 }
 addEventListener("resize",scheduleTableViewportFit,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
 document.fonts?.ready.then(scheduleTableViewportFit);
 if(typeof ResizeObserver!=="undefined"){
  const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
