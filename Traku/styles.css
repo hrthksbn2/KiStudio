@@ -951,39 +951,8 @@ html.table-page .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto
  -webkit-text-fill-color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;
 }
 
-/* Home Mini Bottom Bar; Full remains the original default. */
-:root[data-bar-style="mini"] .bar{background:transparent;border-top:0;pointer-events:none}
-:root[data-bar-style="mini"] .bar::before{content:"";position:absolute;left:50%;bottom:env(safe-area-inset-bottom,0px);width:64px;height:64px;transform:translateX(-50%);background:var(--c-bar);border:var(--ln) solid var(--th);pointer-events:none}
-:root[data-bar-style="mini"] .bar .cell{position:relative;z-index:1;pointer-events:auto}
-:root[data-bar-style="mini"] .fs:not(.bottom-bar-style) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
-#ss #sb .fs:not(.tick-shapes):not(.bottom-bar-style) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
+#ss #sb .fs:not(.tick-shapes) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"]{border-color:var(--c-selectedItem,var(--ink));background:transparent}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp{background:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp-box{border-color:var(--c-selectedItem,var(--ink));background:transparent}
 
-/* Bottom Bar Style choices: matching Tick Animation's plain, evenly spaced list rows. */
-#ss #sb .bottom-bar-style{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- gap:0!important;width:100%!important;margin:10px 0 6px!important
-}
-#ss #sb .bottom-bar-style button[data-bar-style]{
- display:flex!important;align-items:center!important;justify-content:flex-start!important;
- gap:9px!important;width:100%!important;min-height:38px!important;height:auto!important;
- margin:0!important;padding:8px 0!important;border:0!important;
- border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;
- background:transparent!important;color:var(--ink)!important;
- -webkit-text-fill-color:var(--ink)!important;text-align:left!important;
- font:inherit!important;letter-spacing:inherit!important
-}
-#ss #sb .bottom-bar-style button[data-bar-style]::before{
- content:">"!important;display:inline-block!important;flex:0 0 10px!important;
- width:10px!important;min-width:10px!important;color:var(--ink)!important;
- -webkit-text-fill-color:var(--ink)!important
-}
-#ss #sb .bottom-bar-style button[data-bar-style][aria-pressed="true"]{
- color:var(--c-selectedItem,var(--ink))!important;
- -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important
-}
-#ss #sb .bottom-bar-style button[data-bar-style][aria-pressed="true"]::before{
- color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important
-}
