@@ -928,7 +928,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Category color picker rename and delete actions. */
 #ss #sb .category-delete-actions{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;margin:14px 0 0!important;padding:0!important;box-sizing:border-box!important}
-#ss #sb .category-delete-actions>.btn{width:100%!important;min-height:36px!important;margin:0!important;color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important}
+#ss #sb .category-delete-actions>.btn{width:100%!important;min-height:36px!important;margin:0!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important}
 #ss #sb .category-delete-confirm{display:flex!important;gap:8px!important;width:100%!important}
 #ss #sb .category-delete-confirm[hidden]{display:none!important}
 #ss #sb .category-delete-confirm>.btn{flex:1 1 0!important;min-width:0!important;margin:0!important}
