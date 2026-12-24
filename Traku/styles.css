@@ -35,20 +35,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child th.nm{z-index:16}
-/* Write Journal is the fixed bottom anchor; Sleep and the final habit stack above it. */
-#tw.at-bottom tfoot>tr.write-journal-anchor>th,
-#tw.at-bottom tfoot>tr.write-journal-anchor>td{position:sticky;bottom:var(--table-bar-clearance,0px);z-index:16;background:var(--bg)}
-#tw.at-bottom tfoot>tr.write-journal-anchor>th.nm{z-index:19}
-#tw.at-bottom tbody[data-default-item="s"] tr>th,
-#tw.at-bottom tbody[data-default-item="s"] tr>td{position:sticky;bottom:var(--write-journal-height,0px);z-index:15;background:var(--bg)}
-#tw.at-bottom tbody[data-default-item="s"] tr>th.nm{z-index:18}
-#tw.at-bottom tbody.grp tr.bottom-anchor-habit>th,
-#tw.at-bottom tbody.grp tr.bottom-anchor-habit>td{position:sticky;bottom:calc(var(--write-journal-height,0px) + var(--sleep-row-height,0px));z-index:14;background:var(--bg)}
-#tw.at-bottom tbody.grp tr.bottom-anchor-habit>th.nm{z-index:17}
-.org #tw.at-bottom tbody[data-default-item="s"] tr>th,
-.org #tw.at-bottom tbody[data-default-item="s"] tr>td,
-.org #tw.at-bottom tbody.grp tr.bottom-anchor-habit>th,
-.org #tw.at-bottom tbody.grp tr.bottom-anchor-habit>td{position:static;bottom:auto}
+/* Bottom rows stay in normal table flow so every row moves together.
+   The scroll area's small bottom clearance lets the table pass behind the fixed bar. */
 
 
 
