@@ -367,7 +367,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cevent-list{display:grid;gap:0}
 .cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr);align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}
 .cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--c-eventTag,var(--ac));image-rendering:pixelated}
-.cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--c-kwd);white-space:nowrap}
+.cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--c-eventDate,var(--c-kwd));white-space:nowrap}
 .cevent-name{min-width:0;color:var(--ink)}
 .cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-kwd)}
 .cevent-empty{padding:8px 0;color:var(--c-kwd);font-size:11px}
