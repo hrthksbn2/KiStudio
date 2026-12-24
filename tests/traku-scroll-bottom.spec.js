@@ -30,7 +30,7 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   const after=await page.evaluate(()=>{const tw=document.querySelector("#tw"),d=document.querySelector("#bottomDock"),b=document.querySelector(".bar"),last=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),dockLast=document.querySelector("#bottomDockRows tr[data-hid]"),r=last?.getBoundingClientRect(),dr=dockLast.getBoundingClientRect();return {scrollTop:tw.scrollTop,max:tw.scrollHeight-tw.clientHeight,tableLastBottom:r?.bottom,dockTop:d.getBoundingClientRect().top,dockLastTop:dr.top,dockBottom:d.getBoundingClientRect().bottom,barTop:b.getBoundingClientRect().top}});
   expect(after.max).toBeGreaterThan(0);
   expect(Math.abs(after.max-after.scrollTop)).toBeLessThan(2);
-  expect(after.tableLastBottom).toBeLessThanOrEqual(after.dockTop+2);
+  expect(Math.abs(after.tableLastBottom-after.dockTop),"Last scrolling row must sit directly above the dock").toBeLessThan(2);
   expect(Math.abs(after.dockBottom-after.barTop)).toBeLessThan(2);
   const dockTopBefore=after.dockTop;
   await tw.evaluate(el=>{el.scrollTop=0});
@@ -56,8 +56,9 @@ test("Short table keeps the same three-row dock at Bottom Bar",async({page})=>{
  await page.goto("/Traku/index.html");
  const tw=page.locator("#tw"),dock=page.locator("#bottomDock");
  await expect(page.locator("#bottomDockRows tr")).toHaveCount(3);
- const m=await page.evaluate(()=>{const tw=document.querySelector("#tw"),dock=document.querySelector("#bottomDock"),bar=document.querySelector(".bar"),r=[...dock.querySelectorAll("tr")].map(x=>{const q=x.getBoundingClientRect();return {top:q.top,bottom:q.bottom}});return {scroll:tw.scrollTop,max:tw.scrollHeight-tw.clientHeight,dock:dock.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),rows:r}});
+ const m=await page.evaluate(()=>{const tw=document.querySelector("#tw"),dock=document.querySelector("#bottomDock"),bar=document.querySelector(".bar"),last=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),r=[...dock.querySelectorAll("tr")].map(x=>{const q=x.getBoundingClientRect();return {top:q.top,bottom:q.bottom}});return {scroll:tw.scrollTop,max:tw.scrollHeight-tw.clientHeight,lastBottom:last?.getBoundingClientRect().bottom,dock:dock.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),rows:r}});
  expect(m.max).toBeLessThanOrEqual(1);
+ expect(Math.abs(m.lastBottom-m.dock.top),"Short-table final scrolling row must sit directly above the dock").toBeLessThan(2);
  expect(Math.abs(m.dock.bottom-m.bar.top)).toBeLessThan(2);
  expect(Math.abs(m.rows[0].bottom-m.rows[1].top)).toBeLessThanOrEqual(2);
  expect(Math.abs(m.rows[1].bottom-m.rows[2].top)).toBeLessThanOrEqual(2);
