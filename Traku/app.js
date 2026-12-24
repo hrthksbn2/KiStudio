@@ -85,7 +85,7 @@ async function push(){if(!ref)return;try{await ref.set({t:S.t,j:JSON.stringify(S
 const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
-const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
+const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${k===tk?" td":""}${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
 
 function render(){
  document.documentElement.classList.toggle("table-page",pgN==="table");
@@ -107,13 +107,13 @@ function render(){
   if(cat)gb+=`<tr class="ch" style="--ck:${cat.col};--cc:${lum(mixh(bgh,cat.col,.22))>.18?"#000":"#fff"}"><th colspan="${n+1}" scope="colgroup"><div class="cl">${esc(cat.n)}</div></th></tr>`;
   let pv=null;for(const h of hs){const sv=subSat(cat,h.sub);if(cat&&pv!==null&&sv!==pv)gb+=`<tr class="cs" style="--ck:${cat.col}"><th class="nm"></th><td colspan="${n}"></td></tr>`;pv=sv;let c="";
   for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),on=done(h,k);
-   c+=`<td class="${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${d%7===0&&d<n?" wb":""}"><button class="c" data-t="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.n)}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${on?"•":""}</button></td>`}
+   c+=`<td class="${k===tk?"td ":""}${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${d%7===0&&d<n?" wb":""}"><button class="c" data-t="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.n)}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${on?"•":""}</button></td>`}
   gb+=`<tr data-hid="${h.id}" data-es="${sv}"${cat?` style="--ck:${mixc(cat.col,sv)}"`:""}><th scope="row" class="nm"><button data-edit="${h.id}">${esc(h.n)}</button></th>${c}</tr>`}
   bd+=`<tbody class="grp" data-cid="${cat?cat.id:""}">${gb}</tbody>`}
  const bookIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8"/></svg>`;
  const pencilIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4z"/><path d="m14.8 5.7 3.5 3.5M4 21h16"/></svg>`;
  let pastJ="",editJ="";
- for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),available=k<=tk,isToday=k===tk;const entry=S.journals[k],written=!!(entry&&((entry.title||"").trim()||(entry.text||"").trim()));pastJ+=`<td>${available?`<button type="button" class="jcell ${written?"written":"blank"}" data-journal="${k}" aria-label="${l.pastJournal}, ${d} ${l.mo[m]}">${bookIcon}</button>`:""}</td>`;editJ+=`<td>${available?`<button type="button" class="jcell" data-journal-edit="${k}" aria-label="${l.writeJournal}, ${d} ${l.mo[m]}">${pencilIcon}</button>`:""}</td>`}
+ for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),available=k<=tk,isToday=k===tk;const entry=S.journals[k],written=!!(entry&&((entry.title||"").trim()||(entry.text||"").trim()));pastJ+=`<td class="${isToday?"td":""}">${available?`<button type="button" class="jcell ${written?"written":"blank"}" data-journal="${k}" aria-label="${l.pastJournal}, ${d} ${l.mo[m]}">${bookIcon}</button>`:""}</td>`;editJ+=`<td class="${isToday?"td":""}">${available?`<button type="button" class="jcell" data-journal-edit="${k}" aria-label="${l.writeJournal}, ${d} ${l.mo[m]}">${pencilIcon}</button>`:""}</td>`}
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
  $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
