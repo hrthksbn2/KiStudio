@@ -704,7 +704,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 html.table-page body{height:100%;display:block}
 html.table-page #app{height:100%;min-height:0;display:flex;flex-direction:column;padding:0 16px}
 html.table-page #v{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-html.table-page #tw{flex:1 1 auto;min-height:0;height:auto!important;max-height:none;padding-bottom:62.5px}
+html.table-page #tw{flex:1 1 auto;min-height:0;height:auto!important;max-height:none;padding-bottom:63px}
 html.table-page .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto}
 
 
