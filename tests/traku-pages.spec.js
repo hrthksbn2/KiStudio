@@ -143,9 +143,10 @@ test("Full, Mini and Tick Animation selected states use Selected Item color with
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
   setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false;
   const full=document.querySelector('[data-bar-style="full"]'),mini=document.querySelector('[data-bar-style="mini"]');
+  const fullColor=getComputedStyle(full).color;
   setStack=["tick:animation"];renderSet();
   const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
-  return {full:full.getAttribute("aria-pressed"),mini:mini.getAttribute("aria-pressed"),animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor:getComputedStyle(full).color};
+  return {full:full.getAttribute("aria-pressed"),mini:mini.getAttribute("aria-pressed"),animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor};
  });
  expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).toBe("rgb(18, 52, 86)");
  expect(state.animation).toHaveLength(2);for(const item of state.animation){expect(item.color).toBe("rgb(18, 52, 86)");expect(item.text).not.toMatch(/✓|✔/)}
