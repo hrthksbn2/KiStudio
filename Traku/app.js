@@ -124,7 +124,7 @@ function render(){
  const tw=$("#tw");
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- fitTableViewport();
+ scheduleTableViewportFit();
  tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
  updateTableEdgeLock(tw);
 }
@@ -810,7 +810,7 @@ window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passi
 document.fonts?.ready.then(scheduleTableViewportFit);
 if(typeof ResizeObserver!=="undefined"){
  const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
- const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
+ const observeTableFitTargets=()=>[".stk","#hst","#v","#tw",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
  if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
 }
 function enterOrg(){if(pgN!=="table")setPage("table");
