@@ -117,8 +117,19 @@ function render(){
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),available=k<=tk,isToday=k===tk;const entry=S.journals[k],written=!!(entry&&((entry.title||"").trim()||(entry.text||"").trim()));pastJ+=`<td>${available?`<button type="button" class="jcell ${written?"written":"blank"}" data-journal="${k}" aria-label="${l.pastJournal}, ${d} ${l.mo[m]}">${bookIcon}</button>`:""}</td>`;editJ+=`<td>${available?`<button type="button" class="jcell" data-journal-edit="${k}" aria-label="${l.writeJournal}, ${d} ${l.mo[m]}">${pencilIcon}</button>`:""}</td>`}
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
- $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tbody class="table-fill-spacer" aria-hidden="true"><tr><td colspan="${n+1}"></td></tr></tbody><tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
+ $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tbody class="table-fill-spacer" aria-hidden="true"><tr class="table-fill-spacer"><td colspan="${n+1}"></td></tr></tbody><tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
  const habitRows=$("#tw").querySelectorAll("tbody.grp tr[data-hid]");
+ const tw=$("#tw");
+ const spacerBody=tw.querySelector("tbody.table-fill-spacer");
+ const spacerRow=spacerBody?.querySelector("tr");
+ if(spacerRow){
+  const anchor=habitRows[habitRows.length-1]||tw.querySelector('tbody[data-default-item="s"] tr');
+  if(anchor){
+   spacerRow.setAttribute("aria-hidden","true");
+   anchor.parentElement.insertBefore(spacerRow,anchor);
+   spacerBody.remove();
+  }
+ }
  habitRows[habitRows.length-1]?.classList.add("bottom-anchor-habit");
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  const tw=$("#tw");
@@ -784,7 +795,7 @@ function updateTableEdgeLock(tw){
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
  const previousMax=Math.max(0,tw.scrollHeight-tw.clientHeight);
  const wasAtBottom=previousMax<=1||tw.scrollTop>=previousMax-1||tw.dataset.edgeLockInitialized!=="1";
- const table=tw.querySelector("table"),spacer=tw.querySelector("tbody.table-fill-spacer td");
+ const table=tw.querySelector("table"),spacer=tw.querySelector("tr.table-fill-spacer td");
  let fillHeight=0;
  if(table&&spacer){
   const current=Math.max(0,parseFloat(spacer.style.height)||0);
