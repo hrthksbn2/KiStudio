@@ -533,16 +533,13 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)!important}
 #ss #sb .tick-shapes .shp-check{clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)!important}
 #ss #sb .tick-shapes .shp-box{border:2px solid var(--ink)!important;border-radius:22%!important;background:transparent!important;clip-path:none!important}
-#ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:var(--bg);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 
 
 /* Five tick choices in one compact horizontal row; glyphs stay square and undistorted */
 #ss #sb .tick-shapes{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;width:100%!important;margin:8px 0!important}
 #ss #sb .tick-shapes button{display:grid!important;place-items:center!important;flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;height:38px!important;min-height:38px!important;aspect-ratio:auto!important;padding:0!important}
 #ss #sb .tick-shapes .shp{display:block!important;position:relative!important;box-sizing:border-box!important;flex:none!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;max-height:20px!important;aspect-ratio:1/1!important;margin:0!important;padding:0!important;transform:none!important}
-#ss #sb .tick-shapes .shp-circle{border-radius:50%!important}
 #ss #sb .tick-shapes .shp-square{border-radius:2px!important}
-#ss #sb .tick-shapes .shp-x{clip-path:polygon(20% 0,50% 30%,80% 0,100% 20%,70% 50%,100% 80%,80% 100%,50% 70%,20% 100%,0 80%,30% 50%,0 20%)!important}
 #ss #sb .tick-shapes .shp-box{border:2px solid var(--ink)!important;border-radius:2px!important;background:transparent!important;clip-path:none!important}
 #ss #sb .tick-shapes .shp-box::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);background:var(--ink);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 #ss #sb .tick-shapes .shp-check{border:0!important;border-radius:0!important;background:var(--ink)!important;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)!important}
