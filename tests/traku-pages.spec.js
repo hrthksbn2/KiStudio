@@ -87,6 +87,22 @@ test("Selected Item is color-only and colors only an expanded item label",async(
  expect(colors.arrow).not.toBe(colors.label);
 });
 
+test("Tick color preview stays at the right edge of its item label",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","home","home:table"];renderSet();document.querySelector("#ss").hidden=false;
+  const row=document.querySelector("#ss #sb .tick-settings-row");
+  const label=row?.querySelector(".setting-name");
+  const preview=label?.querySelector(".setting-color-preview");
+  const colorButton=row?.querySelector('[data-go="el:tk:color"]');
+  return {previewInsideLabel:!!preview,previewIsLast:!!preview&&label.lastElementChild===preview,previewOutsideColorControl:!!colorButton&&!colorButton.querySelector(".setting-color-preview"),previewSize:preview?getComputedStyle(preview).width:null};
+ });
+ expect(result.previewInsideLabel).toBe(true);
+ expect(result.previewIsLast).toBe(true);
+ expect(result.previewOutsideColorControl).toBe(true);
+ expect(result.previewSize).toBe("12px");
+});
+
 test("Bottom Bar bubble color previews stay at the right edge of item labels",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
