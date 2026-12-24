@@ -14,7 +14,7 @@ test("All settings sections render and return without errors",async({page})=>{
  }
  expect(errors).toEqual([]);
 });
-test("Last habit, sleep and write rows are reachable after repeated resizes",async({page})=>{
+test("Bottom dock and final scrolling row stay connected after repeated resizes",async({page})=>{
  await page.addInitScript(()=>{
   const habits=Array.from({length:40},(_,i)=>({id:"h"+i,n:"Habit "+i,cat:null,sub:null}));
   localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
@@ -26,13 +26,15 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
   await page.locator("#tw").evaluate(e=>{e.scrollTop=e.scrollHeight});
   await page.waitForTimeout(100);
   const m=await page.evaluate(()=>{
-   const t=document.querySelector("#tw"),last=t.querySelector('[data-hid="h39"]'),sleep=t.querySelector("tbody.s,tbody[data-default-item=s]"),foot=t.querySelector("tfoot"),bar=document.querySelector(".bar");
+   const t=document.querySelector("#tw"),dock=document.querySelector("#bottomDock"),rows=[...dock.querySelectorAll("tr")],last=[...t.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),bar=document.querySelector(".bar");
    const rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom}};
-   return {t:rect(t),last:rect(last),sleep:rect(sleep),foot:rect(foot),bar:rect(bar)};
+   return {last:rect(last),habit:rect(rows[0]),sleep:rect(rows[1]),write:rect(rows[2]),dock:rect(dock),bar:rect(bar)};
   });
-  expect(m.last.top).toBeGreaterThanOrEqual(m.t.top-2);
-  expect(Math.abs(m.foot.bottom-m.bar.top),"Write Journal border should meet the bottom bar after viewport resizes").toBeLessThan(2);
-  expect(m.sleep.bottom).toBeLessThanOrEqual(m.t.bottom+2);
+  expect(Math.abs(m.last.bottom-m.dock.top),"Last scrolling habit must meet the dock").toBeLessThan(2);
+  expect(Math.abs(m.habit.bottom-m.sleep.top)).toBeLessThan(2);
+  expect(Math.abs(m.sleep.bottom-m.write.top)).toBeLessThan(2);
+  expect(Math.abs(m.write.bottom-m.dock.bottom)).toBeLessThan(2);
+  expect(Math.abs(m.dock.bottom-m.bar.top),"Dock must stay attached to Bottom Bar").toBeLessThan(2);
  }
 });
 
