@@ -88,6 +88,14 @@ const done=(h,k)=>(S.logs[k]||[]).includes(h.id);
 const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%12)+1;return `<span>${h12}:${p2(q[1])}</span><small>${q[0]<12?"am":"pm"}</small>`};
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
 
+function restoreBottomDockRows(){
+ const dockRows=$("#bottomDockRows");if(!dockRows)return;
+ [...dockRows.children].forEach(row=>{
+  const home=row.__dockHome,next=row.__dockNext;
+  if(home)home.insertBefore(row,next&&next.parentNode===home?next:null);
+  delete row.__dockHome;delete row.__dockNext;
+ });
+}
 function render(){
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
@@ -117,26 +125,24 @@ function render(){
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),available=k<=tk,isToday=k===tk;const entry=S.journals[k],written=!!(entry&&((entry.title||"").trim()||(entry.text||"").trim()));pastJ+=`<td>${available?`<button type="button" class="jcell ${written?"written":"blank"}" data-journal="${k}" aria-label="${l.pastJournal}, ${d} ${l.mo[m]}">${bookIcon}</button>`:""}</td>`;editJ+=`<td>${available?`<button type="button" class="jcell" data-journal-edit="${k}" aria-label="${l.writeJournal}, ${d} ${l.mo[m]}">${pencilIcon}</button>`:""}</td>`}
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
- $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tbody class="table-fill-spacer" aria-hidden="true"><tr class="table-fill-spacer"><td colspan="${n+1}"></td></tr></tbody><tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
- const habitRows=$("#tw").querySelectorAll("tbody.grp tr[data-hid]");
- const tw=$("#tw");
- const spacerBody=tw.querySelector("tbody.table-fill-spacer");
- const spacerRow=spacerBody?.querySelector("tr");
- if(spacerRow){
-  const anchor=habitRows[habitRows.length-1]||tw.querySelector('tbody[data-default-item="s"] tr');
-  if(anchor){
-   spacerRow.setAttribute("aria-hidden","true");
-   anchor.parentElement.insertBefore(spacerRow,anchor);
-   spacerBody.remove();
-  }
- }
- habitRows[habitRows.length-1]?.classList.add("bottom-anchor-habit");
+ const colgroup=`<colgroup><col style="width:120px">${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
+ $("#v").innerHTML=`<div class="table-shell"><div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}</table></div><div class="table-dock" id="bottomDock"><table>${colgroup}<tbody id="bottomDockRows"></tbody></table></div></div>`;
+ const tw=$("#tw"),dock=$("#bottomDock"),dockRows=$("#bottomDockRows");
+ const lastHabit=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1);
+ const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
+ const write=tw.querySelector("tfoot tr.write-journal-anchor");
+ [lastHabit,sleep,write].filter(Boolean).forEach(row=>{
+  row.__dockHome=row.parentElement;
+  row.__dockNext=row.nextSibling;
+  dockRows.appendChild(row);
+ });
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- refreshTableEdgeLock();
- tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
- updateTableEdgeLock(tw);
+ dock.scrollLeft=tw.scrollLeft;
+ let syncingX=false;
+ tw.addEventListener("scroll",()=>{if(!syncingX&&dock.scrollLeft!==tw.scrollLeft){syncingX=true;dock.scrollLeft=tw.scrollLeft;syncingX=false}},{passive:true});
+ dock.addEventListener("scroll",()=>{if(!syncingX&&tw.scrollLeft!==dock.scrollLeft){syncingX=true;tw.scrollLeft=dock.scrollLeft;syncingX=false}},{passive:true});
 }
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
@@ -788,39 +794,8 @@ function renderStats(){
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
-function updateTableEdgeLock(tw){
- const bar=document.querySelector(".bar");
- const clearance=bar?bar.getBoundingClientRect().height:0;
- tw.style.setProperty("--table-bar-clearance",clearance+"px");
- const previousMax=Math.max(0,tw.scrollHeight-tw.clientHeight);
- const wasAtBottom=previousMax<=1||tw.scrollTop>=previousMax-1||tw.dataset.edgeLockInitialized!=="1";
- const table=tw.querySelector("table"),spacer=tw.querySelector("tr.table-fill-spacer td");
- let fillHeight=0;
- if(table&&spacer){
-  const current=Math.max(0,parseFloat(spacer.style.height)||0);
-  const naturalHeight=table.getBoundingClientRect().height-current;
-  fillHeight=Math.max(0,tw.clientHeight-naturalHeight);
-  if(Math.abs(fillHeight-current)>.5)spacer.style.height=fillHeight+"px";
- }
- let max=Math.max(0,tw.scrollHeight-tw.clientHeight);
- // Fill short tables, then scroll through the Bottom Bar inset so the sticky
- // Write Journal row can lock exactly to the bar's top edge.
- if(!orgOn&&fillHeight>0&&wasAtBottom)tw.scrollTop=max;
- max=Math.max(0,tw.scrollHeight-tw.clientHeight);
- const atBottom=!orgOn&&(max<=1||tw.scrollTop>=max-1);
- tw.dataset.edgeLockInitialized="1";
- tw.classList.toggle("at-bottom",atBottom);
- const write=tw.querySelector("tfoot>tr.write-journal-anchor");
- const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
- tw.style.setProperty("--write-journal-height",(write?.getBoundingClientRect().height||0)+"px");
- tw.style.setProperty("--sleep-row-height",(sleep?.getBoundingClientRect().height||0)+"px");
-}
-const refreshTableEdgeLock=()=>{const tw=$("#tw");if(tw)updateTableEdgeLock(tw)};
-addEventListener("resize",refreshTableEdgeLock,{passive:true});
-window.visualViewport?.addEventListener("resize",refreshTableEdgeLock,{passive:true});
 function enterOrg(){if(pgN!=="table")setPage("table");
- const l=L();$("#ss").hidden=true;orgOn=true;
- const organizeTable=$("#tw");organizeTable?.classList.remove("at-bottom");
+ const l=L();$("#ss").hidden=true;restoreBottomDockRows();orgOn=true;
  document.documentElement.classList.add("org");
  $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
@@ -974,7 +949,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-bar-style],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
- if(d.barStyle){S.ui=S.ui||{};S.ui.barStyle=d.barStyle==="mini"?"mini":"full";save();barUI();refreshTableEdgeLock();renderSet();return}
+ if(d.barStyle){S.ui=S.ui||{};S.ui.barStyle=d.barStyle==="mini"?"mini":"full";save();barUI();renderSet();return}
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
