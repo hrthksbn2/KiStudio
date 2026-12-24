@@ -778,7 +778,7 @@ addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck"
 let orgOn=false,dragging=false,orgFitCleanup=null;
 function updateTableEdgeLock(tw){
  const bar=document.querySelector(".bar");
- const clearance=40;
+ const clearance=50;
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
 }
 const refreshTableEdgeLock=()=>{const tw=$("#tw");if(tw)updateTableEdgeLock(tw)};
