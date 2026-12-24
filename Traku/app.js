@@ -785,11 +785,11 @@ function fitTableViewport(){
  const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
  if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
  const tableRect=tw.getBoundingClientRect(),barRect=bar.getBoundingClientRect();
- // Mini keeps the scroll viewport open to the screen bottom; its sticky
- // Write Journal row is offset by the bar height in CSS. Full keeps its
- // original viewport boundary at the bar's top edge.
+ // The table scrollport must always stop at the actual top edge of the
+ // bottom-bar region. Mini's transparent side gaps are visual only; allowing
+ // the scrollport underneath the bar hides the final habit rows behind it.
  const viewportBottom=vv?vv.offsetTop+vv.height:innerHeight;
- const visibleBottom=document.documentElement.dataset.barStyle==="mini"?viewportBottom:Math.min(barRect.top,viewportBottom);
+ const visibleBottom=Math.min(barRect.top,viewportBottom);
  tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
  updateTableEdgeLock(tw);
 }
