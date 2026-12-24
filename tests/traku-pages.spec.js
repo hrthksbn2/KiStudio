@@ -203,6 +203,27 @@ test("Calendar swipes right to previous month and left to next month",async({pag
  expect(restored).toEqual(initial);
 });
 
+test("Calendar Start Day setting changes weekday order and first calendar column",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info","Event Tag"]);
+ await expect(page.locator("#ss #sb [data-go=\"calendar:startDay\"]")).toHaveText("Start Day");
+ await page.locator("#ss #sb [data-go=\"calendar:startDay\"]").click();
+ await expect(page.locator("#ss #sb .calendar-start-day-choice")).toHaveText(["Sunday","Monday","Friday"]);
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","true");
+ await page.evaluate(()=>{S.ui.col={...(S.ui.col||{}),sit:"#123456",selectedItem:"#ABCDEF"};applyUI()});
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveCSS("color","rgb(171, 205, 239)");
+ await page.locator("#ss #sb [data-start-day=\"friday\"]").click();
+ await expect(page.locator("#ss #sb [data-start-day=\"friday\"]")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","false");
+ const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),firstCell:[...document.querySelectorAll("#cal .cg .cd")][0]?.textContent.trim()}));
+ expect(result.value).toBe("friday");
+ expect(result.weekdays[0]).toBe(L().wd[5]);
+ const firstDay=new Date(new Date().getFullYear(),new Date().getMonth(),1).getDay();
+ expect(result.firstCell).toBe(String(1));
+ expect(await page.locator("#cal .cg").evaluate(el=>el.firstElementChild.tagName)).toBe(firstDay===5?"DIV":"SPAN");
+});
+
 test("Calendar Event Tag exposes only a Color control",async({page})=>{
  await page.goto("/Traku/index.html");
  const row=await page.evaluate(()=>{setStack=["calendar"];renderSet();return [...document.querySelector("#ss #sb #r-eventTag .setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))});
