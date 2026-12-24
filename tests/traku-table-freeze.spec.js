@@ -75,7 +75,8 @@ test("Bottom bar stays solid and the final Write Journal row remains tappable",a
  const tw=page.locator("#tw");
  const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").content}));
  expect(space.after).toBe("none");
- expect(await tw.evaluate(el=>getComputedStyle(el).paddingBottom)).toBe("0px");
+ const clearance=await tw.evaluate(el=>({padding:parseFloat(getComputedStyle(el).paddingBottom),bar:document.querySelector(".bar").getBoundingClientRect().height}));
+ expect(Math.abs(clearance.padding-clearance.bar)).toBeLessThan(1);
  expect(space.scrollHeight).toBeGreaterThan(space.height);
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
  const seam=await page.evaluate(()=>({tableBottom:document.querySelector("#tw tfoot tr:last-child").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top}));
