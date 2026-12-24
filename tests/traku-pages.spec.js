@@ -137,7 +137,7 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
 test("Home Bottom Bar style is selectable and Full remains default",async({page})=>{await page.goto("/Traku/index.html");await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false});await expect(page.locator('#ss [data-bar-style="full"]')).toHaveAttribute("aria-pressed","true");await page.locator('#ss [data-bar-style="mini"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("mini");await page.locator('#ss [data-bar-style="full"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("full")});
 
 
-test("Full/Mini selection is independent of Selected Item; Tick Animation uses a Selected Item-colored > marker",async({page})=>{
+test("Full/Mini selection is independent of Selected Item; Tick Animation uses a plain > list marker",async({page})=>{
  await page.goto("/Traku/index.html");
  const state=await page.evaluate(()=>{
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
