@@ -184,6 +184,7 @@ th.nm button{box-shadow:inset 4px 0 0 var(--ck,transparent)}
 .on{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dr{position:relative;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 td.we{background:var(--c-we)}
+td.td,td.we.td{background:var(--c-td)}
 thead th.we{background:var(--c-we)}
 thead th.we b{color:var(--on-we,var(--c-dt))}
 thead th.we i{color:var(--on-we,var(--c-wd))}
