@@ -782,14 +782,21 @@ function updateTableEdgeLock(tw){
  const bar=document.querySelector(".bar");
  const clearance=bar?bar.getBoundingClientRect().height:0;
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
+ const previousMax=Math.max(0,tw.scrollHeight-tw.clientHeight);
+ const wasAtBottom=previousMax<=1||tw.scrollTop>=previousMax-1;
  const table=tw.querySelector("table"),spacer=tw.querySelector("tbody.table-fill-spacer td");
+ let fillHeight=0;
  if(table&&spacer){
   const current=Math.max(0,parseFloat(spacer.style.height)||0);
   const naturalHeight=table.getBoundingClientRect().height-current;
-  const fillHeight=Math.max(0,tw.clientHeight-naturalHeight);
+  fillHeight=Math.max(0,tw.clientHeight-naturalHeight);
   if(Math.abs(fillHeight-current)>.5)spacer.style.height=fillHeight+"px";
  }
- const max=tw.scrollHeight-tw.clientHeight;
+ let max=Math.max(0,tw.scrollHeight-tw.clientHeight);
+ // Fill short tables, then scroll through the Bottom Bar inset so the sticky
+ // Write Journal row can lock exactly to the bar's top edge.
+ if(!orgOn&&fillHeight>0&&wasAtBottom)tw.scrollTop=max;
+ max=Math.max(0,tw.scrollHeight-tw.clientHeight);
  const atBottom=!orgOn&&(max<=1||tw.scrollTop>=max-1);
  tw.classList.toggle("at-bottom",atBottom);
  const write=tw.querySelector("tfoot>tr.write-journal-anchor");
