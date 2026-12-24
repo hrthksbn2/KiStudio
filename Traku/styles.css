@@ -949,3 +949,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp{background:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp-box{border-color:var(--c-selectedItem,var(--ink));background:transparent}
 
+/* Calendar Start Day: use Item Names for choices and Selected Item for the active choice. */
+.calendar-start-day-choice[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;border-color:var(--c-selectedItem,var(--line))!important}
+#ss #sb .nl .calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
