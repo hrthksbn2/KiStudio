@@ -151,7 +151,7 @@ test("Full/Mini selection is independent of Selected Item; Tick Animation uses a
  expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).not.toBe("rgb(18, 52, 86)");
  expect(state.animation).toHaveLength(2);
  const selected=state.animation.find(item=>item.pressed==="true"),unselected=state.animation.find(item=>item.pressed==="false");
- expect(selected.text).toBe("bubble");expect(selected.color).toBe("rgb(18, 52, 86)");expect(selected.before).toBe('" > "'.trim());
+ expect(selected.text).toBe("bubble");expect(selected.color).toBe("rgb(18, 52, 86)");expect(selected.before).toBe('">"');
  expect(unselected.text).toBe("light");expect(unselected.before).toBe('">"');
  for(const item of state.animation)expect(item.after).toBe("none");
 });
