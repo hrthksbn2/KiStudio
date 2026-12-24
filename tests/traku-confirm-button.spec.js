@@ -60,6 +60,11 @@ test("Organize bar shows only a screen-centered three-line icon",async({page})=>
  expect(center).toBeCloseTo(195,0);
  await expect(page.locator("#ocn")).toBeVisible();
  await expect(page.locator("#osv")).toBeVisible();
+ const [cancelBox,saveBox]=await Promise.all([page.locator("#ocn").boundingBox(),page.locator("#osv").boundingBox()]);
+ expect((cancelBox.x+saveBox.x+saveBox.width)/2).toBeCloseTo(195,0);
+ expect(saveBox.x).toBeGreaterThan(cancelBox.x+cancelBox.width);
+ expect(cancelBox.x).toBeGreaterThanOrEqual(0);
+ expect(saveBox.x+saveBox.width).toBeLessThanOrEqual(390);
 });
 
 
@@ -121,6 +126,8 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
  await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
  await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","flex");
+ const resetActions=await page.locator(".reset-confirm-actions").boundingBox();
+ expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
  await expect(page.locator("[data-reset-cancel]")).toHaveText(">Cancel<");
  await expect(page.locator("[data-reset-next]")).toHaveText(">Reset<");
  await page.locator("[data-reset-next]").click();
