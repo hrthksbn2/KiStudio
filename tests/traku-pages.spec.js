@@ -141,14 +141,13 @@ test("Full, Mini and Tick Animation selected states use Selected Item color with
  await page.goto("/Traku/index.html");
  const state=await page.evaluate(()=>{
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
-  setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false;
+  setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false;applyUI();
   const full=document.querySelector('#ss #sb [data-bar-style="full"]'),mini=document.querySelector('#ss #sb [data-bar-style="mini"]');
-  const fullColor=getComputedStyle(full).color,fullPressed=full.getAttribute("aria-pressed"),miniPressed=mini.getAttribute("aria-pressed");
+  const fullColor=getComputedStyle(full).color,fullPressed=full.getAttribute("aria-pressed"),miniPressed=mini.getAttribute("aria-pressed"),rootSelectedColor=getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem"),parentClass=full.closest(".bottom-bar-style")?.className;
   setStack=["tick:animation"];renderSet();
   const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
-  return {full:fullPressed,mini:miniPressed,animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor};
+  return {full:fullPressed,mini:miniPressed,animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor,rootSelectedColor,parentClass};
  });
- console.log("SELECTED_STATE_DEBUG",JSON.stringify(await page.evaluate(()=>({rootStyle:getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem"),rootBarStyle:document.documentElement.dataset.barStyle,button:document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")?.outerHTML,buttonColor:document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")?getComputedStyle(document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")).color:null}))));
  expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).toBe("rgb(18, 52, 86)");
  expect(state.animation).toHaveLength(2);for(const item of state.animation){expect(item.color).toBe("rgb(18, 52, 86)");expect(item.text).not.toMatch(/✓|✔/)}
 });
