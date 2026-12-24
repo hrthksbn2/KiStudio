@@ -142,7 +142,7 @@ test("Full, Mini and Tick Animation selected states use Selected Item color with
  const state=await page.evaluate(()=>{
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
   setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false;
-  const full=document.querySelector('[data-bar-style="full"]'),mini=document.querySelector('[data-bar-style="mini"]');
+  const full=document.querySelector('#ss #sb [data-bar-style="full"]'),mini=document.querySelector('#ss #sb [data-bar-style="mini"]');
   const fullColor=getComputedStyle(full).color,fullPressed=full.getAttribute("aria-pressed"),miniPressed=mini.getAttribute("aria-pressed");
   setStack=["tick:animation"];renderSet();
   const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
