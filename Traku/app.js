@@ -123,6 +123,7 @@ function render(){
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
+}
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
 function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[d.getDay()]+", "+d.getDate()+" "+l.mo[d.getMonth()]+" "+d.getFullYear()}
