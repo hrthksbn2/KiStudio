@@ -76,11 +76,11 @@ test("Bottom bar stays solid and the final Write Journal row remains tappable",a
  const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").content}));
  expect(space.after).toBe("none");
  const clearance=await tw.evaluate(el=>({padding:parseFloat(getComputedStyle(el).paddingBottom),bar:document.querySelector(".bar").getBoundingClientRect().height}));
- expect(Math.abs(clearance.padding-63)).toBeLessThan(1);
+ expect(Math.abs(clearance.padding-clearance.bar)).toBeLessThan(1);
  expect(space.scrollHeight).toBeGreaterThan(space.height);
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
  const seam=await page.evaluate(()=>({tableBottom:document.querySelector("#tw tfoot tr:last-child").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top}));
- expect(Math.abs(seam.tableBottom-(seam.barTop+25))).toBeLessThan(2);
+ expect(Math.abs(seam.tableBottom-seam.barTop)).toBeLessThan(2);
  const today=await page.locator("#tw [data-journal-edit]").evaluateAll(buttons=>{
   const now=new Date(),key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   return buttons.find(button=>button.dataset.journalEdit===key)?.dataset.journalEdit||null;
