@@ -808,7 +808,7 @@ function enterOrg(){if(pgN!=="table")setPage("table");
   tw.style.height=h+"px";tw.style.maxHeight="none";
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
- schedule();addEventListener("resize",schedule,{passive:true});
+ fit();schedule();addEventListener("resize",schedule,{passive:true});
  vv?.addEventListener("resize",schedule,{passive:true});vv?.addEventListener("scroll",schedule,{passive:true});
  const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(schedule):null;
  if(ro){const sticky=$(".stk"),history=$("#hst");if(sticky)ro.observe(sticky);if(history)ro.observe(history);ro.observe(bar)}
