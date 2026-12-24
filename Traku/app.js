@@ -787,8 +787,7 @@ function fitTableViewport(){
  const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
  // iOS can move the visual viewport without firing a window resize. Keep the
  // table's scroll viewport inside both the visible screen and the fixed bar.
- const viewportBottom=vv?Math.min(bar.getBoundingClientRect().bottom,vv.offsetTop+vv.height):Math.min(bar.getBoundingClientRect().bottom,innerHeight);
- const visibleBottom=document.documentElement.dataset.barStyle==="mini"?viewportBottom:Math.min(barTop,viewportBottom);
+ const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
  tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
  updateTableEdgeLock(tw);
 }
