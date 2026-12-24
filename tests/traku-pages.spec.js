@@ -135,3 +135,18 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
 
 
 test("Home Bottom Bar style is selectable and Full remains default",async({page})=>{await page.goto("/Traku/index.html");await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false});await expect(page.locator('#ss [data-bar-style="full"]')).toHaveAttribute("aria-pressed","true");await page.locator('#ss [data-bar-style="mini"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("mini");await page.locator('#ss [data-bar-style="full"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("full")});
+
+
+test("Full, Mini and Tick Animation selected states use Selected Item color without a checkmark",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const state=await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
+  setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false;
+  const full=document.querySelector('[data-bar-style="full"]'),mini=document.querySelector('[data-bar-style="mini"]');
+  setStack=["tick:animation"];renderSet();
+  const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
+  return {full:full.getAttribute("aria-pressed"),mini:mini.getAttribute("aria-pressed"),animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor:getComputedStyle(full).color};
+ });
+ expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).toBe("rgb(18, 52, 86)");
+ expect(state.animation).toHaveLength(2);for(const item of state.animation){expect(item.color).toBe("rgb(18, 52, 86)");expect(item.text).not.toMatch(/✓|✔/)}
+});
