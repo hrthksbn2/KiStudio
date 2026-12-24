@@ -224,12 +224,11 @@ th.nm{z-index:3}
 .nr.lr[aria-pressed=true]::after{content:"\2713";font-size:18px;color:var(--ink)}
 .stk{z-index:8}
 .nr.act::after{content:""}
-.obar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px var(--action-edge-inset,20px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--c-bar);border-top:var(--ln) solid var(--th);color:var(--c-st)}
-.obar .om{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;height:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;background:var(--c-bar);border-top:var(--ln) solid var(--th);color:var(--c-st)}
+.obar .om{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .obar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.obar button{height:40px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
-#ocn{border:1px solid currentColor;background:none;color:inherit}
-#osv{border:0;background:var(--c-ad);color:var(--on-ad,#000)}
+.obar .obar-actions{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:40px;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,24px)}
+.obar .obar-actions .confirm-button{flex:0 1 112px;width:auto;min-width:0;padding:0 6px}
 .org .bar{display:none}
 .org .nv{opacity:.35}
 .org .c,.org th.nm button{pointer-events:none}
@@ -681,11 +680,6 @@ html.org #tw{max-height:none;overflow:auto}
 .confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:var(--c-confirmBtn,#222)!important;color:color-mix(in srgb,var(--on-confirmBtn,#fff) var(--confirmBtn-opacity,100%),transparent)!important;font-family:"Symtext",sans-serif!important;font-size:var(--s-confirmBtn,12px)!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
 .confirm-button .action-arrow{font-family:"Symtext",sans-serif!important;font-size:inherit!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important}
 .confirm-button:disabled{cursor:not-allowed!important}
-#obar #ocn.confirm-button,#obar #osv.confirm-button{color:color-mix(in srgb,var(--on-confirmBtn,#fff) var(--confirmBtn-opacity,100%),transparent)!important;background:var(--c-confirmBtn,#222)!important;border:0!important}
-#obar{display:flex;align-items:center;justify-content:center;position:relative}
-#obar .obar-actions{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,24px);pointer-events:none}
-#obar .obar-actions .confirm-button{flex:0 1 112px;width:auto;min-width:0;padding:0 6px;pointer-events:auto}
-#obar .om{position:relative;z-index:1;pointer-events:none}
 #journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,32px);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
 #journalConfirmBar[hidden]{display:none!important}
 #journalConfirmBar .confirm-button{flex:0 1 112px;width:auto;min-width:0;padding:0 6px;border-radius:999px}
