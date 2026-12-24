@@ -689,6 +689,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 
 /* Organize mode keeps its own measured table viewport. */
 html.org #tw{max-height:none;overflow:auto}
+html.org.table-page #tw{padding-bottom:0}
 
 /* Shared confirmation controls: Organize and edited past journals. */
 .confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:var(--c-confirmBtn,#222)!important;color:var(--c-selectedItem,color-mix(in srgb,var(--on-confirmBtn,#fff) var(--confirmBtn-opacity,100%),transparent))!important;font-family:"Symtext",sans-serif!important;font-size:var(--s-confirmBtn,12px)!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
