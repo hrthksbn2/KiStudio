@@ -30,7 +30,7 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(m.scrollY).toBe(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
-   expect(m.atBottom).toBe(false);
+   expect(m.atBottom).toBe(true);
    expect(Math.abs(m.containerBottom-m.barBottom),"Table scrollport should extend behind the fixed bar").toBeLessThan(2);
    expect(Math.abs(m.lastBottom-m.barTop),"Write Journal bottom border should freeze flush against the bottom bar").toBeLessThan(2);
    expect(m.spacerContent).toBe("none");
