@@ -44,3 +44,12 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   expect(errors).toEqual([]);
  });
 }
+
+
+test("Mini Bottom Bar keeps Write Journal visible and tappable",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>{const habits=Array.from({length:40},(_,i)=>({id:"mini-"+i,n:"Habit "+i,cat:null,sub:null}));localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{barStyle:"mini",hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));});
+ await page.goto("/Traku/index.html");const tw=page.locator("#tw");await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.barStyle)).toBe("mini");
+ const shape=await page.locator(".bar").evaluate(el=>({w:getComputedStyle(el,"::before").width,h:getComputedStyle(el,"::before").height}));expect(shape).toEqual({w:"64px",h:"64px"});
+ await tw.evaluate(el=>el.scrollTop=el.scrollHeight);await page.waitForTimeout(120);const pos=await tw.evaluate(el=>({bottom:el.querySelector("tfoot tr:last-child").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top,atBottom:el.classList.contains("at-bottom")}));expect(pos.atBottom).toBe(true);expect(Math.abs(pos.bottom-pos.barTop)).toBeLessThan(2);
+ const write=tw.locator("tfoot [data-journal-edit]").first();await expect(write).toBeVisible();await write.click();await expect(page.locator("#journalPage")).toBeVisible();
+});

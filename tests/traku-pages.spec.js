@@ -41,7 +41,10 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator"]);
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline"]);
- await page.evaluate(()=>{setStack=["home:bar"];renderSet()});
+ await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
+ await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
+ await page.locator('#ss #sb [data-go="home:bar"]').click();
+ await expect(page.locator("#ss #sb .bottom-bar-style button")).toHaveText(["Full","Mini"]);
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Settings Icon","Add Button","Selected Bubble","Other Bubble"]);
  await expect(page.locator("#ss #sb #r-holdMain .setting-mini")).toHaveCount(1);
  await expect(page.locator("#ss #sb #r-holdSecond .setting-mini")).toHaveCount(1);
@@ -129,3 +132,6 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
   expect(item.previewSize).toBe("12px");
  }
 });
+
+
+test("Home Bottom Bar style is selectable and Full remains default",async({page})=>{await page.goto("/Traku/index.html");await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];renderSet();document.querySelector("#ss").hidden=false});await expect(page.locator('[data-bar-style="full"]')).toHaveAttribute("aria-pressed","true");await page.locator('[data-bar-style="mini"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("mini");await page.locator('[data-bar-style="full"]').click();expect(await page.evaluate(()=>S.ui.barStyle)).toBe("full")});

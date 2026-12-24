@@ -939,3 +939,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;
  -webkit-text-fill-color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;
 }
+
+/* Home Mini Bottom Bar; Full remains the original default. */
+:root[data-bar-style="mini"] .bar{background:transparent;border-top:0;pointer-events:none}
+:root[data-bar-style="mini"] .bar::before{content:"";position:absolute;left:50%;bottom:env(safe-area-inset-bottom,0px);width:64px;height:64px;transform:translateX(-50%);background:var(--c-bar);border:var(--ln) solid var(--th);pointer-events:none}
+:root[data-bar-style="mini"] .bar .cell{position:relative;z-index:1;pointer-events:auto}
+:root[data-bar-style="mini"] #tw.at-bottom tfoot>tr>th,:root[data-bar-style="mini"] #tw.at-bottom tfoot>tr>td{bottom:calc(64px + env(safe-area-inset-bottom,0px))}

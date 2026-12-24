@@ -467,12 +467,12 @@ function renderSet(){
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
  else if(pg==="ui")h=list([nav("pages","Pages"),nav("theme-installer","Theme Installer"),nav("themes","Save Themes")]);
-  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("home:bar","Bottom Bar"),nav("cats","Categories"),nav("settings","Settings")]);
+  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("cats","Categories"),nav("settings","Settings")]);
 
- else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table")]);
+ else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
  else if(pg==="home:header")h=`<div class="nl dashboard-settings"><p class="lb">Header</p>${[settingRow("hd","Background"),...SETTING_ELEMENTS[pg].filter(k=>k!=="hd").map(settingRow)].join("")}<p class="lb">Card</p>${[settingRow("hcb","Background"),settingRow("hcf","Text"),nav("hl","Layout")].join("")}</div>`;
  else if(pg==="home:table")h=`<div class="nl dashboard-settings"><p class="lb">Table</p>${["tk","bg","we","td","ln","wb"].map(settingRow).join("")}<p class="lb">Label</p>${["rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts"].map(settingRow).join("")}<p class="lb">Journal Icon</p>${["jblank","jwritten"].map(settingRow).join("")}<p class="lb">Clock</p>${settingRow("timePicker")}</div>`;
- else if(pg==="home:bar")h=`<div class="nl dashboard-settings">${SETTING_ELEMENTS[pg].map(settingRow).join("")}${bubbleSettingRow("holdMain","Selected Bubble")}${bubbleSettingRow("holdSecond","Other Bubble")}</div>`;
+ else if(pg==="home:bar")h=`<div class="nl dashboard-settings"><p class="lb">Bottom Bar Style</p><div class="fs bottom-bar-style"><button type="button" data-bar-style="full" aria-pressed="${(u.barStyle||"full")==="full"}">Full</button><button type="button" data-bar-style="mini" aria-pressed="${u.barStyle==="mini"}">Mini</button></div>${SETTING_ELEMENTS[pg].map(settingRow).join("")}${bubbleSettingRow("holdMain","Selected Bubble")}${bubbleSettingRow("holdSecond","Other Bubble")}</div>`;
  else if(pg==="settings")h=list([...SETTING_ELEMENTS[pg].slice(0,3).map(settingRow),settingRow("selectedItem","Selected Item"),...SETTING_ELEMENTS[pg].slice(3).map(settingRow),settingRow("placeholderText"),settingRow("expandArrow")]);
  else if(pg==="dash")h=`<div class="nl dashboard-settings"><p class="lb">Cards</p>${SETTING_ELEMENTS["dash:cards"].map(settingRow).join("")}<p class="lb">Graph</p>${SETTING_ELEMENTS["dash:graph"].map(settingRow).join("")}<p class="lb">List</p>${SETTING_ELEMENTS["dash:list"].map(settingRow).join("")}</div>`;
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(settingRow));
@@ -577,8 +577,8 @@ function clearTime(){
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
-function barUI(){const l=L();document.documentElement.dataset.pg=pgN;
- const journalOpen=!$("#journalPage").hidden,home=journalOpen||pgN!=="table";$("#ad .add svg").innerHTML=home?IC.tbl:IC.add;$("#ad").setAttribute("aria-label",home?"Home":l.add);}
+function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
+ const journalOpen=!$("#journalPage").hidden,home=journalOpen||pgN!=="table";root.dataset.barStyle=(pgN==="table"&&!journalOpen&&S.ui&&S.ui.barStyle==="mini")?"mini":"full";$("#ad .add svg").innerHTML=home?IC.tbl:IC.add;$("#ad").setAttribute("aria-label",home?"Home":l.add);}
 function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render()}
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
 const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).includes(h.id))n++;return ks.length?Math.round(100*n/ks.length):0};
@@ -787,7 +787,8 @@ function fitTableViewport(){
  const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
  // iOS can move the visual viewport without firing a window resize. Keep the
  // table's scroll viewport inside both the visible screen and the fixed bar.
- const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ const viewportBottom=vv?Math.min(bar.getBoundingClientRect().bottom,vv.offsetTop+vv.height):Math.min(bar.getBoundingClientRect().bottom,innerHeight);
+ const visibleBottom=document.documentElement.dataset.barStyle==="mini"?viewportBottom:Math.min(barTop,viewportBottom);
  tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
  updateTableEdgeLock(tw);
 }
@@ -956,9 +957,10 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-bar-style],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
+ if(d.barStyle){S.ui=S.ui||{};S.ui.barStyle=d.barStyle==="mini"?"mini":"full";save();barUI();scheduleTableViewportFit();renderSet();return}
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
