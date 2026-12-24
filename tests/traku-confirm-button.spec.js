@@ -254,11 +254,14 @@ test("Generic setting subpages do not repeat copy and paste controls",async({pag
 });
 test("Running Streaks card note names habits with an active running streak",async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({
-  habits:[{id:"h1",n:"Read",cat:null},{id:"h2",n:"Walk",cat:null}],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1
- })));
+ await page.addInitScript(()=>{
+  const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  localStorage.setItem("tabiat.v1",JSON.stringify({
+   habits:[{id:"h1",n:"Read",cat:null},{id:"h2",n:"Walk",cat:null}],logs:{[k]:["h1"]},journals:{},tm:{},cats:[],lang:"en",t:1
+  }));
+ });
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setPage("dash")});
  const card=page.locator("#dash .fc").filter({has:page.locator("small", {hasText:"Running streaks"})});
- await expect(card.locator("span")).toContainText(/Read|Walk|/);
+ await expect(card.locator("span")).toHaveText("Read");
 });
