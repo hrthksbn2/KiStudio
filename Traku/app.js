@@ -372,7 +372,6 @@ function rowHTML(k){
  if(k==="jline")h+=`<div class="sz"><span class="sl">${l.lo}</span><input type="range" min="0" max="100" step="5" value="${u.jlo!=null?u.jlo:35}" data-jlo="1" aria-label="${l.lo}"><output>${u.jlo!=null?u.jlo:35}%</output></div>`;
 
  return h+"</div>"}
-const nav=(go,label,val)=>`<button class="nr" data-go="${go}"><span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
 
  function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
  function writeThemes(v){localStorage.setItem(THEME_LS,JSON.stringify(v))}
