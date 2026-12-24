@@ -32,7 +32,7 @@ function normalizeState(value){
 }
 S=normalizeState(S);
 const L=()=>T[S.lang==="ms"?"ms":"en"];
-const actionText=(kind,label)=>{const word=label||(kind==="save"?L().save:L().cx);return kind==="save"?'<span class="action-arrow">&gt;</span> '+word:word+' <span class="action-arrow">&lt;</span>'};
+const actionText=(kind,label)=>{const word=label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx);return '<span class="action-arrow">&gt;</span>'+word+'<span class="action-arrow">&lt;</span>'};
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 
@@ -479,7 +479,7 @@ function renderSet(){
 
  else if(pg==="theme-installer")h=themeInstallerMarkup();
  else if(pg==="themes")h=renderThemes();
- else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next><span class="action-arrow">&gt;</span> Reset</button></div></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>Yes <span class="action-arrow">&gt;</span></button></div></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
+ else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next>${actionText("save","Reset")}</button></div></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>${actionText("save","Yes")}</button></div></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
  else if(pg==="system:backup")h="";
  
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
@@ -559,7 +559,7 @@ function openTime(w,k){
  tsHour=h%12||12;tsAp=h<12?"am":"pm";tsMinute=m;
  $("#tsErr").textContent="";
  $("#tsT").textContent=w==="w"?l.tmw:l.tms;
- $("#tsv").innerHTML=actionText("save");$("#tcl").textContent=l.tcl;$("#tcn").innerHTML=actionText("cancel");$("#tcl").hidden=!t;
+ $("#tsv").innerHTML=actionText("save");$("#tcl").innerHTML=actionText("clear",l.tcl);$("#tcn").innerHTML=actionText("cancel");$("#tcl").hidden=!t;
  $("#tsh").hidden=false;$("#tsh").getBoundingClientRect();tsInitWheels()}
 function saveTime(){
  ["tsDayWheel","tsMonthWheel","tsYearWheel","tsHourWheel","tsMinuteWheel","tsApWheel"].forEach(id=>tsWheelPaint($("#"+id)));
