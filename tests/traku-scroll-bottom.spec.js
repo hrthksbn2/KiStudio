@@ -16,7 +16,7 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   expect(viewportStyle.inlineMaxHeight).toBe("");
   const layout=await page.evaluate(()=>({appDisplay:getComputedStyle(document.querySelector("#app")).display,barPosition:getComputedStyle(document.querySelector(".bar")).position,tableInlineHeight:document.querySelector("#tw").style.height}));
   expect(layout.appDisplay).toBe("flex");
-  expect(layout.barPosition).toBe("relative");
+  expect(layout.barPosition).toBe("fixed");
   expect(layout.tableInlineHeight).toBe("");
   await page.evaluate(()=>window.scrollTo(0,300));
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
@@ -25,13 +25,13 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
    await page.waitForTimeout(150);
    const m=await tw.evaluate(el=>{
     const last=el.querySelector("tfoot tr.write-journal-anchor"),week=el.querySelector("thead tr.wkr"),bar=document.querySelector(".bar"),r=last.getBoundingClientRect(),w=week.getBoundingClientRect(),c=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),style=getComputedStyle(bar),spacer=getComputedStyle(el,"::after");
-    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
+    return {lastBottom:r.bottom,weekTop:w.top,containerTop:c.top,containerBottom:c.bottom,barTop:b.top,barBottom:b.bottom,scrollY,scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight,atBottom:el.classList.contains("at-bottom"),barColor:style.backgroundColor,barOpacity:style.opacity,spacerContent:spacer.content};
    });
    expect(m.scrollTop).toBeGreaterThan(0);
    expect(m.scrollY).toBe(0);
    expect(Math.abs(m.max-m.scrollTop)).toBeLessThan(2);
    expect(m.atBottom).toBe(true);
-   expect(Math.abs(m.containerBottom-m.barTop),"Table viewport must end at the bottom bar top border").toBeLessThan(2);
+   expect(Math.abs(m.containerBottom-m.barBottom),"Table scrollport should extend behind the fixed bar").toBeLessThan(2);
    expect(Math.abs(m.lastBottom-m.barTop),"Write Journal bottom border should freeze flush against the bottom bar").toBeLessThan(2);
    expect(m.spacerContent).toBe("none");
    expect(m.barColor).toBe("rgb(18, 52, 86)");
@@ -54,6 +54,6 @@ test("Mini Bottom Bar keeps Write Journal visible and tappable",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>{const habits=Array.from({length:40},(_,i)=>({id:"mini-"+i,n:"Habit "+i,cat:null,sub:null}));localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{barStyle:"mini",hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));});
  await page.goto("/Traku/index.html");const tw=page.locator("#tw");await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.barStyle)).toBe("mini");
  const shape=await page.locator(".bar").evaluate(el=>({w:getComputedStyle(el,"::before").width,h:getComputedStyle(el,"::before").height}));expect(shape).toEqual({w:"64px",h:"64px"});
- await tw.evaluate(el=>el.scrollTop=el.scrollHeight);await page.waitForTimeout(120);const pos=await tw.evaluate(el=>{const bar=document.querySelector(".bar"),foot=el.querySelector("tfoot tr:last-child"),sleep=el.querySelector('tbody[data-default-item="s"] tr'),r=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),f=foot.getBoundingClientRect(),s=sleep.getBoundingClientRect();const lastHabit=[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1);const h=lastHabit?.getBoundingClientRect();return {containerBottom:r.bottom,footerBottom:f.bottom,footerTop:f.top,barTop:b.top,sleepBottom:s.bottom,sleepTop:s.top,lastHabitBottom:h?.bottom,lastHabitTop:h?.top,lastHabitId:lastHabit?.dataset.hid,domLastHabit:[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1)?.dataset.hid,anchorClass:lastHabit?.classList.contains("bottom-anchor-habit"),writeAnchor:foot.classList.contains("write-journal-anchor"),atBottom:el.classList.contains("at-bottom"),scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight}});expect(pos.atBottom).toBe(true);expect(Math.abs(pos.max-pos.scrollTop)).toBeLessThan(2);expect(Math.abs(pos.containerBottom-pos.barTop)).toBeLessThan(2);expect(Math.abs(pos.footerBottom-pos.barTop)).toBeLessThan(2);expect(Math.abs(pos.sleepBottom-pos.footerTop)).toBeLessThanOrEqual(2);expect(Math.abs(pos.lastHabitBottom-pos.sleepTop)).toBeLessThanOrEqual(2);expect(pos.anchorClass).toBe(true);expect(pos.writeAnchor).toBe(true);
+ await tw.evaluate(el=>el.scrollTop=el.scrollHeight);await page.waitForTimeout(120);const pos=await tw.evaluate(el=>{const bar=document.querySelector(".bar"),foot=el.querySelector("tfoot tr:last-child"),sleep=el.querySelector('tbody[data-default-item="s"] tr'),r=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),f=foot.getBoundingClientRect(),s=sleep.getBoundingClientRect();const lastHabit=[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1);const h=lastHabit?.getBoundingClientRect();return {containerBottom:r.bottom,footerBottom:f.bottom,footerTop:f.top,barTop:b.top,barBottom:b.bottom,sleepBottom:s.bottom,sleepTop:s.top,lastHabitBottom:h?.bottom,lastHabitTop:h?.top,lastHabitId:lastHabit?.dataset.hid,domLastHabit:[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1)?.dataset.hid,anchorClass:lastHabit?.classList.contains("bottom-anchor-habit"),writeAnchor:foot.classList.contains("write-journal-anchor"),atBottom:el.classList.contains("at-bottom"),scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight}});expect(pos.atBottom).toBe(true);expect(Math.abs(pos.max-pos.scrollTop)).toBeLessThan(2);expect(Math.abs(pos.containerBottom-pos.barBottom)).toBeLessThan(2);expect(Math.abs(pos.footerBottom-pos.barTop)).toBeLessThan(2);expect(Math.abs(pos.sleepBottom-pos.footerTop)).toBeLessThanOrEqual(2);expect(Math.abs(pos.lastHabitBottom-pos.sleepTop)).toBeLessThanOrEqual(2);expect(pos.anchorClass).toBe(true);expect(pos.writeAnchor).toBe(true);
  const write=tw.locator("tfoot [data-journal-edit]").first();await expect(write).toBeVisible();await write.click();await expect(page.locator("#journalPage")).toBeVisible();
 });

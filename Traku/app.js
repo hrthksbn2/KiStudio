@@ -779,6 +779,9 @@ addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck"
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
 function updateTableEdgeLock(tw){
+ const bar=document.querySelector(".bar");
+ const clearance=bar?bar.getBoundingClientRect().height:0;
+ tw.style.setProperty("--table-bar-clearance",clearance+"px");
  const max=tw.scrollHeight-tw.clientHeight;
  const atBottom=max>1&&tw.scrollTop>=max-1;
  tw.classList.toggle("at-bottom",atBottom);
