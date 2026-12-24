@@ -35,8 +35,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child th.nm{z-index:16}
-#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
-#tw.at-bottom tfoot>tr>th.nm{z-index:16}
+/* At the bottom, lock the final habit, Sleep, and Write Journal as one stack. */
+#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{position:sticky;bottom:0;z-index:16;background:var(--bg)}
+#tw.at-bottom tfoot>tr>th.nm{z-index:19}
+#tw.at-bottom tbody[data-default-item="s"] tr>th,
+#tw.at-bottom tbody[data-default-item="s"] tr>td{position:sticky;bottom:var(--write-journal-height,0px);z-index:15;background:var(--bg)}
+#tw.at-bottom tbody[data-default-item="s"] tr>th.nm{z-index:18}
+#tw.at-bottom tbody.grp tr.bottom-anchor-habit>th,
+#tw.at-bottom tbody.grp tr.bottom-anchor-habit>td{position:sticky;bottom:calc(var(--write-journal-height,0px) + var(--sleep-row-height,0px));z-index:14;background:var(--bg)}
+#tw.at-bottom tbody.grp tr.bottom-anchor-habit>th.nm{z-index:17}
+.org #tw.at-bottom tbody[data-default-item="s"] tr>th,
+.org #tw.at-bottom tbody[data-default-item="s"] tr>td,
+.org #tw.at-bottom tbody.grp tr.bottom-anchor-habit>th,
+.org #tw.at-bottom tbody.grp tr.bottom-anchor-habit>td{position:static;bottom:auto}
 
 
 
