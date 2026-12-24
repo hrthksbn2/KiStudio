@@ -69,7 +69,7 @@ test("Settings navigation rows match collapsed expandable row height",async({pag
 test("Selected Item is color-only and colors only an expanded item label",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
-  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();applyUI();
   setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false;
  });
  const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
