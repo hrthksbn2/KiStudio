@@ -935,7 +935,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Small action controls use the default text color until actively selected. */
-#ss #sb .setting-copy.is-selected-action,#ss #sb .setting-copy:active,#ss #sb .theme-symbol-action:active,#ss #sb .category-inline-action:active,#catPrompt .category-inline-action:active{
+#ss #sb .setting-list-row.has-subsettings .setting-copy.is-selected-action,#ss #sb .setting-list-row.has-subsettings .setting-copy:active,#ss #sb .setting-copy.is-selected-action,#ss #sb .setting-copy:active,#ss #sb .theme-symbol-action:active,#ss #sb .category-inline-action:active,#catPrompt .category-inline-action:active{
  color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;
  -webkit-text-fill-color:var(--c-selectedItem,var(--c-sbt,var(--ink)))!important;
 }
