@@ -207,7 +207,7 @@ test("Dashboard Chart Line and Chart Label settings control graph lines and axis
  }
  const colors=await page.evaluate(()=>{
   applyUI();
-  const trend=chartSVG([{v:1,day:"24",monthKey:"2026-11",colors:[]}]);
+  const trend=chartSVG([{v:1,day:"24",monthKey:"2026-11",monthLabel:"Nov",colors:[]}]);
   const sleep=sleepChartSVG();
   return {
    line:getComputedStyle(document.documentElement).getPropertyValue("--c-dch").trim(),
