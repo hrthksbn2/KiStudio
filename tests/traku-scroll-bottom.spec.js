@@ -57,3 +57,31 @@ test("Mini Bottom Bar keeps Write Journal visible and tappable",async({page})=>{
  await tw.evaluate(el=>el.scrollTop=el.scrollHeight);await page.waitForTimeout(120);const pos=await tw.evaluate(el=>{const bar=document.querySelector(".bar"),foot=el.querySelector("tfoot tr:last-child"),sleep=el.querySelector('tbody[data-default-item="s"] tr'),r=el.getBoundingClientRect(),b=bar.getBoundingClientRect(),f=foot.getBoundingClientRect(),s=sleep.getBoundingClientRect();const lastHabit=[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1);const h=lastHabit?.getBoundingClientRect();return {containerBottom:r.bottom,footerBottom:f.bottom,footerTop:f.top,barTop:b.top,barBottom:b.bottom,sleepBottom:s.bottom,sleepTop:s.top,lastHabitBottom:h?.bottom,lastHabitTop:h?.top,lastHabitId:lastHabit?.dataset.hid,domLastHabit:[...el.querySelectorAll("tbody.grp tr[data-hid]")].at(-1)?.dataset.hid,anchorClass:lastHabit?.classList.contains("bottom-anchor-habit"),writeAnchor:foot.classList.contains("write-journal-anchor"),atBottom:el.classList.contains("at-bottom"),scrollTop:el.scrollTop,max:el.scrollHeight-el.clientHeight}});expect(pos.atBottom).toBe(true);expect(Math.abs(pos.max-pos.scrollTop)).toBeLessThan(2);expect(Math.abs(pos.containerBottom-pos.barBottom)).toBeLessThan(2);expect(Math.abs(pos.footerBottom-pos.barTop),"Write Journal bottom border must meet the actual top edge of the fixed Bottom Bar").toBeLessThan(2);expect(Math.abs(pos.sleepBottom-pos.footerTop)).toBeLessThanOrEqual(2);expect(Math.abs(pos.lastHabitBottom-pos.sleepTop)).toBeLessThanOrEqual(2);expect(pos.anchorClass).toBe(true);expect(pos.writeAnchor).toBe(true);
  const write=tw.locator("tfoot [data-journal-edit]").first();await expect(write).toBeVisible();await write.click();await expect(page.locator("#journalPage")).toBeVisible();
 });
+
+
+test("Short Table keeps Write Journal anchored to Bottom Bar without vertical overflow",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{
+  const habits=Array.from({length:8},(_,i)=>({id:"short-habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
+  localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
+ });
+ await page.goto("/Traku/index.html");
+ const tw=page.locator("#tw");await expect(tw).toBeVisible();
+ await expect.poll(()=>tw.evaluate(el=>el.classList.contains("at-bottom"))).toBe(true);
+ const pos=await tw.evaluate(el=>{
+  const bar=document.querySelector(".bar"),write=el.querySelector("tfoot tr.write-journal-anchor"),
+   sleep=el.querySelector('tbody[data-default-item="s"] tr'),
+   habits=[...el.querySelectorAll("tbody.grp tr[data-hid]")],
+   r=e=>{const x=e.getBoundingClientRect();return {top:x.top,bottom:x.bottom}},
+   last=habits.at(-1),before=habits.at(-2);
+  return {max:el.scrollHeight-el.clientHeight,scrollTop:el.scrollTop,
+   write:r(write),sleep:r(sleep),last:r(last),before:r(before),
+   bar:r(bar),atBottom:el.classList.contains("at-bottom")};
+ });
+ expect(pos.max).toBeLessThanOrEqual(1);
+ expect(pos.atBottom).toBe(true);
+ expect(Math.abs(pos.write.bottom-pos.bar.top),"Write Journal must meet the Bottom Bar even when the table has no vertical overflow").toBeLessThan(2);
+ expect(Math.abs(pos.sleep.bottom-pos.write.top)).toBeLessThanOrEqual(2);
+ expect(Math.abs(pos.last.bottom-pos.sleep.top)).toBeLessThanOrEqual(2);
+ expect(Math.abs(pos.before.bottom-pos.last.top)).toBeLessThanOrEqual(2);
+});
