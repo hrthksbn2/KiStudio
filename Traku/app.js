@@ -118,8 +118,6 @@ function render(){
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
  $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
- const habitRows=$("#tw").querySelectorAll("tbody.grp tr[data-hid]");
- habitRows[habitRows.length-1]?.classList.add("bottom-anchor-habit");
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  const tw=$("#tw");
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
@@ -782,13 +780,6 @@ function updateTableEdgeLock(tw){
  const bar=document.querySelector(".bar");
  const clearance=bar?bar.getBoundingClientRect().height:0;
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
- const max=tw.scrollHeight-tw.clientHeight;
- const atBottom=max>1&&tw.scrollTop>=max-1;
- tw.classList.toggle("at-bottom",atBottom);
- const write=tw.querySelector("tfoot>tr.write-journal-anchor");
- const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
- tw.style.setProperty("--write-journal-height",(write?.getBoundingClientRect().height||0)+"px");
- tw.style.setProperty("--sleep-row-height",(sleep?.getBoundingClientRect().height||0)+"px");
 }
 const refreshTableEdgeLock=()=>{const tw=$("#tw");if(tw)updateTableEdgeLock(tw)};
 addEventListener("resize",refreshTableEdgeLock,{passive:true});
