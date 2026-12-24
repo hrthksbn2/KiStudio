@@ -68,6 +68,27 @@ test("Organize bar shows only a screen-centered three-line icon",async({page})=>
 });
 
 
+test("Today journal uses the same Save/Cancel confirmation bar without a prompt",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  const k=[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,"0"),String(new Date().getDate()).padStart(2,"0")].join("-");
+  S.journals[k]={title:"Today",text:"Original",createdAt:new Date().toISOString()};
+  save();openJournal(k,true);
+ });
+ await page.locator("#journalText").fill("Changed today");
+ await expect(page.locator("#journalConfirmBar")).toBeVisible();
+ await expect(page.locator("#journalConfirmSave")).toHaveText(">Save<");
+ await expect(page.locator("#journalConfirmCancel")).toHaveText(">Cancel<");
+ await expect(page.locator("#journalPrompt")).toHaveCount(0);
+ const k=await page.evaluate(()=>activeJournalKey);
+ const before=await page.evaluate(dateKey=>JSON.parse(localStorage.getItem("tabiat.v1")).journals[dateKey].text,k);
+ expect(before).toBe("Original");
+ await page.locator("#journalConfirmCancel").click();
+ await expect(page.locator("#journalPage")).toBeHidden();
+ const after=await page.evaluate(dateKey=>JSON.parse(localStorage.getItem("tabiat.v1")).journals[dateKey].text,k);
+ expect(after).toBe("Original");
+});
 test("Confirm Button uses font-matched arrow labels without button borders",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
