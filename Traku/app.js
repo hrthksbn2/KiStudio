@@ -784,10 +784,12 @@ function updateTableEdgeLock(tw){
 function fitTableViewport(){
  const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
  if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
- const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
- // iOS can move the visual viewport without firing a window resize. Keep the
- // table's scroll viewport inside both the visible screen and the fixed bar.
- const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ const tableRect=tw.getBoundingClientRect(),barRect=bar.getBoundingClientRect();
+ // Mini keeps the scroll viewport open to the screen bottom; its sticky
+ // Write Journal row is offset by the bar height in CSS. Full keeps its
+ // original viewport boundary at the bar's top edge.
+ const viewportBottom=vv?vv.offsetTop+vv.height:innerHeight;
+ const visibleBottom=document.documentElement.dataset.barStyle==="mini"?viewportBottom:Math.min(barRect.top,viewportBottom);
  tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
  updateTableEdgeLock(tw);
 }
