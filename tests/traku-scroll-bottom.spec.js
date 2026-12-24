@@ -27,10 +27,11 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   expect(Math.abs(before.rows[2].bottom-before.dock.bottom)).toBeLessThanOrEqual(2);
   await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
   await page.waitForTimeout(80);
-  const after=await page.evaluate(()=>{const tw=document.querySelector("#tw"),d=document.querySelector("#bottomDock"),b=document.querySelector(".bar"),last=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),dockLast=document.querySelector("#bottomDockRows tr[data-hid]"),r=last?.getBoundingClientRect(),dr=dockLast.getBoundingClientRect();return {scrollTop:tw.scrollTop,max:tw.scrollHeight-tw.clientHeight,tableLastBottom:r?.bottom,dockTop:d.getBoundingClientRect().top,dockLastTop:dr.top,dockBottom:d.getBoundingClientRect().bottom,barTop:b.getBoundingClientRect().top}});
+  const after=await page.evaluate(()=>{const tw=document.querySelector("#tw"),d=document.querySelector("#bottomDock"),b=document.querySelector(".bar"),last=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),dockLast=document.querySelector("#bottomDockRows tr[data-hid]"),r=last?.getBoundingClientRect(),dr=dockLast.getBoundingClientRect();const dockTop=d.getBoundingClientRect().top,hit=document.elementFromPoint(20,dockTop+5);return {scrollTop:tw.scrollTop,max:tw.scrollHeight-tw.clientHeight,tableLastBottom:r?.bottom,dockTop,dockLastTop:dr.top,dockBottom:d.getBoundingClientRect().bottom,barTop:b.getBoundingClientRect().top,dockHit:!!hit&&!!hit.closest("#bottomDock")}});
   expect(after.max).toBeGreaterThan(0);
   expect(Math.abs(after.max-after.scrollTop)).toBeLessThan(2);
   expect(Math.abs(after.tableLastBottom-after.dockTop),"Last scrolling row must sit directly above the dock").toBeLessThan(2);
+  expect(after.dockHit,"Dock must stay in front of scrolling table rows").toBe(true);
   expect(Math.abs(after.dockBottom-after.barTop)).toBeLessThan(2);
   const dockTopBefore=after.dockTop;
   await tw.evaluate(el=>{el.scrollTop=0});
