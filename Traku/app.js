@@ -243,8 +243,9 @@ fs.textContent=fontRules+`
 #tsh #tsDayWheel .ts-wheel-item[aria-selected=true],#tsh #tsMonthWheel .ts-wheel-item[aria-selected=true],#tsh #tsYearWheel .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
 #tsh #tsErr{font-size:calc(11px*var(--ts-font-scale,1))!important}
- :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on,.setting-list-row.has-subsettings.is-expanded){${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}}
- :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on,.setting-list-row.has-subsettings.is-expanded) *{${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}${u.col.selectedItem?`color:inherit!important;`:""}}
+ :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on){${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}}
+ :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on) *{${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}${u.col.selectedItem?`color:inherit!important;`:""}}
+ .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}}
  .theme-row.is-selected,.theme-pick:has(input:checked){${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}}
  .theme-row.is-selected *,.theme-pick:has(input:checked) *{${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}${u.col.selectedItem?`color:inherit!important;`:""}}
  .setting-copy:active,.theme-symbol-action:active,button:active{${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}}
