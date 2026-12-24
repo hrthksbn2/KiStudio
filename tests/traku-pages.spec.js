@@ -148,6 +148,7 @@ test("Full, Mini and Tick Animation selected states use Selected Item color with
   const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
   return {full:fullPressed,mini:miniPressed,animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color})),fullColor};
  });
+ console.log("SELECTED_STATE_DEBUG",JSON.stringify(await page.evaluate(()=>({rootStyle:getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem"),rootBarStyle:document.documentElement.dataset.barStyle,button:document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")?.outerHTML,buttonColor:document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")?getComputedStyle(document.querySelector("#ss #sb .bottom-bar-style button[aria-pressed=true]")).color:null}))));
  expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).toBe("rgb(18, 52, 86)");
  expect(state.animation).toHaveLength(2);for(const item of state.animation){expect(item.color).toBe("rgb(18, 52, 86)");expect(item.text).not.toMatch(/✓|✔/)}
 });
