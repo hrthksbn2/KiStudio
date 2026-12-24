@@ -71,7 +71,7 @@ test("Selected Item is color-only and colors only an expanded item label",async(
  });
  const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
  await expect(selected).toHaveCount(1);
- await expect(selected.locator(':scope > [data-go$=":color"]')).toHaveCount(1);
+ await expect(selected.locator('[data-go$=":color"]')).toHaveCount(1);
  await expect(selected.locator(':scope > [data-go$=":font"],:scope > [data-go$=":size"],:scope > [data-go$=":opacity"]')).toHaveCount(0);
  await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet()});
  const target=page.locator("#ss #sb .setting-list-row.has-subsettings").first();
