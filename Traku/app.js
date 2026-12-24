@@ -783,7 +783,7 @@ function updateTableEdgeLock(tw){
  const clearance=bar?bar.getBoundingClientRect().height:0;
  tw.style.setProperty("--table-bar-clearance",clearance+"px");
  const previousMax=Math.max(0,tw.scrollHeight-tw.clientHeight);
- const wasAtBottom=previousMax<=1||tw.scrollTop>=previousMax-1;
+ const wasAtBottom=previousMax<=1||tw.scrollTop>=previousMax-1||tw.dataset.edgeLockInitialized!=="1";
  const table=tw.querySelector("table"),spacer=tw.querySelector("tbody.table-fill-spacer td");
  let fillHeight=0;
  if(table&&spacer){
@@ -798,6 +798,7 @@ function updateTableEdgeLock(tw){
  if(!orgOn&&fillHeight>0&&wasAtBottom)tw.scrollTop=max;
  max=Math.max(0,tw.scrollHeight-tw.clientHeight);
  const atBottom=!orgOn&&(max<=1||tw.scrollTop>=max-1);
+ tw.dataset.edgeLockInitialized="1";
  tw.classList.toggle("at-bottom",atBottom);
  const write=tw.querySelector("tfoot>tr.write-journal-anchor");
  const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
