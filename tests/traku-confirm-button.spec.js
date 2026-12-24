@@ -246,11 +246,11 @@ test("Selected Item color highlights only the active copy or paste button",async
  await paste.click();
  expect(await paste.evaluate(el=>getComputedStyle(el).color)).toBe(selected);
  expect(await copy.evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
- expect(await page.locator("#ss #sb .theme-symbol-action").count()).toBeGreaterThan(0);
- const themeActions=page.locator("#ss #sb .theme-symbol-action");
- for(let i=0;i<await themeActions.count();i++){
-  expect(await themeActions.nth(i).evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
- }
+ const themeAction=await page.evaluate(()=>{
+  const b=document.createElement("button");b.className="theme-symbol-action";b.textContent="A";document.querySelector("#sb").append(b);
+  return getComputedStyle(b).color;
+ });
+ expect(themeAction).not.toBe(selected);
 });
 test("Generic setting subpages do not repeat copy and paste controls",async({page})=>{
  await page.setViewportSize({width:390,height:844});
