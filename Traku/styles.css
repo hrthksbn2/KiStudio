@@ -713,6 +713,11 @@ html.org #tw{max-height:none;overflow:auto}
 
 /* On the Table page, the table is the only scroll surface; the document cannot drift behind the fixed bar. */
 html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+html.table-page body{display:flex;flex-direction:column}
+html.table-page #app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:0 16px}
+html.table-page #v{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html.table-page #tw{flex:1 1 auto;min-height:0;height:auto!important;max-height:none}
+html.table-page .bar{position:relative;inset:auto;flex:0 0 auto;width:100%}
 
 
 /* Theme Installer */

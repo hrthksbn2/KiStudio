@@ -124,7 +124,7 @@ function render(){
  const tw=$("#tw");
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- scheduleTableViewportFit();
+ refreshTableEdgeLock();
  tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
  updateTableEdgeLock(tw);
 }
@@ -778,7 +778,6 @@ function renderStats(){
 addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
-let tableFitFrame=0;
 function updateTableEdgeLock(tw){
  const max=tw.scrollHeight-tw.clientHeight;
  const atBottom=max>1&&tw.scrollTop>=max-1;
@@ -788,31 +787,9 @@ function updateTableEdgeLock(tw){
  tw.style.setProperty("--write-journal-height",(write?.getBoundingClientRect().height||0)+"px");
  tw.style.setProperty("--sleep-row-height",(sleep?.getBoundingClientRect().height||0)+"px");
 }
-function fitTableViewport(){
- const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
- if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
- const tableRect=tw.getBoundingClientRect(),barRect=bar.getBoundingClientRect();
- // The table scrollport must always stop at the actual top edge of the
- // bottom-bar region. Mini's transparent side gaps are visual only; allowing
- // the scrollport underneath the bar hides the final habit rows behind it.
- const viewportBottom=vv?vv.offsetTop+vv.height:innerHeight;
- const visibleBottom=Math.min(barRect.top,viewportBottom);
- tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
- updateTableEdgeLock(tw);
-}
-function scheduleTableViewportFit(){
- cancelAnimationFrame(tableFitFrame);
- tableFitFrame=requestAnimationFrame(fitTableViewport);
-}
-addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
-document.fonts?.ready.then(scheduleTableViewportFit);
-if(typeof ResizeObserver!=="undefined"){
- const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
- const observeTableFitTargets=()=>[".stk","#hst","#v","#tw",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
- if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
-}
+const refreshTableEdgeLock=()=>{const tw=$("#tw");if(tw)updateTableEdgeLock(tw)};
+addEventListener("resize",refreshTableEdgeLock,{passive:true});
+window.visualViewport?.addEventListener("resize",refreshTableEdgeLock,{passive:true});
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  const organizeTable=$("#tw");organizeTable?.classList.remove("at-bottom");
@@ -969,7 +946,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-bar-style],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
- if(d.barStyle){S.ui=S.ui||{};S.ui.barStyle=d.barStyle==="mini"?"mini":"full";save();barUI();scheduleTableViewportFit();renderSet();return}
+ if(d.barStyle){S.ui=S.ui||{};S.ui.barStyle=d.barStyle==="mini"?"mini":"full";save();barUI();refreshTableEdgeLock();renderSet();return}
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}

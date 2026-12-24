@@ -14,6 +14,10 @@ for(const [width,height] of [[390,844],[375,667],[430,932],[768,1024]]){
   const viewportStyle=await tw.evaluate(el=>({maxHeight:getComputedStyle(el).maxHeight,inlineMaxHeight:el.style.maxHeight}));
   expect(viewportStyle.maxHeight).toBe("none");
   expect(viewportStyle.inlineMaxHeight).toBe("");
+  const layout=await page.evaluate(()=>({appDisplay:getComputedStyle(document.querySelector("#app")).display,barPosition:getComputedStyle(document.querySelector(".bar")).position,tableInlineHeight:document.querySelector("#tw").style.height}));
+  expect(layout.appDisplay).toBe("flex");
+  expect(layout.barPosition).toBe("relative");
+  expect(layout.tableInlineHeight).toBe("");
   await page.evaluate(()=>window.scrollTo(0,300));
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
   for(let i=0;i<5;i++){
