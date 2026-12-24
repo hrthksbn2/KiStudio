@@ -96,7 +96,9 @@ function restoreBottomDockRows(){
   delete row.__dockHome;delete row.__dockNext;
  });
 }
+let tableFillObserver=null;
 function render(){
+ tableFillObserver?.disconnect();tableFillObserver=null;
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),tk=key(new Date()),now=new Date();
@@ -128,14 +130,37 @@ function render(){
  const colgroup=`<colgroup><col style="width:120px">${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
  $("#v").innerHTML=`<div class="table-shell"><div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div><div class="table-dock" id="bottomDock"><table>${colgroup}<tbody id="bottomDockRows"></tbody></table></div></div>`;
  const tw=$("#tw"),dock=$("#bottomDock"),dockRows=$("#bottomDockRows");
- const lastHabit=[...tw.querySelectorAll("tbody.grp tr[data-hid]")].at(-1);
+ const habits=[...tw.querySelectorAll("tbody.grp tr[data-hid]")];
+ const lastHabit=habits.at(-1);
+ const remainingHabit=habits.at(-2);
  const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
  const write=tw.querySelector("tfoot tr.write-journal-anchor");
+ const fillRow=document.createElement("tr");
+ fillRow.className="table-fill-spacer";
+ fillRow.setAttribute("aria-hidden","true");
+ const fillCell=document.createElement("td");
+ fillCell.colSpan=n+1;
+ fillRow.appendChild(fillCell);
+ const fillAnchor=remainingHabit||tw.querySelector("tbody.empty-habits tr")||sleep;
+ if(fillAnchor)fillAnchor.parentElement.insertBefore(fillRow,fillAnchor);
  [lastHabit,sleep,write].filter(Boolean).forEach(row=>{
   row.__dockHome=row.parentElement;
   row.__dockNext=row.nextSibling;
   dockRows.appendChild(row);
  });
+ const updateTableFill=()=>{
+  if(document.documentElement.classList.contains("org"))return;
+  const table=tw.querySelector("table"),cell=fillRow.firstElementChild;
+  if(!table||!cell)return;
+  const current=parseFloat(cell.style.height)||0;
+  const natural=Math.max(0,table.getBoundingClientRect().height-current);
+  const next=Math.max(0,tw.clientHeight-natural);
+  if(Math.abs(next-current)>.5)cell.style.height=next+"px";
+ };
+ updateTableFill();
+ requestAnimationFrame(updateTableFill);
+ tableFillObserver=new ResizeObserver(updateTableFill);
+ tableFillObserver.observe(tw);
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
@@ -796,6 +821,7 @@ addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck"
 let orgOn=false,dragging=false,orgFitCleanup=null;
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;restoreBottomDockRows();orgOn=true;
+ const fill=$("#tw tr.table-fill-spacer td");if(fill)fill.style.height="0px";
  document.documentElement.classList.add("org");
  $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
