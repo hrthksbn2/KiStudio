@@ -148,7 +148,7 @@ test("Full/Mini selection is independent of Selected Item; Tick Animation uses a
   const animation=[...document.querySelectorAll("#ss #sb [data-tick-animation]")];
   return {full:fullPressed,mini:miniPressed,fullColor,animation:animation.map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color,before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content}))};
  });
- expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).not.toBe("rgb(18, 52, 86)");
+ expect(state.full).toBe("true");expect(state.mini).toBe("false");expect(state.fullColor).toBe("rgb(18, 52, 86)");
  expect(state.animation).toHaveLength(2);
  const selected=state.animation.find(item=>item.pressed==="true"),unselected=state.animation.find(item=>item.pressed==="false");
  expect(selected.text).toBe("bubble");expect(selected.color).toBe("rgb(18, 52, 86)");expect(selected.before).toBe('">"');
