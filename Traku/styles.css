@@ -724,7 +724,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-role-hint{font-size:10px;color:var(--mute);margin:6px 0 0}
 #ss #sb .theme-installer-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:18px}
 #ss #sb .theme-installer-actions .btn{min-width:0;padding:10px 5px;font-size:11px}
-#ss #sb .theme-installer-actions .btn.confirm-button{grid-column:2;justify-self:center;width:100%;min-width:0;padding:0 6px!important;font-size:var(--s-confirmBtn,12px)!important;height:40px!important}
+#ss #sb .theme-installer-actions .btn.confirm-button{grid-column:auto;justify-self:stretch;width:100%;min-width:0;padding:0 6px!important;font-size:var(--s-confirmBtn,12px)!important;height:40px!important}
 #ss #sb .theme-installer-actions .btn:disabled{opacity:.42;cursor:not-allowed}
 #ss #sb .theme-installer-note{font-size:10px;color:var(--mute);line-height:1.4;text-align:center;margin:9px 4px 0}
 @media(max-width:370px){#ss #sb .theme-role-head{grid-template-columns:minmax(0,1fr) 78px 40px 30px;gap:5px}#ss #sb .theme-color-preview{width:40px}#ss #sb .theme-role-name{font-size:11px}}
