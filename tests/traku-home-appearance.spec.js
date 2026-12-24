@@ -274,7 +274,7 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await expect(page.locator("#shT")).toHaveText("New Habit");
  await expect(page.locator("#cp")).toBeHidden();
  await expect(page.locator("#cl")).toBeHidden();
- await expect(page.locator("#sv")).toHaveText("> Proceed");
+ await expect(page.locator("#sv")).toHaveText(">Proceed<");
  const heading=await page.locator("#shT").evaluate(el=>({font:getComputedStyle(el).fontFamily,color:getComputedStyle(el).color,size:getComputedStyle(el).fontSize}));
  expect(heading.font).toContain("IBM Plex Mono");
  expect(heading.color).toBe("rgb(255, 0, 0)");
