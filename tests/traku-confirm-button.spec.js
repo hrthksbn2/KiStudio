@@ -190,3 +190,38 @@ test("Save and Cancel labels use the same arrow direction across all editors",as
  await page.locator('#ss [data-go="theme-installer"]').click();
  await expect(page.locator("[data-theme-cancel]")).toHaveText(">Cancel<");
 });
+
+test("Dashboard Chart Line and Chart Label settings control graph lines and axis labels separately",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({
+  habits:[{id:"h1",n:"Read",cat:null}],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,
+  ui:{col:{dch:"#123456",dclb:"#ABCDEF"},sz:{},opacity:{},fonts:{},hc:[],hcards:false,hl:{}}
+ })));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","dash"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#r-dch .setting-name .element-label-text")).toHaveText("Chart Line");
+ await expect(page.locator("#r-dclb .setting-name .element-label-text")).toHaveText("Chart Label");
+ for(const key of ["dch","dclb"]){
+  await page.locator("#r-"+key+" .setting-layer-toggle").click();
+  await expect(page.locator('#ss [data-go="el:'+key+':color"]')).toBeVisible();
+ }
+ const colors=await page.evaluate(()=>{
+  applyUI();
+  const trend=chartSVG([{v:1,day:"24",monthKey:"2026-11",colors:[]}]);
+  const sleep=sleepChartSVG();
+  return {
+   line:getComputedStyle(document.documentElement).getPropertyValue("--c-dch").trim(),
+   label:getComputedStyle(document.documentElement).getPropertyValue("--c-dclb").trim(),
+   trendHasLabelColor:trend.includes('fill="var(--c-dclb)"'),
+   trendUsesLineColor:trend.includes('stroke="currentColor"'),
+   sleepHasLabelColor:sleep.includes('fill="var(--c-dclb)"'),
+   sleepUsesLineColor:sleep.includes('stroke="currentColor"')
+  };
+ });
+ expect(colors.line).toBe("#123456");
+ expect(colors.label).toBe("#ABCDEF");
+ expect(colors.trendHasLabelColor).toBeTruthy();
+ expect(colors.trendUsesLineColor).toBeTruthy();
+ expect(colors.sleepHasLabelColor).toBeTruthy();
+ expect(colors.sleepUsesLineColor).toBeTruthy();
+});
