@@ -182,3 +182,23 @@ test("Tick Animation uses Selected Item color and a plain > list marker",async({
  expect(unselected.text).toBe("light");expect(unselected.before).toBe('">"');
  for(const item of animation)expect(item.after).toBe("none");
 });
+
+test("Calendar swipes right to previous month and left to next month",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>setPage("cal"));
+ const initial=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ const swipe=direction=>page.evaluate(dir=>{
+  const el=document.querySelector("#cal"),start=new Event("touchstart",{bubbles:true}),end=new Event("touchend",{bubbles:true});
+  const x1=dir==="right"?100:220,x2=dir==="right"?190:130;
+  Object.defineProperty(start,"touches",{value:[{clientX:x1,clientY:120}]});
+  Object.defineProperty(end,"changedTouches",{value:[{clientX:x2,clientY:122}]});
+  el.dispatchEvent(start);el.dispatchEvent(end);
+ },direction);
+ await swipe("right");
+ const previous=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ expect(previous.month).toBe((initial.month+11)%12);
+ expect(previous.year).toBe(initial.month===0?initial.year-1:initial.year);
+ await swipe("left");
+ const restored=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ expect(restored).toEqual(initial);
+});
