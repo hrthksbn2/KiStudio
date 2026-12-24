@@ -120,12 +120,10 @@ function render(){
  const colgroup=`<colgroup><col style="width:120px">${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
  $("#v").innerHTML=`<div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
  const tw=$("#tw");
- const habitRows=tw.querySelectorAll("tbody.grp tr[data-hid]");
- habitRows[habitRows.length-1]?.classList.add("bottom-anchor-habit");
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- refreshTableEdgeLock();
+ fitTableViewport();
  tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
  updateTableEdgeLock(tw);
 }
@@ -776,22 +774,34 @@ function renderStats(){
  const l=L(),hc=S.ui.hc;
  $("#hst").hidden=S.ui.hcards===false;
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
+let tableFitFrame=0;
 function updateTableEdgeLock(tw){
- const bar=document.querySelector(".bar");
- const clearance=bar?bar.getBoundingClientRect().height:0;
- tw.style.setProperty("--table-bar-clearance",clearance+"px");
  const max=tw.scrollHeight-tw.clientHeight;
- const atBottom=max>1&&tw.scrollTop>=max-1;
- tw.classList.toggle("at-bottom",atBottom);
- const write=tw.querySelector("tfoot>tr.write-journal-anchor");
- const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
- tw.style.setProperty("--write-journal-height",(write?.getBoundingClientRect().height||0)+"px");
- tw.style.setProperty("--sleep-row-height",(sleep?.getBoundingClientRect().height||0)+"px");
+ tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
 }
-const refreshTableEdgeLock=()=>{const tw=$("#tw");if(tw)updateTableEdgeLock(tw)};
-addEventListener("resize",refreshTableEdgeLock,{passive:true});
-window.visualViewport?.addEventListener("resize",refreshTableEdgeLock,{passive:true});
-addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
+function fitTableViewport(){
+ const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
+ if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
+ const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
+ // iOS can move the visual viewport without firing a window resize. Keep the
+ // table's scroll viewport inside both the visible screen and the fixed bar.
+ const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
+ updateTableEdgeLock(tw);
+}
+function scheduleTableViewportFit(){
+ cancelAnimationFrame(tableFitFrame);
+ tableFitFrame=requestAnimationFrame(fitTableViewport);
+}
+addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
+document.fonts?.ready.then(scheduleTableViewportFit);
+if(typeof ResizeObserver!=="undefined"){
+ const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
+ const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
+ if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
+}
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
 function enterOrg(){if(pgN!=="table")setPage("table");
