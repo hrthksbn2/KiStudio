@@ -360,13 +360,13 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cd.we{--base:var(--c-we)}
 .cd.td{box-shadow:0 0 0 2px var(--c-ktd)}
 .cd.fu{opacity:.4}
-.cd b{font-size:var(--s-kdn,12px);font-weight:500;color:var(--c-kdn)}
+.cd b{position:absolute;top:6px;right:7px;font-size:var(--s-kdn,12px);font-weight:500;color:var(--c-kdn)}.cd-event-tag{position:absolute;top:7px;left:7px;width:5px;height:5px;background:var(--c-eventTag,var(--ac));image-rendering:pixelated}.cd-event-tag+.cd-event-tag{left:15px}.cd-event-tag:nth-of-type(n+3){display:none}
 .cd small{position:absolute;right:6px;bottom:5px;font-size:var(--s-kct,9px);color:var(--c-kct)}
 .cevents{padding:18px 0 10px}
 .cevents-title{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-kwd)}
 .cevent-list{display:grid;gap:0}
 .cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr);align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}
-.cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--ac);image-rendering:pixelated}
+.cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--c-eventTag,var(--ac));image-rendering:pixelated}
 .cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--c-kwd);white-space:nowrap}
 .cevent-name{min-width:0;color:var(--ink)}
 .cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-kwd)}
