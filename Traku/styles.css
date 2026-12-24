@@ -967,7 +967,7 @@ html.table-page .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;width:auto
 :root[data-bar-style="mini"] .bottom-bar-style button[aria-pressed="true"],
 :root[data-bar-style="mini"] .fs button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
 #ss #sb .bottom-bar-style button[aria-pressed="true"],
-#ss #sb .fs:not(.tick-shapes) button[aria-pressed="true"]{background:transparent!important;color:var(--c-selectedItem,var(--ink))!important;border-color:var(--c-selectedItem,var(--ink))!important}
+#ss #sb .fs:not(.tick-shapes) button[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink));border-color:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"]{border-color:var(--c-selectedItem,var(--ink));background:transparent}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp{background:var(--c-selectedItem,var(--ink))}
 #ss #sb .tick-shapes button[aria-pressed="true"] .shp-box{border-color:var(--c-selectedItem,var(--ink));background:transparent}
