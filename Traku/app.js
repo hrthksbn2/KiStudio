@@ -218,9 +218,8 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",selectedItem:':is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on,.setting-list-row.has-subsettings.is-expanded)',hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
-  if(k==="selectedItem"&&!FONT_OPTIONS.includes(u.fonts[k]))return "";
  const inheritedSettingsFont=["shd","sit","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
  const inheritedFont=(k==="twd"||k==="tdd")?(FONT_OPTIONS.includes(u.fonts.wd)?u.fonts.wd:"Plus Jakarta Sans"):inheritedSettingsFont;
   const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedFont;
@@ -243,12 +242,7 @@ fs.textContent=fontRules+`
 #tsh #tsDayWheel .ts-wheel-item[aria-selected=true],#tsh #tsMonthWheel .ts-wheel-item[aria-selected=true],#tsh #tsYearWheel .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
 #tsh #tsErr{font-size:calc(11px*var(--ts-font-scale,1))!important}
- :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on){${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}}
- :is([aria-pressed="true"],[aria-selected="true"],.selected,.chosen,.is-selected,.act,.hb.on) *{${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}${u.col.selectedItem?`color:inherit!important;`:""}}
  .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}}
- .theme-row.is-selected,.theme-pick:has(input:checked){${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}}
- .theme-row.is-selected *,.theme-pick:has(input:checked) *{${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}${u.col.selectedItem?`color:inherit!important;`:""}}
- .setting-copy:active,.theme-symbol-action:active,button:active{${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}${u.opacity.selectedItem!=null?`opacity:${u.opacity.selectedItem/100}!important;`:""}${u.fonts.selectedItem?`font-family:"${u.fonts.selectedItem}",system-ui,sans-serif!important;`:""}}
 `;
 if(!FONT_NORMALIZATION_PROMISE){
  FONT_NORMALIZATION_PROMISE=buildFontNormalization().then(scales=>{
@@ -433,9 +427,9 @@ const SETTING_ELEMENTS={
  "journal":["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
  "calendar":["kwd","kdn","kct","kfl","kbs","ktd"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
 };
-const FONT_KEYS=new Set(["selectedItem","placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
+const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
-const OPACITY_KEYS=new Set(["selectedItem","confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
+const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
 /* Theme Installer draft palette — separate from active UI customisations. */
 const THEME_DRAFT_KEY="traku_theme_installer_draft_v1";
 const THEME_ROLE_DEFS=[
@@ -479,7 +473,7 @@ function renderSet(){
  else if(pg==="home:header")h=`<div class="nl dashboard-settings"><p class="lb">Header</p>${[settingRow("hd","Background"),...SETTING_ELEMENTS[pg].filter(k=>k!=="hd").map(settingRow)].join("")}<p class="lb">Card</p>${[settingRow("hcb","Background"),settingRow("hcf","Text"),nav("hl","Layout")].join("")}</div>`;
  else if(pg==="home:table")h=`<div class="nl dashboard-settings"><p class="lb">Table</p>${["tk","bg","we","td","ln","wb"].map(settingRow).join("")}<p class="lb">Label</p>${["rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts"].map(settingRow).join("")}<p class="lb">Journal Icon</p>${["jblank","jwritten"].map(settingRow).join("")}<p class="lb">Clock</p>${settingRow("timePicker")}</div>`;
  else if(pg==="home:bar")h=`<div class="nl dashboard-settings">${SETTING_ELEMENTS[pg].map(settingRow).join("")}${bubbleSettingRow("holdMain","Selected Bubble")}${bubbleSettingRow("holdSecond","Other Bubble")}</div>`;
- else if(pg==="settings")h=list([...SETTING_ELEMENTS[pg].map(settingRow),settingRow("placeholderText"),settingRow("expandArrow"),settingRow("selectedItem","Selected Item")]);
+ else if(pg==="settings")h=list([...SETTING_ELEMENTS[pg].slice(0,3).map(settingRow),settingRow("selectedItem","Selected Item"),...SETTING_ELEMENTS[pg].slice(3).map(settingRow),settingRow("placeholderText"),settingRow("expandArrow")]);
  else if(pg==="dash")h=`<div class="nl dashboard-settings"><p class="lb">Cards</p>${SETTING_ELEMENTS["dash:cards"].map(settingRow).join("")}<p class="lb">Graph</p>${SETTING_ELEMENTS["dash:graph"].map(settingRow).join("")}<p class="lb">List</p>${SETTING_ELEMENTS["dash:list"].map(settingRow).join("")}</div>`;
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(settingRow));
 

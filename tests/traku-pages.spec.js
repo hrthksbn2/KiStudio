@@ -48,7 +48,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
 });
 
 test("Settings navigation rows match collapsed expandable row height",async({page})=>{
@@ -60,4 +60,29 @@ test("Settings navigation rows match collapsed expandable row height",async({pag
  const row=page.locator("#ss #sb #r-holdMain");
  const rowHeight=await row.evaluate(el=>el.getBoundingClientRect().height);
  expect(Math.abs(navHeight-rowHeight)).toBeLessThanOrEqual(1);
+});
+
+
+test("Selected Item is color-only and colors only an expanded item label",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();
+  setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
+ await expect(selected).toHaveCount(1);
+ await expect(selected.locator(':scope > [data-go$=":color"]')).toHaveCount(1);
+ await expect(selected.locator(':scope > [data-go$=":font"],:scope > [data-go$=":size"],:scope > [data-go$=":opacity"]')).toHaveCount(0);
+ await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet()});
+ const target=page.locator("#ss #sb .setting-list-row.has-subsettings").first();
+ await target.locator(".setting-layer-toggle").click();
+ await expect(target).toHaveClass(/is-expanded/);
+ const colors=await target.evaluate(el=>({
+  label:getComputedStyle(el.querySelector(".element-label-text")).color,
+  row:getComputedStyle(el).color,
+  arrow:getComputedStyle(el.querySelector(".element-label-arrow")).color
+ }));
+ expect(colors.label).toBe("rgb(18, 52, 86)");
+ expect(colors.row).not.toBe(colors.label);
+ expect(colors.arrow).not.toBe(colors.label);
 });

@@ -28,30 +28,19 @@ test("Add Habit follows Item Names and Grid Line, then saves after category sele
  expect(result.saved).toBe(true);
 });
 
-test("Category settings render expandable category items with Color only",async({page})=>{
+test("Category settings open the category Color picker directly",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.waitForTimeout(1000);
  const result=await page.evaluate(()=>{
-  document.querySelector("#ad").onclick();
-  document.querySelector("#in").value="Read";
-  saveSheet();
-  const chooserOpen=!document.querySelector("#catPrompt").hidden;
-  categorySettingsFromAdd=true;setStack=["cats"];renderSet();
-  document.querySelector("#catPrompt").hidden=true;
-  document.querySelector("#ss").hidden=false;
-  const row=document.querySelector("#ss #sb .setting-list-row.has-subsettings");
-  if(row)row.classList.add("is-expanded");
-  const controls=row?[...row.querySelectorAll(".setting-open")].map(x=>x.textContent.trim()):[];
-  const hasFontOrOpacity=!!(row&&row.querySelector("[data-z],[data-opacity]"));
-  document.querySelector("#ss > .bk").dispatchEvent(new MouseEvent("click",{bubbles:true}));
-  const chooserRestored=!document.querySelector("#catPrompt").hidden;
-  pendingCatId=S.cats[0].id;saveCategoryPrompt();
-  return {chooserOpen,rowExists:!!row,controls,hasFontOrOpacity,chooserRestored,saved:S.habits.some(h=>h.n==="Read")};
+  S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
+  applyUI();setStack=["cats"];renderSet();document.querySelector("#ss").hidden=false;
+  const row=document.querySelector("#ss #sb #r-cat_catA.category-settings-row");
+  const directColor=!!row&&row.dataset.go==="cat:catA:color";
+  const label=row&&row.querySelector(".element-label-text")?.textContent;
+  if(row)row.click();
+  const pickerOpen=!!document.querySelector("#ss #sb #pkCC");
+  return {directColor,label,pickerOpen};
  });
- expect(result.chooserOpen).toBe(true);
- expect(result.rowExists).toBe(true);
- expect(result.controls).toEqual(["Color"]);
- expect(result.hasFontOrOpacity).toBe(false);
- expect(result.chooserRestored).toBe(true);
- expect(result.saved).toBe(true);
+ expect(result.directColor).toBe(true);
+ expect(result.label).toBe("Work");
+ expect(result.pickerOpen).toBe(true);
 });
