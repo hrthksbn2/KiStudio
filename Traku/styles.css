@@ -645,7 +645,6 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #ss #sb .setting-list-row.has-subsettings .setting-copy:disabled{opacity:.3!important}
 #ss #sb .setting-list-row.has-subsettings>#pk{grid-column:1/-1!important;width:100%!important;min-width:0!important}
 #ss #sb .setting-open-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
-#ss #sb .setting-open-color i{display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:50%!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only{grid-area:2/1!important;grid-template-columns:18px!important;justify-content:start!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-reset-only .setting-copy{grid-column:1!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:minmax(0,1fr) 18px 18px!important}

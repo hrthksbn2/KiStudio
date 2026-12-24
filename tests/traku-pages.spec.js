@@ -86,3 +86,30 @@ test("Selected Item is color-only and colors only an expanded item label",async(
  expect(colors.row).not.toBe(colors.label);
  expect(colors.arrow).not.toBe(colors.label);
 });
+
+test("Bottom Bar bubble color previews stay at the right edge of item labels",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","home:bar"];renderSet();document.querySelector("#ss").hidden=false;
+  return ["holdMain","holdSecond"].map(id=>{
+   const row=document.querySelector("#ss #sb #r-"+id);
+   const label=row?.querySelector(".setting-name");
+   const preview=label?.querySelector(".setting-color-preview");
+   const colorButton=row?.querySelector(".setting-open-color");
+   return {
+    previewInsideLabel:!!preview,
+    previewIsLast:!!preview&&label.lastElementChild===preview,
+    previewColor:preview?.style.background,
+    previewOutsideColorControl:!!colorButton&&!colorButton.querySelector("i"),
+    previewSize:preview?getComputedStyle(preview).width:null
+   };
+  });
+ });
+ expect(result).toHaveLength(2);
+ for(const item of result){
+  expect(item.previewInsideLabel).toBe(true);
+  expect(item.previewIsLast).toBe(true);
+  expect(item.previewOutsideColorControl).toBe(true);
+  expect(item.previewSize).toBe("12px");
+ }
+});
