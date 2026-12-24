@@ -188,6 +188,7 @@ td.td,td.we.td{background:var(--c-td)}
 thead th.we{background:var(--c-we)}
 thead th.we b{color:var(--on-we,var(--c-dt))}
 thead th.we i{color:var(--on-we,var(--c-wd))}
+thead th.td.we{background:var(--c-td)}
 
 .c::before{background:color-mix(in srgb,var(--ck,var(--ac)) 24%,transparent)}
 .c[aria-pressed=true]::before{background:var(--c-tk,var(--ck,var(--ink)))}
