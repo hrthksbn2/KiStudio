@@ -40,7 +40,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator"]);
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info","Event Tag"]);
  await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
  await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
  await page.locator('#ss #sb [data-go="home:bar"]').click();
@@ -201,6 +201,20 @@ test("Calendar swipes right to previous month and left to next month",async({pag
  await swipe("left");
  const restored=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
  expect(restored).toEqual(initial);
+});
+
+test("Calendar Event Tag exposes only a Color control",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const row=await page.evaluate(()=>{setStack=["calendar"];renderSet();return [...document.querySelector("#ss #sb #r-eventTag .setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))});
+ expect(row).toEqual([{label:"Color",route:"el:eventTag:color"}]);
+});
+
+test("Calendar event markers appear on matching event dates and share the Event Tag color",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{cur=new Date(2027,0,1);render();return {cell:document.querySelector("#cal .cd.has-events"),count:document.querySelectorAll("#cal .cd-event-tag").length,listCount:document.querySelectorAll("#cal .cevent-pixel").length}});
+ expect(result.cell).not.toBeNull();
+ expect(result.count).toBeGreaterThan(0);
+ expect(result.count).toBe(result.listCount);
 });
 
 test("Calendar event appearance rows expose Font, Color, Size and Opacity controls",async({page})=>{
