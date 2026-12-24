@@ -75,10 +75,14 @@ test("Short Table keeps Write Journal anchored to Bottom Bar without vertical ov
    r=e=>{const x=e.getBoundingClientRect();return {top:x.top,bottom:x.bottom}},
    last=habits.at(-1),before=habits.at(-2);
   return {max:el.scrollHeight-el.clientHeight,scrollTop:el.scrollTop,
-   write:r(write),sleep:r(sleep),last:r(last),before:r(before),
+   paddingBottom:parseFloat(getComputedStyle(el).paddingBottom),
+   container:r(el),write:r(write),sleep:r(sleep),last:r(last),before:r(before),
    bar:r(bar),atBottom:el.classList.contains("at-bottom")};
  });
- expect(pos.max).toBeLessThanOrEqual(1);
+ expect(Math.abs(pos.max-(pos.bar.bottom-pos.bar.top))).toBeLessThan(2);
+ expect(Math.abs(pos.scrollTop-pos.max)).toBeLessThan(2);
+ expect(Math.abs(pos.paddingBottom-(pos.bar.bottom-pos.bar.top))).toBeLessThan(2);
+ expect(Math.abs(pos.container.bottom-pos.bar.bottom)).toBeLessThan(2);
  expect(pos.atBottom).toBe(true);
  expect(Math.abs(pos.write.bottom-pos.bar.top),"Write Journal must meet the Bottom Bar even when the table has no vertical overflow").toBeLessThan(2);
  expect(Math.abs(pos.sleep.bottom-pos.write.top)).toBeLessThanOrEqual(2);
