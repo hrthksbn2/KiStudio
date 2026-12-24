@@ -52,7 +52,7 @@ th,td{padding:0;border-bottom:var(--ln) solid var(--tv);border-right:var(--ln) s
 thead th{height:36px;width:36px;min-width:36px;max-width:36px;font-weight:700;vertical-align:middle;line-height:1.15}
 thead th i{display:block;font-style:normal;font-size:var(--s-wd,11px);color:var(--c-wd);font-weight:500}
 thead th b{display:block;font-size:var(--s-dt,11px);font-weight:500;color:var(--c-dt)}
-thead th.td{background:var(--c-td)}
+#tw thead th.td{background:var(--c-td)}
 thead th.td i{color:var(--c-twd,var(--c-wd))}thead th.td b{color:var(--c-tdd,var(--c-dt))}
 
 th.nm{position:sticky;left:0;z-index:2;background:var(--bg);width:120px;min-width:120px;max-width:120px;text-align:left;border-right:1.5px solid var(--th)}
@@ -184,11 +184,9 @@ th.nm button{box-shadow:inset 4px 0 0 var(--ck,transparent)}
 .on{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dr{position:relative;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 td.we{background:var(--c-we)}
-td.td,td.we.td{background:var(--c-td)}
 thead th.we{background:var(--c-we)}
 thead th.we b{color:var(--on-we,var(--c-dt))}
 thead th.we i{color:var(--on-we,var(--c-wd))}
-thead th.td.we{background:var(--c-td)}
 
 .c::before{background:color-mix(in srgb,var(--ck,var(--ac)) 24%,transparent)}
 .c[aria-pressed=true]::before{background:var(--c-tk,var(--ck,var(--ink)))}
