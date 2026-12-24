@@ -40,7 +40,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator"]);
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info"]);
  await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
  await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
  await page.locator('#ss #sb [data-go="home:bar"]').click();
@@ -201,4 +201,20 @@ test("Calendar swipes right to previous month and left to next month",async({pag
  await swipe("left");
  const restored=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
  expect(restored).toEqual(initial);
+});
+
+test("Calendar event appearance rows expose Font, Color, Size and Opacity controls",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["calendar"];renderSet();document.querySelector("#ss").hidden=false;
+  return ["eventTitle","eventName","eventDate","eventInfo"].map(k=>{
+   const row=document.querySelector("#ss #sb #r-"+k);
+   return {id:k,controls:[...row.querySelectorAll(".setting-open")].map(b=>b.textContent.trim()),routes:[...row.querySelectorAll(".setting-open")].map(b=>b.dataset.go)};
+  });
+ });
+ expect(result).toHaveLength(4);
+ for(const row of result){
+  expect(row.controls).toEqual(["Font","Color","Size","Opacity"]);
+  expect(row.routes).toEqual(["el:"+row.id+":font","el:"+row.id+":color","el:"+row.id+":size","el:"+row.id+":opacity"]);
+ }
 });
