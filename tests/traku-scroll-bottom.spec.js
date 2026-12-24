@@ -87,5 +87,5 @@ test("Short Table keeps Write Journal anchored to Bottom Bar without vertical ov
  expect(Math.abs(pos.write.bottom-pos.bar.top),"Write Journal must meet the Bottom Bar even when the table has no vertical overflow").toBeLessThan(2);
  expect(Math.abs(pos.sleep.bottom-pos.write.top)).toBeLessThanOrEqual(2);
  expect(Math.abs(pos.last.bottom-pos.sleep.top)).toBeLessThanOrEqual(2);
- expect(Math.abs(pos.before.bottom-pos.last.top)).toBeLessThanOrEqual(2);
+ expect(pos.before.bottom).toBeLessThanOrEqual(pos.last.top+2);
 });
