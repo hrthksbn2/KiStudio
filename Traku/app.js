@@ -11,7 +11,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const uid=()=>Math.random().toString(36).slice(2,9);
 /* 02 — Persistent state, backup and restore */
 const LS="tabiat.v1";
-let resetConfirmStep=0;
+let resetConfirmStep=0,clearDataConfirmStep=0;
 const THEME_LS="traku.themes.v1";
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
 try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
@@ -44,8 +44,8 @@ function save(){S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}ca
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
    const url=URL.createObjectURL(blob),a=document.createElement("a");
    a.href=url;a.download="Traku-Backup-"+new Date().toISOString().slice(0,10)+".json";
-   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }catch(e){alert("Backup export failed. Please try again.")}
+   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;
+  }catch(e){alert("Backup export failed. Please try again.");return false}
  }
  function importBackup(file){
   if(!file)return;
@@ -513,7 +513,12 @@ function renderSet(){
 
  else if(pg==="theme-installer")h=themeInstallerMarkup();
  else if(pg==="themes")h=renderThemes();
- else if(pg==="system")h=resetConfirmStep===1?'<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next>'+actionText("save","Reset")+'</button></div></div>':resetConfirmStep===2?'<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>'+actionText("save","Yes")+'</button></div></div>':`<div class="nl system-grid">${[nav("system:lang",l.lg),nav("system:backup","Backup Files"),`<button class="nr" id="rs" type="button"><span>${l.rs}</span></button>`].join("")}</div>`;
+ else if(pg==="system")h=clearDataConfirmStep===1?
+ '<div class="reset-confirm-row"><span class="reset-confirm-warning">Clear all data?<br>Action can&#39;t be undone.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-clear-yes>'+actionText("save","Yes")+'</button><button type="button" class="confirm-button" data-clear-backup>'+actionText("save","Backup")+'</button></div></div>':clearDataConfirmStep===2?
+ '<div class="reset-confirm-row"><span class="reset-confirm-warning">Are you sure?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-clear-cancel>'+actionText("cancel","Cancel")+'</button><button type="button" class="confirm-button" data-clear-proceed>'+actionText("save","Proceed")+'</button></div></div>':resetConfirmStep===1?
+ '<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next>'+actionText("save","Reset")+'</button></div></div>':resetConfirmStep===2?
+ '<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>'+actionText("save","Yes")+'</button></div></div>':
+ '<div class="nl system-grid">'+[nav("system:lang",l.lg),nav("system:backup","Backup Files"),'<button class="nr" id="rs" type="button"><span>'+l.rs+'</span></button>','<button class="nr" id="clearAllData" type="button"><span>Clear All Data</span></button>'].join("")+'</div>';
  else if(pg==="system:backup")h="";
  
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
@@ -1046,7 +1051,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-start-day],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-start-day],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],[data-clear-yes],[data-clear-backup],[data-clear-cancel],[data-clear-proceed],#clearAllData,#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
@@ -1134,6 +1139,11 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if(d.efc){const q=d.efc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;if(id==="sit")delete S.ui.fonts.stx;if(["shd","sit","stx","sbt"].includes(id))S.ui.fonts.settings=font;applyUI();save();renderSet();return}
  if(d.fc){const q=d.fc.split(":"),id=q.shift(),font=q.join(":");S.ui.fonts=S.ui.fonts||{};S.ui.fonts[id]=font;applyUI();save();renderSet();return}
  if(d.f){S.ui.font=d.f;applyUI();save();document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===d.f));return}
+ if(t.id==="clearAllData"){clearDataConfirmStep=1;renderSet();return}
+ if("clearYes" in d){clearDataConfirmStep=2;renderSet();return}
+ if("clearBackup" in d){if(exportBackup()){clearDataConfirmStep=2;renderSet()}return}
+ if("clearCancel" in d){clearDataConfirmStep=0;renderSet();return}
+ if("clearProceed" in d){S.habits=[];S.logs={};S.journals={};S.tm={};S.cats=[];activeJournalKey=null;activeJournalEditable=false;save();clearDataConfirmStep=0;resetConfirmStep=0;$("#journalPage").hidden=true;$("#journalConfirmBar").hidden=true;render();renderSet();return}
  if(t.id==="rs"){resetConfirmStep=1;renderSet();return}
   if("resetCancel" in d||"resetNo" in d){resetConfirmStep=0;renderSet();return}
   if("resetNext" in d){resetConfirmStep=2;renderSet();return}
