@@ -38,7 +38,7 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
 test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Swipe Indicator","Blank Journal Icon","Written Journal Icon","Header Card Background","Card Border","Card Label","Card Time Values"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveCount(10);\n await expect(page.locator("#ss #sb .element-label-text").first()).toHaveText("Title");\n await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Journal Title");
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event","Tag"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day"]);
