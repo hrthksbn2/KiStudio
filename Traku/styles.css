@@ -38,9 +38,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Keep Write Journal locked to the table viewport edge, directly above the fixed Bottom Bar. */
 #tw tfoot>tr>th,#tw tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
 #tw tfoot>tr>th.nm{z-index:16}
-/* Freeze Sleep together with Write Journal; its existing bottom gridline separates the two rows. */
-#tw tbody[data-default-item="s"]>tr.default-time-row.s{position:sticky;bottom:36px;z-index:13;background:var(--bg)}
-#tw tbody[data-default-item="s"]>tr.default-time-row.s>th.nm{z-index:15}
 
 
 
