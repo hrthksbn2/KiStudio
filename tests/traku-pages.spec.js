@@ -208,7 +208,9 @@ test("Calendar swipes right to previous month and left to next month",async({pag
 test("Calendar Start Day setting changes weekday order and first calendar column",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info","Event Tag"]);
+ await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event","Tag"]);
+ await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info","Gregorian Date","Hijri Date"]);
  await expect(page.locator("#ss #sb [data-go=\"calendar:startDay\"]")).toHaveText("Start Day");
  await page.locator("#ss #sb [data-go=\"calendar:startDay\"]").click();
  await expect(page.locator("#ss #sb .calendar-start-day-choice")).toHaveText(["Sunday","Monday","Friday"]);
