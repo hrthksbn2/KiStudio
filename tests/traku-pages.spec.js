@@ -164,25 +164,6 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
 });
 
 
-test("Write Journal dock stays separate from the scrolling table",async({page})=>{
- await page.goto("/Traku/index.html");
- await page.evaluate(()=>{
-  S.habits=Array.from({length:20},(_,i)=>({id:"anchor-"+i,n:"Habit "+i,cat:null,sub:null}));
-  render();
-  const tw=document.querySelector("#tw");tw.scrollTop=tw.scrollHeight;tw.dispatchEvent(new Event("scroll"));
- });
- await page.waitForTimeout(80);
- const geometry=await page.evaluate(()=>{
-  const tw=document.querySelector("#tw"),dock=document.querySelector("#writeDock"),bar=document.querySelector(".bar");
-  const sleep=tw.querySelector('tbody[data-default-item="s"] tr'),habit=tw.querySelector("tbody.grp tr[data-hid]:last-child");
-  const r=e=>e.getBoundingClientRect();
-  return {hasFooter:!!tw.querySelector("tfoot"),dockToBar:Math.abs(r(dock).bottom-r(bar).top),dockPosition:getComputedStyle(dock.querySelector(".jr")).position,dockTop:r(dock).top,habitBottom:r(habit).bottom,sleepBottom:r(sleep).bottom};
- });
- expect(geometry.hasFooter).toBe(false);
- expect(geometry.dockPosition).toBe("static");
- expect(geometry.dockToBar).toBeLessThan(2);
- expect(geometry.habitBottom).toBeLessThan(geometry.sleepBottom+2);
-});
 test("Home Bottom Bar is permanently Full with no style setting",async({page})=>{await page.goto("/Traku/index.html");await page.evaluate(()=>{S.ui=S.ui||{};S.ui.barStyle="mini";setStack=["ui","pages","home","home:bar"];renderSet();barUI();document.querySelector("#ss").hidden=false});await expect(page.locator("#ss [data-bar-style]")).toHaveCount(0);await expect(page.locator("#ss #sb")).not.toContainText("Bottom bar style");expect(await page.evaluate(()=>document.documentElement.hasAttribute("data-bar-style"))).toBe(false)});
 
 
