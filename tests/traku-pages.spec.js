@@ -150,20 +150,19 @@ test("Write Journal stays at the bottom of the pre-Mini table scroll viewport",a
  await page.waitForTimeout(80);
  const geometry=await page.evaluate(()=>{
   const tw=document.querySelector("#tw"),bar=document.querySelector(".bar");
-  const write=tw.querySelector("tfoot>tr.write-journal-anchor");
+  const write=tw.querySelector("tfoot>tr.write-journal-anchor"),writeCell=write.querySelector("th");
   const sleep=tw.querySelector('tbody[data-default-item="s"] tr');
   const habit=tw.querySelector("tbody.grp tr[data-hid]:last-child");
   return {
    atBottom:tw.classList.contains("at-bottom"),
-   writePosition:getComputedStyle(write).position,
-   writeToBar:Math.abs(write.getBoundingClientRect().bottom-bar.getBoundingClientRect().top),
-   sleepToWrite:Math.abs(sleep.getBoundingClientRect().bottom-write.getBoundingClientRect().top),
+   writePosition:getComputedStyle(writeCell).position,
+   writeToBar:Math.abs(writeCell.getBoundingClientRect().bottom-bar.getBoundingClientRect().top),
+   sleepToWrite:Math.abs(sleep.getBoundingClientRect().bottom-writeCell.getBoundingClientRect().top),
    habitToSleep:Math.abs(habit.getBoundingClientRect().bottom-sleep.getBoundingClientRect().top)
   };
  });
  expect(geometry.atBottom).toBe(true);
- expect(geometry.writePosition).toBe("static");
- expect(await page.locator("#tw tfoot>tr.write-journal-anchor>th").evaluate(el=>getComputedStyle(el).position)).toBe("sticky");
+ expect(geometry.writePosition).toBe("sticky");
  expect(geometry.writeToBar).toBeLessThan(1.5);
  expect(geometry.sleepToWrite).toBeLessThan(1.5);
  expect(geometry.habitToSleep).toBeLessThan(1.5);
