@@ -763,6 +763,88 @@ function renderCal(){
   const tags=dayEvents.map(()=>'<i class="cd-event-tag" aria-hidden="true"></i>').join("");
   const hijri=hijriDateForKey(k),hijriMarkup=hijri?`<span class="cd-hijri" title="${hijri.day} ${hijri.month} ${hijri.year} AH" aria-label="Hijri date ${hijri.day} ${hijri.month} ${hijri.year}">${hijri.day}</span>`:"";
   cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${hijriMarkup}${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
+ const monthEvents=y===2027?CAL_EVENTS_2027.filter(e=>+e[0].slice(0,2)===m+1):[];
+ const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day";return `<div class="cevent"><i class="cevent-pixel"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
+ const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">No events listed for this month.</div>'}</div></section>`;
+ $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${Array.from({length:7},(_,i)=>(startDay+i)%7).map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
+/* 11 — Dashboard cards and statistics */
+const BOXK=["a","b","c","d","e","f"];
+const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((q[0]+11)%12)+1)+":"+p2(q[1])+(q[0]<12?"AM":"PM")};
+function pStart(p){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(p===2)d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p===3)d.setDate(1);else if(p===4)d.setMonth(0,1);return d}
+function rng(p){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),o=[];for(let d=pStart(p);d<=e;d.setDate(d.getDate()+1))o.push(key(d));return o}
+function doneTot(p){const ids=new Set(S.habits.map(h=>h.id)),ks=rng(p);let n=0;for(const k of ks)for(const id of (S.logs[k]||[]))if(ids.has(id))n++;return [n,S.habits.length*ks.length]}
+function avgTm(w,p){const range=new Set(rng(p));let total=0,count=0;for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry||typeof entry!=="object")continue;const date=entry[w+"Date"]||recordDate;if(!range.has(date))continue;const stamp=parseTimeStamp(entry[w],date);if(stamp===null)continue;const d=new Date(stamp);let minutes=d.getHours()*60+d.getMinutes();if(w==="s"&&minutes<720)minutes+=1440;total+=minutes;count++}if(!count)return null;const minutes=Math.round(total/count)%1440;return p2(Math.floor(minutes/60))+":"+p2(minutes%60)}
+function streaks(h){const ks=Object.keys(S.logs).filter(k=>(S.logs[k]||[]).includes(h.id)).sort();let best=0,run=0,prev=null;
+ for(const k of ks){const d=new Date(k+"T00:00:00");run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;if(run>best)best=run;prev=d}
+ const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());let c=0;if(!(S.logs[key(d)]||[]).includes(h.id))d.setDate(d.getDate()-1);
+ while((S.logs[key(d)]||[]).includes(h.id)){c++;d.setDate(d.getDate()-1)}return [best,c]}
+const topStreaks=n=>S.habits.map(h=>[h,streaks(h)]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,n);
+const pct=(x,t)=>t?Math.round(100*x/t):0;
+const HC=["pd","ws","sd","st","tt","bd","th"],HCODE={pd:"%",ws:"W/S",sd:"SD",st:"STK",tt:"TOT",bd:"BEST",th:"T/W"};let cyc={};
+function bestDay(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;let bk=null,bp=-1;for(const k of Object.keys(S.logs).sort()){const p=dayPct(k,ids);if(p>=bp){bp=p;bk=k}}return bk&&bp>0?{k:bk,p:Math.round(bp*100)}:null}
+function bestMonth(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;const m={},t=new Date(),cu=t.getFullYear()+"-"+p2(t.getMonth()+1);
+ for(const k of Object.keys(S.logs)){const q=k.slice(0,7);m[q]=m[q]||0;m[q]+=S.logs[k].filter(id=>ids.includes(id)).length}
+ let bq=null,bp=-1;for(const q in m){const y=+q.slice(0,4),mo=+q.slice(5)-1,days=q===cu?t.getDate():new Date(y,mo+1,0).getDate(),p=m[q]/(ids.length*days);if(p>bp){bp=p;bq=q}}
+ return bq&&bp>0?{y:+bq.slice(0,4),m:+bq.slice(5)-1,p:Math.round(bp*100)}:null}
+function cardItems(id){
+ const l=L(),H=S.habits.length,pn=[l.p1,l.p2,l.p3,l.p4],M=l.mo,dh="\u2013";
+ if(id==="pd")return [1,2,3,4].map(p=>{const d=doneTot(p);return {l:pn[p-1],v:pct(d[0],d[1])+"%",s:d[0]+"/"+d[1]}});
+ if(id==="ws")return [{l:l.tmw,v:fmtA(avgTm("w",3)),s:"W "+fmtA(avgTm("w",2))},{l:l.tms,v:fmtA(avgTm("s",3)),s:"W "+fmtA(avgTm("s",2))}];
+ if(id==="sd")return [{l:l.f_sd,v:durAvg(3),s:"W "+durAvg(2)}];
+ if(id==="st"){const all=topStreaks(H),run=all.filter(x=>x[1][1]>0).length,o=all.map((x,i)=>({l:l.bs+" #"+(i+1),v:x[1][0]+l.dy,s:esc(x[0].n)}));o.push({l:l.f_rn,v:run+"/"+H,s:l.f_h});return o}
+ if(id==="tt")return [{l:l.f_tt,v:totalTicks(),s:l.f_k}];
+ if(id==="bd"){const bd=bestDay(),bw=bestWd(),bm=bestMonth(),dd=bd?new Date(bd.k+"T00:00:00"):null;
+  return [bd?{l:l.f_bd,v:dd.getDate()+" "+M[dd.getMonth()].slice(0,3),s:l.wdf[dd.getDay()].slice(0,3)+" "+bd.p+"%"}:{l:l.f_bd,v:dh,s:""},
+   H?{l:l.f_bw,v:l.wdf[bw[0]].slice(0,3),s:bw[1]+"%"}:{l:l.f_bw,v:dh,s:""},
+   bm?{l:l.f_bm,v:monthShort(bm.m),s:bm.p+"% "+bm.y}:{l:l.f_bm,v:dh,s:""}]}
+ if(id==="th"){const hr=S.habits.map(h=>[h,hPct(h,3)]).sort((x,y)=>y[1]-x[1]);return hr.length?[{l:l.dtp,v:hr[0][1]+"%",s:esc(hr[0][0].n)},{l:l.dlh,v:hr[hr.length-1][1]+"%",s:esc(hr[hr.length-1][0].n)}]:[{l:l.dtp,v:dh,s:""}]}
+ return [{l:"",v:dh,s:""}]}
+function renderStats(){
+ const l=L(),hc=S.ui.hc;
+ $("#hst").hidden=S.ui.hcards===false;
+ $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
+let tableFitFrame=0;
+function updateTableEdgeLock(tw){
+ const max=tw.scrollHeight-tw.clientHeight;
+ tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
+}
+function fitTableViewport(){
+ const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
+ if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
+ const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
+ // iOS can move the visual viewport without firing a window resize. Keep the
+ // table's scroll viewport inside both the visible screen and the fixed bar.
+ const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
+ updateTableEdgeLock(tw);
+}
+function scheduleTableViewportFit(){
+ cancelAnimationFrame(tableFitFrame);
+ tableFitFrame=requestAnimationFrame(fitTableViewport);
+}
+addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
+document.fonts?.ready.then(scheduleTableViewportFit);
+if(typeof ResizeObserver!=="undefined"){
+ const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
+ const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
+ if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
+}
+/* 12 — Table organisation and drag-and-drop */
+let orgOn=false,dragging=false,orgFitCleanup=null;
+function enterOrg(){if(pgN!=="table")setPage("table");
+ const l=L();$("#ss").hidden=true;orgOn=true;
+ document.documentElement.classList.add("org");
+ $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
+ // Size only the existing scroll viewport to the real space between the table and Organize bar.
+ let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
+ const fit=()=>{if(!orgOn||!tw||!bar)return;
+  const r=tw.getBoundingClientRect(),b=bar.getBoundingClientRect();
+  const visibleBottom=vv?Math.min(b.top,vv.offsetTop+vv.height):Math.min(b.top,innerHeight);
+  const sticky=$(".stk"),visibleTop=Math.max(r.top,sticky?sticky.getBoundingClientRect().bottom:r.top);
+  const h=Math.max(120,Math.floor(visibleBottom-visibleTop));
+  tw.style.height=h+"px";tw.style.flex="0 0 "+h+"px";tw.style.maxHeight="none";tw.style.paddingBottom="0px";
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
  fit();schedule();addEventListener("resize",schedule,{passive:true});
