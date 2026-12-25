@@ -16,6 +16,7 @@ for(const [width,height] of [[393,852],[390,844],[375,667],[430,932],[768,1024]]
   await expect(tw).toBeVisible();await expect(dock).toBeVisible();
   await expect(page.locator("#tw tfoot")).toHaveCount(0);
   await expect(dock.locator(".write-label")).toHaveText("Write");
+  expect(await dock.locator(".write-label .cl2").evaluate(el=>getComputedStyle(el).paddingLeft)).toBe("16px");
   const before=await page.evaluate(()=>{
    const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};
    const bar=document.querySelector(".bar"),dock=document.querySelector("#writeDock");
