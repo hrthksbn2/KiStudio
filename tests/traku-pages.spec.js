@@ -241,7 +241,7 @@ test("Calendar Gregorian and Hijri event markers use their own Tag colors",async
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
   S.ui.col={...(S.ui.col||{}),eventTag:"#123456",hijriEventTag:"#abcdef"};
-  setPage("cal");cur=new Date(2027,0,1);renderCal();
+  setPage("cal");setPage("cal");cur=new Date(2027,0,1);applyUI();renderCal();
   const greg=document.querySelector("#cal .cd-event-tag:not(.hijri-event-tag)");
   const hijri=document.querySelector("#cal .cd-event-tag.hijri-event-tag");
   return {cell:document.querySelector("#cal .cd.has-events"),count:document.querySelectorAll("#cal .cd-event-tag").length,listCount:document.querySelectorAll("#cal .cevent-pixel").length,gregColor:greg&&getComputedStyle(greg).backgroundColor,hijriColor:hijri&&getComputedStyle(hijri).backgroundColor,gregCount:document.querySelectorAll("#cal .cd-event-tag:not(.hijri-event-tag)").length,hijriCount:document.querySelectorAll("#cal .cd-event-tag.hijri-event-tag").length};
