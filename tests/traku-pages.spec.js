@@ -220,9 +220,9 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  await page.locator("#ss #sb [data-start-day=\"friday\"]").click();
  await expect(page.locator("#ss #sb [data-start-day=\"friday\"]")).toHaveAttribute("aria-pressed","true");
  await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","false");
- const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),firstCell:[...document.querySelectorAll("#cal .cg .cd")][0]?.textContent.trim()}));
+ const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),expectedWeekday:L().wd[5],firstCell:[...document.querySelectorAll("#cal .cg .cd")][0]?.textContent.trim()}));
  expect(result.value).toBe("friday");
- expect(result.weekdays[0]).toBe(L().wd[5]);
+ expect(result.weekdays[0]).toBe(result.expectedWeekday);
  const firstDay=new Date(new Date().getFullYear(),new Date().getMonth(),1).getDay();
  expect(result.firstCell).toBe(String(1));
  expect(await page.locator("#cal .cg").evaluate(el=>el.firstElementChild.tagName)).toBe(firstDay===5?"DIV":"SPAN");
@@ -274,8 +274,8 @@ test("Calendar Weekend, Gregorian and Hijri appearance settings affect only thei
    gregFont:getComputedStyle(greg).fontFamily,hijriFont:getComputedStyle(hijri).fontFamily
   };
  });
- expect(result.weekendBg).toBe("rgb(18, 52, 86)");
- expect(result.weekdayBg).toBe("rgb(171, 205, 239)");
+ expect(result.weekendBg).toBe("#123456");
+ expect(result.weekdayBg).toBe("#abcdef");
  expect(result.weekendFont).toContain("Symtext");
  expect(result.gregColor).toBe("rgb(17, 34, 51)");
  expect(result.hijriColor).toBe("rgb(68, 85, 102)");
