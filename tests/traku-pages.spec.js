@@ -231,33 +231,31 @@ test("Calendar swipes right to previous month and left to next month",async({pag
  expect(restored).toEqual(initial);
 });
 
-test("All Settings color pickers initialize from the active color and align HSV tracks",async({page})=>{
+test("Calendar category color pickers initialize from each active category color",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
-  setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
-  S.ui.col={...(S.ui.col||{}),eventGregorianDate:"#cc8844",eventHijriDate:"#2b50ff",eventTag:"#17a05d",hijriEventTag:"#e23d8c"};
-  const keys=["eventGregorianDate","eventHijriDate","eventTag","hijriEventTag"];
+  setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false;
+  const keys=["evBirthday","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
+  S.ui.col={...(S.ui.col||{}),...Object.fromEntries(keys.map((key,i)=>[key,"#"+["cc8844","2b50ff","17a05d","e23d8c","7b4dff","123456","2696a5","c45b91","a07855"][i]]))};
   return keys.map(key=>{
    openPk(key);
    const expected=S.ui.col[key],[h,s,v]=x2h(expected),knobs=[...pk.querySelectorAll(".knob")];
    const current=pk.querySelector("#pkCC").value.toLowerCase();
    const satTrack=pk.querySelector(".sat").style.background;
    const expectedSat=h2x(h,1,v);
-   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16) +", "+((n>>8)&255) +", "+(n&255)+")";
-   const actualSat=h2x(h,s,v);
+   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16)+", "+((n>>8)&255)+", "+(n&255)+")";
    const positions=knobs.map(el=>parseFloat(el.style.left));
-   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,expectedSatRgb,actualSat};
+   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSatRgb};
    pk.remove();pkK=null;
    return out;
   });
  });
- expect(result).toHaveLength(4);
+ expect(result).toHaveLength(9);
  for(const item of result){
   expect(item.current).toBe(item.expected);
   item.positions.forEach((position,index)=>expect(Math.abs(position-item.expectedPositions[index])).toBeLessThan(0.001));
   expect(item.satTrack).toContain(item.expectedSatRgb);
  }
- expect(result[0].expectedSat).not.toBe(result[0].actualSat);
 });
 test("Theme Installer HSV sliders preserve exact color-code percentages",async({page})=>{
  await page.goto("/Traku/index.html");
@@ -282,14 +280,14 @@ test("Theme Installer HSV sliders preserve exact color-code percentages",async({
  expect(result.satTrack).toContain(result.expectedSat);
  expect(result.briTrack).toContain(result.expectedBri);
 });
-test("Uncustomized color picker opens at the current default color instead of a random color",async({page})=>{
+test("Uncustomized category color picker opens at its category default color",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
-  setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
-  delete S.ui.col.eventTag;
+  setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false;
+  delete S.ui.col.evPublicHoliday;
   applyUI();
-  const expected=curHex("--ac");
-  openPk("eventTag");
+  const expected=curHex("--c-evPublicHoliday");
+  openPk("evPublicHoliday");
   return {expected,shown:pk.querySelector("#pkCC").value.toLowerCase(),hue:parseFloat(pk.querySelectorAll(".knob")[0].style.left)};
  });
  expect(result.shown).toBe(result.expected);
@@ -325,16 +323,19 @@ test("Calendar Tag settings expose Font, Color and Size for each category",async
  const keys=["evBirthday","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
  rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Font",route:"el:"+keys[i]+":font"},{label:"Color",route:"el:"+keys[i]+":color"},{label:"Size",route:"el:"+keys[i]+":size"}]));
 });
-test("Calendar event markers and Indicator use their event category colors",async({page})=>{
+test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
   S.ui.col={...(S.ui.col||{}),evPublicHoliday:"#123456",evIslamicEvent:"#abcdef"};
   cur=new Date(2027,0,1);applyUI();renderCal();
-  const publicTag=document.querySelector("#cal .cd-event-tag"),publicRow=document.querySelector("#cal .cevent-pixel");
-  return {publicColor:getComputedStyle(publicTag).backgroundColor,rowColor:getComputedStyle(publicRow).backgroundColor,indicatorCount:document.querySelectorAll("#cal .cindicator-row").length,indicatorTitle:document.querySelector("#cal .cindicator .cevents-title")?.textContent.trim(),categories:[...document.querySelectorAll("#cal .cindicator-row span")].map(x=>x.textContent.trim())};
+  const publicEvent=[...document.querySelectorAll("#cal .cevent")].find(row=>row.querySelector(".cevent-meta")?.textContent.includes("Public Holiday"));
+  const publicTag=publicEvent?.querySelector(".cevent-pixel");
+  const indicatorTag=document.querySelector('#cal .cindicator-row[data-category="evPublicHoliday"] .cevent-pixel');
+  return {eventColor:publicTag?getComputedStyle(publicTag).backgroundColor:null,indicatorColor:indicatorTag?getComputedStyle(indicatorTag).backgroundColor:null,indicatorCount:document.querySelectorAll("#cal .cindicator-row").length,indicatorTitle:document.querySelector("#cal .cindicator .cevents-title")?.textContent.trim(),categories:[...document.querySelectorAll("#cal .cindicator-row span")].map(x=>x.textContent.trim()),publicEventFound:!!publicEvent};
  });
- expect(result.publicColor).toBe("rgb(18, 52, 86)");
- expect(result.rowColor).toBe("rgb(18, 52, 86)");
+ expect(result.publicEventFound).toBe(true);
+ expect(result.eventColor).toBe("rgb(18, 52, 86)");
+ expect(result.indicatorColor).toBe("rgb(18, 52, 86)");
  expect(result.indicatorCount).toBe(9);
  expect(result.indicatorTitle).toBe("Indicator");
  expect(result.categories).toEqual(["Birthday","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
