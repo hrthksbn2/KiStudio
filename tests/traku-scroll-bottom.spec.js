@@ -40,7 +40,7 @@ for(const [width,height] of [[393,852],[390,844],[375,667],[430,932],[768,1024]]
   expect(Math.abs(middle.dock.bottom-middle.bar.top)).toBeLessThan(2);
   await tw.evaluate(el=>{el.scrollLeft=72});
   await page.waitForTimeout(80);
-  const offset=await page.locator("#writeDays").evaluate(el=>el.style.transform);
+  const offset=await page.locator("#writeDays table").evaluate(el=>el.style.transform);
   expect(offset).toContain("-72px");
   const barStyle=await bar.evaluate(el=>({background:getComputedStyle(el).backgroundColor,opacity:getComputedStyle(el).opacity}));
   expect(barStyle.background).toBe("rgb(18, 52, 86)");expect(barStyle.opacity).toBe("1");
@@ -71,9 +71,9 @@ test("Legacy Mini preference does not change the fixed Write Journal dock",async
  await expect(page.locator("#tw tfoot")).toHaveCount(0);
  const m=await page.evaluate(()=>{
   const label=document.querySelector(".write-label"),dock=document.querySelector("#writeDock"),bar=document.querySelector(".bar");
-  return {position:getComputedStyle(label).position,dock:dock.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),transform:document.querySelector("#writeDays").style.transform};
+  return {position:getComputedStyle(label).position,dock:dock.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),transform:document.querySelector("#writeDays table").style.transform,scroll:document.querySelector("#tw").scrollLeft};
  });
  expect(m.position).toBe("static");
  expect(Math.abs(m.dock.bottom-m.bar.top)).toBeLessThan(2);
- expect(m.transform).toBe("translate3d(0px, 0px, 0px)");
+ expect(m.transform).toBe("translate3d(-"+m.scroll+"px, 0px, 0px)");
 });
