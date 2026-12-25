@@ -791,8 +791,8 @@ function hijriDateForKey(dateKey){
 }
 function calendarEventCategory(event){
  const name=String(event&&event[1]||"").toLowerCase();
- if(/birthday of|\\bbirthday\\b/.test(name))return "Birthday";
  if(/isra and mi'raj|beginning of ramadan|nuzul al-quran|hari raya aidilfitri|hari raya haji|day of arafah|awal muharram|mawlid/.test(name))return "Islamic Event";
+ if(/birthday/.test(name))return "Birthday";
  if(/thaipusam|good friday|wesak|deepavali|christmas/.test(name))return "Religious Festival";
  if(/chinese new year|kaamatan|gawai dayak/.test(name))return "Cultural Festival";
  if(/federal territory day|independence date|sarawak independence|national day|malaysia day|labour day|george town/.test(name))return "National Day";
