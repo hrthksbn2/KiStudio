@@ -357,7 +357,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cwh i{font-style:normal}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cd{--base:var(--c-kbs);aspect-ratio:1/1;border-radius:12px;position:relative;padding:6px;background:linear-gradient(to top,var(--c-kfl) var(--p),var(--base) var(--p))}
-.cd.we{--base:var(--c-we)}
+.cd.we{--base:var(--c-calendarWeekend,var(--c-we))}.cd:not(.we){--base:var(--c-calendarWeekdays,var(--c-kbs))}.cd.we b{font-size:var(--s-calendarWeekend,12px)}
 .cd.td{box-shadow:0 0 0 2px var(--c-ktd)}
 .cd.fu{opacity:1}
 .cd b{position:absolute;top:6px;right:7px;font-size:var(--s-kdn,12px);font-weight:500;color:var(--c-kdn)}
@@ -367,9 +367,9 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cevents{padding:18px 0 10px}
 .cevents-title{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-kwd)}
 .cevent-list{display:grid;gap:0}
-.cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr);align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}
+.cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr);align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}.cevent-dates{display:grid;gap:3px;min-width:0}
 .cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--c-eventTag,var(--ac));image-rendering:pixelated}
-.cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:var(--c-eventDate,var(--c-kwd));white-space:nowrap}
+.cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventGregorianDate,11px);color:var(--c-eventGregorianDate,var(--c-kwd));white-space:nowrap}.cevent-hijri-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventHijriDate,10px);color:var(--c-eventHijriDate,var(--c-kwd));white-space:nowrap}
 .cevent-name{min-width:0;color:var(--ink)}
 .cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-kwd)}
 .cevent-empty{padding:8px 0;color:var(--c-kwd);font-size:11px}
