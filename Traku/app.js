@@ -202,7 +202,7 @@ function applyUI(){
   for(const group of ["col","sz","fonts","opacity"])if(u[group].rl==null&&u[group].di!=null)u[group].rl=u[group].di;
   for(const group of ["col","sz","opacity","fonts"]){if(u[group].eventGregorianDate==null&&u[group].eventDate!=null)u[group].eventGregorianDate=u[group].eventDate;if(u[group].eventLabel==null&&u[group].eventName!=null)u[group].eventLabel=u[group].eventName;}
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
- if(!u.hl)u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
+ if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
  r.setProperty("--placeholder-opacity",((u.opacity.placeholderText!=null?u.opacity.placeholderText:60)/100).toString());
@@ -1137,4 +1137,4 @@ document.addEventListener("click",e=>{const button=e.target.closest&&e.target.cl
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-render();
+try{render();window.__TRAKU_BOOT_COMPLETE__=true}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
