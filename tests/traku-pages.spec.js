@@ -14,11 +14,11 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
  }
  const count=await page.evaluate(()=>trendData("30d").at(-1).v);
  expect(count).toBe(1);
- await page.locator("#bottomDock button[data-t='h1'][aria-pressed='true']").click();
+ await page.locator("#tw button[data-t='h1'][aria-pressed='true']").click();
  expect(await page.evaluate(()=>trendData("30d").at(-1).v)).toBe(0);
  await page.evaluate(()=>setPage("dash"));await expect(page.locator("#dash")).toBeVisible();
  await page.evaluate(()=>setPage("table"));
- await page.locator("#bottomDock button[data-t='h1'][aria-pressed='false']:not([disabled])").last().click();
+ await page.locator("#tw button[data-t='h1'][aria-pressed='false']:not([disabled])").last().click();
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss")).toBeVisible();
  for(const path of ["ui","pages","home","home:table"]){
@@ -38,9 +38,9 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
 test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Blank Journal Icon","Written Journal Icon","Card Background","Card Border","Card Label","Card Time Values","Header Card Background"]);
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline","Event Title","Event Name","Event Date","Event Info","Event Tag"]);
+ await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event","Tag"]);\n await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day"]);\n await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info","Gregorian Date","Hijri Date"]);
  await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
  await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
  await page.locator('#ss #sb [data-go="home:bar"]').click();
@@ -160,7 +160,7 @@ test("Write Journal stays at the bottom of the pre-Mini table scroll viewport",a
   };
  });
  expect(geometry.atBottom).toBe(true);
- expect(geometry.writePosition).toBe("sticky");
+ expect(geometry.writePosition).toBe("static");\n expect(await page.locator("#tw tfoot>tr.write-journal-anchor>th").evaluate(el=>getComputedStyle(el).position)).toBe("sticky");
  expect(geometry.writeToBar).toBeLessThan(1.5);
  expect(geometry.sleepToWrite).toBeLessThan(1.5);
  expect(geometry.habitToSleep).toBeLessThan(1.5);
