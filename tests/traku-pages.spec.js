@@ -255,6 +255,34 @@ test("Calendar Gregorian and Hijri event markers use their own Tag colors",async
  expect(result.hijriColor).toBe("rgb(171, 205, 239)");
 });
 
+test("Calendar Weekend, Gregorian and Hijri appearance settings affect only their named targets",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
+ const result=await page.evaluate(()=>{
+  S.ui.col={...(S.ui.col||{}),calendarWeekend:"#123456",calendarWeekdays:"#abcdef",eventGregorianDate:"#112233",eventHijriDate:"#445566"};
+  S.ui.sz={...(S.ui.sz||{}),calendarWeekend:14,eventGregorianDate:15,eventHijriDate:9};
+  S.ui.fonts={...(S.ui.fonts||{}),calendarWeekend:"Symtext",eventGregorianDate:"Symtext",eventHijriDate:"IBM Plex Mono"};
+  cur=new Date(2027,0,1);applyUI();renderCal();
+  const weekend=document.querySelector("#cal .cd.we"),weekday=document.querySelector("#cal .cd:not(.we)");
+  const greg=document.querySelector("#cal .cevent-gregorian-date"),hijri=document.querySelector("#cal .cevent-hijri-date");
+  return {
+   weekendBg:getComputedStyle(weekend).getPropertyValue("--base").trim(),
+   weekdayBg:getComputedStyle(weekday).getPropertyValue("--base").trim(),
+   weekendFont:getComputedStyle(weekend.querySelector("b")).fontFamily,
+   gregColor:getComputedStyle(greg).color,hijriColor:getComputedStyle(hijri).color,
+   gregSize:parseFloat(getComputedStyle(greg).fontSize),hijriSize:parseFloat(getComputedStyle(hijri).fontSize),
+   gregFont:getComputedStyle(greg).fontFamily,hijriFont:getComputedStyle(hijri).fontFamily
+  };
+ });
+ expect(result.weekendBg).toBe("rgb(18, 52, 86)");
+ expect(result.weekdayBg).toBe("rgb(171, 205, 239)");
+ expect(result.weekendFont).toContain("Symtext");
+ expect(result.gregColor).toBe("rgb(17, 34, 51)");
+ expect(result.hijriColor).toBe("rgb(68, 85, 102)");
+ expect(result.gregSize).toBeGreaterThan(result.hijriSize);
+ expect(result.gregFont).toContain("Symtext");
+ expect(result.hijriFont).toContain("IBM Plex Mono");
+});
 test("Calendar Weekend and Event appearance controls target independent items",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
