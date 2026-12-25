@@ -613,7 +613,7 @@ function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPc
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
 function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
  const journalOpen=!$("#journalPage").hidden,home=journalOpen||pgN!=="table";$("#ad .add svg").innerHTML=home?IC.tbl:IC.add;$("#ad").setAttribute("aria-label",home?"Home":l.add);}
-function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render()}
+function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit()}
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
 const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).includes(h.id))n++;return ks.length?Math.round(100*n/ks.length):0};
 const hcl=h=>{const c=S.cats.find(x=>x.id===h.cat);return c?mixc(c.col,subSat(c,h.sub)):"var(--ink)"};
@@ -875,13 +875,14 @@ function scheduleTableViewportFit(){
 // Refit after the initial layout has had two frames to settle, then once more
 // after applying the measured height so the first Home view matches page returns.
 function scheduleStartupTableFit(){
+ const fit=()=>{if(pgN==="table"&&!$("#v").hidden)fitTableViewport()};
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(pgN!=="table"||$("#v").hidden)return;
-  fitTableViewport();
-  requestAnimationFrame(()=>{
-   if(pgN==="table"&&!$("#v").hidden)fitTableViewport();
-  });
+  fit();
+  requestAnimationFrame(fit);
  }));
+ // iOS may settle the standalone visual viewport after the first paint frames.
+ setTimeout(fit,120);
+ setTimeout(fit,360);
 }
 addEventListener("resize",scheduleTableViewportFit,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
@@ -1147,5 +1148,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
 document.addEventListener("click",e=>{const button=e.target.closest&&e.target.closest("#sv");if(!button)return;e.preventDefault();e.stopImmediatePropagation();saveSheet()},true);
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();scheduleStartupTableFit()}});
+window.addEventListener("pageshow",scheduleStartupTableFit);
+window.addEventListener("focus",scheduleStartupTableFit);
 try{render();window.__TRAKU_BOOT_COMPLETE__=true;scheduleStartupTableFit()}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
