@@ -206,6 +206,46 @@ test("Calendar swipes right to previous month and left to next month",async({pag
  expect(restored).toEqual(initial);
 });
 
+test("All Settings color pickers initialize from the active color and align HSV tracks",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
+  S.ui.col={...(S.ui.col||{}),eventGregorianDate:"#cc8844",eventHijriDate:"#2b50ff",eventTag:"#17a05d",hijriEventTag:"#e23d8c"};
+  const keys=["eventGregorianDate","eventHijriDate","eventTag","hijriEventTag"];
+  return keys.map(key=>{
+   openPk(key);
+   const expected=S.ui.col[key],[h,s,v]=x2h(expected),knobs=[...pk.querySelectorAll(".knob")];
+   const current=pk.querySelector("#pkCC").value.toLowerCase();
+   const satTrack=pk.querySelector(".sat").style.background;
+   const expectedSat=h2x(h,1,v);
+   const actualSat=h2x(h,s,v);
+   const positions=knobs.map(el=>parseFloat(el.style.left));
+   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,actualSat};
+   pk.remove();pkK=null;
+   return out;
+  });
+ });
+ expect(result).toHaveLength(4);
+ for(const item of result){
+  expect(item.current).toBe(item.expected);
+  item.positions.forEach((position,index)=>expect(Math.abs(position-item.expectedPositions[index])).toBeLessThan(0.001));
+  expect(item.satTrack).toContain(item.expectedSat);
+ }
+ expect(result[0].expectedSat).not.toBe(result[0].actualSat);
+});
+test("Uncustomized color picker opens at the current default color instead of a random color",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
+  delete S.ui.col.eventTag;
+  applyUI();
+  const expected=curHex("--c-eventTag");
+  openPk("eventTag");
+  return {expected,shown:pk.querySelector("#pkCC").value.toLowerCase(),hue:parseFloat(pk.querySelectorAll(".knob")[0].style.left)};
+ });
+ expect(result.shown).toBe(result.expected);
+ expect(Number.isFinite(result.hue)).toBe(true);
+});
 test("Calendar Start Day setting changes weekday order and first calendar column",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
