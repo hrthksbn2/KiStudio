@@ -124,7 +124,7 @@ function render(){
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- const writeDays=$("#writeDays");
+ const writeDays=$("#writeDays table");
  const syncWriteDays=()=>{if(writeDays)writeDays.style.transform=`translate3d(${-tw.scrollLeft}px,0,0)`};
  tw.addEventListener("scroll",syncWriteDays,{passive:true});
  syncWriteDays();
