@@ -960,3 +960,12 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Calendar Start Day: Selected Item color applies only to the selected day name. */
 #ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;border-color:var(--line)!important}
 #ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important;-webkit-text-fill-color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important}
+
+/* Keep the frozen Write Journal row visually connected to the table above. */
+#tw tfoot>tr.write-journal-anchor>th,
+#tw tfoot>tr.write-journal-anchor>td{
+  box-shadow:inset 0 1px 0 var(--th);
+}
+#tw tfoot>tr.write-journal-anchor>th.nm{
+  box-shadow:inset 0 1px 0 var(--th),inset -1px 0 0 var(--th);
+}
