@@ -218,6 +218,7 @@ test("All Settings color pickers initialize from the active color and align HSV 
    const current=pk.querySelector("#pkCC").value.toLowerCase();
    const satTrack=pk.querySelector(".sat").style.background;
    const expectedSat=h2x(h,1,v);
+   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16)+","+((n>>8)&255)+","+(n&255)+")";
    const actualSat=h2x(h,s,v);
    const positions=knobs.map(el=>parseFloat(el.style.left));
    const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,expectedSatRgb,actualSat};
