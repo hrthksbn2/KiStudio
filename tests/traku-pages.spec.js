@@ -220,7 +220,7 @@ test("All Settings color pickers initialize from the active color and align HSV 
    const expectedSat=h2x(h,1,v);
    const actualSat=h2x(h,s,v);
    const positions=knobs.map(el=>parseFloat(el.style.left));
-   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,actualSat};
+   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,expectedSatRgb,actualSat};
    pk.remove();pkK=null;
    return out;
   });
@@ -229,7 +229,7 @@ test("All Settings color pickers initialize from the active color and align HSV 
  for(const item of result){
   expect(item.current).toBe(item.expected);
   item.positions.forEach((position,index)=>expect(Math.abs(position-item.expectedPositions[index])).toBeLessThan(0.001));
-  expect(item.satTrack).toContain(item.expectedSat);
+  expect(item.satTrack).toContain(item.expectedSatRgb);
  }
  expect(result[0].expectedSat).not.toBe(result[0].actualSat);
 });
@@ -247,7 +247,7 @@ test("Theme Installer HSV sliders preserve exact color-code percentages",async({
    expected:[h,s*100,v*100],
    satTrack:row.querySelector(".theme-sat-track").style.background,
    briTrack:row.querySelector(".theme-bri-track").style.background,
-   expectedSat:h2x(h,1,v),expectedBri:h2x(h,s,1)
+   expectedSat:"rgb("+(()=>{const n=parseInt(h2x(h,1,v).slice(1),16);return (n>>16)+","+((n>>8)&255)+","+(n&255)})()+")",expectedBri:"rgb("+(()=>{const n=parseInt(h2x(h,s,1).slice(1),16);return (n>>16)+","+((n>>8)&255)+","+(n&255)})()+")"
   };
  });
  expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
