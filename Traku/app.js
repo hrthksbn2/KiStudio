@@ -118,16 +118,14 @@ function render(){
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
  const colgroup=`<colgroup><col style="width:120px">${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
- const dayColgroup=`<colgroup>${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
- $("#v").innerHTML=`<div class="table-shell"><div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}</table></div><div class="write-dock" id="writeDock"><div class="write-label"><span class="cl2">Write</span></div><div class="write-days" id="writeDays"><table>${dayColgroup}<tbody><tr class="jr">${editJ}</tr></tbody></table></div></div></div>`;
+ $("#v").innerHTML=`<div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr write-journal-anchor"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
  const tw=$("#tw");
  $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- const writeDays=$("#writeDays table");
- const syncWriteDays=()=>{if(writeDays)writeDays.style.transform=`translate3d(${-tw.scrollLeft}px,0,0)`};
- tw.addEventListener("scroll",syncWriteDays,{passive:true});
- syncWriteDays();
+ fitTableViewport();
+ tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
+ updateTableEdgeLock(tw);
 }
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
@@ -853,6 +851,34 @@ function renderStats(){
  const l=L(),hc=S.ui.hc;
  $("#hst").hidden=S.ui.hcards===false;
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
+let tableFitFrame=0;
+function updateTableEdgeLock(tw){
+ const max=tw.scrollHeight-tw.clientHeight;
+ tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
+}
+function fitTableViewport(){
+ const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
+ if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
+ const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
+ // iOS can move the visual viewport without firing a window resize. Keep the
+ // table's scroll viewport inside both the visible screen and the fixed bar.
+ const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
+ tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
+ updateTableEdgeLock(tw);
+}
+function scheduleTableViewportFit(){
+ cancelAnimationFrame(tableFitFrame);
+ tableFitFrame=requestAnimationFrame(fitTableViewport);
+}
+addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
+window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
+document.fonts?.ready.then(scheduleTableViewportFit);
+if(typeof ResizeObserver!=="undefined"){
+ const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
+ const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
+ if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
+}
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
 function enterOrg(){if(pgN!=="table")setPage("table");
