@@ -35,8 +35,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child th.nm{z-index:16}
-#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
-#tw.at-bottom tfoot>tr>th.nm{z-index:16}
+/* Keep Write Journal locked to the table viewport edge, directly above the fixed Bottom Bar. */
+#tw tfoot>tr>th,#tw tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
+#tw tfoot>tr>th.nm{z-index:16}
 
 
 
@@ -372,7 +373,11 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventGregorianDate,11px);color:var(--c-eventGregorianDate,var(--c-kwd));white-space:nowrap}.cevent-hijri-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventHijriDate,10px);color:var(--c-eventHijriDate,var(--c-kwd));white-space:nowrap}
 .cevent-name{min-width:0;color:var(--ink)}
 .cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-kwd)}
-.cevent-empty{padding:8px 0;color:var(--c-kwd);font-size:11px}.cindicator-list{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:10px}.cindicator-row{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:0;border:0;font-size:var(--indicator-font-size,12px);line-height:1.35;color:var(--ink)}.cindicator-row .cevent-pixel{margin-top:0;flex:0 0 8px}
+.cevent-empty{padding:8px 0;color:var(--c-kwd);font-size:11px}/* Indicator uses a fixed two-column grid so every tag shares the same horizontal and vertical axes. */
+.cindicator-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;column-gap:16px;row-gap:10px}
+.cindicator-row{display:flex;align-items:flex-start;gap:7px;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:var(--indicator-font-size,12px);line-height:1.35;color:var(--ink)}
+.cindicator-row .cevent-pixel{display:block;flex:0 0 8px;width:8px;height:8px;margin:4px 0 0}
+.cindicator-label{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 
 :root{--c-evBirthday:#E6A23C;--c-evPublicHoliday:#D94B4B;--c-evIslamicEvent:#2F9D72;--c-evReligiousFestival:#8B65C7;--c-evCulturalFestival:#D47A38;--c-evNationalDay:#3976C8;--c-evInternationalDay:#2696A5;--c-evAwarenessDay:#C45B91;--c-evFamilyAppreciation:#A07855}
 :root{--c-dcb:color-mix(in srgb,var(--ink) 6%,var(--bg));--c-dcl:color-mix(in srgb,var(--ink) 65%,var(--bg));--c-dcv:var(--ink);--c-dcs:color-mix(in srgb,var(--ink) 65%,var(--bg));--c-dhd:var(--ink);--c-dch:var(--ac);--c-dclb:color-mix(in srgb,var(--ink) 65%,var(--bg));--c-dhr:var(--ink);--c-kwd:color-mix(in srgb,var(--ink) 60%,var(--bg));--c-kdn:var(--ink);--c-kct:color-mix(in srgb,var(--ink) 70%,var(--bg));--c-kfl:var(--ac);--c-kbs:color-mix(in srgb,var(--ink) 5%,var(--bg));--c-ktd:var(--ink)}
