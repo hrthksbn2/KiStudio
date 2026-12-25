@@ -776,6 +776,8 @@ const HIJRI_2027_STARTS=[
  ["2027-11-30",1,"Rajab",1449],
  ["2027-12-29",1,"Sha'ban",1449]
 ];
+const HIJRI_MONTH_SHORT=Object.freeze({muharram:"mhr",safar:"sfr",rabialawwal:"raw",rabialthani:"rak",jumadaalawwal:"jaw",jumadaalthani:"jak",rajab:"rjb",shaban:"syb",ramadan:"rmd",shawwal:"swl",dhualqadah:"zkd",dhualhijjah:"zhj"});
+function hijriMonthShort(month){const normalized=String(month||"").toLowerCase().replace(/[^a-z]/g,"");return HIJRI_MONTH_SHORT[normalized]||month}
 function hijriDateForKey(dateKey){
  if(!/^2027-\d{2}-\d{2}$/.test(dateKey))return null;
  const date=Date.parse(dateKey+"T00:00:00Z");
@@ -793,7 +795,7 @@ function renderCal(){
   const hijri=hijriDateForKey(k),hijriMarkup=hijri?`<span class="cd-hijri" title="${hijri.day} ${hijri.month} ${hijri.year} AH" aria-label="Hijri date ${hijri.day} ${hijri.month} ${hijri.year}">${hijri.day}</span>`:"";
   cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${hijriMarkup}${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
  const monthEvents=y===2027?CAL_EVENTS_2027.filter(e=>+e[0].slice(0,2)===m+1):[];
- const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day",eventKey=y+"-"+mm+"-"+dd,hijri=hijriDateForKey(eventKey);return `<div class="cevent"><i class="cevent-pixel${e[4]==="hijri"?" hijri-event-tag":""}"></i><span class="cevent-dates"><time class="cevent-date cevent-gregorian-date">${dd} ${l.mo[m].slice(0,3)}</time>${hijri?`<time class="cevent-hijri-date">${hijri.day} ${hijri.month}</time>`:""}</span><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
+ const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day",eventKey=y+"-"+mm+"-"+dd,hijri=hijriDateForKey(eventKey);return `<div class="cevent"><i class="cevent-pixel${e[4]==="hijri"?" hijri-event-tag":""}"></i><span class="cevent-dates"><time class="cevent-date cevent-gregorian-date">${dd} ${l.mo[m].slice(0,3)}</time>${hijri?`<time class="cevent-hijri-date">${hijri.day} ${hijriMonthShort(hijri.month)}</time>`:""}</span><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
  const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">No events listed for this month.</div>'}</div></section>`;
  $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${Array.from({length:7},(_,i)=>(startDay+i)%7).map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
 /* 11 — Dashboard cards and statistics */
