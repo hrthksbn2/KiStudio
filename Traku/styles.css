@@ -30,7 +30,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
 .tw{margin:0 -16px;-webkit-overflow-scrolling:touch}
 /* Day & Date stays at the table header; the Week row scrolls normally. */
-#tw{overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#tw{overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}#tw table{height:100%}
 #tw thead tr:last-child{position:sticky;top:0;z-index:14;background:var(--bg)}
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
