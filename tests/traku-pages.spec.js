@@ -233,6 +233,29 @@ test("All Settings color pickers initialize from the active color and align HSV 
  }
  expect(result[0].expectedSat).not.toBe(result[0].actualSat);
 });
+test("Theme Installer HSV sliders preserve exact color-code percentages",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  themeDraft=["#cc8844"];themeOpenRole=0;
+  document.body.insertAdjacentHTML("beforeend",themeInstallerMarkup());
+  themeSyncPicker(0);
+  const row=document.querySelector('[data-theme-role-row="0"]'),[h,s,v]=x2h("#cc8844");
+  return {
+   hue:row.querySelector("[data-theme-h]").valueAsNumber,
+   sat:row.querySelector("[data-theme-s]").valueAsNumber,
+   bri:row.querySelector("[data-theme-b]").valueAsNumber,
+   expected:[h,s*100,v*100],
+   satTrack:row.querySelector(".theme-sat-track").style.background,
+   briTrack:row.querySelector(".theme-bri-track").style.background,
+   expectedSat:h2x(h,1,v),expectedBri:h2x(h,s,1)
+  };
+ });
+ result.hue===result.expected[0]||expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
+ expect(Math.abs(result.sat-result.expected[1])).toBeLessThan(0.000001);
+ expect(Math.abs(result.bri-result.expected[2])).toBeLessThan(0.000001);
+ expect(result.satTrack).toContain(result.expectedSat);
+ expect(result.briTrack).toContain(result.expectedBri);
+});
 test("Uncustomized color picker opens at the current default color instead of a random color",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
