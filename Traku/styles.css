@@ -584,9 +584,9 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 /* Expand/collapse arrow appearance defaults and navigation arrow styling. */
 :root{--c-expandArrow:var(--c-sbt,var(--ink))}
 /* Settings navigation arrows: reuse the same simple chevron shape as the page back control */
-#ss #sb .nl .nr:not(.lr):not(#rs)::before,
-#ss #sb .settings-grid .nr:not(.lr):not(#rs)::before,
-#ss #sb .system-grid .nr:not(.lr):not(#rs)::before{
+#ss #sb .nl .nr:not(.lr)::before,
+#ss #sb .settings-grid .nr:not(.lr)::before,
+#ss #sb .system-grid .nr:not(.lr)::before{
   content:"›"!important;
   display:block!important;
   flex:0 0 auto!important;
