@@ -64,29 +64,29 @@ test("Organize drag auto-scrolls the frozen table viewport and saves row order",
 
 
 
-test("Bottom bar stays solid and the final Write Journal row remains tappable",async({page})=>{
+test("Write Journal is a separate normal-flow dock above the Bottom Bar",async({page})=>{
  await page.addInitScript(()=>{
   const habits=Array.from({length:40},(_,i)=>({id:"bottom-habit-"+i,n:"Habit "+(i+1),cat:null,sub:null}));
   localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{bar:"#123456"},sz:{},opacity:{bar:25},fonts:{}}}));
  });
- await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
- const bar=await page.locator(".bar").evaluate(el=>({background:getComputedStyle(el).backgroundColor,opacity:getComputedStyle(el).opacity}));
- expect(bar.background).toBe("rgb(18, 52, 86)");expect(bar.opacity).toBe("1");
- const tw=page.locator("#tw");
- const space=await tw.evaluate(el=>({height:el.clientHeight,scrollHeight:el.scrollHeight,after:getComputedStyle(el,"::after").content}));
- expect(space.after).toBe("none");
- expect(await tw.evaluate(el=>getComputedStyle(el).paddingBottom)).toBe("0px");
- expect(space.scrollHeight).toBeGreaterThan(space.height);
+ await page.setViewportSize({width:393,height:852});await page.goto("/Traku/index.html");
+ const tw=page.locator("#tw"),dock=page.locator("#writeDock"),bar=page.locator(".bar");
+ await expect(dock).toBeVisible();await expect(page.locator("#tw tfoot")).toHaveCount(0);
+ const before=await page.evaluate(()=>{
+  const d=document.querySelector("#writeDock"),b=document.querySelector(".bar"),r=d.getBoundingClientRect(),q=b.getBoundingClientRect();
+  return {dock:{top:r.top,bottom:r.bottom,height:r.height},bar:{top:q.top},position:getComputedStyle(d.querySelector(".jr")).position};
+ });
+ expect(Math.abs(before.dock.bottom-before.bar.top)).toBeLessThan(2);
+ expect(before.dock.height).toBeCloseTo(36,0);expect(before.position).toBe("static");
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
- const seam=await page.evaluate(()=>({tableBottom:document.querySelector("#tw tfoot tr:last-child").getBoundingClientRect().bottom,barTop:document.querySelector(".bar").getBoundingClientRect().top}));
- expect(Math.abs(seam.tableBottom-seam.barTop),"Last table border should touch the bottom bar's top border").toBeLessThan(2);
- const today=await page.locator("#tw [data-journal-edit]").evaluateAll(buttons=>{
+ await page.waitForTimeout(80);
+ const after=await page.locator("#writeDock").boundingBox();
+ expect(Math.abs(after.y-before.dock.top)).toBeLessThan(1);
+ const today=await dock.locator("[data-journal-edit]").evaluateAll(buttons=>{
   const now=new Date(),key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
   return buttons.find(button=>button.dataset.journalEdit===key)?.dataset.journalEdit||null;
  });
  expect(today).not.toBeNull();
- const write=page.locator("#tw [data-journal-edit]").filter({has:page.locator("svg")}).last();
- const todayButton=page.locator("#tw [data-journal-edit=\""+today+"\"]");
- await expect(todayButton).toBeVisible();await todayButton.click();
+ await dock.locator('[data-journal-edit="'+today+'"]').click();
  await expect(page.locator("#journalPage")).toBeVisible();
 });
