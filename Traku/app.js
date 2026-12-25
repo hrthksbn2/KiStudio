@@ -871,6 +871,18 @@ function scheduleTableViewportFit(){
  cancelAnimationFrame(tableFitFrame);
  tableFitFrame=requestAnimationFrame(fitTableViewport);
 }
+// iOS standalone PWA can report an unsettled visual viewport during first paint.
+// Refit after the initial layout has had two frames to settle, then once more
+// after applying the measured height so the first Home view matches page returns.
+function scheduleStartupTableFit(){
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(pgN!=="table"||$("#v").hidden)return;
+  fitTableViewport();
+  requestAnimationFrame(()=>{
+   if(pgN==="table"&&!$("#v").hidden)fitTableViewport();
+  });
+ }));
+}
 addEventListener("resize",scheduleTableViewportFit,{passive:true});
 window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
 window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
@@ -1136,4 +1148,4 @@ document.addEventListener("click",e=>{const button=e.target.closest&&e.target.cl
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-try{render();window.__TRAKU_BOOT_COMPLETE__=true}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
+try{render();window.__TRAKU_BOOT_COMPLETE__=true;scheduleStartupTableFit()}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
