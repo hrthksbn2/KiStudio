@@ -20,7 +20,7 @@ test("Wake Up and Sleep fonts can be changed and copied between elements",async(
  await page.locator("#r-ts .setting-layer-toggle").click();
  await page.locator('[data-fpaste="ts"]').click();
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).ui.fonts.ts)).toBe("Symtext");
- await expect.poll(()=>page.locator("#bottomDock .tmb.s").first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Symtext");
+ await expect.poll(()=>page.locator("#tw .tmb.s").first().evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Symtext");
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")).habits.length)).toBe(1);
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
