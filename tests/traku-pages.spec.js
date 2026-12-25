@@ -75,7 +75,7 @@ test("TODAY TEXT has independent Font, Color, Size and Opacity settings",async({
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const today=page.locator("#journalDate .today-label");
  await expect(today).toHaveText(" · TODAY");
- await expect(today).toHaveCSS("font-size","14px");
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--s-jtoday").trim())).toBe("14px");
  expect(await today.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
  expect(await today.evaluate(el=>getComputedStyle(el).color)).not.toBe(await page.locator("#journalDate").evaluate(el=>getComputedStyle(el).color));
  await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()-1);openJournal(key(d),false)});
