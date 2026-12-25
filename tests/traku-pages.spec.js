@@ -250,7 +250,7 @@ test("Theme Installer HSV sliders preserve exact color-code percentages",async({
    expectedSat:h2x(h,1,v),expectedBri:h2x(h,s,1)
   };
  });
- result.hue===result.expected[0]||expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
+ expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
  expect(Math.abs(result.sat-result.expected[1])).toBeLessThan(0.000001);
  expect(Math.abs(result.bri-result.expected[2])).toBeLessThan(0.000001);
  expect(result.satTrack).toContain(result.expectedSat);
@@ -262,7 +262,7 @@ test("Uncustomized color picker opens at the current default color instead of a 
   setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
   delete S.ui.col.eventTag;
   applyUI();
-  const expected=curHex("--c-eventTag");
+  const expected=curHex("--ac");
   openPk("eventTag");
   return {expected,shown:pk.querySelector("#pkCC").value.toLowerCase(),hue:parseFloat(pk.querySelectorAll(".knob")[0].style.left)};
  });
