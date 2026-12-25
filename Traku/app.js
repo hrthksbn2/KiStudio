@@ -142,7 +142,7 @@ function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journal
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}updateJournalConfirmBar()}
 
 /* 04 — Appearance tokens and UI preferences */
-const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventTitle","--c-eventTitle",11,7,40],["eventName","--c-eventName",12,7,40],["eventDate","--c-eventDate",11,7,40],["eventInfo","--c-eventInfo",10,7,40],["eventTag","--c-eventTag"]];
+const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["hijriDate","--c-hijriDate",9,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventTitle","--c-eventTitle",11,7,40],["eventName","--c-eventName",12,7,40],["eventDate","--c-eventDate",11,7,40],["eventInfo","--c-eventInfo",10,7,40],["eventTag","--c-eventTag"]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext","Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
@@ -220,7 +220,7 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",eventTitle:".cevents-title",eventName:".cevent-name",eventDate:".cevent-date",eventInfo:".cevent-meta",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",hijriDate:".cd-hijri",kct:".cd small",eventTitle:".cevents-title",eventName:".cevent-name",eventDate:".cevent-date",eventInfo:".cevent-meta",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
  const inheritedSettingsFont=["shd","sit","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
  const inheritedFont=(k==="twd"||k==="tdd")?(FONT_OPTIONS.includes(u.fonts.wd)?u.fonts.wd:"Plus Jakarta Sans"):inheritedSettingsFont;
@@ -426,11 +426,11 @@ const SETTING_ELEMENTS={
  "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch","dclb"],"dash:list":["dhr"],
  "journal":["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
- "calendar":["kwd","kdn","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","eventTag"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
+ "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","eventTag"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
 };
-const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","eventTitle","eventName","eventDate","eventInfo","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
+const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","eventTitle","eventName","eventDate","eventInfo","hijriDate","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
-const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
+const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","hijriDate","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
 /* Theme Installer draft palette — separate from active UI customisations. */
 const THEME_DRAFT_KEY="traku_theme_installer_draft_v1";
 const THEME_ROLE_DEFS=[
@@ -457,7 +457,7 @@ function renderSet(){
  const backupActions=document.querySelector(".backup-actions");if(backupActions)backupActions.hidden=pg!=="system:backup";
  const nav=(go,label,val="")=>`<button class="nr" data-go="${go}"><span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
  const list=items=>`<div class="nl">${items.join("")}</div>`;
- const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtime:"Time",kwd:"Weekdays",kdn:"Day Number",kct:"Day Ticks",eventTitle:"Event Title",eventName:"Event Name",eventDate:"Event Date",eventInfo:"Event Info",eventTag:"Event Tag",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
+ const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtime:"Time",kwd:"Weekdays",kdn:"Gregorian Date",hijriDate:"Hijri Date",kct:"Day Ticks",eventTitle:"Event Title",eventName:"Event Name",eventDate:"Event Date",eventInfo:"Event Info",eventTag:"Event Tag",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const settingRow=(k,displayName)=>{const name=typeof displayName==="string"?displayName:labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=!["timePicker","habitTitle","categoriesLabel"].includes(k),hasOpacity=OPACITY_KEYS.has(k);const group=(label,area,go,copy,paste,reset,pasteDisabled,slot,showReset=true)=>`<span class="setting-mini setting-mini-${area}${showReset?"":" no-reset"}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" aria-label="Copy ${label.toLowerCase()}" title="Copy">C</button><button type="button" class="setting-copy" data-${paste}="${k}" ${pasteDisabled?"disabled":""} aria-label="Paste ${label.toLowerCase()}" title="Paste">P</button>${showReset?`<button type="button" class="setting-copy setting-reset" data-${reset}="${k}" aria-label="Reset ${label.toLowerCase()}" title="Reset">↺</button>`:""}</span>`;if(k==="tk"){const mini=(label,go,cls,slot)=>`<span class="setting-mini setting-mini-plain ${cls}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button></span>`;return `<div class="setting-list-row has-subsettings tick-settings-row"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">Tick</span><i class="setting-color-preview" style="background:var(--c-tk,var(--ink))" aria-hidden="true"></i></span>${mini("Type","tick:type","setting-mini-type","a1")}${group("Size","size","el:tk:size","szc","szp","szreset",clipS==null,"a2")}${mini("Animation","tick:animation","setting-mini-animation","b2")}${group("Color","color","el:tk:color","cp","ps","creset",!clipC,"b1")}${group("Opacity","opacity","el:tk:opacity","ocp","ops","oreset",clipO==null,"a3")}</div>`;}const colorPreview=k==="timePicker"?"":`<i class="setting-color-preview" style="background:var(${k==="selectedItem"?"--c-selectedItem":(EL.find(e=>e[0]===k)||[])[1]||"--ink"},var(--ink))" aria-hidden="true"></i>`;const hasSize=SEPARATE_SIZE_KEYS.has(k)||k==="placeholderText";const keys=[...(hasSize?["size"]:[]),...(hasFont?["font"]:[]),...(hasOpacity?["opacity"]:[])];const colorOnly=hasColor&&!keys.length;const slots={},slotOrder=["a1","b1","a2","b2","a3","b3"];const displayOrder=[...(hasFont?["font"]:[]),...(hasColor?["color"]:[]),...(hasSize?["size"]:[]),...(hasOpacity?["opacity"]:[])];if(k==="placeholderText"){slots.font="a1";slots.color="b1";slots.size="a2";slots.opacity="b2"}else if(displayOrder.length===1){slots[displayOrder[0]]="a1"}else{let nextSlot=0;for(const key of keys){while(slotOrder[nextSlot]==="b1"&&hasColor)nextSlot++;if(slotOrder[nextSlot])slots[key]=slotOrder[nextSlot++]}if(hasColor)slots.color=colorOnly||k==="bg"?"a1":"b1"}const sizeGroup=hasSize?group("Size","size","el:"+k+":size","szc","szp","szreset",clipS==null,slots.size):"";const fontGroup=hasFont?group("Font","font","el:"+k+":font","fcopy","fpaste","freset",!clipFont,slots.font):"";const colorGroup=hasColor?group("Color","color","el:"+k+":color","cp","ps","creset",!clipC,slots.color,true):"";const opacityGroup=hasOpacity?group("Opacity","opacity","el:"+k+":opacity","ocp","ops","oreset",clipO==null,slots.opacity):"";return `<div class="setting-list-row has-subsettings${hasFont&&hasOpacity&&!sizeGroup?" has-opacity-row":""}${sizeGroup?" has-size-row":""}" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span>${colorPreview}</span>${fontGroup}${colorGroup}${sizeGroup}${opacityGroup}${k==="app"?`<span class="setting-mini setting-mini-plain" data-slot="b3"><button type="button" class="setting-open" data-app-toggle="1">${u.appEnabled===false?l.enable:l.disable}</button></span>`:""}</div>`;};
  const bubbleSettingRow=(k,name)=>{const v=u.col[k]||(k==="holdMain"?(u.col.ad||"#111111"):"#555555");return `<div class="setting-list-row has-subsettings" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span><i class="setting-color-preview" style="background:${v}" aria-hidden="true"></i></span><span class="setting-mini setting-mini-color" data-slot="a1"><button type="button" class="setting-open setting-open-color" data-sw="${k}">Color</button><button type="button" class="setting-copy" data-cp="${k}" aria-label="Copy color">C</button><button type="button" class="setting-copy" data-ps="${k}" ${clipC?"":"disabled"} aria-label="Paste color">P</button><button type="button" class="setting-copy setting-reset" data-creset="${k}" aria-label="Reset color">↺</button></span></div>`;};
  const key=pg.startsWith("cat:")?"cat_"+pg.split(":")[1]:pg.split(":")[1],setting=pg.split(":")[2],isSetting=(pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting)&&(EL.some(e=>e[0]===key)||key==="placeholderText"||key==="selectedItem"))||(pg.startsWith("cat:")&&setting==="color"&&!!catOf(key)),isElement=pg.startsWith("el:")&&!isSetting;
@@ -731,95 +731,38 @@ const CAL_EVENTS_2027=[
 ["12-25","Christmas Day","All states","holiday"],
 ["12-26","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday"]
 ];
+const HIJRI_2027_STARTS=[
+ ["2027-01-01",22,"Rajab",1448],
+ ["2027-01-10",1,"Sha'ban",1448],
+ ["2027-02-08",1,"Ramadan",1448],
+ ["2027-03-10",1,"Shawwal",1448],
+ ["2027-04-09",1,"Dhu al-Qadah",1448],
+ ["2027-05-08",1,"Dhu al-Hijjah",1448],
+ ["2027-06-06",1,"Muharram",1449],
+ ["2027-07-06",1,"Safar",1449],
+ ["2027-08-04",1,"Rabi' al-Awwal",1449],
+ ["2027-09-02",1,"Rabi' al-Thani",1449],
+ ["2027-10-02",1,"Jumada al-Awwal",1449],
+ ["2027-10-31",1,"Jumada al-Thani",1449],
+ ["2027-11-30",1,"Rajab",1449],
+ ["2027-12-29",1,"Sha'ban",1449]
+];
+function hijriDateForKey(dateKey){
+ if(!/^2027-\d{2}-\d{2}$/.test(dateKey))return null;
+ const date=Date.parse(dateKey+"T00:00:00Z");
+ let start=null;
+ for(const item of HIJRI_2027_STARTS){if(date>=Date.parse(item[0]+"T00:00:00Z"))start=item;else break}
+ if(!start)return null;
+ return {day:start[1]+Math.round((date-Date.parse(start[0]+"T00:00:00Z"))/86400000),month:start[2],year:start[3]};
+}
 function renderCal(){
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),startDay=({sunday:0,monday:1,friday:5}[S.ui&&S.ui.startDay]??1),first=(new Date(y,m,1).getDay()-startDay+7)%7,tk=key(new Date()),ids=S.habits.map(h=>h.id);
  let cells="";for(let i=0;i<first;i++)cells+="<span></span>";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),we=[0,6].includes(new Date(y,m,d).getDay()),fu=k>tk,p=Math.round(100*dayPct(k,ids)),cnt=(S.logs[k]||[]).filter(id=>ids.includes(id)).length;
   const dayEvents=y===2027?CAL_EVENTS_2027.filter(e=>e[0]===p2(m+1)+"-"+p2(d)):[];
   const tags=dayEvents.map(()=>'<i class="cd-event-tag" aria-hidden="true"></i>').join("");
-  cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
- const monthEvents=y===2027?CAL_EVENTS_2027.filter(e=>+e[0].slice(0,2)===m+1):[];
- const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day";return `<div class="cevent"><i class="cevent-pixel"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
- const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">No events listed for this month.</div>'}</div></section>`;
- $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${Array.from({length:7},(_,i)=>(startDay+i)%7).map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
-/* 11 — Dashboard cards and statistics */
-const BOXK=["a","b","c","d","e","f"];
-const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((q[0]+11)%12)+1)+":"+p2(q[1])+(q[0]<12?"AM":"PM")};
-function pStart(p){const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(p===2)d.setDate(d.getDate()-((d.getDay()+6)%7));else if(p===3)d.setDate(1);else if(p===4)d.setMonth(0,1);return d}
-function rng(p){const t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()),o=[];for(let d=pStart(p);d<=e;d.setDate(d.getDate()+1))o.push(key(d));return o}
-function doneTot(p){const ids=new Set(S.habits.map(h=>h.id)),ks=rng(p);let n=0;for(const k of ks)for(const id of (S.logs[k]||[]))if(ids.has(id))n++;return [n,S.habits.length*ks.length]}
-function avgTm(w,p){const range=new Set(rng(p));let total=0,count=0;for(const [recordDate,entry] of Object.entries(S.tm||{})){if(!entry||typeof entry!=="object")continue;const date=entry[w+"Date"]||recordDate;if(!range.has(date))continue;const stamp=parseTimeStamp(entry[w],date);if(stamp===null)continue;const d=new Date(stamp);let minutes=d.getHours()*60+d.getMinutes();if(w==="s"&&minutes<720)minutes+=1440;total+=minutes;count++}if(!count)return null;const minutes=Math.round(total/count)%1440;return p2(Math.floor(minutes/60))+":"+p2(minutes%60)}
-function streaks(h){const ks=Object.keys(S.logs).filter(k=>(S.logs[k]||[]).includes(h.id)).sort();let best=0,run=0,prev=null;
- for(const k of ks){const d=new Date(k+"T00:00:00");run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;if(run>best)best=run;prev=d}
- const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());let c=0;if(!(S.logs[key(d)]||[]).includes(h.id))d.setDate(d.getDate()-1);
- while((S.logs[key(d)]||[]).includes(h.id)){c++;d.setDate(d.getDate()-1)}return [best,c]}
-const topStreaks=n=>S.habits.map(h=>[h,streaks(h)]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,n);
-const pct=(x,t)=>t?Math.round(100*x/t):0;
-const HC=["pd","ws","sd","st","tt","bd","th"],HCODE={pd:"%",ws:"W/S",sd:"SD",st:"STK",tt:"TOT",bd:"BEST",th:"T/W"};let cyc={};
-function bestDay(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;let bk=null,bp=-1;for(const k of Object.keys(S.logs).sort()){const p=dayPct(k,ids);if(p>=bp){bp=p;bk=k}}return bk&&bp>0?{k:bk,p:Math.round(bp*100)}:null}
-function bestMonth(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;const m={},t=new Date(),cu=t.getFullYear()+"-"+p2(t.getMonth()+1);
- for(const k of Object.keys(S.logs)){const q=k.slice(0,7);m[q]=m[q]||0;m[q]+=S.logs[k].filter(id=>ids.includes(id)).length}
- let bq=null,bp=-1;for(const q in m){const y=+q.slice(0,4),mo=+q.slice(5)-1,days=q===cu?t.getDate():new Date(y,mo+1,0).getDate(),p=m[q]/(ids.length*days);if(p>bp){bp=p;bq=q}}
- return bq&&bp>0?{y:+bq.slice(0,4),m:+bq.slice(5)-1,p:Math.round(bp*100)}:null}
-function cardItems(id){
- const l=L(),H=S.habits.length,pn=[l.p1,l.p2,l.p3,l.p4],M=l.mo,dh="\u2013";
- if(id==="pd")return [1,2,3,4].map(p=>{const d=doneTot(p);return {l:pn[p-1],v:pct(d[0],d[1])+"%",s:d[0]+"/"+d[1]}});
- if(id==="ws")return [{l:l.tmw,v:fmtA(avgTm("w",3)),s:"W "+fmtA(avgTm("w",2))},{l:l.tms,v:fmtA(avgTm("s",3)),s:"W "+fmtA(avgTm("s",2))}];
- if(id==="sd")return [{l:l.f_sd,v:durAvg(3),s:"W "+durAvg(2)}];
- if(id==="st"){const all=topStreaks(H),run=all.filter(x=>x[1][1]>0).length,o=all.map((x,i)=>({l:l.bs+" #"+(i+1),v:x[1][0]+l.dy,s:esc(x[0].n)}));o.push({l:l.f_rn,v:run+"/"+H,s:l.f_h});return o}
- if(id==="tt")return [{l:l.f_tt,v:totalTicks(),s:l.f_k}];
- if(id==="bd"){const bd=bestDay(),bw=bestWd(),bm=bestMonth(),dd=bd?new Date(bd.k+"T00:00:00"):null;
-  return [bd?{l:l.f_bd,v:dd.getDate()+" "+M[dd.getMonth()].slice(0,3),s:l.wdf[dd.getDay()].slice(0,3)+" "+bd.p+"%"}:{l:l.f_bd,v:dh,s:""},
-   H?{l:l.f_bw,v:l.wdf[bw[0]].slice(0,3),s:bw[1]+"%"}:{l:l.f_bw,v:dh,s:""},
-   bm?{l:l.f_bm,v:monthShort(bm.m),s:bm.p+"% "+bm.y}:{l:l.f_bm,v:dh,s:""}]}
- if(id==="th"){const hr=S.habits.map(h=>[h,hPct(h,3)]).sort((x,y)=>y[1]-x[1]);return hr.length?[{l:l.dtp,v:hr[0][1]+"%",s:esc(hr[0][0].n)},{l:l.dlh,v:hr[hr.length-1][1]+"%",s:esc(hr[hr.length-1][0].n)}]:[{l:l.dtp,v:dh,s:""}]}
- return [{l:"",v:dh,s:""}]}
-function renderStats(){
- const l=L(),hc=S.ui.hc;
- $("#hst").hidden=S.ui.hcards===false;
- $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
-let tableFitFrame=0;
-function updateTableEdgeLock(tw){
- const max=tw.scrollHeight-tw.clientHeight;
- tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
-}
-function fitTableViewport(){
- const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
- if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
- const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
- // iOS can move the visual viewport without firing a window resize. Keep the
- // table's scroll viewport inside both the visible screen and the fixed bar.
- const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
- tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
- updateTableEdgeLock(tw);
-}
-function scheduleTableViewportFit(){
- cancelAnimationFrame(tableFitFrame);
- tableFitFrame=requestAnimationFrame(fitTableViewport);
-}
-addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
-document.fonts?.ready.then(scheduleTableViewportFit);
-if(typeof ResizeObserver!=="undefined"){
- const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
- const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
- if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
-}
-/* 12 — Table organisation and drag-and-drop */
-let orgOn=false,dragging=false,orgFitCleanup=null;
-function enterOrg(){if(pgN!=="table")setPage("table");
- const l=L();$("#ss").hidden=true;orgOn=true;
- document.documentElement.classList.add("org");
- $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
- // Size only the existing scroll viewport to the real space between the table and Organize bar.
- let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
- const fit=()=>{if(!orgOn||!tw||!bar)return;
-  const r=tw.getBoundingClientRect(),b=bar.getBoundingClientRect();
-  const visibleBottom=vv?Math.min(b.top,vv.offsetTop+vv.height):Math.min(b.top,innerHeight);
-  const sticky=$(".stk"),visibleTop=Math.max(r.top,sticky?sticky.getBoundingClientRect().bottom:r.top);
-  const h=Math.max(120,Math.floor(visibleBottom-visibleTop));
-  tw.style.height=h+"px";tw.style.flex="0 0 "+h+"px";tw.style.maxHeight="none";tw.style.paddingBottom="0px";
+  const hijri=hijriDateForKey(k),hijriMarkup=hijri?`<span class="cd-hijri" title="${hijri.day} ${hijri.month} ${hijri.year} AH" aria-label="Hijri date ${hijri.day} ${hijri.month} ${hijri.year}">${hijri.day}</span>`:"";
+  cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${hijriMarkup}${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
  fit();schedule();addEventListener("resize",schedule,{passive:true});
