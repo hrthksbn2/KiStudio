@@ -227,32 +227,48 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  expect(await page.locator("#cal .cg").evaluate(el=>el.firstElementChild.tagName)).toBe(firstDay===5?"DIV":"SPAN");
 });
 
-test("Calendar Event Tag exposes only a Color control",async({page})=>{
+test("Calendar Gregorian and Hijri Tags expose only independent Color controls",async({page})=>{
  await page.goto("/Traku/index.html");
- const row=await page.evaluate(()=>{setStack=["calendar"];renderSet();return [...document.querySelector("#ss #sb #r-eventTag .setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))});
- expect(row).toEqual([{label:"Color",route:"el:eventTag:color"}]);
+ const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();return ["eventTag","hijriEventTag"].map(id=>({id,label:document.querySelector("#ss #sb #r-"+id+" .element-label-text")?.textContent.trim(),controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))}))});
+ expect(rows).toEqual([
+  {id:"eventTag",label:"Gregorian Date",controls:[{label:"Color",route:"el:eventTag:color"}]},
+  {id:"hijriEventTag",label:"Hijri Date",controls:[{label:"Color",route:"el:hijriEventTag:color"}]}
+ ]);
 });
 
-test("Calendar event markers appear on matching event dates and share the Event Tag color",async({page})=>{
+test("Calendar Gregorian and Hijri event markers use their own Tag colors",async({page})=>{
  await page.goto("/Traku/index.html");
- const result=await page.evaluate(()=>{cur=new Date(2027,0,1);render();return {cell:document.querySelector("#cal .cd.has-events"),count:document.querySelectorAll("#cal .cd-event-tag").length,listCount:document.querySelectorAll("#cal .cevent-pixel").length}});
+ const result=await page.evaluate(()=>{
+  S.ui.col={...(S.ui.col||{}),eventTag:"#123456",hijriEventTag:"#abcdef"};
+  cur=new Date(2027,0,1);render();
+  const greg=document.querySelector("#cal .cd-event-tag:not(.hijri-event-tag)");
+  const hijri=document.querySelector("#cal .cd-event-tag.hijri-event-tag");
+  return {cell:document.querySelector("#cal .cd.has-events"),count:document.querySelectorAll("#cal .cd-event-tag").length,listCount:document.querySelectorAll("#cal .cevent-pixel").length,gregColor:greg&&getComputedStyle(greg).backgroundColor,hijriColor:hijri&&getComputedStyle(hijri).backgroundColor,gregCount:document.querySelectorAll("#cal .cd-event-tag:not(.hijri-event-tag)").length,hijriCount:document.querySelectorAll("#cal .cd-event-tag.hijri-event-tag").length};
+ });
  expect(result.cell).not.toBeNull();
  expect(result.count).toBeGreaterThan(0);
  expect(result.count).toBe(result.listCount);
+ expect(result.gregCount).toBeGreaterThan(0);
+ expect(result.hijriCount).toBeGreaterThan(0);
+ expect(result.gregColor).toBe("rgb(18, 52, 86)");
+ expect(result.hijriColor).toBe("rgb(171, 205, 239)");
 });
 
-test("Calendar event appearance rows expose Font, Color, Size and Opacity controls",async({page})=>{
+test("Calendar Weekend and Event appearance controls target independent items",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
-  setStack=["calendar"];renderSet();document.querySelector("#ss").hidden=false;
-  return ["eventTitle","eventName","eventDate","eventInfo"].map(k=>{
-   const row=document.querySelector("#ss #sb #r-"+k);
-   return {id:k,controls:[...row.querySelectorAll(".setting-open")].map(b=>b.textContent.trim()),routes:[...row.querySelectorAll(".setting-open")].map(b=>b.dataset.go)};
-  });
+  setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false;
+  const full=["calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
+  const colorOnly=["eventTag","hijriEventTag"];
+  return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.go)})),colorOnly:colorOnly.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.go)}))};
  });
- expect(result).toHaveLength(4);
- for(const row of result){
+ expect(result.full).toHaveLength(6);
+ for(const row of result.full){
   expect(row.controls).toEqual(["Font","Color","Size","Opacity"]);
   expect(row.routes).toEqual(["el:"+row.id+":font","el:"+row.id+":color","el:"+row.id+":size","el:"+row.id+":opacity"]);
  }
+ expect(result.colorOnly).toEqual([
+  {id:"eventTag",controls:["Color"],routes:["el:eventTag:color"]},
+  {id:"hijriEventTag",controls:["Color"],routes:["el:hijriEventTag:color"]}
+ ]);
 });
