@@ -373,6 +373,16 @@ test("Calendar Weekend, Gregorian and Hijri appearance settings affect only thei
  expect(result.gregFont).toContain("Symtext");
  expect(result.hijriFont).toContain("IBM Plex Mono");
 });
+test("Calendar event Hijri dates use the requested short month names",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>({
+  months:["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Awwal","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qadah","Dhu al-Hijjah"].map(hijriMonthShort),
+  eventDate:(()=>{cur=new Date(2027,0,1);renderCal();return document.querySelector("#cal .cevent-hijri-date")?.textContent||""})()
+ }));
+ expect(result.months).toEqual(["mhr","sfr","raw","rak","jaw","jak","rjb","syb","rmd","swl","zkd","zhj"]);
+ expect(result.eventDate).toMatch(/^\\d+ (mhr|sfr|raw|rak|jaw|jak|rjb|syb|rmd|swl|zkd|zhj)$/);
+});
+
 test("Calendar Weekend and Event appearance controls target independent items",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
