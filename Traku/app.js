@@ -142,7 +142,7 @@ function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journal
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}updateJournalConfirmBar()}
 
 /* 04 — Appearance tokens and UI preferences */
-const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["hijriDate","--c-hijriDate",9,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventTitle","--c-eventTitle",11,7,40],["eventName","--c-eventName",12,7,40],["eventDate","--c-eventDate",11,7,40],["eventInfo","--c-eventInfo",10,7,40],["eventTag","--c-eventTag"]];
+const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["hijriDate","--c-hijriDate",9,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventTitle","--c-eventTitle",11,7,40],["eventName","--c-eventName",12,7,40],["eventDate","--c-eventDate",11,7,40],["eventInfo","--c-eventInfo",10,7,40],["eventTag","--c-eventTag"],["hijriEventTag","--c-hijriEventTag"]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext","Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
@@ -426,7 +426,7 @@ const SETTING_ELEMENTS={
  "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch","dclb"],"dash:list":["dhr"],
  "journal":["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
- "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","eventTag"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
+ "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","eventTitle","eventName","eventDate","eventInfo","eventTag","hijriEventTag"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
 };
 const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","eventTitle","eventName","eventDate","eventInfo","hijriDate","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
@@ -457,7 +457,7 @@ function renderSet(){
  const backupActions=document.querySelector(".backup-actions");if(backupActions)backupActions.hidden=pg!=="system:backup";
  const nav=(go,label,val="")=>`<button class="nr" data-go="${go}"><span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
  const list=items=>`<div class="nl">${items.join("")}</div>`;
- const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtime:"Time",kwd:"Weekdays",kdn:"Gregorian Date",hijriDate:"Hijri Date",kct:"Day Ticks",eventTitle:"Event Title",eventName:"Event Name",eventDate:"Event Date",eventInfo:"Event Info",eventTag:"Event Tag",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
+ const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtime:"Time",kwd:"Weekdays",kdn:"Gregorian Date",hijriDate:"Hijri Date",kct:"Day Ticks",eventTitle:"Event Title",eventName:"Event Name",eventDate:"Event Date",eventInfo:"Event Info",eventTag:"Event Tag",hijriEventTag:"Hijri Event Tag",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const settingRow=(k,displayName)=>{const name=typeof displayName==="string"?displayName:labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=!["timePicker","habitTitle","categoriesLabel"].includes(k),hasOpacity=OPACITY_KEYS.has(k);const group=(label,area,go,copy,paste,reset,pasteDisabled,slot,showReset=true)=>`<span class="setting-mini setting-mini-${area}${showReset?"":" no-reset"}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" aria-label="Copy ${label.toLowerCase()}" title="Copy">C</button><button type="button" class="setting-copy" data-${paste}="${k}" ${pasteDisabled?"disabled":""} aria-label="Paste ${label.toLowerCase()}" title="Paste">P</button>${showReset?`<button type="button" class="setting-copy setting-reset" data-${reset}="${k}" aria-label="Reset ${label.toLowerCase()}" title="Reset">↺</button>`:""}</span>`;if(k==="tk"){const mini=(label,go,cls,slot)=>`<span class="setting-mini setting-mini-plain ${cls}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button></span>`;return `<div class="setting-list-row has-subsettings tick-settings-row"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">Tick</span><i class="setting-color-preview" style="background:var(--c-tk,var(--ink))" aria-hidden="true"></i></span>${mini("Type","tick:type","setting-mini-type","a1")}${group("Size","size","el:tk:size","szc","szp","szreset",clipS==null,"a2")}${mini("Animation","tick:animation","setting-mini-animation","b2")}${group("Color","color","el:tk:color","cp","ps","creset",!clipC,"b1")}${group("Opacity","opacity","el:tk:opacity","ocp","ops","oreset",clipO==null,"a3")}</div>`;}const colorPreview=k==="timePicker"?"":`<i class="setting-color-preview" style="background:var(${k==="selectedItem"?"--c-selectedItem":(EL.find(e=>e[0]===k)||[])[1]||"--ink"},var(--ink))" aria-hidden="true"></i>`;const hasSize=SEPARATE_SIZE_KEYS.has(k)||k==="placeholderText";const keys=[...(hasSize?["size"]:[]),...(hasFont?["font"]:[]),...(hasOpacity?["opacity"]:[])];const colorOnly=hasColor&&!keys.length;const slots={},slotOrder=["a1","b1","a2","b2","a3","b3"];const displayOrder=[...(hasFont?["font"]:[]),...(hasColor?["color"]:[]),...(hasSize?["size"]:[]),...(hasOpacity?["opacity"]:[])];if(k==="placeholderText"){slots.font="a1";slots.color="b1";slots.size="a2";slots.opacity="b2"}else if(displayOrder.length===1){slots[displayOrder[0]]="a1"}else{let nextSlot=0;for(const key of keys){while(slotOrder[nextSlot]==="b1"&&hasColor)nextSlot++;if(slotOrder[nextSlot])slots[key]=slotOrder[nextSlot++]}if(hasColor)slots.color=colorOnly||k==="bg"?"a1":"b1"}const sizeGroup=hasSize?group("Size","size","el:"+k+":size","szc","szp","szreset",clipS==null,slots.size):"";const fontGroup=hasFont?group("Font","font","el:"+k+":font","fcopy","fpaste","freset",!clipFont,slots.font):"";const colorGroup=hasColor?group("Color","color","el:"+k+":color","cp","ps","creset",!clipC,slots.color,true):"";const opacityGroup=hasOpacity?group("Opacity","opacity","el:"+k+":opacity","ocp","ops","oreset",clipO==null,slots.opacity):"";return `<div class="setting-list-row has-subsettings${hasFont&&hasOpacity&&!sizeGroup?" has-opacity-row":""}${sizeGroup?" has-size-row":""}" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span>${colorPreview}</span>${fontGroup}${colorGroup}${sizeGroup}${opacityGroup}${k==="app"?`<span class="setting-mini setting-mini-plain" data-slot="b3"><button type="button" class="setting-open" data-app-toggle="1">${u.appEnabled===false?l.enable:l.disable}</button></span>`:""}</div>`;};
  const bubbleSettingRow=(k,name)=>{const v=u.col[k]||(k==="holdMain"?(u.col.ad||"#111111"):"#555555");return `<div class="setting-list-row has-subsettings" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span><i class="setting-color-preview" style="background:${v}" aria-hidden="true"></i></span><span class="setting-mini setting-mini-color" data-slot="a1"><button type="button" class="setting-open setting-open-color" data-sw="${k}">Color</button><button type="button" class="setting-copy" data-cp="${k}" aria-label="Copy color">C</button><button type="button" class="setting-copy" data-ps="${k}" ${clipC?"":"disabled"} aria-label="Paste color">P</button><button type="button" class="setting-copy setting-reset" data-creset="${k}" aria-label="Reset color">↺</button></span></div>`;};
  const key=pg.startsWith("cat:")?"cat_"+pg.split(":")[1]:pg.split(":")[1],setting=pg.split(":")[2],isSetting=(pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting)&&(EL.some(e=>e[0]===key)||key==="placeholderText"||key==="selectedItem"))||(pg.startsWith("cat:")&&setting==="color"&&!!catOf(key)),isElement=pg.startsWith("el:")&&!isSetting;
@@ -676,30 +676,30 @@ function renderDash(){
 /* 10 — Calendar and Malaysian event list */
 const CAL_EVENTS_2027=[
 ["01-01","New Year's Day","Melaka, Negeri Sembilan, Pahang, Perak, Penang, Sabah, Sarawak, Selangor, Federal Territories","holiday"],
-["01-06","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday"],
+["01-06","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday","hijri"],
 ["01-14","Birthday of the Yang di-Pertuan Besar of Negeri Sembilan","Negeri Sembilan","holiday"],
 ["01-22","Thaipusam","Johor, Kuala Lumpur, Putrajaya, Negeri Sembilan, Perak, Penang, Selangor","holiday"],
 ["02-01","Federal Territory Day","Kuala Lumpur, Labuan, Putrajaya","holiday"],
 ["02-06","Chinese New Year","All states","holiday"],
 ["02-07","Chinese New Year (Second Day)","All states except Kelantan and Terengganu; state holiday in Kelantan and Terengganu","holiday"],
-["02-08","Beginning of Ramadan","Johor, Kedah","holiday"],
+["02-08","Beginning of Ramadan","Johor, Kedah","holiday","hijri"],
 ["02-20","Independence Date Proclamation Day","Melaka","holiday"],
-["02-24","Nuzul Al-Quran","Kuala Lumpur, Labuan, Putrajaya, Kelantan, Pahang, Perak, Perlis, Penang, Selangor, Terengganu","holiday"],
+["02-24","Nuzul Al-Quran","Kuala Lumpur, Labuan, Putrajaya, Kelantan, Pahang, Perak, Perlis, Penang, Selangor, Terengganu","holiday","hijri"],
 ["03-04","Anniversary of the Installation of the Sultan of Terengganu","Terengganu","holiday"],
 ["03-08","International Women's Day","International observance","important"],
-["03-10","Hari Raya Aidilfitri","All states (subject to official confirmation)","holiday"],
-["03-11","Hari Raya Aidilfitri (Second Day)","All states (subject to official confirmation)","holiday"],
-["03-12","Hari Raya Aidilfitri (Third Day)","Melaka","holiday"],
+["03-10","Hari Raya Aidilfitri","All states (subject to official confirmation)","holiday","hijri"],
+["03-11","Hari Raya Aidilfitri (Second Day)","All states (subject to official confirmation)","holiday","hijri"],
+["03-12","Hari Raya Aidilfitri (Third Day)","Melaka","holiday","hijri"],
 ["03-23","Birthday of the Sultan of Johor","Johor","holiday"],
 ["03-26","Good Friday","Sabah, Sarawak","holiday"],
 ["03-30","Birthday of the Governor of Sabah","Sabah","holiday"],
 ["04-22","Earth Day","International observance","important"],
 ["04-26","Birthday of the Sultan of Terengganu","Terengganu","holiday"],
 ["05-01","Labour Day","All states","holiday"],
-["05-16","Day of Arafah","Kelantan, Terengganu","holiday"],
-["05-17","Hari Raya Haji","All states (subject to official confirmation)","holiday"],
+["05-16","Day of Arafah","Kelantan, Terengganu","holiday","hijri"],
+["05-17","Hari Raya Haji","All states (subject to official confirmation)","holiday","hijri"],
 ["05-17","Birthday of the Raja of Perlis","Perlis","holiday"],
-["05-18","Hari Raya Haji (Second Day)","Kelantan, Terengganu; subject to state holiday arrangements in Kedah and Perlis","holiday"],
+["05-18","Hari Raya Haji (Second Day)","Kelantan, Terengganu; subject to state holiday arrangements in Kedah and Perlis","holiday","hijri"],
 ["05-20","Wesak Day","All states","holiday"],
 ["05-22","Hol Day of the Late Sultan Ahmad Shah","Pahang","holiday"],
 ["05-30","Kaamatan Festival","Sabah, Labuan","holiday"],
@@ -707,7 +707,7 @@ const CAL_EVENTS_2027=[
 ["06-01","Gawai Dayak Festival","Sarawak","holiday"],
 ["06-02","Gawai Dayak Festival (Second Day)","Sarawak","holiday"],
 ["06-05","World Environment Day","International observance","important"],
-["06-06","Awal Muharram (Islamic New Year)","All states","holiday"],
+["06-06","Awal Muharram (Islamic New Year)","All states","holiday","hijri"],
 ["06-07","Official Birthday of the Yang di-Pertuan Agong","All states","holiday"],
 ["06-20","Birthday of the Sultan of Kedah","Kedah","holiday"],
 ["07-07","Anniversary of George Town's UNESCO World Heritage Inscription","Penang","holiday"],
@@ -715,7 +715,7 @@ const CAL_EVENTS_2027=[
 ["07-11","Hol Day of the Late Sultan Iskandar","Johor","holiday"],
 ["07-22","Sarawak Independence Day","Sarawak","holiday"],
 ["07-30","Birthday of the Sultan of Pahang","Pahang","holiday"],
-["08-15","Mawlid (Prophet Muhammad's Birthday)","All states","holiday"],
+["08-15","Mawlid (Prophet Muhammad's Birthday)","All states","holiday","hijri"],
 ["08-24","Birthday of the Governor of Melaka","Melaka","holiday"],
 ["08-31","National Day","All states","holiday"],
 ["09-08","International Literacy Day","International observance","important"],
@@ -729,7 +729,7 @@ const CAL_EVENTS_2027=[
 ["12-01","World AIDS Day","International observance","important"],
 ["12-11","Birthday of the Sultan of Selangor","Selangor","holiday"],
 ["12-25","Christmas Day","All states","holiday"],
-["12-26","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday"]
+["12-26","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday","hijri"]
 ];
 const HIJRI_2027_STARTS=[
  ["2027-01-01",22,"Rajab",1448],
@@ -760,11 +760,11 @@ function renderCal(){
  let cells="";for(let i=0;i<first;i++)cells+="<span></span>";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),we=[0,6].includes(new Date(y,m,d).getDay()),fu=k>tk,p=Math.round(100*dayPct(k,ids)),cnt=(S.logs[k]||[]).filter(id=>ids.includes(id)).length;
   const dayEvents=y===2027?CAL_EVENTS_2027.filter(e=>e[0]===p2(m+1)+"-"+p2(d)):[];
-  const tags=dayEvents.map(()=>'<i class="cd-event-tag" aria-hidden="true"></i>').join("");
+  const tags=dayEvents.map(e=>'<i class="cd-event-tag'+(e[4]==="hijri"?' hijri-event-tag':'')+'" aria-hidden="true"></i>').join("");
   const hijri=hijriDateForKey(k),hijriMarkup=hijri?`<span class="cd-hijri" title="${hijri.day} ${hijri.month} ${hijri.year} AH" aria-label="Hijri date ${hijri.day} ${hijri.month} ${hijri.year}">${hijri.day}</span>`:"";
   cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${hijriMarkup}${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
  const monthEvents=y===2027?CAL_EVENTS_2027.filter(e=>+e[0].slice(0,2)===m+1):[];
- const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day";return `<div class="cevent"><i class="cevent-pixel"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
+ const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="holiday"?"Public Holiday":"Important Day";return `<div class="cevent"><i class="cevent-pixel${e[4]==="hijri"?" hijri-event-tag":""}"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
  const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">No events listed for this month.</div>'}</div></section>`;
  $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${Array.from({length:7},(_,i)=>(startDay+i)%7).map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
 /* 11 — Dashboard cards and statistics */
