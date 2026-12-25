@@ -29,18 +29,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .lg{display:inline-flex;align-items:center;height:30px;padding:0 12px;border:1.5px solid var(--c-lg);color:var(--c-lg);border-radius:15px;background:none;font-size:var(--s-lg,8px);font-weight:800;cursor:pointer}
 .tw{margin:0 -16px;-webkit-overflow-scrolling:touch}
-/* Day & Date stays at the table header; the Week row scrolls normally. */
-#tw{overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}#tw table{height:100%}
+/* The table scrolls independently; Write Journal lives in a separate dock below it. */
+.table-shell{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0;width:100%}
+#tw{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;isolation:isolate;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#tw table{width:max-content;min-width:100%;height:auto;table-layout:fixed}
 #tw thead tr:last-child{position:sticky;top:0;z-index:14;background:var(--bg)}
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child th.nm{z-index:16}
-/* Keep Write Journal locked to the table viewport edge, directly above the fixed Bottom Bar. */
-#tw tfoot>tr>th,#tw tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
-#tw tfoot>tr>th.nm{z-index:16}
-/* Freeze Sleep together with Write Journal; its existing bottom gridline separates the two rows. */
-#tw tbody[data-default-item="s"]>tr.default-time-row.s{position:sticky;bottom:36px;z-index:13;background:var(--bg)}
-#tw tbody[data-default-item="s"]>tr.default-time-row.s>th.nm{z-index:15}
+.write-dock{display:flex;flex:0 0 36px;align-items:stretch;min-width:0;height:36px;margin:0 -16px;overflow:hidden;background:var(--bg)}
+.write-label{display:flex;flex:0 0 120px;align-items:center;width:120px;height:36px;min-width:120px;overflow:hidden;border-right:1.5px solid var(--th);background:var(--bg)}
+.write-days{flex:1 1 auto;min-width:0;height:36px;overflow:hidden}
+.write-days table{width:max-content;min-width:0;table-layout:fixed;transform:translate3d(0,0,0);will-change:transform}
+.write-days td{border-bottom:0}
+.write-dock .jr{height:36px!important}
+.write-dock .jr>td{height:36px!important;border-bottom:0!important}
+.org .write-dock{display:none}
 
 
 
@@ -715,6 +719,9 @@ html.org #tw{max-height:none;overflow:auto}
 
 
 html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+html.table-page #app{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;padding-bottom:64px}
+html.table-page #app>.stk,html.table-page #app>.hst{flex:0 0 auto}
+html.table-page #v{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
 
 
 
