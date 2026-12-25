@@ -282,8 +282,27 @@ const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
 function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
-function pkUI(){const mode=pk.querySelector("[data-au]");if(mode){mode.hidden=pkK!=="tk";mode.setAttribute("aria-pressed",String(!S.ui.col.tk));}const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
- k[0].style.left=H/360*100+"%";k[0].style.top="50%";k[1].style.left=Sv*100+"%";k[1].style.top="50%";k[2].style.left=V*100+"%";k[2].style.top="50%"}
+function pickerBaseColor(k){
+ const category=catOf(k);if(category)return category.col;
+ const saved=S.ui.col&&S.ui.col[k];if(typeof saved==="string"&&/^#[0-9a-f]{6}$/i.test(saved))return saved;
+ if(k==="tk")return tk0();
+ if(k==="holdMain")return S.ui.col.ad||"#111111";
+ if(k==="holdSecond")return "#555555";
+ if(k==="placeholderText"||k==="selectedItem")return curHex("--ink");
+ const item=EL.find(e=>e[0]===k);return item?curHex(item[1]):"#555555";
+}
+function syncPickerColor(color){const value=typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:"#555555";[H,Sv,V]=x2h(value)}
+function pkUI(){
+ const mode=pk.querySelector("[data-au]");
+ if(mode){mode.hidden=pkK!=="tk";mode.setAttribute("aria-pressed",String(!S.ui.col.tk))}
+ const knobs=pk.querySelectorAll(".knob"),gray=h2x(H,0,V),fullSaturation=h2x(H,1,V),fullBrightness=h2x(H,Sv,1),current=h2x(H,Sv,V);
+ pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${fullSaturation})`;
+ pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${fullBrightness})`;
+ pk.querySelector("#pkCC").value=current.toUpperCase();
+ knobs[0].style.left=(H/360*100)+"%";knobs[0].style.top="50%";
+ knobs[1].style.left=(Sv*100)+"%";knobs[1].style.top="50%";
+ knobs[2].style.left=(V*100)+"%";knobs[2].style.top="50%";
+}
 function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))};
  el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);mv(e);el.onpointermove=mv});
  el.addEventListener("pointerup",()=>{el.onpointermove=null});
@@ -295,8 +314,7 @@ function setC(){const x=h2x(H,Sv,V),cc=catOf(pkK);if(cc){cc.col=x;render()}else 
 function openPk(k){
  if(pkK===k){pk.remove();pkK=null;return}
  pkK=k;$("#r-"+k).appendChild(pk);pk.querySelector("[data-pkpaste]").disabled=!clipC;pk.querySelector(".category-delete-confirm")?.remove();pk.querySelector("[data-cat-delete]")?.remove();const category=catOf(k);if(category){pk.insertAdjacentHTML("beforeend",`<div class="category-delete-actions"><button type="button" class="btn ghost" data-cat-delete="${category.id}">Delete category</button><div class="category-delete-confirm" hidden><button type="button" class="btn ghost" data-cat-delete-cancel="1">Cancel</button><button type="button" class="btn" data-cat-delete-confirm="${category.id}">Confirm</button></div></div>`);}
- const v=(EL.find(e=>e[0]===k)||[])[1],cc=catOf(k);
- const saved=cc?cc.col:S.ui.col[k];if(saved&&/^#[0-9a-fA-F]{6}$/.test(saved)){[H,Sv,V]=x2h(saved)}else{H=Math.random()*360;Sv=1;V=.5}pkUI()}
+ syncPickerColor(pickerBaseColor(k));pkUI()}
 pk.addEventListener("change",e=>{if(e.target.id!=="pkCC")return;const v=e.target.value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){[H,Sv,V]=x2h(v.startsWith("#")?v:"#"+v);setC()}else pkUI()});
 const tickCategoryMode=document.createElement("button");tickCategoryMode.type="button";tickCategoryMode.className="mb";tickCategoryMode.dataset.au="tk";tickCategoryMode.hidden=true;tickCategoryMode.textContent=L().au;pk.prepend(tickCategoryMode);
 let pixelAudio=null;
@@ -1056,7 +1074,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.cd){if(t.dataset.arm){S.cats=S.cats.filter(c=>c.id!==d.cd);setStack=setStack.filter(x=>x!=="cat:"+d.cd);save();render();renderSet();return}t.dataset.arm=1;t.textContent=L().dc;return}
  if(d.tkcolorreset){S.ui.col=S.ui.col||{};delete S.ui.col.tk;const sw=$("#r-tk .swb");if(sw)sw.style.background=tkbg();if(pkK==="tk"){[H,Sv,V]=x2h(tk0());pkUI()}applyUI();save();return}
  if(d.tksizereset){S.ui.sz=S.ui.sz||{};delete S.ui.sz.tk;const input=$("#r-tk [data-z=tk]");if(input){input.value=26;input.nextElementSibling.textContent="26px"}applyUI();save();return}
- if(d.au){delete S.ui.col.tk;$("#r-tk .swb").style.background=tkbg();if(pkK==="tk"){[H,Sv,V]=x2h(tk0());pkUI()}applyUI();save();return}
+ if(d.au){delete S.ui.col.tk;$("#r-tk .swb").style.background=tkbg();if(pkK==="tk"){syncPickerColor(tk0());pkUI()}applyUI();save();return}
  if(d.szc){const e=EL.find(x=>x[0]===d.szc);clipS=d.szc==="ln"?(S.ui.ln||1):(S.ui.sz[d.szc]||(d.szc==="placeholderText"||d.szc==="selectedItem"?14:e[2]));document.querySelectorAll("[data-szp]").forEach(b=>{b.disabled=false;const v=b.querySelector(".szv");if(v)v.textContent=clipS+"px"});return}
  if(d.szp){if(clipS==null)return;const e=EL.find(x=>x[0]===d.szp),v=d.szp==="ln"?Math.max(.5,Math.min(4,clipS)):(d.szp==="placeholderText"||d.szp==="selectedItem")?Math.max(8,Math.min(d.szp==="selectedItem"?32:24,clipS)):Math.max(e[3],Math.min(e[4],clipS)),i=$("#sb [data-z]");if(d.szp==="ln")S.ui.ln=v;else S.ui.sz[d.szp]=v;if(i){i.value=v;i.nextElementSibling.textContent=v+"px"}applyUI();save();return}
  if(d.szreset){S.ui.sz=S.ui.sz||{};delete S.ui.sz[d.szreset];applyUI();save();renderSet();return}
