@@ -67,17 +67,22 @@ test("Short table stays at the bottom without freezing its final three rows",asy
  expect(Math.abs(m.table.bottom-m.viewport.bottom)).toBeLessThan(2);
  expect(m.table.bottom).toBeLessThanOrEqual(m.bar.top+2);
 });
-test("Mini Bottom Bar does not pin the last three table rows",async({page})=>{
+test("Legacy Mini preference cannot change the permanent Full table layout",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.addInitScript(({state})=>localStorage.setItem("tabiat.v1",JSON.stringify(state)),{state:stateFor(40,"mini")});
  await page.goto("/Traku/index.html");
- await expect.poll(()=>page.evaluate(()=>document.documentElement.dataset.barStyle)).toBe("mini");
+ await expect(page.locator(".bar")).toBeVisible();
  await expect(page.locator("#bottomDock")).toHaveCount(0);
+ await expect(page.locator("#tw tfoot tr.write-journal-anchor")).toHaveCount(1);
+ expect(await page.evaluate(()=>document.documentElement.hasAttribute("data-bar-style"))).toBe(false);
  const tw=page.locator("#tw");
  await tw.evaluate(el=>{el.scrollTop=el.scrollHeight});
+ await page.waitForTimeout(50);
  const m=await page.evaluate(()=>{
-  const t=document.querySelector("#tw"),bar=document.querySelector(".bar"),write=document.querySelector("#tw tfoot tr.write-journal-anchor");
-  return {write:write.getBoundingClientRect().toJSON(),tw:t.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON()};
+  const t=document.querySelector("#tw"),bar=document.querySelector(".bar"),write=document.querySelector("#tw tfoot tr.write-journal-anchor th");
+  return {write:write.getBoundingClientRect().toJSON(),tw:t.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),sticky:getComputedStyle(write).position};
  });
+ expect(m.sticky).toBe("sticky");
+ expect(Math.abs(m.write.bottom-m.bar.top)).toBeLessThan(2);
  expect(Math.abs(m.write.bottom-m.tw.bottom)).toBeLessThan(2);
 });
