@@ -59,6 +59,29 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
 });
 
+
+test("TODAY TEXT has independent Font, Color, Size and Opacity settings",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.sz=S.ui.sz||{};S.ui.opacity=S.ui.opacity||{};S.ui.fonts=S.ui.fonts||{};
+  S.ui.col.jtoday="#FF0000";S.ui.sz.jtoday=14;S.ui.opacity.jtoday=55;S.ui.fonts.jtoday="Inter";
+  applyUI();setStack=["ui","pages","journal"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const row=page.locator("#ss #sb #r-jtoday");
+ await expect(row).toHaveCount(1);
+ await expect(row.locator(".element-label-text")).toHaveText("TODAY TEXT");
+ await expect(row.locator(".setting-mini")).toHaveCount(4);
+ for(const sub of ["font","color","size","opacity"])await expect(row.locator('[data-go="el:jtoday:'+sub+'"]')).toBeVisible();
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ const today=page.locator("#journalDate .today-label");
+ await expect(today).toHaveText(" · TODAY");
+ await expect(today).toHaveCSS("font-size","14px");
+ expect(await today.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
+ expect(await today.evaluate(el=>getComputedStyle(el).color)).not.toBe(await page.locator("#journalDate").evaluate(el=>getComputedStyle(el).color));
+ await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()-1);openJournal(key(d),false)});
+ await expect(page.locator("#journalDate .today-label")).toHaveCount(0);
+});
+
 test("Settings navigation rows match collapsed expandable row height",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false});
