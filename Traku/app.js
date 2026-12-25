@@ -289,7 +289,17 @@ function pickerBaseColor(k){
  if(k==="holdMain")return S.ui.col.ad||"#111111";
  if(k==="holdSecond")return "#555555";
  if(k==="placeholderText"||k==="selectedItem")return curHex("--ink");
- const item=EL.find(e=>e[0]===k);return item?curHex(item[1]):"#555555";
+ const item=EL.find(e=>e[0]===k);if(!item)return "#555555";
+ const rootValue=getComputedStyle(document.documentElement).getPropertyValue(item[1]).trim();
+ if(rootValue)return curHex(item[1]);
+ const fallback={
+  cn:"--ink",tw:"--ink",ts:"--ink",wb:"--th",wk:"--c-dt",rl:"--c-nm",hijriDate:"--c-kwd",
+  calendarWeekend:"--c-kbs",calendarWeekdays:"--c-kbs",
+  jhead:"--ink",jdate:"--ink",jtime:"--mute",jtext:"--ink",jline:"#808080",jcardbg:"--bg",jcardborder:"--line",jcl:"--mute",jcv:"--ink",jhint:"--mute",jblank:"--ink",jwritten:"--ac",
+  hcb:"--on-hd",hcf:"--on-hd",di:"--ink",sbg:"--bg",shd:"--ink",sit:"--ink",stx:"--ink",sbt:"--ink",sln:"--line",confirmBtn:"#222222",timePicker:"--ink",
+  eventTitle:"--ink",eventLabel:"--ink",eventGregorianDate:"--c-kwd",eventHijriDate:"--c-kwd",eventInfo:"--c-kwd",eventTag:"--ac",hijriEventTag:"--ac"
+ }[k]||"--ink";
+ return fallback[0]==="#"?fallback:curHex(fallback);
 }
 function syncPickerColor(color){const value=typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:"#555555";[H,Sv,V]=x2h(value)}
 function pkUI(){
