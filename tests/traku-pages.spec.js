@@ -380,7 +380,7 @@ test("Calendar event Hijri dates use the requested short month names",async({pag
   eventDate:(()=>{cur=new Date(2027,0,1);renderCal();return document.querySelector("#cal .cevent-hijri-date")?.textContent||""})()
  }));
  expect(result.months).toEqual(["mhr","sfr","raw","rak","jaw","jak","rjb","syb","rmd","swl","zkd","zhj"]);
- expect(result.eventDate).toMatch(/^\\d+ (mhr|sfr|raw|rak|jaw|jak|rjb|syb|rmd|swl|zkd|zhj)$/);
+ expect(result.eventDate).toMatch(/^\d+ (mhr|sfr|raw|rak|jaw|jak|rjb|syb|rmd|swl|zkd|zhj)$/);
 });
 
 test("Calendar Weekend and Event appearance controls target independent items",async({page})=>{
