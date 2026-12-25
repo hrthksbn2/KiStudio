@@ -35,8 +35,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tw thead th{background:var(--bg)}
 #tw table th.nm{position:sticky;left:0;z-index:8;background:var(--bg);background-clip:padding-box}
 #tw thead tr:last-child th.nm{z-index:16}
-/* Keep Write Journal locked to the table viewport edge, directly above the fixed Bottom Bar. */
-#tw tfoot>tr>th,#tw tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
+/* Keep the complete Write Journal row anchored to the bottom edge of the table viewport. */
+#tw tfoot>tr{position:sticky;bottom:0;z-index:14}
+#tw tfoot>tr>th,#tw tfoot>tr>td{position:sticky;bottom:0;background:var(--bg)}
 #tw tfoot>tr>th.nm{z-index:16}
 
 
