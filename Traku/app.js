@@ -117,31 +117,34 @@ function render(){
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),available=k<=tk,isToday=k===tk;const entry=S.journals[k],written=!!(entry&&((entry.title||"").trim()||(entry.text||"").trim()));pastJ+=`<td>${available?`<button type="button" class="jcell ${written?"written":"blank"}" data-journal="${k}" aria-label="${l.pastJournal}, ${d} ${l.mo[m]}">${bookIcon}</button>`:""}</td>`;editJ+=`<td>${available?`<button type="button" class="jcell" data-journal-edit="${k}" aria-label="${l.writeJournal}, ${d} ${l.mo[m]}">${pencilIcon}</button>`:""}</td>`}
  const wakeRow=`<tbody class="default-items" data-default-item="w"><tr class="tzr default-time-row w"><th scope="row" class="nm"><span class="tl">${l.tmw}</span></th>${rw}</tr></tbody>`,sleepRow=`<tbody class="default-items" data-default-item="s"><tr class="tzr default-time-row s"><th scope="row" class="nm"><span class="tl">${l.tms}</span></th>${rs}</tr></tbody>`;
  if(!S.habits.length)bd=`<tbody class="empty-habits"><tr><td class="none" colspan="${n+1}">${l.none}</td></tr></tbody>`;
- $("#v").innerHTML=`<div class="tw" id="tw"><table><thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}<tfoot><tr class="jr"><th class="nm"><span class="cl2">Write</span></th>${editJ}</tr></tfoot></table></div>`;
- $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
+ const colgroup=`<colgroup><col style="width:120px">${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
+ const dayColgroup=`<colgroup>${Array.from({length:n},()=>'<col style="width:36px">').join("")}</colgroup>`;
+ $("#v").innerHTML=`<div class="table-shell"><div class="tw" id="tw"><table>${colgroup}<thead><tr class="wkr"><th class="nm"><span class="cl2">${l.wkl}</span></th>${wr}</tr><tr class="jr"><th class="nm"><span class="cl2">Journal</span></th>${pastJ}</tr><tr><th class="nm"><span class="cl2">${l.dd}</span></th>${hd}</tr></thead>${wakeRow}${bd}${sleepRow}</table></div><div class="write-dock" id="writeDock"><div class="write-label"><span class="cl2">Write</span></div><div class="write-days" id="writeDays"><table>${dayColgroup}<tbody><tr class="jr">${editJ}</tr></tbody></table></div></div></div>`;
  const tw=$("#tw");
+ $("#v").querySelectorAll("button[data-tm]").forEach(b=>b.addEventListener("click",e=>{if(orgOn)return;e.preventDefault();e.stopPropagation();openTime(b.dataset.tm,b.dataset.k)}));
  if(scr){scr=false;tw.scrollLeft=(y===now.getFullYear()&&m===now.getMonth())?Math.max(0,(now.getDate()-3)*36):0}
  else tw.scrollLeft=sl;
- fitTableViewport();
- tw.addEventListener("scroll",()=>updateTableEdgeLock(tw),{passive:true});
- updateTableEdgeLock(tw);
+ const writeDays=$("#writeDays table");
+ const syncWriteDays=()=>{if(writeDays)writeDays.style.transform=`translate3d(${-tw.scrollLeft}px,0,0)`};
+ tw.addEventListener("scroll",syncWriteDays,{passive:true});
+ syncWriteDays();
 }
 
 let activeJournalKey=null,activeJournalEditable=false,journalInitialValue="";
 function journalDateLabel(k){const d=new Date(k+"T00:00:00"),l=L();return l.wdf[d.getDay()]+", "+d.getDate()+" "+l.mo[d.getMonth()]+" "+d.getFullYear()}
 function journalCurrentValue(){return JSON.stringify([$("#journalTitle").value.trim(),$("#journalText").value])}
 function journalHasChanges(){return activeJournalEditable&&journalCurrentValue()!==journalInitialValue}
-function journalIsToday(){return activeJournalKey===key(new Date())}
+
 function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=!journalHasChanges();$("#journalConfirmCancel").innerHTML=actionText("cancel");$("#journalConfirmSave").innerHTML=actionText("save")}
 function cancelJournalEdit(){closeJournal();render()}
-function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");$("#journalDate").textContent=journalDateLabel(k)+(isToday?" · TODAY":"");$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);$("#journalSwipeHint").textContent=S.lang==="ms"?"← Semalam · SWIPE · Esok →":"← Yesterday · SWIPE · Tomorrow →";const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
+function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");const dateLabel=$("#journalDate");dateLabel.textContent=journalDateLabel(k);if(isToday){const todayLabel=document.createElement("span");todayLabel.className="today-label";todayLabel.textContent=" · TODAY";dateLabel.appendChild(todayLabel)}$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);$("#journalSwipeHint").textContent=S.lang==="ms"?"← Semalam · SWIPE · Esok →":"← Yesterday · SWIPE · Tomorrow →";const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
 function editJournal(){activeJournalEditable=true;$("#journalTitle").readOnly=false;const area=$("#journalText");area.readOnly=false;area.placeholder=L().writeJournal;$("#journalEdit").hidden=true;updateJournalConfirmBar();$("#journalTitle").focus({preventScroll:true})}
 function closeJournal(){$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");document.body.style.overflow="";barUI()}
 function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journals[k]||{createdAt:new Date().toISOString()};if(!entry.createdAt)entry.createdAt=new Date().toISOString();entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[k]=entry;save();closeJournal();render()}
 function requestJournalClose(){if(!journalHasChanges()){closeJournal();return}updateJournalConfirmBar()}
 
 /* 04 — Appearance tokens and UI preferences */
-const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40]];
+const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["hijriDate","--c-hijriDate",9,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["calendarWeekend","--c-calendarWeekend",12,7,40],["calendarWeekdays","--c-calendarWeekdays"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["jhint","--c-jhint",11,7,40],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["expandArrow","--c-expandArrow",12,8,32],["sln","--c-sln"],["confirmBtn","--c-confirmBtn",12,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventTitle","--c-eventTitle",11,7,40],["eventLabel","--c-eventLabel",12,7,40],["eventGregorianDate","--c-eventGregorianDate",11,7,40],["eventHijriDate","--c-eventHijriDate",10,7,40],["eventInfo","--c-eventInfo",10,7,40],["evBirthday","--c-evBirthday",12,7,40],["evPublicHoliday","--c-evPublicHoliday",12,7,40],["evIslamicEvent","--c-evIslamicEvent",12,7,40],["evReligiousFestival","--c-evReligiousFestival",12,7,40],["evCulturalFestival","--c-evCulturalFestival",12,7,40],["evNationalDay","--c-evNationalDay",12,7,40],["evInternationalDay","--c-evInternationalDay",12,7,40],["evAwarenessDay","--c-evAwarenessDay",12,7,40],["evFamilyAppreciation","--c-evFamilyAppreciation",12,7,40],["jtoday","--c-jtoday",20,7,40]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext","Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
@@ -199,8 +202,9 @@ function applyUI(){
   for(const group of ["col","sz","opacity","fonts"])if(u[group].sit==null&&u[group].stx!=null)u[group].sit=u[group].stx;
   for(const group of ["col","sz","opacity","fonts"])delete u[group].stx;
   for(const group of ["col","sz","fonts","opacity"])if(u[group].rl==null&&u[group].di!=null)u[group].rl=u[group].di;
+  for(const group of ["col","sz","opacity","fonts"]){if(u[group].eventGregorianDate==null&&u[group].eventDate!=null)u[group].eventGregorianDate=u[group].eventDate;if(u[group].eventLabel==null&&u[group].eventName!=null)u[group].eventLabel=u[group].eventName;}
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
- if(!u.hl)u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!u.hc)u.hc=["pd","ws","sd","st","tt","bd"];
+ if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");
  r.setProperty("--placeholder-opacity",((u.opacity.placeholderText!=null?u.opacity.placeholderText:60)/100).toString());
@@ -219,10 +223,10 @@ function applyUI(){
  document.documentElement.dataset.tks=u.tick||"circle";
  u.aw!=null?r.setProperty("--arw",u.aw):r.removeProperty("--arw");
  u.ln?r.setProperty("--ln",u.ln+"px"):r.removeProperty("--ln");
- document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",kct:".cd small",jhead:"#journalTitle",jdate:".jmeta div",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
+ document.body.style.fontFamily="";for(const c of FONT_CATS)r.removeProperty("--font-"+c.id);let fs=document.getElementById("element-font-rules");if(!fs){fs=document.createElement("style");fs.id="element-font-rules";document.head.appendChild(fs)}const targets={placeholderText:"input::placeholder,textarea::placeholder",timePicker:"#tsh .sheet",twd:"thead th.td i",tdd:"thead th.td b",calendarWeekend:".cd.we b",categoriesLabel:"#sh #cl",app:".app",yr:".yr",mo:".hd h1",ar:".nv",nm:"th.nm button,#sh #shT",dt:"thead th b",wd:"thead th i",cn:".cl",tw:".tmb.w",ts:".tmb.s",wk:".wkh span",rl:".cl2,.tl",dcl:".fc small",dcv:".fc b",dcs:".fc span",dhd:".dh",dhr:".hb span",kwd:".cwh i",kdn:".cd b",hijriDate:".cd-hijri",kct:".cd small",eventTitle:".cevents-title",eventLabel:".cevent-name",eventGregorianDate:".cevent-gregorian-date",eventHijriDate:".cevent-hijri-date",eventInfo:".cevent-meta",evBirthday:".cindicator-row[data-category=\"evBirthday\"] .cindicator-label",evPublicHoliday:".cindicator-row[data-category=\"evPublicHoliday\"] .cindicator-label",evIslamicEvent:".cindicator-row[data-category=\"evIslamicEvent\"] .cindicator-label",evReligiousFestival:".cindicator-row[data-category=\"evReligiousFestival\"] .cindicator-label",evCulturalFestival:".cindicator-row[data-category=\"evCulturalFestival\"] .cindicator-label",evNationalDay:".cindicator-row[data-category=\"evNationalDay\"] .cindicator-label",evInternationalDay:".cindicator-row[data-category=\"evInternationalDay\"] .cindicator-label",evAwarenessDay:".cindicator-row[data-category=\"evAwarenessDay\"] .cindicator-label",evFamilyAppreciation:".cindicator-row[data-category=\"evFamilyAppreciation\"] .cindicator-label",jhead:"#journalTitle",jdate:".jmeta div",jtoday:".jmeta .today-label",jtime:".jmeta small",jtext:"#journalText",jcl:".jsummary small",jcv:".jsummary b",jhint:"#journalSwipeHint",confirmBtn:".confirm-button",expandArrow:"#ss #sb .setting-list-row.has-subsettings .element-label-arrow",hcf:".sb",di:".tw table th.nm .cl2",shd:"#ss .sheet h2,#catPrompt .sheet h2",sit:"#ss .nr span,#ss .lb,#ss .sub,#ss .setting-name,#ss .element-label-text,#catPrompt .category-choice span,#catPrompt .category-add-toggle span",sbt:"#ss .mb,#ss .bkb"};
 const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
  const inheritedSettingsFont=["shd","sit","sbt"].includes(k)&&FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
- const inheritedFont=(k==="twd"||k==="tdd")?(FONT_OPTIONS.includes(u.fonts.wd)?u.fonts.wd:"Plus Jakarta Sans"):inheritedSettingsFont;
+ const inheritedFont=k==="jtoday"?(FONT_OPTIONS.includes(u.fonts.jdate)?u.fonts.jdate:"Plus Jakarta Sans"):(k==="twd"||k==="tdd")?(FONT_OPTIONS.includes(u.fonts.wd)?u.fonts.wd:"Plus Jakarta Sans"):inheritedSettingsFont;
   const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedFont;
  const scale=FONT_NORMALIZATION[font]||1,entry=EL.find(e=>e[0]===k);
  if(k==="timePicker")return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;--ts-font-scale:calc(var(--s-timePicker,16px)/16*${scale})!important}`;
@@ -280,8 +284,37 @@ const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
 function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
-function pkUI(){const mode=pk.querySelector("[data-au]");if(mode){mode.hidden=pkK!=="tk";mode.setAttribute("aria-pressed",String(!S.ui.col.tk));}const k=pk.querySelectorAll(".knob");gray=h2x(H,0,V),sat=h2x(H,Sv,V),bright=h2x(H,Sv,1);pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${sat})`;pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${bright})`;pk.querySelector("#pkCC").value=h2x(H,Sv,V).toUpperCase();
- k[0].style.left=H/360*100+"%";k[0].style.top="50%";k[1].style.left=Sv*100+"%";k[1].style.top="50%";k[2].style.left=V*100+"%";k[2].style.top="50%"}
+function pickerBaseColor(k){
+ const category=catOf(k);if(category)return category.col;
+ const saved=S.ui.col&&S.ui.col[k];if(typeof saved==="string"&&/^#[0-9a-f]{6}$/i.test(saved))return saved;
+ if(k==="tk")return tk0();
+ if(k==="holdMain")return S.ui.col.ad||"#111111";
+ if(k==="holdSecond")return "#555555";
+ if(k==="placeholderText"||k==="selectedItem")return curHex("--ink");
+ const item=EL.find(e=>e[0]===k);if(!item)return "#555555";
+ const rootValue=getComputedStyle(document.documentElement).getPropertyValue(item[1]).trim();
+ if(rootValue)return curHex(item[1]);
+ const fallback={
+  cn:"--ink",tw:"--ink",ts:"--ink",wb:"--th",wk:"--c-dt",rl:"--c-nm",hijriDate:"--c-kwd",
+  calendarWeekend:"--c-kbs",calendarWeekdays:"--c-kbs",
+  jhead:"--ink",jdate:"--ink",jtime:"--mute",jtext:"--ink",jline:"#808080",jcardbg:"--bg",jcardborder:"--line",jcl:"--mute",jcv:"--ink",jhint:"--mute",jblank:"--ink",jwritten:"--ac",
+  hcb:"--on-hd",hcf:"--on-hd",di:"--ink",sbg:"--bg",shd:"--ink",sit:"--ink",stx:"--ink",sbt:"--ink",sln:"--line",confirmBtn:"#222222",timePicker:"--ink",
+  eventTitle:"--ink",eventLabel:"--ink",eventGregorianDate:"--c-kwd",eventHijriDate:"--c-kwd",eventInfo:"--c-kwd"
+ }[k]||"--ink";
+ return fallback[0]==="#"?fallback:curHex(fallback);
+}
+function syncPickerColor(color){const value=typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color)?color:"#555555";[H,Sv,V]=x2h(value)}
+function pkUI(){
+ const mode=pk.querySelector("[data-au]");
+ if(mode){mode.hidden=pkK!=="tk";mode.setAttribute("aria-pressed",String(!S.ui.col.tk))}
+ const knobs=pk.querySelectorAll(".knob"),gray=h2x(H,0,V),fullSaturation=h2x(H,1,V),fullBrightness=h2x(H,Sv,1),current=h2x(H,Sv,V);
+ pk.querySelector(".sat").style.background=`linear-gradient(to right,${gray},${fullSaturation})`;
+ pk.querySelector(".bri").style.background=`linear-gradient(to right,#000,${fullBrightness})`;
+ pk.querySelector("#pkCC").value=current.toUpperCase();
+ knobs[0].style.left=(H/360*100)+"%";knobs[0].style.top="50%";
+ knobs[1].style.left=(Sv*100)+"%";knobs[1].style.top="50%";
+ knobs[2].style.left=(V*100)+"%";knobs[2].style.top="50%";
+}
 function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)))};
  el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);mv(e);el.onpointermove=mv});
  el.addEventListener("pointerup",()=>{el.onpointermove=null});
@@ -293,8 +326,7 @@ function setC(){const x=h2x(H,Sv,V),cc=catOf(pkK);if(cc){cc.col=x;render()}else 
 function openPk(k){
  if(pkK===k){pk.remove();pkK=null;return}
  pkK=k;$("#r-"+k).appendChild(pk);pk.querySelector("[data-pkpaste]").disabled=!clipC;pk.querySelector(".category-delete-confirm")?.remove();pk.querySelector("[data-cat-delete]")?.remove();const category=catOf(k);if(category){pk.insertAdjacentHTML("beforeend",`<div class="category-delete-actions"><button type="button" class="btn ghost" data-cat-delete="${category.id}">Delete category</button><div class="category-delete-confirm" hidden><button type="button" class="btn ghost" data-cat-delete-cancel="1">Cancel</button><button type="button" class="btn" data-cat-delete-confirm="${category.id}">Confirm</button></div></div>`);}
- const v=(EL.find(e=>e[0]===k)||[])[1],cc=catOf(k);
- const saved=cc?cc.col:S.ui.col[k];if(saved&&/^#[0-9a-fA-F]{6}$/.test(saved)){[H,Sv,V]=x2h(saved)}else{H=Math.random()*360;Sv=1;V=.5}pkUI()}
+ syncPickerColor(pickerBaseColor(k));pkUI()}
 pk.addEventListener("change",e=>{if(e.target.id!=="pkCC")return;const v=e.target.value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){[H,Sv,V]=x2h(v.startsWith("#")?v:"#"+v);setC()}else pkUI()});
 const tickCategoryMode=document.createElement("button");tickCategoryMode.type="button";tickCategoryMode.className="mb";tickCategoryMode.dataset.au="tk";tickCategoryMode.hidden=true;tickCategoryMode.textContent=L().au;pk.prepend(tickCategoryMode);
 let pixelAudio=null;
@@ -424,12 +456,12 @@ const SETTING_ELEMENTS={
  "home:table":["tk","bg","we","td","ln","wb","rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts","jblank","jwritten","timePicker"],
  "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch","dclb"],"dash:list":["dhr"],
- "journal":["jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
- "calendar":["kwd","kdn","kct","kfl","kbs","ktd"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
+ "journal":["jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
+ "calendar":["kwd","kdn","hijriDate","kct","kbs","ktd","calendarWeekend","calendarWeekdays","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"],"settings":["sbg","shd","sit","sbt","sln","confirmBtn"]
 };
-const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","jhead","jdate","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
+const FONT_KEYS=new Set(["placeholderText","confirmBtn","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","evBirthday","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation","hijriDate","jhead","jdate","jtoday","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","expandArrow"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
-const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","jhead","jdate","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
+const OPACITY_KEYS=new Set(["confirmBtn","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","kfl","kbs","ktd","calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","hijriDate","jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","expandArrow"]);
 /* Theme Installer draft palette — separate from active UI customisations. */
 const THEME_DRAFT_KEY="traku_theme_installer_draft_v1";
 const THEME_ROLE_DEFS=[
@@ -446,9 +478,11 @@ let themeDraft=readThemeDraft(),themeOpenRole=null;
 function saveThemeDraft(){try{localStorage.setItem(THEME_DRAFT_KEY,JSON.stringify(themeDraft))}catch(e){}}
 function themeSetDraft(i,value){if(i<0||i>=themeDraft.length)return;const v=String(value||"").trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){themeDraft[i]=(v.startsWith("#")?v:"#"+v).toUpperCase();saveThemeDraft();themeUpdateRow(i)}}
 function themeUpdateRow(i){const row=document.querySelector('[data-theme-role-row="'+i+'"]');if(!row)return;const color=themeDraft[i];const input=row.querySelector("[data-theme-cc]"),preview=row.querySelector(".theme-color-preview");if(input&&document.activeElement!==input)input.value=color;if(preview)preview.style.background=color||"transparent";if(themeOpenRole===i)themeSyncPicker(i)}
-function themeSyncPicker(i){const row=document.querySelector('[data-theme-role-row="'+i+'"]');if(!row)return;const color=themeDraft[i]||"#808080",[h,s,v]=x2h(color);const hue=row.querySelector("[data-theme-h]"),sat=row.querySelector("[data-theme-s]"),bri=row.querySelector("[data-theme-b]");if(!hue||!sat||!bri)return;hue.value=Math.round(h);sat.value=Math.round(s*100);bri.value=Math.round(v*100);const gray=h2x(h,0,v),full=h2x(h,1,v),bright=h2x(h,s,1);row.querySelector(".theme-sat-track").style.background="linear-gradient(to right,"+gray+","+full+")";row.querySelector(".theme-bri-track").style.background="linear-gradient(to right,#000,"+bright+")";row.querySelector('[data-theme-h-out]').textContent=Math.round(h)+"°";row.querySelector('[data-theme-s-out]').textContent=Math.round(s*100)+"%";row.querySelector('[data-theme-b-out]').textContent=Math.round(v*100)+"%"}
-function themeInstallerMarkup(){return '<div class="theme-installer">'+THEME_ROLE_DEFS.map((role,i)=>{const color=themeDraft[i]||"",open=themeOpenRole===i;return '<div class="theme-role-row" data-theme-role-row="'+i+'"><div class="theme-role-head"><span class="theme-role-name" data-theme-toggle="'+i+'">'+role.name+'</span><input class="theme-cc-input" type="text" maxlength="7" placeholder="#______" value="'+color+'" data-theme-cc="'+i+'" aria-label="'+role.name+' color code" spellcheck="false" autocapitalize="characters"><i class="theme-color-preview" style="background:'+(color||"transparent")+'" aria-label="Color preview"></i><button class="theme-role-toggle" type="button" data-theme-toggle="'+i+'" aria-expanded="'+open+'" aria-label="'+(open?"Close":"Open")+' '+role.name+' color picker">'+(open?"⌄":">")+'</button></div>'+(open?'<div class="theme-role-picker"><label>Hue <output data-theme-h-out>0°</output></label><div class="theme-hue-track"><input type="range" min="0" max="360" step="1" value="0" data-theme-h="'+i+'" aria-label="'+role.name+' hue"></div><label>Saturation <output data-theme-s-out>0%</output></label><div class="theme-sat-track"><input type="range" min="0" max="100" step="1" value="0" data-theme-s="'+i+'" aria-label="'+role.name+' saturation"></div><label>Brightness <output data-theme-b-out>50%</output></label><div class="theme-bri-track"><input type="range" min="0" max="100" step="1" value="50" data-theme-b="'+i+'" aria-label="'+role.name+' brightness"></div><p class="theme-role-hint">'+role.hint+'</p></div>':"")+'</div>'}).join("")+'</div><div class="theme-installer-actions"><button type="button" class="btn confirm-button" data-theme-cancel>'+actionText("cancel")+'</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Preview Layout</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Install Theme</button></div><p class="theme-installer-note">Preview Layout and Install Theme will be enabled after Color Mapping and Full UI Preview are completed.</p>'}
+function themeSyncPicker(i){const row=document.querySelector('[data-theme-role-row="'+i+'"]');if(!row)return;const color=themeDraft[i]||"#808080",[h,s,v]=x2h(color);const hue=row.querySelector("[data-theme-h]"),sat=row.querySelector("[data-theme-s]"),bri=row.querySelector("[data-theme-b]");if(!hue||!sat||!bri)return;hue.value=h;sat.value=s*100;bri.value=v*100;const gray=h2x(h,0,v),full=h2x(h,1,v),bright=h2x(h,s,1);row.querySelector(".theme-sat-track").style.background="linear-gradient(to right,"+gray+","+full+")";row.querySelector(".theme-bri-track").style.background="linear-gradient(to right,#000,"+bright+")";row.querySelector('[data-theme-h-out]').textContent=Math.round(h)+"°";row.querySelector('[data-theme-s-out]').textContent=Math.round(s*100)+"%";row.querySelector('[data-theme-b-out]').textContent=Math.round(v*100)+"%"}
+function themeInstallerMarkup(){return '<div class="theme-installer">'+THEME_ROLE_DEFS.map((role,i)=>{const color=themeDraft[i]||"",open=themeOpenRole===i;return '<div class="theme-role-row" data-theme-role-row="'+i+'"><div class="theme-role-head"><span class="theme-role-name" data-theme-toggle="'+i+'">'+role.name+'</span><input class="theme-cc-input" type="text" maxlength="7" placeholder="#______" value="'+color+'" data-theme-cc="'+i+'" aria-label="'+role.name+' color code" spellcheck="false" autocapitalize="characters"><i class="theme-color-preview" style="background:'+(color||"transparent")+'" aria-label="Color preview"></i><button class="theme-role-toggle" type="button" data-theme-toggle="'+i+'" aria-expanded="'+open+'" aria-label="'+(open?"Close":"Open")+' '+role.name+' color picker">'+(open?"⌄":">")+'</button></div>'+(open?'<div class="theme-role-picker"><label>Hue <output data-theme-h-out>0°</output></label><div class="theme-hue-track"><input type="range" min="0" max="360" step="any" value="0" data-theme-h="'+i+'" aria-label="'+role.name+' hue"></div><label>Saturation <output data-theme-s-out>0%</output></label><div class="theme-sat-track"><input type="range" min="0" max="100" step="any" value="0" data-theme-s="'+i+'" aria-label="'+role.name+' saturation"></div><label>Brightness <output data-theme-b-out>50%</output></label><div class="theme-bri-track"><input type="range" min="0" max="100" step="any" value="50" data-theme-b="'+i+'" aria-label="'+role.name+' brightness"></div><p class="theme-role-hint">'+role.hint+'</p></div>':"")+'</div>'}).join("")+'</div><div class="theme-installer-actions"><button type="button" class="btn confirm-button" data-theme-cancel>'+actionText("cancel")+'</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Preview Layout</button><button type="button" class="btn" disabled title="Available after color mapping and full UI preview are ready">Install Theme</button></div><p class="theme-installer-note">Preview Layout and Install Theme will be enabled after Color Mapping and Full UI Preview are completed.</p>'}
 /* 07 — Settings navigation and controls */
+const CALENDAR_TAG_CATEGORIES=[{"label":"Birthday","key":"evBirthday","color":"#E6A23C"},{"label":"Public Holiday","key":"evPublicHoliday","color":"#D94B4B"},{"label":"Islamic Event","key":"evIslamicEvent","color":"#2F9D72"},{"label":"Religious Festival","key":"evReligiousFestival","color":"#8B65C7"},{"label":"Cultural Festival","key":"evCulturalFestival","color":"#D47A38"},{"label":"National Day","key":"evNationalDay","color":"#3976C8"},{"label":"International Day","key":"evInternationalDay","color":"#2696A5"},{"label":"Awareness Day","key":"evAwarenessDay","color":"#C45B91"},{"label":"Family & Appreciation","key":"evFamilyAppreciation","color":"#A07855"}];
+const CALENDAR_EVENT_CATEGORY_KEYS=Object.fromEntries(CALENDAR_TAG_CATEGORIES.map(item=>[item.label,item.key]));
 const FONT_OPTIONS=FONTS;
 function renderSet(){
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
@@ -456,25 +490,28 @@ function renderSet(){
  const backupActions=document.querySelector(".backup-actions");if(backupActions)backupActions.hidden=pg!=="system:backup";
  const nav=(go,label,val="")=>`<button class="nr" data-go="${go}"><span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
  const list=items=>`<div class="nl">${items.join("")}</div>`;
- const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtime:"Time",kwd:"Weekdays",kdn:"Day Number",kct:"Day Ticks",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
+ const labelFor=k=>{const custom={selectedItem:"Selected Item",hd:"Background",we:"Weekend Background",td:"Today Cell",ln:"Grid Line",rl:"Row",nm:"Habit",cn:"Category",wd:"Weekday Letters",wk:"Week Number",dt:"Dates",twd:"Today Letter",tdd:"Today Date",jblank:"Empty",jwritten:"Written",bar:"Background",jhead:"Title",jdate:"Day & Date",jtoday:"TODAY TEXT",jtime:"Time",kwd:"Weekdays",kdn:"Gregorian Date",hijriDate:"Hijri Date",kct:"Day Ticks",eventTitle:"Title",eventLabel:"Label",eventGregorianDate:"Gregorian Date",eventHijriDate:"Hijri Date",eventInfo:"Info",sbg:"Background",shd:"Header",sit:"Item Names",sbt:"Buttons",sln:"Dividers",confirmBtn:"Confirm Button",expandArrow:"Expand Arrow",habitTitle:"New Habit",categoriesLabel:"Categories",placeholderText:"Placeholder Text"};if(custom[k])return custom[k];if(k==="timePicker")return "Time & Date";const i=EL.findIndex(e=>e[0]===k);return i>=0?l.el[i]:k};
  const settingRow=(k,displayName)=>{const name=typeof displayName==="string"?displayName:labelFor(k),hasFont=FONT_KEYS.has(k),hasColor=!["timePicker","habitTitle","categoriesLabel"].includes(k),hasOpacity=OPACITY_KEYS.has(k);const group=(label,area,go,copy,paste,reset,pasteDisabled,slot,showReset=true)=>`<span class="setting-mini setting-mini-${area}${showReset?"":" no-reset"}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button><button type="button" class="setting-copy" data-${copy}="${k}" aria-label="Copy ${label.toLowerCase()}" title="Copy">C</button><button type="button" class="setting-copy" data-${paste}="${k}" ${pasteDisabled?"disabled":""} aria-label="Paste ${label.toLowerCase()}" title="Paste">P</button>${showReset?`<button type="button" class="setting-copy setting-reset" data-${reset}="${k}" aria-label="Reset ${label.toLowerCase()}" title="Reset">↺</button>`:""}</span>`;if(k==="tk"){const mini=(label,go,cls,slot)=>`<span class="setting-mini setting-mini-plain ${cls}" data-slot="${slot}"><button type="button" class="setting-open" data-go="${go}">${label}</button></span>`;return `<div class="setting-list-row has-subsettings tick-settings-row"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">Tick</span><i class="setting-color-preview" style="background:var(--c-tk,var(--ink))" aria-hidden="true"></i></span>${mini("Type","tick:type","setting-mini-type","a1")}${group("Size","size","el:tk:size","szc","szp","szreset",clipS==null,"a2")}${mini("Animation","tick:animation","setting-mini-animation","b2")}${group("Color","color","el:tk:color","cp","ps","creset",!clipC,"b1")}${group("Opacity","opacity","el:tk:opacity","ocp","ops","oreset",clipO==null,"a3")}</div>`;}const colorPreview=k==="timePicker"?"":`<i class="setting-color-preview" style="background:var(${k==="selectedItem"?"--c-selectedItem":(EL.find(e=>e[0]===k)||[])[1]||"--ink"},var(--ink))" aria-hidden="true"></i>`;const hasSize=SEPARATE_SIZE_KEYS.has(k)||k==="placeholderText";const keys=[...(hasSize?["size"]:[]),...(hasFont?["font"]:[]),...(hasOpacity?["opacity"]:[])];const colorOnly=hasColor&&!keys.length;const slots={},slotOrder=["a1","b1","a2","b2","a3","b3"];const displayOrder=[...(hasFont?["font"]:[]),...(hasColor?["color"]:[]),...(hasSize?["size"]:[]),...(hasOpacity?["opacity"]:[])];if(k==="placeholderText"){slots.font="a1";slots.color="b1";slots.size="a2";slots.opacity="b2"}else if(displayOrder.length===1){slots[displayOrder[0]]="a1"}else{let nextSlot=0;for(const key of keys){while(slotOrder[nextSlot]==="b1"&&hasColor)nextSlot++;if(slotOrder[nextSlot])slots[key]=slotOrder[nextSlot++]}if(hasColor)slots.color=colorOnly||k==="bg"?"a1":"b1"}const sizeGroup=hasSize?group("Size","size","el:"+k+":size","szc","szp","szreset",clipS==null,slots.size):"";const fontGroup=hasFont?group("Font","font","el:"+k+":font","fcopy","fpaste","freset",!clipFont,slots.font):"";const colorGroup=hasColor?group("Color","color","el:"+k+":color","cp","ps","creset",!clipC,slots.color,true):"";const opacityGroup=hasOpacity?group("Opacity","opacity","el:"+k+":opacity","ocp","ops","oreset",clipO==null,slots.opacity):"";return `<div class="setting-list-row has-subsettings${hasFont&&hasOpacity&&!sizeGroup?" has-opacity-row":""}${sizeGroup?" has-size-row":""}" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span>${colorPreview}</span>${fontGroup}${colorGroup}${sizeGroup}${opacityGroup}${k==="app"?`<span class="setting-mini setting-mini-plain" data-slot="b3"><button type="button" class="setting-open" data-app-toggle="1">${u.appEnabled===false?l.enable:l.disable}</button></span>`:""}</div>`;};
  const bubbleSettingRow=(k,name)=>{const v=u.col[k]||(k==="holdMain"?(u.col.ad||"#111111"):"#555555");return `<div class="setting-list-row has-subsettings" id="r-${k}"><span class="setting-name setting-layer-toggle" data-layer-toggle="1" role="button" tabindex="0" aria-expanded="false"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${name}</span><i class="setting-color-preview" style="background:${v}" aria-hidden="true"></i></span><span class="setting-mini setting-mini-color" data-slot="a1"><button type="button" class="setting-open setting-open-color" data-sw="${k}">Color</button><button type="button" class="setting-copy" data-cp="${k}" aria-label="Copy color">C</button><button type="button" class="setting-copy" data-ps="${k}" ${clipC?"":"disabled"} aria-label="Paste color">P</button><button type="button" class="setting-copy setting-reset" data-creset="${k}" aria-label="Reset color">↺</button></span></div>`;};
  const key=pg.startsWith("cat:")?"cat_"+pg.split(":")[1]:pg.split(":")[1],setting=pg.split(":")[2],isSetting=(pg.startsWith("el:")&&["font","size","opacity","color"].includes(setting)&&(EL.some(e=>e[0]===key)||key==="placeholderText"||key==="selectedItem"))||(pg.startsWith("cat:")&&setting==="color"&&!!catOf(key)),isElement=pg.startsWith("el:")&&!isSetting;
- const titles={"hl":"Layout","":"Settings","ui":"UI","theme-installer":"Theme Installer","pages":"Pages","cats":"Categories","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","tick:type":"Type","tick:animation":"Animation","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files"};
+ const titles={"hl":"Layout","":"Settings","ui":"UI","theme-installer":"Theme Installer","pages":"Pages","cats":"Categories","timepicker":"Time & Date Picker","home":"Home","settings":"Settings Appearance","tick:type":"Type","tick:animation":"Animation","home:header":"Header","home:table":"Table","home:bar":"Bottom Bar","dash":"Dashboard","dash:cards":"Cards","dash:graph":"Graph","dash:list":"List","journal":"Journal","calendar":"Calendar","calendar:tag":"Tag","calendar:startDay":"Start Day","popup":"Popup Bubble","themes":"Save Themes","system":"System","system:lang":l.lg,"system:backup":"Backup Files"};
  const ttl=isElement?labelFor(key):isSetting?({font:"Font",size:"Size",opacity:"Opacity",color:"Color"}[setting]):(titles[pg]||(pg.startsWith("cat:")?l.ca:l.se));
  $("#ssT").innerHTML=(pg?`<button class="bkb" data-bk="1" aria-label="${l.bk}">\u2039</button>`:"")+ttl;
 
  let h="";
  if(pg==="")h=list([nav("ui","UI"),nav("system","System")]);
  else if(pg==="ui")h=list([nav("pages","Pages"),nav("theme-installer","Theme Installer"),nav("themes","Save Themes")]);
-  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("home:bar","Bottom Bar"),nav("cats","Categories"),nav("settings","Settings")]);
+  else if(pg==="pages")h=list([nav("home","Home"),nav("dash","Dashboard"),nav("journal","Journal"),nav("calendar","Calendar"),nav("cats","Categories"),nav("settings","Settings")]);
 
- else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table")]);
+ else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
  else if(pg==="home:header")h=`<div class="nl dashboard-settings"><p class="lb">Header</p>${[settingRow("hd","Background"),...SETTING_ELEMENTS[pg].filter(k=>k!=="hd").map(settingRow)].join("")}<p class="lb">Card</p>${[settingRow("hcb","Background"),settingRow("hcf","Text"),nav("hl","Layout")].join("")}</div>`;
  else if(pg==="home:table")h=`<div class="nl dashboard-settings"><p class="lb">Table</p>${["tk","bg","we","td","ln","wb"].map(settingRow).join("")}<p class="lb">Label</p>${["rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts"].map(settingRow).join("")}<p class="lb">Journal Icon</p>${["jblank","jwritten"].map(settingRow).join("")}<p class="lb">Clock</p>${settingRow("timePicker")}</div>`;
  else if(pg==="home:bar")h=`<div class="nl dashboard-settings">${SETTING_ELEMENTS[pg].map(settingRow).join("")}${bubbleSettingRow("holdMain","Selected Bubble")}${bubbleSettingRow("holdSecond","Other Bubble")}</div>`;
  else if(pg==="settings")h=list([...SETTING_ELEMENTS[pg].slice(0,3).map(settingRow),settingRow("selectedItem","Selected Item"),...SETTING_ELEMENTS[pg].slice(3).map(settingRow),settingRow("placeholderText"),settingRow("expandArrow")]);
  else if(pg==="dash")h=`<div class="nl dashboard-settings"><p class="lb">Cards</p>${SETTING_ELEMENTS["dash:cards"].map(settingRow).join("")}<p class="lb">Graph</p>${SETTING_ELEMENTS["dash:graph"].map(settingRow).join("")}<p class="lb">List</p>${SETTING_ELEMENTS["dash:list"].map(settingRow).join("")}</div>`;
+ else if(pg==="calendar")h=`<div class="nl dashboard-settings"><p class="lb">General</p>${[nav("calendar:startDay","Start Day"),settingRow("kbs","Day Background"),settingRow("calendarWeekend","Weekend Background"),settingRow("calendarWeekdays","Weekdays Background"),settingRow("kdn","Gregorian Date"),settingRow("hijriDate","Hijri Date"),settingRow("kct","Day Ticks"),settingRow("ktd","Today Outline")].join("")}<p class="lb">Event</p>${[settingRow("eventTitle","Title"),settingRow("eventLabel","Label"),settingRow("eventGregorianDate","Gregorian Date"),settingRow("eventHijriDate","Hijri Date"),settingRow("eventInfo","Info")].join("")}${nav("calendar:tag","Tag")}</div>`;
+ else if(pg==="calendar:tag")h=`<div class="nl dashboard-settings">${CALENDAR_TAG_CATEGORIES.map(item=>settingRow(item.key,item.label)).join("")}</div>`;
+ else if(pg==="calendar:startDay"){const startDay=u.startDay||"monday";h=list(["sunday","monday","friday"].map(day=>`<button type="button" class="nr lr calendar-start-day-choice" data-start-day="${day}" aria-pressed="${startDay===day}"><span>${day[0].toUpperCase()+day.slice(1)}</span></button>`));}
  else if(SETTING_ELEMENTS[pg])h=list(SETTING_ELEMENTS[pg].map(settingRow));
 
  else if(pg==="theme-installer")h=themeInstallerMarkup();
@@ -486,7 +523,7 @@ function renderSet(){
  else if(pg==="hl")h=`<div class="hl-settings ${u.hcards===false?"off":""}"><div class="slots">${u.hc.map(id=>`<span>${HCODE[id]}</span>`).join("")}</div>${u.hc.map((cu,i)=>`<div class="rw"><div class="rh"><span>${i+1} · ${l["n_"+cu]}</span></div><div class="fs sl2">${HC.map(id=>`<button type="button" data-hs="${i}:${id}" aria-pressed="${cu===id}">${l["s_"+id]}</button>`).join("")}</div></div>`).join("")}</div>`;
  else if(pg==="weekend")h=rowHTML("we");
  else if(pg==="tick:type")h=`<div class="fs tick-shapes">${["circle","square","x","box","check"].map((k,i)=>`<button type="button" data-ts="${k}" aria-label="${l["s"+(i+1)]}" title="${l["s"+(i+1)]}" aria-pressed="${(u.tick||"circle")===k}"><span class="shp shp-${k}"></span></button>`).join("")}</div>`;
- else if(pg==="tick:animation")h=`<div class="fs"><button data-tick-animation="bubble" aria-pressed="${(u.tickAnimation||"bubble")==="bubble"}">Bubble</button><button data-tick-animation="light" aria-pressed="${u.tickAnimation==="light"}">Light</button></div>`;
+ else if(pg==="tick:animation")h=`<div class="fs tick-animation-options"><button type="button" data-tick-animation="bubble" aria-pressed="${(u.tickAnimation||"bubble")==="bubble"}">bubble</button><button type="button" data-tick-animation="light" aria-pressed="${u.tickAnimation==="light"}">light</button></div>`;
  else if(pg==="cats")h=S.cats.length?S.cats.map(c=>`<button type="button" class="category-settings-row" id="r-cat_${c.id}" data-go="cat:${c.id}:color"><span class="category-settings-name"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">${esc(c.n)}</span></span><i class="category-settings-preview" style="background:${c.col}" aria-hidden="true"></i></button>`).join("")+`<button class="btn ghost" data-ac="1" style="width:100%;margin-top:12px">+ ${l.ac}</button>`:`<p class="sub">${l.c0}</p><button class="btn ghost" data-ac="1" style="width:100%;margin-top:12px">+ ${l.ac}</button>`;
  else if(pg.startsWith("cat:")&&setting==="color"){const c=catOf(key);h=c?`<div class="category-rename-row"><input id="categoryRenameName" type="text" maxlength="30" placeholder="Rename category" aria-label="Rename category"><button type="button" class="theme-symbol-action" data-crename-save="${c.id}" aria-label="Save category name" title="Save">S</button><button type="button" class="theme-symbol-action" data-crename-cancel="1" aria-label="Cancel rename" title="Cancel">X</button></div><div class="rw" id="r-${key}"><div class="rh"><span>Color</span><button class="swb" data-sw="${key}" style="background:${c.col}" aria-label="${esc(c.n)} color"></button><button type="button" class="setting-copy" data-cp="${key}" aria-label="${l.cp} ${l.ca} color" title="${l.cp}">C</button><button type="button" class="setting-copy" data-ps="${key}" ${clipC?"":"disabled"} aria-label="${l.ps} ${l.ca} color" title="${l.ps}">P<i style="background:${clipC||"transparent"}"></i></button></div></div>`:"";}
 
@@ -577,7 +614,7 @@ function clearTime(){
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
-function barUI(){const l=L();document.documentElement.dataset.pg=pgN;
+function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
  const journalOpen=!$("#journalPage").hidden,home=journalOpen||pgN!=="table";$("#ad .add svg").innerHTML=home?IC.tbl:IC.add;$("#ad").setAttribute("aria-label",home?"Home":l.add);}
 function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render()}
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
@@ -672,71 +709,114 @@ function renderDash(){
  ${dashSorted().map(h=>{const v=hPct(h,3);return `<button class="hb${dashHabit===h.id?" on":""}" data-dh="${h.id}" style="--ck:${hcl(h)}"><span class="hb-label">${esc(h.n)}</span><i class="hb-bar"><u style="width:${v}%"></u></i><span class="hb-pct">${v}%</span></button>`}).join("")}</div>`}
 /* 10 — Calendar and Malaysian event list */
 const CAL_EVENTS_2027=[
-["01-01","Tahun Baharu","Melaka, N. Sembilan, Pahang, Perak, Pulau Pinang, Sabah, Sarawak, Selangor, Wilayah Persekutuan","cuti"],
-["01-06","Israk dan Mikraj","Kedah, N. Sembilan, Perlis, Terengganu","cuti"],
-["01-14","Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan","N. Sembilan","cuti"],
-["01-22","Hari Thaipusam","Johor, Kuala Lumpur, Putrajaya, N. Sembilan, Perak, Pulau Pinang, Selangor","cuti"],
-["02-01","Hari Wilayah Persekutuan","Kuala Lumpur, Labuan, Putrajaya","cuti"],
-["02-06","Tahun Baharu Cina","Semua negeri","cuti"],
-["02-07","Tahun Baharu Cina (Hari Kedua)","Semua negeri kecuali Kelantan dan Terengganu; cuti negeri di Kelantan dan Terengganu","cuti"],
-["02-08","Awal Ramadan","Johor, Kedah","cuti"],
-["02-20","Hari Pengisytiharan Tarikh Kemerdekaan","Melaka","cuti"],
-["02-24","Hari Nuzul Al-Quran","Kuala Lumpur, Labuan, Putrajaya, Kelantan, Pahang, Perak, Perlis, Pulau Pinang, Selangor, Terengganu","cuti"],
-["03-04","Hari Ulang Tahun Pertabalan Sultan Terengganu","Terengganu","cuti"],
-["03-08","Hari Wanita Antarabangsa","Peringatan antarabangsa","penting"],
-["03-10","Hari Raya Puasa","Semua negeri (tertakluk pengesahan)","cuti"],
-["03-11","Hari Raya Puasa (Hari Kedua)","Semua negeri (tertakluk pengesahan)","cuti"],
-["03-12","Hari Raya Puasa (Hari Ketiga)","Melaka","cuti"],
-["03-23","Hari Keputeraan Sultan Johor","Johor","cuti"],
-["03-26","Good Friday","Sabah, Sarawak","cuti"],
-["03-30","Hari Jadi Yang di-Pertua Negeri Sabah","Sabah","cuti"],
-["04-22","Hari Bumi","Peringatan antarabangsa","penting"],
-["04-26","Hari Keputeraan Sultan Terengganu","Terengganu","cuti"],
-["05-01","Hari Pekerja","Semua negeri","cuti"],
-["05-16","Hari Arafah","Kelantan, Terengganu","cuti"],
-["05-17","Hari Raya Qurban","Semua negeri (tertakluk pengesahan)","cuti"],
-["05-17","Hari Ulang Tahun Keputeraan Raja Perlis","Perlis","cuti"],
-["05-18","Hari Raya Qurban (Hari Kedua)","Kelantan, Terengganu; Kedah dan Perlis mengikut cuti negeri","cuti"],
-["05-20","Hari Wesak","Semua negeri","cuti"],
-["05-22","Hari Hol Almarhum Sultan Ahmad Shah","Pahang","cuti"],
-["05-30","Pesta Kaamatan","Sabah, Labuan","cuti"],
-["05-31","Pesta Kaamatan (Hari Kedua)","Sabah, Labuan","cuti"],
-["06-01","Perayaan Hari Gawai Dayak","Sarawak","cuti"],
-["06-02","Perayaan Hari Gawai Dayak (Hari Kedua)","Sarawak","cuti"],
-["06-05","Hari Alam Sekitar Sedunia","Peringatan antarabangsa","penting"],
-["06-06","Awal Muharam (Maal Hijrah)","Semua negeri","cuti"],
-["06-07","Hari Keputeraan Rasmi Yang di-Pertuan Agong","Semua negeri","cuti"],
-["06-20","Hari Keputeraan Sultan Kedah","Kedah","cuti"],
-["07-07","Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia","Pulau Pinang","cuti"],
-["07-10","Hari Jadi Yang di-Pertua Negeri Pulau Pinang","Pulau Pinang","cuti"],
-["07-11","Hari Hol Almarhum Sultan Iskandar","Johor","cuti"],
-["07-22","Hari Kemerdekaan Sarawak","Sarawak","cuti"],
-["07-30","Hari Keputeraan Sultan Pahang","Pahang","cuti"],
-["08-15","Maulidur Rasul","Semua negeri","cuti"],
-["08-24","Hari Jadi Yang di-Pertua Negeri Melaka","Melaka","cuti"],
-["08-31","Hari Kebangsaan","Semua negeri","cuti"],
-["09-08","Hari Literasi Antarabangsa","Peringatan antarabangsa","penting"],
-["09-16","Hari Malaysia","Semua negeri","cuti"],
-["09-29","Hari Keputeraan Sultan Kelantan","Kelantan","cuti"],
-["09-30","Hari Keputeraan Sultan Kelantan (Hari Kedua)","Kelantan","cuti"],
-["10-09","Hari Jadi Yang di-Pertua Negeri Sarawak","Sarawak","cuti"],
-["10-28","Hari Deepavali","Semua negeri kecuali Sarawak (tertakluk pengesahan)","cuti"],
-["11-05","Hari Keputeraan Sultan Perak","Perak","cuti"],
-["11-20","Hari Kanak-Kanak Sedunia","Peringatan antarabangsa","penting"],
-["12-01","Hari AIDS Sedunia","Peringatan antarabangsa","penting"],
-["12-11","Hari Keputeraan Sultan Selangor","Selangor","cuti"],
-["12-25","Hari Krismas","Semua negeri","cuti"],
-["12-26","Israk dan Mikraj","Kedah, N. Sembilan, Perlis, Terengganu","cuti"]
+["01-01","New Year's Day","Melaka, Negeri Sembilan, Pahang, Perak, Penang, Sabah, Sarawak, Selangor, Federal Territories","holiday"],
+["01-06","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday","hijri"],
+["01-14","Birthday of the Yang di-Pertuan Besar of Negeri Sembilan","Negeri Sembilan","holiday"],
+["01-22","Thaipusam","Johor, Kuala Lumpur, Putrajaya, Negeri Sembilan, Perak, Penang, Selangor","holiday"],
+["02-01","Federal Territory Day","Kuala Lumpur, Labuan, Putrajaya","holiday"],
+["02-06","Chinese New Year","All states","holiday"],
+["02-07","Chinese New Year (Second Day)","All states except Kelantan and Terengganu; state holiday in Kelantan and Terengganu","holiday"],
+["02-08","Beginning of Ramadan","Johor, Kedah","holiday","hijri"],
+["02-20","Independence Date Proclamation Day","Melaka","holiday"],
+["02-24","Nuzul Al-Quran","Kuala Lumpur, Labuan, Putrajaya, Kelantan, Pahang, Perak, Perlis, Penang, Selangor, Terengganu","holiday","hijri"],
+["03-04","Anniversary of the Installation of the Sultan of Terengganu","Terengganu","holiday"],
+["03-08","International Women's Day","International observance","important"],
+["03-10","Hari Raya Aidilfitri","All states (subject to official confirmation)","holiday","hijri"],
+["03-11","Hari Raya Aidilfitri (Second Day)","All states (subject to official confirmation)","holiday","hijri"],
+["03-12","Hari Raya Aidilfitri (Third Day)","Melaka","holiday","hijri"],
+["03-23","Birthday of the Sultan of Johor","Johor","holiday"],
+["03-26","Good Friday","Sabah, Sarawak","holiday"],
+["03-30","Birthday of the Governor of Sabah","Sabah","holiday"],
+["04-22","Earth Day","International observance","important"],
+["04-26","Birthday of the Sultan of Terengganu","Terengganu","holiday"],
+["05-01","Labour Day","All states","holiday"],
+["05-16","Day of Arafah","Kelantan, Terengganu","holiday","hijri"],
+["05-17","Hari Raya Haji","All states (subject to official confirmation)","holiday","hijri"],
+["05-17","Birthday of the Raja of Perlis","Perlis","holiday"],
+["05-18","Hari Raya Haji (Second Day)","Kelantan, Terengganu; subject to state holiday arrangements in Kedah and Perlis","holiday","hijri"],
+["05-20","Wesak Day","All states","holiday"],
+["05-22","Hol Day of the Late Sultan Ahmad Shah","Pahang","holiday"],
+["05-30","Kaamatan Festival","Sabah, Labuan","holiday"],
+["05-31","Kaamatan Festival (Second Day)","Sabah, Labuan","holiday"],
+["06-01","Gawai Dayak Festival","Sarawak","holiday"],
+["06-02","Gawai Dayak Festival (Second Day)","Sarawak","holiday"],
+["06-05","World Environment Day","International observance","important"],
+["06-06","Awal Muharram (Islamic New Year)","All states","holiday","hijri"],
+["06-07","Official Birthday of the Yang di-Pertuan Agong","All states","holiday"],
+["06-20","Birthday of the Sultan of Kedah","Kedah","holiday"],
+["07-07","Anniversary of George Town's UNESCO World Heritage Inscription","Penang","holiday"],
+["07-10","Birthday of the Governor of Penang","Penang","holiday"],
+["07-11","Hol Day of the Late Sultan Iskandar","Johor","holiday"],
+["07-22","Sarawak Independence Day","Sarawak","holiday"],
+["07-30","Birthday of the Sultan of Pahang","Pahang","holiday"],
+["08-15","Mawlid (Prophet Muhammad's Birthday)","All states","holiday","hijri"],
+["08-24","Birthday of the Governor of Melaka","Melaka","holiday"],
+["08-31","National Day","All states","holiday"],
+["09-08","International Literacy Day","International observance","important"],
+["09-16","Malaysia Day","All states","holiday"],
+["09-29","Birthday of the Sultan of Kelantan","Kelantan","holiday"],
+["09-30","Birthday of the Sultan of Kelantan (Second Day)","Kelantan","holiday"],
+["10-09","Birthday of the Governor of Sarawak","Sarawak","holiday"],
+["10-28","Deepavali","All states except Sarawak (subject to official confirmation)","holiday"],
+["11-05","Birthday of the Sultan of Perak","Perak","holiday"],
+["11-20","World Children's Day","International observance","important"],
+["12-01","World AIDS Day","International observance","important"],
+["12-11","Birthday of the Sultan of Selangor","Selangor","holiday"],
+["12-25","Christmas Day","All states","holiday"],
+["12-26","Isra and Mi'raj","Kedah, Negeri Sembilan, Perlis, Terengganu","holiday","hijri"]
 ];
+const HIJRI_2027_STARTS=[
+ ["2027-01-01",22,"Rajab",1448],
+ ["2027-01-10",1,"Sha'ban",1448],
+ ["2027-02-08",1,"Ramadan",1448],
+ ["2027-03-10",1,"Shawwal",1448],
+ ["2027-04-09",1,"Dhu al-Qadah",1448],
+ ["2027-05-08",1,"Dhu al-Hijjah",1448],
+ ["2027-06-06",1,"Muharram",1449],
+ ["2027-07-06",1,"Safar",1449],
+ ["2027-08-04",1,"Rabi' al-Awwal",1449],
+ ["2027-09-02",1,"Rabi' al-Thani",1449],
+ ["2027-10-02",1,"Jumada al-Awwal",1449],
+ ["2027-10-31",1,"Jumada al-Thani",1449],
+ ["2027-11-30",1,"Rajab",1449],
+ ["2027-12-29",1,"Sha'ban",1449]
+];
+const HIJRI_MONTH_SHORT=Object.freeze({muharram:"mhr",safar:"sfr",rabialawwal:"raw",rabialthani:"rak",jumadaalawwal:"jaw",jumadaalthani:"jak",rajab:"rjb",shaban:"syb",ramadan:"rmd",shawwal:"swl",dhualqadah:"zkd",dhualhijjah:"zhj"});
+function hijriMonthShort(month){const normalized=String(month||"").toLowerCase().replace(/[^a-z]/g,"");return HIJRI_MONTH_SHORT[normalized]||month}
+function hijriDateForKey(dateKey){
+ if(!/^2027-\d{2}-\d{2}$/.test(dateKey))return null;
+ const date=Date.parse(dateKey+"T00:00:00Z");
+ let start=null;
+ for(const item of HIJRI_2027_STARTS){if(date>=Date.parse(item[0]+"T00:00:00Z"))start=item;else break}
+ if(!start)return null;
+ return {day:start[1]+Math.round((date-Date.parse(start[0]+"T00:00:00Z"))/86400000),month:start[2],year:start[3]};
+}
+function calendarEventCategory(event){
+ const name=String(event&&event[1]||"").toLowerCase();
+ if(/isra and mi'raj|beginning of ramadan|nuzul al-quran|hari raya aidilfitri|hari raya haji|day of arafah|awal muharram|mawlid/.test(name))return "Islamic Event";
+ if(/birthday/.test(name))return "Birthday";
+ if(/thaipusam|good friday|wesak|deepavali|christmas/.test(name))return "Religious Festival";
+ if(/chinese new year|kaamatan|gawai dayak/.test(name))return "Cultural Festival";
+ if(/federal territory day|independence date|sarawak independence|national day|malaysia day|labour day|george town/.test(name))return "National Day";
+ if(/international women's day|earth day|international literacy day|world environment day/.test(name))return "International Day";
+ if(/world children's day|world aids day/.test(name))return "Awareness Day";
+ if(/mother's day|father's day|global day of parents/.test(name))return "Family & Appreciation";
+ return event&&event[3]==="holiday"?"Public Holiday":"International Day";
+}
 function renderCal(){
- const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),first=(new Date(y,m,1).getDay()+6)%7,tk=key(new Date()),ids=S.habits.map(h=>h.id);
+ const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),startDay=({sunday:0,monday:1,friday:5}[S.ui&&S.ui.startDay]??1),first=(new Date(y,m,1).getDay()-startDay+7)%7,tk=key(new Date()),ids=S.habits.map(h=>h.id);
  let cells="";for(let i=0;i<first;i++)cells+="<span></span>";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),we=[0,6].includes(new Date(y,m,d).getDay()),fu=k>tk,p=Math.round(100*dayPct(k,ids)),cnt=(S.logs[k]||[]).filter(id=>ids.includes(id)).length;
-  cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}" style="--p:${p}%"><b>${d}</b>${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
+  const dayEvents=y===2027?CAL_EVENTS_2027.filter(e=>e[0]===p2(m+1)+"-"+p2(d)):[];
+  const tags=dayEvents.map(e=>{const category=calendarEventCategory(e),tagKey=CALENDAR_EVENT_CATEGORY_KEYS[category];return '<i class="cd-event-tag" style="--event-tag-color:var(--c-'+tagKey+')" aria-hidden="true"></i>'}).join("");
+  const hijri=hijriDateForKey(k),hijriMarkup=hijri?`<span class="cd-hijri" title="${hijri.day} ${hijri.month} ${hijri.year} AH" aria-label="Hijri date ${hijri.day} ${hijri.month} ${hijri.year}">${hijri.day}</span>`:"";
+  cells+=`<div class="cd${we?" we":""}${k===tk?" td":""}${fu?" fu":""}${dayEvents.length?" has-events":""}" style="--p:${p}%">${tags}<b>${d}</b>${hijriMarkup}${fu||!ids.length?"":`<small>${cnt}/${ids.length}</small>`}</div>`}
  const monthEvents=y===2027?CAL_EVENTS_2027.filter(e=>+e[0].slice(0,2)===m+1):[];
- const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),kind=e[3]==="cuti"?"Cuti umum":"Hari penting";return `<div class="cevent"><i class="cevent-pixel" style="background:${e[3]==="cuti"?"var(--ac)":"var(--ink)"}"></i><time class="cevent-date">${dd} ${l.mo[m].slice(0,3)}</time><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${kind} · ${esc(e[2])}</small></span></div>`}).join("");
- const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">Tiada event disenaraikan untuk bulan ini.</div>'}</div></section>`;
- $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${[1,2,3,4,5,6,0].map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}`}
+ const eventRows=monthEvents.map(e=>{const [mm,dd]=e[0].split("-"),category=calendarEventCategory(e),tagKey=CALENDAR_EVENT_CATEGORY_KEYS[category],eventKey=y+"-"+mm+"-"+dd,hijri=hijriDateForKey(eventKey);return `<div class="cevent"><i class="cevent-pixel" style="--event-tag-color:var(--c-${tagKey})"></i><span class="cevent-dates"><time class="cevent-date cevent-gregorian-date">${dd} ${l.mo[m].slice(0,3)}</time>${hijri?`<time class="cevent-hijri-date">${hijri.day} ${hijriMonthShort(hijri.month)}</time>`:""}</span><span class="cevent-name">${esc(e[1])}<small class="cevent-meta">${category} · ${esc(e[2])}</small></span></div>`}).join("");
+ const eventSection=`<section class="cevents" aria-label="Events"><h2 class="cevents-title">2027 · Events</h2><div class="cevent-list">${eventRows||'<div class="cevent-empty">No events listed for this month.</div>'}</div></section>`;
+ const indicatorRows=CALENDAR_TAG_CATEGORIES.map(item=>`<div class="cindicator-row" data-category="${item.key}" style="--indicator-font-size:var(--s-${item.key},12px)"><i class="cevent-pixel" style="--event-tag-color:var(--c-${item.key})" aria-hidden="true"></i><span class="cindicator-label">${item.label}</span></div>`).join("");
+ const indicatorSection=`<section class="cevents cindicator" aria-label="Indicator"><h2 class="cevents-title">Indicator</h2><div class="cindicator-list">${indicatorRows}</div></section>`;
+ $("#cal").innerHTML=`<div class="cwrap"><div class="cwh">${Array.from({length:7},(_,i)=>(startDay+i)%7).map(i=>`<i>${l.wd[i]}</i>`).join("")}</div><div class="cg">${cells}</div></div>${eventSection}${indicatorSection}`}
 /* 11 — Dashboard cards and statistics */
 const BOXK=["a","b","c","d","e","f"];
 const fmtA=t=>{if(!t)return "\u2013";const q=t.split(":").map(Number);return (((q[0]+11)%12)+1)+":"+p2(q[1])+(q[0]<12?"AM":"PM")};
@@ -773,37 +853,8 @@ function renderStats(){
  const l=L(),hc=S.ui.hc;
  $("#hst").hidden=S.ui.hcards===false;
  $("#hst").innerHTML=`<div class="hgrid">${hc.map((id,i)=>{const it=cardItems(id),c=it[(cyc[id]||0)%it.length];return `<button class="sb" data-stat="${id}" style="grid-column:${i+1}" aria-label="${l["n_"+id]}"><small>${c.l}</small><b>${c.v}</b>${c.s?`<small>${c.s}</small>`:""}</button>`}).join("")}</div>`}
-addEventListener("scroll",()=>{const e=$(".stk");if(e)e.classList.toggle("stuck",scrollY>6)},{passive:true});
 /* 12 — Table organisation and drag-and-drop */
 let orgOn=false,dragging=false,orgFitCleanup=null;
-let tableFitFrame=0;
-function updateTableEdgeLock(tw){
- const max=tw.scrollHeight-tw.clientHeight;
- tw.classList.toggle("at-bottom",max>1&&tw.scrollTop>=max-1);
-}
-function fitTableViewport(){
- const tw=$("#tw"),bar=$(".bar"),vv=window.visualViewport;
- if(!tw||!bar||!tw.getClientRects().length||document.documentElement.classList.contains("org"))return;
- const tableRect=tw.getBoundingClientRect(),barTop=bar.getBoundingClientRect().top;
- // iOS can move the visual viewport without firing a window resize. Keep the
- // table's scroll viewport inside both the visible screen and the fixed bar.
- const visibleBottom=vv?Math.min(barTop,vv.offsetTop+vv.height):Math.min(barTop,innerHeight);
- tw.style.height=Math.max(0,Math.floor(visibleBottom-tableRect.top))+"px";
- updateTableEdgeLock(tw);
-}
-function scheduleTableViewportFit(){
- cancelAnimationFrame(tableFitFrame);
- tableFitFrame=requestAnimationFrame(fitTableViewport);
-}
-addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("resize",scheduleTableViewportFit,{passive:true});
-window.visualViewport?.addEventListener("scroll",scheduleTableViewportFit,{passive:true});
-document.fonts?.ready.then(scheduleTableViewportFit);
-if(typeof ResizeObserver!=="undefined"){
- const tableFitObserver=new ResizeObserver(scheduleTableViewportFit);
- const observeTableFitTargets=()=>[".stk","#hst",".bar"].forEach(sel=>{const el=$(sel);if(el)tableFitObserver.observe(el)});
- if(document.readyState==="loading")addEventListener("DOMContentLoaded",observeTableFitTargets,{once:true});else observeTableFitTargets();
-}
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
@@ -815,14 +866,14 @@ function enterOrg(){if(pgN!=="table")setPage("table");
   const visibleBottom=vv?Math.min(b.top,vv.offsetTop+vv.height):Math.min(b.top,innerHeight);
   const sticky=$(".stk"),visibleTop=Math.max(r.top,sticky?sticky.getBoundingClientRect().bottom:r.top);
   const h=Math.max(120,Math.floor(visibleBottom-visibleTop));
-  tw.style.height=h+"px";tw.style.maxHeight="none";
+  tw.style.height=h+"px";tw.style.flex="0 0 "+h+"px";tw.style.maxHeight="none";tw.style.paddingBottom="0px";
  };
  const schedule=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>requestAnimationFrame(fit))};
- schedule();addEventListener("resize",schedule,{passive:true});
+ fit();schedule();addEventListener("resize",schedule,{passive:true});
  vv?.addEventListener("resize",schedule,{passive:true});vv?.addEventListener("scroll",schedule,{passive:true});
  const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(schedule):null;
  if(ro){const sticky=$(".stk"),history=$("#hst");if(sticky)ro.observe(sticky);if(history)ro.observe(history);ro.observe(bar)}
- orgFitCleanup=()=>{cancelAnimationFrame(raf);removeEventListener("resize",schedule);vv?.removeEventListener("resize",schedule);vv?.removeEventListener("scroll",schedule);ro?.disconnect();tw?.style.removeProperty("height");tw?.style.removeProperty("max-height")};
+ orgFitCleanup=()=>{cancelAnimationFrame(raf);removeEventListener("resize",schedule);vv?.removeEventListener("resize",schedule);vv?.removeEventListener("scroll",schedule);ro?.disconnect();tw?.style.removeProperty("height");tw?.style.removeProperty("flex");tw?.style.removeProperty("max-height");tw?.style.removeProperty("padding-bottom")};
 }
 function exitOrg(){orgFitCleanup?.();orgFitCleanup=null;orgOn=false;document.documentElement.classList.remove("org");$("#obar").hidden=true}
 function cancelOrg(){exitOrg();render()}
@@ -922,6 +973,7 @@ const selectedThemeDeletes=new Set();
 
  $("#journalEdit").addEventListener("click",editJournal);$("#journalConfirmSave").addEventListener("click",saveJournal);$("#journalConfirmCancel").addEventListener("click",cancelJournalEdit);["journalTitle","journalText"].forEach(id=>$("#"+id).addEventListener("input",updateJournalConfirmBar));
 let journalTouchX=0,journalTouchY=0;const journalPage=$("#journalPage");journalPage.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;journalTouchX=e.touches[0].clientX;journalTouchY=e.touches[0].clientY},{passive:true});journalPage.addEventListener("touchend",e=>{if(e.changedTouches.length!==1||journalPage.hidden)return;const dx=e.changedTouches[0].clientX-journalTouchX,dy=e.changedTouches[0].clientY-journalTouchY;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;if(activeJournalEditable&&journalHasChanges()){updateJournalConfirmBar();return}activeJournalEditable=false;const d=new Date(activeJournalKey+"T00:00:00");d.setDate(d.getDate()+(dx>0?-1:1));openJournal(key(d),false)},{passive:true});
+let calendarTouchX=0,calendarTouchY=0;const calendarPage=$("#cal");calendarPage.addEventListener("touchstart",e=>{if(pgN!=="cal"||e.touches.length!==1)return;calendarTouchX=e.touches[0].clientX;calendarTouchY=e.touches[0].clientY},{passive:true});calendarPage.addEventListener("touchend",e=>{if(pgN!=="cal"||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-calendarTouchX,dy=e.changedTouches[0].clientY-calendarTouchY;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;cur=new Date(cur.getFullYear(),cur.getMonth()+(dx>0?-1:1),1);scr=true;render()},{passive:true});
 /* 15 — Floating navigation and delegated actions */
 let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOrigin=null,holdTargets={},holdMoved=false;
 function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")openSheet(null);else setPage("table")}
@@ -956,10 +1008,11 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
- const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
+ const t=e.target.closest("[data-theme-toggle],[data-theme-cancel],[data-app-toggle],[data-layer-toggle],[data-start-day],[data-t],[data-tick-animation],[data-edit],[data-dr],[data-dsort],[data-dh],[data-szc],[data-szp],[data-stat],[data-hs],[data-bs],#stx,[data-ap],[data-ocp],[data-ops],#tsv,#tcl,#tcn,[data-org],#ocn,[data-sw],[data-f],[data-cp],[data-ps],[data-pkcopy],[data-pkpaste],[data-au],[data-cd],[data-crename-save],[data-crename-cancel],[data-cat-delete],[data-cat-delete-cancel],[data-cat-delete-confirm],[data-ac],[data-cc],[data-nc],[data-lang],[data-ts],[data-go],[data-bk],[data-ssa],[data-ssx],[data-sb],[data-sa],[data-hcards],[data-fc],[data-efc],[data-fcopy],[data-fpaste],[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-tpf],[data-bu],[data-tnew],[data-theme-add-toggle],[data-theme-add-cancel],[data-tselect],[data-tunselect],[data-tload],[data-tover],[data-trename],[data-trename-save],[data-trename-cancel],[data-tdelete],[data-tmode],[data-tpick],[data-tcancelselect],[data-tproceed],[data-tno],[data-tyes],[data-assign-cat],[data-cat-add-toggle],[data-reset-cancel],[data-reset-next],[data-reset-no],[data-reset-yes],#catPromptAdd,#catPromptAddCancel,#catPromptSave,#catPromptCancel,#sdl,#osv,#ocl,#ncb,#pv,#nx,#rs,#sv,#dl,.bk");
  if(!t)return;if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
  if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
+ if(d.startDay){S.ui=S.ui||{};S.ui.startDay=d.startDay;save();renderSet();renderCal();return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
  if(d.assignCat){pendingCatId=d.assignCat;renderCategoryChoices();return}
@@ -1024,7 +1077,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.cd){if(t.dataset.arm){S.cats=S.cats.filter(c=>c.id!==d.cd);setStack=setStack.filter(x=>x!=="cat:"+d.cd);save();render();renderSet();return}t.dataset.arm=1;t.textContent=L().dc;return}
  if(d.tkcolorreset){S.ui.col=S.ui.col||{};delete S.ui.col.tk;const sw=$("#r-tk .swb");if(sw)sw.style.background=tkbg();if(pkK==="tk"){[H,Sv,V]=x2h(tk0());pkUI()}applyUI();save();return}
  if(d.tksizereset){S.ui.sz=S.ui.sz||{};delete S.ui.sz.tk;const input=$("#r-tk [data-z=tk]");if(input){input.value=26;input.nextElementSibling.textContent="26px"}applyUI();save();return}
- if(d.au){delete S.ui.col.tk;$("#r-tk .swb").style.background=tkbg();if(pkK==="tk"){[H,Sv,V]=x2h(tk0());pkUI()}applyUI();save();return}
+ if(d.au){delete S.ui.col.tk;$("#r-tk .swb").style.background=tkbg();if(pkK==="tk"){syncPickerColor(tk0());pkUI()}applyUI();save();return}
  if(d.szc){const e=EL.find(x=>x[0]===d.szc);clipS=d.szc==="ln"?(S.ui.ln||1):(S.ui.sz[d.szc]||(d.szc==="placeholderText"||d.szc==="selectedItem"?14:e[2]));document.querySelectorAll("[data-szp]").forEach(b=>{b.disabled=false;const v=b.querySelector(".szv");if(v)v.textContent=clipS+"px"});return}
  if(d.szp){if(clipS==null)return;const e=EL.find(x=>x[0]===d.szp),v=d.szp==="ln"?Math.max(.5,Math.min(4,clipS)):(d.szp==="placeholderText"||d.szp==="selectedItem")?Math.max(8,Math.min(d.szp==="selectedItem"?32:24,clipS)):Math.max(e[3],Math.min(e[4],clipS)),i=$("#sb [data-z]");if(d.szp==="ln")S.ui.ln=v;else S.ui.sz[d.szp]=v;if(i){i.value=v;i.nextElementSibling.textContent=v+"px"}applyUI();save();return}
  if(d.szreset){S.ui.sz=S.ui.sz||{};delete S.ui.sz[d.szreset];applyUI();save();renderSet();return}
@@ -1058,4 +1111,4 @@ document.addEventListener("click",e=>{const button=e.target.closest&&e.target.cl
 $("#backupFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
 document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.closest("[data-layer-toggle]");if(layer&&(e.key==="Enter"||e.key===" ")){e.preventDefault();layer.click();return}if(e.key==="Escape"&&!$("#catPrompt").hidden)$("#catPrompt").hidden=true;if(e.key==="Escape"&&!$("#sh").hidden)closeSheet();if(e.key==="Enter"&&e.target.id==="in")saveSheet();if(e.key==="Enter"&&e.target.id==="nci")addCat();if(e.key==="Enter"&&e.target.id==="catPromptInput")addPromptCategory()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
-render();
+try{render();window.__TRAKU_BOOT_COMPLETE__=true}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
