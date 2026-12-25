@@ -14,28 +14,29 @@ test("All settings sections render and return without errors",async({page})=>{
  }
  expect(errors).toEqual([]);
 });
-test("Last habit, sleep and write rows are reachable after repeated resizes",async({page})=>{
+test("Write Journal dock remains aligned with Bottom Bar after viewport resizes",async({page})=>{
  await page.addInitScript(()=>{
   const habits=Array.from({length:40},(_,i)=>({id:"h"+i,n:"Habit "+i,cat:null,sub:null}));
   localStorage.setItem("tabiat.v1",JSON.stringify({habits,logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{hc:[],hcards:false,hl:{},col:{},sz:{},opacity:{},fonts:{}}}));
  });
  await page.goto("/Traku/index.html");
- for(const height of [844,667,932,700,844]){
-  await page.setViewportSize({width:390,height});
-  await page.waitForTimeout(150);
-  await page.locator("#tw").evaluate(e=>{e.scrollTop=e.scrollHeight});
+ for(const height of [852,667,932,700,844]){
+  await page.setViewportSize({width:393,height});
   await page.waitForTimeout(100);
+  await page.locator("#tw").evaluate(e=>{e.scrollTop=e.scrollHeight});
+  await page.waitForTimeout(80);
   const m=await page.evaluate(()=>{
-   const t=document.querySelector("#tw"),last=t.querySelector('[data-hid="h39"]'),sleep=t.querySelector("tbody.s,tbody[data-default-item=s]"),foot=t.querySelector("tfoot"),bar=document.querySelector(".bar");
+   const t=document.querySelector("#tw"),dock=document.querySelector("#writeDock"),bar=document.querySelector(".bar");
+   const last=[...t.querySelectorAll("tbody.grp tr[data-hid]")].at(-1),sleep=t.querySelector('tbody[data-default-item="s"] tr');
    const rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom}};
-   return {t:rect(t),last:rect(last),sleep:rect(sleep),foot:rect(foot),bar:rect(bar)};
+   return {last:rect(last),sleep:rect(sleep),dock:rect(dock),bar:rect(bar),position:getComputedStyle(dock.querySelector(".jr")).position};
   });
-  expect(m.last.top).toBeGreaterThanOrEqual(m.t.top-2);
-  expect(Math.abs(m.foot.bottom-m.bar.top),"Write Journal border should meet the bottom bar after viewport resizes").toBeLessThan(2);
-  expect(m.sleep.bottom).toBeLessThanOrEqual(m.t.bottom+2);
+  expect(m.position).toBe("static");
+  expect(Math.abs(m.last.bottom-m.sleep.top),"Last habit must meet Sleep Time").toBeLessThan(2);
+  expect(Math.abs(m.dock.bottom-m.bar.top),"Write Journal dock must stay above Bottom Bar").toBeLessThan(2);
+  expect(m.dock.top).toBeGreaterThan(m.sleep.top);
  }
 });
-
 test("Every element's first subsetting starts at A1 across all Pages sections",async({page})=>{
  await page.goto("/Traku/index.html");
  for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]){
