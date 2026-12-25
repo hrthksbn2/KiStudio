@@ -72,6 +72,7 @@ test("TODAY TEXT has independent Font, Color, Size and Opacity settings",async({
  await expect(row).toHaveCount(1);
  await expect(row.locator(".element-label-text")).toHaveText("TODAY TEXT");
  await expect(row.locator(".setting-mini")).toHaveCount(4);
+ await row.locator(".setting-layer-toggle").click();
  for(const sub of ["font","color","size","opacity"])await expect(row.locator('[data-go="el:jtoday:'+sub+'"]')).toBeVisible();
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const today=page.locator("#journalDate .today-label");
