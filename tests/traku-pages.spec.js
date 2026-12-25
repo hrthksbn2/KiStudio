@@ -218,7 +218,7 @@ test("All Settings color pickers initialize from the active color and align HSV 
    const current=pk.querySelector("#pkCC").value.toLowerCase();
    const satTrack=pk.querySelector(".sat").style.background;
    const expectedSat=h2x(h,1,v);
-   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16)+","+((n>>8)&255)+","+(n&255)+")";
+   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16) +", "+((n>>8)&255) +", "+(n&255)+")";
    const actualSat=h2x(h,s,v);
    const positions=knobs.map(el=>parseFloat(el.style.left));
    const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSat,expectedSatRgb,actualSat};
@@ -248,7 +248,7 @@ test("Theme Installer HSV sliders preserve exact color-code percentages",async({
    expected:[h,s*100,v*100],
    satTrack:row.querySelector(".theme-sat-track").style.background,
    briTrack:row.querySelector(".theme-bri-track").style.background,
-   expectedSat:"rgb("+(()=>{const n=parseInt(h2x(h,1,v).slice(1),16);return (n>>16)+","+((n>>8)&255)+","+(n&255)})()+")",expectedBri:"rgb("+(()=>{const n=parseInt(h2x(h,s,1).slice(1),16);return (n>>16)+","+((n>>8)&255)+","+(n&255)})()+")"
+   expectedSat:"rgb("+(()=>{const n=parseInt(h2x(h,1,v).slice(1),16);return (n>>16) +", "+((n>>8)&255) +", "+(n&255)})()+")",expectedBri:"rgb("+(()=>{const n=parseInt(h2x(h,s,1).slice(1),16);return (n>>16) +", "+((n>>8)&255) +", "+(n&255)})()+")"
   };
  });
  expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
