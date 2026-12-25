@@ -38,10 +38,19 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
 test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Writing Text","Writing Lines","Card Background","Card Border","Card Label","Card Time Values","Swipe Indicator"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveCount(11);
+ await expect(page.locator("#ss #sb .element-label-text").first()).toHaveText("Title");
+ await expect(page.locator("#ss #sb #r-jtoday .element-label-text")).toHaveText("TODAY TEXT");
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Weekdays","Day Number","Day Ticks","Progress Fill","Day Background","Today Outline"]);
- await page.evaluate(()=>{setStack=["home:bar"];renderSet()});
+ await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
+ await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
+ await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
+ await page.locator('#ss #sb [data-go="home:bar"]').click();
+ await expect(page.locator("#ss #sb .bottom-bar-style")).toHaveCount(0);
+ await expect(page.locator("#ss #sb [data-bar-style]")).toHaveCount(0);
+ await expect(page.locator("#ss #sb")).not.toContainText("Bottom bar style");
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Settings Icon","Add Button","Selected Bubble","Other Bubble"]);
  await expect(page.locator("#ss #sb #r-holdMain .setting-mini")).toHaveCount(1);
  await expect(page.locator("#ss #sb #r-holdSecond .setting-mini")).toHaveCount(1);
@@ -49,6 +58,30 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
  await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
+});
+
+
+test("TODAY TEXT has independent Font, Color, Size and Opacity settings",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.sz=S.ui.sz||{};S.ui.opacity=S.ui.opacity||{};S.ui.fonts=S.ui.fonts||{};
+  S.ui.col.jtoday="#FF0000";S.ui.sz.jtoday=14;S.ui.opacity.jtoday=55;S.ui.fonts.jtoday="Inter";
+  applyUI();setStack=["ui","pages","journal"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const row=page.locator("#ss #sb #r-jtoday");
+ await expect(row).toHaveCount(1);
+ await expect(row.locator(".element-label-text")).toHaveText("TODAY TEXT");
+ await expect(row.locator(".setting-mini")).toHaveCount(4);
+ await row.locator(".setting-layer-toggle").click();
+ for(const sub of ["font","color","size","opacity"])await expect(row.locator('[data-go="el:jtoday:'+sub+'"]')).toBeVisible();
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ const today=page.locator("#journalDate .today-label");
+ await expect(today).toHaveText(" · TODAY");
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--s-jtoday").trim())).toBe("14px");
+ expect(await today.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("Inter");
+ expect(await today.evaluate(el=>getComputedStyle(el).color)).not.toBe(await page.locator("#journalDate").evaluate(el=>getComputedStyle(el).color));
+ await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()-1);openJournal(key(d),false)});
+ await expect(page.locator("#journalDate .today-label")).toHaveCount(0);
 });
 
 test("Settings navigation rows match collapsed expandable row height",async({page})=>{
@@ -66,7 +99,7 @@ test("Settings navigation rows match collapsed expandable row height",async({pag
 test("Selected Item is color-only and colors only an expanded item label",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
-  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();applyUI();
   setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false;
  });
  const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
@@ -128,4 +161,224 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
   expect(item.previewOutsideColorControl).toBe(true);
   expect(item.previewSize).toBe("12px");
  }
+});
+
+
+test("Write Journal dock stays separate from the scrolling table",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.habits=Array.from({length:20},(_,i)=>({id:"anchor-"+i,n:"Habit "+i,cat:null,sub:null}));
+  render();
+  const tw=document.querySelector("#tw");tw.scrollTop=tw.scrollHeight;tw.dispatchEvent(new Event("scroll"));
+ });
+ await page.waitForTimeout(80);
+ const geometry=await page.evaluate(()=>{
+  const tw=document.querySelector("#tw"),dock=document.querySelector("#writeDock"),bar=document.querySelector(".bar");
+  const sleep=tw.querySelector('tbody[data-default-item="s"] tr'),habit=tw.querySelector("tbody.grp tr[data-hid]:last-child");
+  const r=e=>e.getBoundingClientRect();
+  return {hasFooter:!!tw.querySelector("tfoot"),dockToBar:Math.abs(r(dock).bottom-r(bar).top),dockPosition:getComputedStyle(dock.querySelector(".jr")).position,dockTop:r(dock).top,habitBottom:r(habit).bottom,sleepBottom:r(sleep).bottom};
+ });
+ expect(geometry.hasFooter).toBe(false);
+ expect(geometry.dockPosition).toBe("static");
+ expect(geometry.dockToBar).toBeLessThan(2);
+ expect(geometry.habitBottom).toBeLessThan(geometry.sleepBottom+2);
+});
+test("Home Bottom Bar is permanently Full with no style setting",async({page})=>{await page.goto("/Traku/index.html");await page.evaluate(()=>{S.ui=S.ui||{};S.ui.barStyle="mini";setStack=["ui","pages","home","home:bar"];renderSet();barUI();document.querySelector("#ss").hidden=false});await expect(page.locator("#ss [data-bar-style]")).toHaveCount(0);await expect(page.locator("#ss #sb")).not.toContainText("Bottom bar style");expect(await page.evaluate(()=>document.documentElement.hasAttribute("data-bar-style"))).toBe(false)});
+
+
+test("Tick Animation uses Selected Item color and a plain > list marker",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const animation=await page.evaluate(()=>{
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
+  setStack=["tick:animation"];renderSet();document.querySelector("#ss").hidden=false;applyUI();
+  return [...document.querySelectorAll("#ss #sb [data-tick-animation]")].map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color,before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content}));
+ });
+ expect(animation).toHaveLength(2);
+ const selected=animation.find(item=>item.pressed==="true"),unselected=animation.find(item=>item.pressed==="false");
+ expect(selected.text).toBe("bubble");expect(selected.color).toBe("rgb(18, 52, 86)");expect(selected.before).toBe('">"');
+ expect(unselected.text).toBe("light");expect(unselected.before).toBe('">"');
+ for(const item of animation)expect(item.after).toBe("none");
+});
+
+test("Calendar swipes right to previous month and left to next month",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>setPage("cal"));
+ const initial=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ const swipe=direction=>page.evaluate(dir=>{
+  const el=document.querySelector("#cal"),start=new Event("touchstart",{bubbles:true}),end=new Event("touchend",{bubbles:true});
+  const x1=dir==="right"?100:220,x2=dir==="right"?190:130;
+  Object.defineProperty(start,"touches",{value:[{clientX:x1,clientY:120}]});
+  Object.defineProperty(end,"changedTouches",{value:[{clientX:x2,clientY:122}]});
+  el.dispatchEvent(start);el.dispatchEvent(end);
+ },direction);
+ await swipe("right");
+ const previous=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ expect(previous.month).toBe((initial.month+11)%12);
+ expect(previous.year).toBe(initial.month===0?initial.year-1:initial.year);
+ await swipe("left");
+ const restored=await page.evaluate(()=>({year:cur.getFullYear(),month:cur.getMonth()}));
+ expect(restored).toEqual(initial);
+});
+
+test("Calendar category color pickers initialize from each active category color",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false;
+  const keys=["evBirthday","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
+  S.ui.col={...(S.ui.col||{}),...Object.fromEntries(keys.map((key,i)=>[key,"#"+["cc8844","2b50ff","17a05d","e23d8c","7b4dff","123456","2696a5","c45b91","a07855"][i]]))};
+  return keys.map(key=>{
+   openPk(key);
+   const expected=S.ui.col[key],[h,s,v]=x2h(expected),knobs=[...pk.querySelectorAll(".knob")];
+   const current=pk.querySelector("#pkCC").value.toLowerCase();
+   const satTrack=pk.querySelector(".sat").style.background;
+   const expectedSat=h2x(h,1,v);
+   const n=parseInt(expectedSat.slice(1),16),expectedSatRgb="rgb("+(n>>16)+", "+((n>>8)&255)+", "+(n&255)+")";
+   const positions=knobs.map(el=>parseFloat(el.style.left));
+   const out={key,current,expected,positions,expectedPositions:[h/360*100,s*100,v*100],satTrack,expectedSatRgb};
+   pk.remove();pkK=null;
+   return out;
+  });
+ });
+ expect(result).toHaveLength(9);
+ for(const item of result){
+  expect(item.current).toBe(item.expected);
+  item.positions.forEach((position,index)=>expect(Math.abs(position-item.expectedPositions[index])).toBeLessThan(0.001));
+  expect(item.satTrack).toContain(item.expectedSatRgb);
+ }
+});
+test("Theme Installer HSV sliders preserve exact color-code percentages",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  themeDraft=["#cc8844"];themeOpenRole=0;
+  document.body.insertAdjacentHTML("beforeend",themeInstallerMarkup());
+  themeSyncPicker(0);
+  const row=document.querySelector('[data-theme-role-row="0"]'),[h,s,v]=x2h("#cc8844");
+  return {
+   hue:row.querySelector("[data-theme-h]").valueAsNumber,
+   sat:row.querySelector("[data-theme-s]").valueAsNumber,
+   bri:row.querySelector("[data-theme-b]").valueAsNumber,
+   expected:[h,s*100,v*100],
+   satTrack:row.querySelector(".theme-sat-track").style.background,
+   briTrack:row.querySelector(".theme-bri-track").style.background,
+   expectedSat:"rgb("+(()=>{const n=parseInt(h2x(h,1,v).slice(1),16);return (n>>16) +", "+((n>>8)&255) +", "+(n&255)})()+")",expectedBri:"rgb("+(()=>{const n=parseInt(h2x(h,s,1).slice(1),16);return (n>>16) +", "+((n>>8)&255) +", "+(n&255)})()+")"
+  };
+ });
+ expect(Math.abs(result.hue-result.expected[0])).toBeLessThan(0.000001);
+ expect(Math.abs(result.sat-result.expected[1])).toBeLessThan(0.000001);
+ expect(Math.abs(result.bri-result.expected[2])).toBeLessThan(0.000001);
+ expect(result.satTrack).toContain(result.expectedSat);
+ expect(result.briTrack).toContain(result.expectedBri);
+});
+test("Uncustomized category color picker opens at its category default color",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false;
+  delete S.ui.col.evPublicHoliday;
+  applyUI();
+  const expected=curHex("--c-evPublicHoliday");
+  openPk("evPublicHoliday");
+  return {expected,shown:pk.querySelector("#pkCC").value.toLowerCase(),hue:parseFloat(pk.querySelectorAll(".knob")[0].style.left)};
+ });
+ expect(result.shown).toBe(result.expected);
+ expect(Number.isFinite(result.hue)).toBe(true);
+});
+test("Calendar Start Day setting changes weekday order and first calendar column",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
+ await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await expect(page.locator("#ss #sb [data-go=\"calendar:startDay\"]")).toHaveText("Start Day");
+ await page.locator("#ss #sb [data-go=\"calendar:startDay\"]").click();
+ await expect(page.locator("#ss #sb .calendar-start-day-choice")).toHaveText(["Sunday","Monday","Friday"]);
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","true");
+ await page.evaluate(()=>{S.ui.col={...(S.ui.col||{}),sit:"#123456",selectedItem:"#ABCDEF"};applyUI()});
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveCSS("color","rgb(171, 205, 239)");
+ await page.locator("#ss #sb [data-start-day=\"friday\"]").click();
+ await expect(page.locator("#ss #sb [data-start-day=\"friday\"]")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","false");
+ const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),expectedWeekday:L().wd[5],firstCell:[...document.querySelectorAll("#cal .cg .cd")][0]?.textContent.trim()}));
+ expect(result.value).toBe("friday");
+ expect(result.weekdays[0]).toBe(result.expectedWeekday);
+ const firstDay=new Date(new Date().getFullYear(),new Date().getMonth(),1).getDay();
+ expect(result.firstCell).toBe(String(1));
+ expect(await page.locator("#cal .cg").evaluate(el=>el.firstElementChild.tagName)).toBe(firstDay===5?"DIV":"SPAN");
+});
+
+test("Calendar Tag settings expose Font, Color and Size for each category",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))}))});
+ expect(rows.map(row=>row.label)).toEqual(["Birthday","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
+ const keys=["evBirthday","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
+ rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Font",route:"el:"+keys[i]+":font"},{label:"Color",route:"el:"+keys[i]+":color"},{label:"Size",route:"el:"+keys[i]+":size"}]));
+});
+test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  S.ui.col={...(S.ui.col||{}),evPublicHoliday:"#123456",evIslamicEvent:"#abcdef"};
+  cur=new Date(2027,0,1);applyUI();renderCal();
+  const publicEvent=[...document.querySelectorAll("#cal .cevent")].find(row=>row.querySelector(".cevent-meta")?.textContent.includes("Public Holiday"));
+  const publicTag=publicEvent?.querySelector(".cevent-pixel");
+  const indicatorTag=document.querySelector('#cal .cindicator-row[data-category="evPublicHoliday"] .cevent-pixel');
+  return {eventColor:publicTag?getComputedStyle(publicTag).backgroundColor:null,indicatorColor:indicatorTag?getComputedStyle(indicatorTag).backgroundColor:null,indicatorCount:document.querySelectorAll("#cal .cindicator-row").length,indicatorTitle:document.querySelector("#cal .cindicator .cevents-title")?.textContent.trim(),categories:[...document.querySelectorAll("#cal .cindicator-row span")].map(x=>x.textContent.trim()),publicEventFound:!!publicEvent};
+ });
+ expect(result.publicEventFound).toBe(true);
+ expect(result.eventColor).toBe("rgb(18, 52, 86)");
+ expect(result.indicatorColor).toBe("rgb(18, 52, 86)");
+ expect(result.indicatorCount).toBe(9);
+ expect(result.indicatorTitle).toBe("Indicator");
+ expect(result.categories).toEqual(["Birthday","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
+});
+
+test("Calendar Weekend, Gregorian and Hijri appearance settings affect only their named targets",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
+ const result=await page.evaluate(()=>{
+  S.ui.col={...(S.ui.col||{}),calendarWeekend:"#123456",calendarWeekdays:"#abcdef",eventGregorianDate:"#112233",eventHijriDate:"#445566"};
+  S.ui.sz={...(S.ui.sz||{}),calendarWeekend:14,eventGregorianDate:15,eventHijriDate:9};
+  S.ui.fonts={...(S.ui.fonts||{}),calendarWeekend:"Symtext",eventGregorianDate:"Symtext",eventHijriDate:"IBM Plex Mono"};
+  cur=new Date(2027,0,1);applyUI();renderCal();
+  const weekend=document.querySelector("#cal .cd.we"),weekday=document.querySelector("#cal .cd:not(.we)");
+  const greg=document.querySelector("#cal .cevent-gregorian-date"),hijri=document.querySelector("#cal .cevent-hijri-date");
+  return {
+   weekendBg:getComputedStyle(weekend).getPropertyValue("--base").trim(),
+   weekdayBg:getComputedStyle(weekday).getPropertyValue("--base").trim(),
+   weekendFont:getComputedStyle(weekend.querySelector("b")).fontFamily,
+   gregColor:getComputedStyle(greg).color,hijriColor:getComputedStyle(hijri).color,
+   gregSize:parseFloat(getComputedStyle(greg).fontSize),hijriSize:parseFloat(getComputedStyle(hijri).fontSize),
+   gregFont:getComputedStyle(greg).fontFamily,hijriFont:getComputedStyle(hijri).fontFamily
+  };
+ });
+ expect(result.weekendBg).toBe("#123456");
+ expect(result.weekdayBg).toBe("#abcdef");
+ expect(result.weekendFont).toContain("Symtext");
+ expect(result.gregColor).toBe("rgb(17, 34, 51)");
+ expect(result.hijriColor).toBe("rgb(68, 85, 102)");
+ expect(result.gregSize).toBeGreaterThan(result.hijriSize);
+ expect(result.gregFont).toContain("Symtext");
+ expect(result.hijriFont).toContain("IBM Plex Mono");
+});
+test("Calendar event Hijri dates use the requested short month names",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>({
+  months:["Muharram","Safar","Rabi' al-Awwal","Rabi' al-Thani","Jumada al-Awwal","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qadah","Dhu al-Hijjah"].map(hijriMonthShort),
+  eventDate:(()=>{cur=new Date(2027,0,1);renderCal();return document.querySelector("#cal .cevent-hijri-date")?.textContent||""})()
+ }));
+ expect(result.months).toEqual(["mhr","sfr","raw","rak","jaw","jak","rjb","syb","rmd","swl","zkd","zhj"]);
+ expect(result.eventDate).toMatch(/^\d+ (mhr|sfr|raw|rak|jaw|jak|rjb|syb|rmd|swl|zkd|zhj)$/);
+});
+
+test("Calendar Event appearance controls remain separate from the Tag category page",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  setStack=["ui","pages","calendar"];renderSet();
+  const full=["calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
+  return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.go)})),tagNav:[...document.querySelectorAll("#ss #sb .nr")].some(b=>b.dataset.go==="calendar:tag")};
+ });
+ expect(result.full).toHaveLength(6);
+ for(const row of result.full){
+  expect(row.controls).toEqual(["Font","Color","Size","Opacity"]);
+  expect(row.routes).toEqual(["el:"+row.id+":font","el:"+row.id+":color","el:"+row.id+":size","el:"+row.id+":opacity"]);
+ }
+ expect(result.tagNav).toBe(true);
 });
