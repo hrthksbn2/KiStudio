@@ -38,7 +38,7 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
 test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["journal"];renderSet();document.querySelector("#ss").hidden=false});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Blank Journal Icon","Written Journal Icon","Card Background","Card Border","Card Label","Card Time Values","Header Card Background"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Title","Day & Date","Time","Swipe Indicator","Blank Journal Icon","Written Journal Icon","Header Card Background","Card Border","Card Label","Card Time Values"]);
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event","Tag"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day"]);
@@ -241,7 +241,7 @@ test("Calendar Gregorian and Hijri event markers use their own Tag colors",async
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
   S.ui.col={...(S.ui.col||{}),eventTag:"#123456",hijriEventTag:"#abcdef"};
-  cur=new Date(2027,0,1);render();
+  setPage("cal");cur=new Date(2027,0,1);renderCal();
   const greg=document.querySelector("#cal .cd-event-tag:not(.hijri-event-tag)");
   const hijri=document.querySelector("#cal .cd-event-tag.hijri-event-tag");
   return {cell:document.querySelector("#cal .cd.has-events"),count:document.querySelectorAll("#cal .cd-event-tag").length,listCount:document.querySelectorAll("#cal .cevent-pixel").length,gregColor:greg&&getComputedStyle(greg).backgroundColor,hijriColor:hijri&&getComputedStyle(hijri).backgroundColor,gregCount:document.querySelectorAll("#cal .cd-event-tag:not(.hijri-event-tag)").length,hijriCount:document.querySelectorAll("#cal .cd-event-tag.hijri-event-tag").length};
