@@ -11,25 +11,18 @@
   </defs>
   <g id="Layer_1-2" data-name="Layer 1">
     <g>
+      <rect class="cls-1" x="90.12" y=".12" width="20" height="20"/>
       <g>
-        <rect class="cls-1" x="90.12" y=".12" width="20" height="20"/>
-        <rect class="cls-1" x="190.12" y="10.12" width="10" height="10"/>
-      </g>
-      <g>
-        <rect class="cls-1" x="10.12" y="40.12" width="10" height="10"/>
         <rect class="cls-1" x="90.12" y="30.12" width="20" height="20"/>
         <rect class="cls-1" x="180.12" y="30.12" width="20" height="20"/>
       </g>
       <g>
         <rect class="cls-1" x=".12" y="60.12" width="20" height="20"/>
-        <rect class="cls-1" x="70.12" y="70.12" width="10" height="10"/>
         <rect class="cls-1" x="90.12" y="60.12" width="20" height="20"/>
-        <rect class="cls-1" x="160.12" y="70.12" width="10" height="10"/>
         <rect class="cls-1" x="180.12" y="60.12" width="20" height="20"/>
       </g>
       <g>
         <rect class="cls-1" x=".12" y="90.12" width="20" height="20"/>
-        <rect class="cls-1" x="40.12" y="100.12" width="10" height="10"/>
         <rect class="cls-1" x="60.12" y="90.12" width="20" height="20"/>
         <rect class="cls-1" x="90.12" y="90.12" width="20" height="20"/>
         <rect class="cls-1" x="150.12" y="90.12" width="20" height="20"/>
@@ -40,7 +33,6 @@
         <rect class="cls-1" x="30.12" y="120.12" width="20" height="20"/>
         <rect class="cls-1" x="60.12" y="120.12" width="20" height="20"/>
         <rect class="cls-1" x="90.12" y="120.12" width="20" height="20"/>
-        <rect class="cls-1" x="130.12" y="130.12" width="10" height="10"/>
         <rect class="cls-1" x="150.12" y="120.12" width="20" height="20"/>
         <rect class="cls-1" x="180.12" y="120.12" width="20" height="20"/>
       </g>
