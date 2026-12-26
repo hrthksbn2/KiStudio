@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" role="img" aria-label="Calendar">
+  <path d="
+    M3 5h14v13H3z
+    M5 2h2v3H5z
+    M13 2h2v3h-2z
+    M4 8h12v2H4z
+    M5 11h2v2H5z
+    M9 11h2v2H9z
+    M13 11h2v2h-2z
+    M5 14h2v2H5z
+    M9 14h2v2H9z
+    M13 14h2v2h-2z"/>
+</svg>
