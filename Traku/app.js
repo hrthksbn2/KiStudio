@@ -194,7 +194,7 @@ async function buildFontNormalization(){
 function syncActionSymbolContrast(){
  const dark=getComputedStyle(document.documentElement).getPropertyValue("--c-actionDark").trim()||"#000000";
  const light=getComputedStyle(document.documentElement).getPropertyValue("--c-actionLight").trim()||"#ffffff";
- document.querySelectorAll(".add-icon,.organize-icon").forEach(icon=>{
+ document.querySelectorAll(".add-icon,.organize-icon,.event-add-button svg,.hold-orb[data-choice=\"add\"] svg").forEach(icon=>{
   const chain=[];for(let node=icon.parentElement;node&&node!==document.documentElement;node=node.parentElement)chain.push(node);
   let rgb=[255,255,255];
   for(const node of chain.reverse()){
