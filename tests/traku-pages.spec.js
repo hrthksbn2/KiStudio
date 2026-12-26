@@ -343,7 +343,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await expect(familyTripEvent).toHaveCount(1);
  await expect(familyTripEvent).toContainText("Family Trip");
  await page.evaluate(()=>{cur=new Date(2027,1,1);renderCal()});
- const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ 
  await expect(familyTripEvent).toHaveCount(1);
  await expect(familyTripEvent).toContainText("Family Trip");
  await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false});
@@ -362,7 +362,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Personal");
  await page.evaluate(()=>{cur=new Date(2027,1,1);setPage("cal")});
  console.log("EVT 11 next month");
- const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ 
  await expect(familyTripEvent).toHaveCount(1);
  await expect(familyTripEvent).toContainText("Family Trip");
  await expect(page.locator("#cal .cevent-meta")).toContainText("Personal");
