@@ -1,3 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" role="img" aria-label="Settings">
-  <path d="M7 0h6v3h3v3h3v8h-3v3h-3v3H7v-3H4v-3H1V6h3V3h3z M7 7h6v6H7z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <rect class="cls-1" x="50.12" y="10.12" width="10" height="10"/>
+        <rect class="cls-1" x="160.12" y="10.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="40.12" y="20.12" width="10" height="10"/>
+        <rect class="cls-1" x="60.12" y="20.12" width="10" height="10"/>
+        <polygon class="cls-1" points="130.12 .12 130.12 30.12 120.12 30.12 120.12 10.12 100.12 10.12 100.12 30.12 90.12 30.12 90.12 .12 130.12 .12"/>
+        <rect class="cls-1" x="150.12" y="20.12" width="10" height="10"/>
+        <rect class="cls-1" x="170.12" y="20.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="30.12" y="30.12" width="10" height="10"/>
+        <rect class="cls-1" x="70.12" y="30.12" width="20" height="10"/>
+        <rect class="cls-1" x="130.12" y="30.12" width="20" height="10"/>
+        <rect class="cls-1" x="180.12" y="30.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="40.12" y="40.12" width="10" height="10"/>
+        <rect class="cls-1" x="170.12" y="40.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="50.12" y="50.12" width="10" height="10"/>
+        <rect class="cls-1" x="100.12" y="50.12" width="30" height="10"/>
+        <rect class="cls-1" x="160.12" y="50.12" width="10" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="90.12" y="60.12" width="10" height="10"/>
+        <rect class="cls-1" x="130.12" y="60.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="140.12" y="70.12" width="10" height="30"/>
+        <polygon class="cls-1" points="200.12 70.12 200.12 110.12 170.12 110.12 170.12 100.12 190.12 100.12 190.12 80.12 170.12 80.12 170.12 70.12 200.12 70.12"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.12" y="80.12" width="20" height="10"/>
+        <polygon class="cls-1" points="80.12 70.12 80.12 90.12 70.12 90.12 70.12 80.12 60.12 80.12 60.12 90.12 50.12 90.12 50.12 70.12 80.12 70.12"/>
+        <rect class="cls-1" x="90.12" y="80.12" width="20" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="10.12" y="90.12" width="10" height="20"/>
+        <rect class="cls-1" x="40.12" y="90.12" width="10" height="10"/>
+        <rect class="cls-1" x="80.12" y="90.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="110.12" y="90.12" width="10" height="20"/>
+        <rect class="cls-1" x="130.12" y="100.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.12" y="110.12" width="10" height="10"/>
+        <rect class="cls-1" x="50.12" y="110.12" width="30" height="10"/>
+        <rect class="cls-1" x="100.12" y="110.12" width="10" height="10"/>
+        <rect class="cls-1" x="160.12" y="110.12" width="10" height="20"/>
+      </g>
+      <g>
+        <polygon class="cls-1" points="10.12 130.12 10.12 140.12 20.12 140.12 20.12 150.12 .12 150.12 .12 120.12 20.12 120.12 20.12 130.12 10.12 130.12"/>
+        <rect class="cls-1" x="80.12" y="120.12" width="10" height="30"/>
+      </g>
+      <rect class="cls-1" x="170.12" y="130.12" width="10" height="10"/>
+      <g>
+        <rect class="cls-1" x="40.12" y="120.12" width="10" height="30"/>
+        <polygon class="cls-1" points="130.12 120.12 130.12 150.12 110.12 150.12 110.12 140.12 120.12 140.12 120.12 130.12 110.12 130.12 110.12 120.12 130.12 120.12"/>
+        <rect class="cls-1" x="140.12" y="140.12" width="10" height="10"/>
+        <rect class="cls-1" x="180.12" y="140.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.12" y="150.12" width="10" height="10"/>
+        <rect class="cls-1" x="50.12" y="150.12" width="30" height="10"/>
+        <rect class="cls-1" x="100.12" y="150.12" width="10" height="10"/>
+        <rect class="cls-1" x="150.12" y="150.12" width="10" height="10"/>
+        <rect class="cls-1" x="170.12" y="150.12" width="10" height="10"/>
+      </g>
+      <rect class="cls-1" x="160.12" y="160.12" width="10" height="10"/>
+      <g>
+        <rect class="cls-1" x="10.12" y="160.12" width="10" height="20"/>
+        <rect class="cls-1" x="40.12" y="170.12" width="10" height="10"/>
+        <rect class="cls-1" x="80.12" y="170.12" width="10" height="10"/>
+        <rect class="cls-1" x="110.12" y="160.12" width="10" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.12" y="180.12" width="20" height="10"/>
+        <polygon class="cls-1" points="80.12 180.12 80.12 200.12 50.12 200.12 50.12 180.12 60.12 180.12 60.12 190.12 70.12 190.12 70.12 180.12 80.12 180.12"/>
+        <rect class="cls-1" x="90.12" y="180.12" width="20" height="10"/>
+      </g>
+    </g>
+  </g>
 </svg>
