@@ -1021,3 +1021,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Explicitly suppress the inherited .nr trailing chevron on Add Category. */
 #eventCategoryPrompt #eventCategoryAddToggle::after{content:none!important;display:none!important;visibility:hidden!important}
+
+
+/* Global Symbol settings: shared size and color for Traku pixel symbols. */
+.add-icon,.organize-icon,.symbol-icon,.hold-orb .organize-icon,.obar .om .organize-icon{width:var(--s-symbol,20px);height:var(--s-symbol,20px);background-color:var(--c-symbol,currentColor)}
