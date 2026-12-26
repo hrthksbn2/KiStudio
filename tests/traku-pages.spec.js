@@ -206,7 +206,7 @@ test("Calendar category color pickers initialize from each active category color
  const result=await page.evaluate(()=>{
   setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false;
   const keys=["evBirthday","evAnniversary","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
-  S.ui.col={...(S.ui.col||{}),...Object.fromEntries(keys.map((key,i)=>[key,"#"+["cc8844","2b50ff","17a05d","e23d8c","7b4dff","123456","2696a5","c45b91","a07855"][i]]))};
+  S.ui.col={...(S.ui.col||{}),...Object.fromEntries(keys.map((key,i)=>[key,"#"+["cc8844","b56bc7","2b50ff","17a05d","e23d8c","7b4dff","123456","2696a5","c45b91","a07855"][i]]))};
   return keys.map(key=>{
    openPk(key);
    const expected=S.ui.col[key],[h,s,v]=x2h(expected),knobs=[...pk.querySelectorAll(".knob")];
@@ -220,7 +220,7 @@ test("Calendar category color pickers initialize from each active category color
    return out;
   });
  });
- expect(result).toHaveLength(9);
+ expect(result).toHaveLength(10);
  for(const item of result){
   expect(item.current).toBe(item.expected);
   item.positions.forEach((position,index)=>expect(Math.abs(position-item.expectedPositions[index])).toBeLessThan(0.001));
@@ -309,6 +309,40 @@ test("Calendar event markers and Indicator use their matching category colors",a
  expect(result.indicatorCount).toBe(10);
  expect(result.indicatorTitle).toBe("Indicator");
  expect(result.categories).toEqual(["Birthday","Anniversary","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
+});
+
+
+test("Calendar Add Event saves recurring events and preserves events when a custom category is deleted",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{pgN="cal";cur=new Date(2027,0,1);render()});
+ await page.locator("#eventAddButton").click();
+ await expect(page.locator("#eventSheet")).toBeVisible();
+ await page.locator("#eventNameInput").fill("Family Trip");
+ await page.locator("#eventCategoryButton").click();
+ await expect(page.locator("#eventCategoryChoices .nr")).toHaveCount(10);
+ await page.locator("#eventCategoryAddToggle").click();
+ await page.locator("#eventCategoryNewName").fill("Personal");
+ await page.locator("#eventCategoryAddSave").click();
+ await page.locator("#eventCategoryApply").click();
+ await page.evaluate(()=>{eventDraftDate=new Date(2027,0,15);initEventDateWheels()});
+ await page.locator('[data-event-repeat="monthly"]').click();
+ await page.locator("#eventSave").click();
+ await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ await page.evaluate(()=>{cur=new Date(2027,1,1);renderCal()});
+ await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false});
+ await expect(page.locator("#ss #sb .nr")).toContainText("DELETE CATEGORY");
+ await page.locator('#ss #sb [data-go="calendar:tag:delete"]').click();
+ await page.locator('[data-event-category-delete-pick]').click();
+ await page.locator('[data-event-category-delete-next]').click();
+ await expect(page.locator("#ss #sb")).toContainText("Are you sure?");
+ await page.locator('[data-event-category-delete-no]').click();
+ await page.locator('[data-event-category-delete-next]').click();
+ await page.locator('[data-event-category-delete-yes]').click();
+ await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Personal");
+ await page.evaluate(()=>{pgN="cal";cur=new Date(2027,1,1);render()});
+ await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ await expect(page.locator("#cal .cevent-meta")).toContainText("Personal");
 });
 
 test("Calendar Weekend, Gregorian and Hijri appearance settings affect only their named targets",async({page})=>{
