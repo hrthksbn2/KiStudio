@@ -287,6 +287,7 @@ function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return
 function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><i></i>${esc(c.n)}</button>`).join("")+`<button type="button" data-nc="1">+ ${L().ac}</button>`}
 function pickerBaseColor(k){
  const category=catOf(k);if(category)return category.col;
+ const eventCategory=eventCategoryInfo(k);if(eventCategory)return eventCategoryColor(k,eventCategory.color);
  const saved=S.ui.col&&S.ui.col[k];if(typeof saved==="string"&&/^#[0-9a-f]{6}$/i.test(saved))return saved;
  if(k==="tk")return tk0();
  if(k==="holdMain")return S.ui.col.ad||"#111111";
@@ -1194,7 +1195,7 @@ if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){cl
  if("clearYes" in d){clearDataConfirmStep=2;renderSet();return}
  if("clearBackup" in d){if(exportBackup()){clearDataConfirmStep=2;renderSet()}return}
  if("clearCancel" in d){clearDataConfirmStep=0;renderSet();return}
- if("clearProceed" in d){S.habits=[];S.logs={};S.journals={};S.tm={};S.cats=[];activeJournalKey=null;activeJournalEditable=false;save();clearDataConfirmStep=0;resetConfirmStep=0;$("#journalPage").hidden=true;$("#journalConfirmBar").hidden=true;render();renderSet();return}
+ if("clearProceed" in d){S.habits=[];S.logs={};S.journals={};S.tm={};S.cats=[];for(const c of (S.eventCategories||[])){const k="evc_"+c.id;for(const group of ["col","sz","fonts","opacity"])if(S.ui&&S.ui[group])delete S.ui[group][k]}S.events=[];S.eventCategories=[];eventCategoryDeleteSelection.clear();eventCategoryDeleteConfirm=false;activeJournalKey=null;activeJournalEditable=false;save();clearDataConfirmStep=0;resetConfirmStep=0;$("#journalPage").hidden=true;$("#journalConfirmBar").hidden=true;render();renderSet();return}
  if(t.id==="rs"){resetConfirmStep=1;renderSet();return}
   if("resetCancel" in d||"resetNo" in d){resetConfirmStep=0;renderSet();return}
   if("resetNext" in d){resetConfirmStep=2;renderSet();return}
