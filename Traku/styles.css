@@ -983,3 +983,25 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #eventSheet .ts-group{margin:0;padding:18px 14px 22px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--bg) 96%,var(--ink));flex:0 0 auto}#eventSheet .ts-group-title,#eventSheet .ts-group-index{display:none}#eventSheet .ts-wheel{height:66px;width:100%}#eventSheet .ts-wheel-pad{height:22px}#eventSheet .ts-wheel-selection{top:22px;height:22px;border:0!important;border-radius:0;background:transparent!important}#eventSheet .ts-wheel-wrap{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0}#eventSheet .ts-wheel-item{height:22px;font-size:15px;padding-left:0;box-sizing:border-box}#eventSheet .ts-wheel-item[aria-selected=true]{font-size:18px}
 #eventSheet .ts-actions{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,18px);width:100%;margin-top:auto;padding:26px 0 0;flex:0 0 auto;box-sizing:border-box}#eventSheet .ts-actions>.confirm-button{flex:0 1 104px;width:auto;min-width:0;height:40px;padding:0 5px}
 @media(max-width:360px){#eventSheet .ts-group{padding:12px 8px;margin-bottom:0}#eventSheet .ts-picker-grid{gap:10px}}
+
+/* Add Event: reuse the app-wide placeholder, Item Names, Selected Item and Time & Date styles. */
+#eventNameInput::placeholder{font-family:var(--placeholder-font,inherit)!important;font-size:var(--placeholder-size,14px)!important;color:var(--placeholder-color,var(--mute))!important;opacity:var(--placeholder-opacity,.6)!important}
+#eventSheet #eventSheetTitle{font-family:inherit!important;font-size:var(--s-sit,14px)!important;color:var(--c-sit,var(--ink))!important}
+#eventSheet .event-date-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;width:100%;min-width:0;padding:12px 5px!important;box-sizing:border-box}
+#eventSheet .event-date-grid .ts-picker-col{display:block!important;min-width:0;width:100%}
+#eventSheet .event-date-grid .ts-wheel-wrap{width:100%;min-width:0}
+#eventSheet .event-date-grid .ts-wheel{width:100%;min-width:0;overflow-y:auto;overflow-x:hidden}
+#eventSheet .event-date-grid .ts-wheel-item{white-space:nowrap;text-align:center;padding:0!important;font-size:calc(var(--s-timePicker,16px)*.88)!important;color:var(--c-timePicker,var(--ink))!important}
+#eventSheet .event-date-grid .ts-wheel-item[aria-selected=true]{font-size:var(--s-timePicker,16px)!important}
+#eventSheet .event-date-grid .ts-wheel-wrap::after{display:none!important}
+#eventCategoryChoices .event-category-choice{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding-left:4px!important;color:var(--c-sit,var(--ink))!important;font-family:inherit!important;font-size:var(--s-sit,14px)!important}
+#eventCategoryChoices .event-category-choice::before{content:">";display:inline-block;flex:0 0 12px;width:12px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:12px;text-align:center}
+#eventCategoryChoices .event-category-choice[aria-pressed=true]{color:var(--c-selectedItem,var(--ink))!important;font-weight:800}
+#eventCategoryChoices .event-category-choice .setting-color-preview{margin-left:auto;flex:0 0 12px}
+#eventSheet .event-repeat-wrap{margin-top:14px;border-bottom:1px solid var(--c-sln,var(--line))}
+#eventSheet .event-repeat-row{display:flex;align-items:center;justify-content:flex-start;min-height:40px;padding:0 4px;color:var(--c-sit,var(--ink));font-family:inherit;font-size:var(--s-sit,14px)}
+#eventSheet .event-repeat-row::before{content:">";display:inline-block;flex:0 0 12px;width:12px;margin-right:9px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:12px;text-align:center}
+#eventSheet .event-repeat-options{display:flex;flex-direction:column;padding-left:25px}
+#eventSheet .event-repeat-options button{display:flex;align-items:center;justify-content:flex-start;min-height:36px;padding:0 8px;border:0;border-top:1px solid var(--c-sln,var(--line));background:transparent;color:var(--c-sit,var(--ink));font-family:inherit;font-size:var(--s-sit,14px);text-align:left}
+#eventSheet .event-repeat-options button[aria-pressed=true]{color:var(--c-selectedItem,var(--ink));font-weight:800}
+#eventSheet .ts-actions{justify-content:center}
