@@ -238,7 +238,7 @@ const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
 }).join("\n");
 const hcfFont=FONT_OPTIONS.includes(u.fonts.hcf)?u.fonts.hcf:"Plus Jakarta Sans",hcfScale=FONT_NORMALIZATION[hcfFont]||1;
 const settingsFont=FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
-r.style.setProperty("--time-picker-font",'"'+(FONT_OPTIONS.includes(u.fonts.timePicker)?u.fonts.timePicker:settingsFont)+'",system-ui,sans-serif');
+r.setProperty("--time-picker-font",'"'+(FONT_OPTIONS.includes(u.fonts.timePicker)?u.fonts.timePicker:settingsFont)+'",system-ui,sans-serif');
 fs.textContent=fontRules+`
 #eventSheet #eventSheetTitle,#eventSheet .event-repeat-row{font-size:var(--s-sit,14px)!important;color:var(--c-sit,var(--ink))!important}
 #eventSheet .event-repeat-row[aria-pressed=true],#eventSheet .event-repeat-options button[aria-pressed=true],#eventCategoryChoices .event-category-choice[aria-pressed=true] span{color:var(--c-selectedItem,var(--ink))!important;font-weight:800!important}
