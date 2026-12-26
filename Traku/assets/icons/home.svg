@@ -1,3 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" role="img" aria-label="Home">
-  <path d="M9 2h2v2h2v2h2v2h2v2h2v2h-2v6H3v-6H1v-2h2V8h2V6h2V4h2z M8 13h4v5H8z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <g id="Layer_2-2" data-name="Layer 2">
+    <g>
+      <path class="cls-1" d="m200.12,90.12v-10h-10v-10h-10v-10h-10v-10h-10v-10h-10v-20h-10V.12h-30v20h-10v10h-50v10h-10v10h-10v10h-10v10h-10v10H.12v10h10v100H.12v10h200v-10h-10v-100h10ZM120.12,10.12h10v10h-10v-10Zm-10,20h30v40h-10v-10h-10v-10h-10v-20Zm-60,160h-10v-60h10v60Zm40,0h-20v-70H30.12v70h-10v-110h10v-10h10v-10h10v-10h10v10h10v10h10v10h10v110Zm90,0h-80v-100h80v100Z"/>
+      <g>
+        <rect class="cls-2" x="130.12" y="130.12" width="10" height="10"/>
+        <rect class="cls-2" x="150.12" y="130.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-2" x="130.12" y="150.12" width="10" height="10"/>
+        <rect class="cls-2" x="150.12" y="150.12" width="10" height="10"/>
+      </g>
+      <path class="cls-1" d="m120.12,120.12v50h50v-50h-50Zm20,40h-10v-10h10v10Zm0-20h-10v-10h10v10Zm20,20h-10v-10h10v10Zm0-20h-10v-10h10v10Z"/>
+    </g>
+  </g>
 </svg>
