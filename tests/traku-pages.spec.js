@@ -286,12 +286,12 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  expect(await page.locator("#cal .cg").evaluate(el=>el.firstElementChild.tagName)).toBe(firstDay===5?"DIV":"SPAN");
 });
 
-test("Calendar Tag settings expose Font, Color and Size for each category",async({page})=>{
+test("Calendar Tag categories inherit Item Names font and expose Color and Size controls",async({page})=>{
  await page.goto("/Traku/index.html");
  const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))}))});
  expect(rows.map(row=>row.label)).toEqual(["Birthday","Anniversary","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
  const keys=["evBirthday","evAnniversary","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
- rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Font",route:"el:"+keys[i]+":font"},{label:"Color",route:"el:"+keys[i]+":color"},{label:"Size",route:"el:"+keys[i]+":size"}]));
+ rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Color",route:"el:"+keys[i]+":color"},{label:"Size",route:"el:"+keys[i]+":size"}]));
 });
 test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
  await page.goto("/Traku/index.html");
