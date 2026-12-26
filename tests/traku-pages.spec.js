@@ -314,7 +314,7 @@ test("Calendar event markers and Indicator use their matching category colors",a
 
 test("Calendar Add Event saves recurring events and preserves events when a custom category is deleted",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{pgN="cal";cur=new Date(2027,0,1);render()});
+ await page.evaluate(()=>{cur=new Date(2027,0,1);setPage("cal")});
  await page.locator("#eventAddButton").click();
  await expect(page.locator("#eventSheet")).toBeVisible();
  await page.locator("#eventNameInput").fill("Family Trip");
@@ -340,7 +340,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await page.locator('[data-event-category-delete-next]').click();
  await page.locator('[data-event-category-delete-yes]').click();
  await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Personal");
- await page.evaluate(()=>{pgN="cal";cur=new Date(2027,1,1);render()});
+ await page.evaluate(()=>{cur=new Date(2027,1,1);setPage("cal")});
  await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
  await expect(page.locator("#cal .cevent-meta")).toContainText("Personal");
 });
