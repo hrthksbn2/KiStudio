@@ -1,8 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="Dashboard">
-  <path d="
-    M2 14h2v2H2z
-    M5 8h2v2H5z M5 11h2v2H5z M5 14h2v2H5z
-    M8 2h2v2H8z M8 5h2v2H8z M8 8h2v2H8z M8 11h2v2H8z M8 14h2v2H8z
-    M11 11h2v2h-2z M11 14h2v2h-2z
-    M14 5h2v2h-2z M14 8h2v2h-2z M14 11h2v2h-2z M14 14h2v2h-2z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <g id="Layer_2-2" data-name="Layer 2">
+    <g>
+      <rect x="120" width="20" height="20"/>
+      <g>
+        <rect x="100" y="20" width="20" height="160"/>
+        <rect x="140" y="20" width="20" height="130"/>
+      </g>
+      <rect x="40" y="30" width="20" height="20"/>
+      <rect x="60" y="50" width="20" height="130"/>
+      <rect x="20" y="50" width="20" height="50"/>
+      <rect y="100" width="20" height="20"/>
+      <rect x="180" y="120" width="20" height="30"/>
+      <rect x="160" y="150" width="20" height="20"/>
+      <rect x="80" y="180" width="20" height="20"/>
+    </g>
+  </g>
 </svg>
