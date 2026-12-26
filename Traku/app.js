@@ -102,7 +102,7 @@ function render(){
  const old=$("#tw"),sl=old?old.scrollLeft:0;
  let hd="",bd="",rw="",rs="";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d);
-  hd+=`<th scope="col" class="${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${k===tk?" td":""}${d%7===0&&d<n?" wb":""}"><i>${l.wd[new Date(y,m,d).getDay()]}</i><b>${d}</b></th>`;rw+=tcell("w",k,d,y,m,tk);rs+=tcell("s",k,d,y,m,tk)}
+  const todayLetterStyle=k===tk?' style="color:var(--c-twd,var(--c-wd))"':"",todayDateStyle=k===tk?' style="color:var(--c-tdd,var(--c-dt))"':"";hd+=`<th scope="col" class="${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${k===tk?" td":""}${d%7===0&&d<n?" wb":""}"><i${todayLetterStyle}>${l.wd[new Date(y,m,d).getDay()]}</i><b${todayDateStyle}>${d}</b></th>`;rw+=tcell("w",k,d,y,m,tk);rs+=tcell("s",k,d,y,m,tk)}
  let wr="";for(let q=1;q<=Math.ceil(n/7);q++){const a=(q-1)*7+1,b=Math.min(q*7,n),len=b-a+1,cw=y===now.getFullYear()&&m===now.getMonth()&&now.getDate()>=a&&now.getDate()<=b;wr+=`<th class="wkh${b<n?" wb":""}${cw?" nowk":""}" colspan="${len}" scope="colgroup"><span>W${q}</span></th>`}
  const grp=[...S.cats.map(c=>[c,catHabits(c)]),[null,S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))]];
  const bgh=curHex("--bg");
