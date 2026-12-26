@@ -1026,4 +1026,5 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Action symbols use their size/opacity settings and an automatically detected contrast color. */
 :root{--c-actionDark:#000000;--c-actionLight:#ffffff;--action-symbol-opacity:1}
 .add-icon,.organize-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);background-color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
-.hold-orb .organize-icon{width:24px;height:24px}
+.event-add-button svg,.hold-orb[data-choice="add"] svg{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
+.hold-orb .organize-icon{width:var(--s-actionSymbol,24px);height:var(--s-actionSymbol,24px)}
