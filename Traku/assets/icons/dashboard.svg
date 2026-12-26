@@ -1,19 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <g id="Layer_2-2" data-name="Layer 2">
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
     <g>
-      <rect x="120" width="20" height="20"/>
       <g>
-        <rect x="100" y="20" width="20" height="160"/>
-        <rect x="140" y="20" width="20" height="130"/>
+        <rect class="cls-1" x="90.12" y=".12" width="20" height="20"/>
+        <rect class="cls-1" x="190.12" y="10.12" width="10" height="10"/>
       </g>
-      <rect x="40" y="30" width="20" height="20"/>
-      <rect x="60" y="50" width="20" height="130"/>
-      <rect x="20" y="50" width="20" height="50"/>
-      <rect y="100" width="20" height="20"/>
-      <rect x="180" y="120" width="20" height="30"/>
-      <rect x="160" y="150" width="20" height="20"/>
-      <rect x="80" y="180" width="20" height="20"/>
+      <g>
+        <rect class="cls-1" x="10.12" y="40.12" width="10" height="10"/>
+        <rect class="cls-1" x="90.12" y="30.12" width="20" height="20"/>
+        <rect class="cls-1" x="180.12" y="30.12" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".12" y="60.12" width="20" height="20"/>
+        <rect class="cls-1" x="70.12" y="70.12" width="10" height="10"/>
+        <rect class="cls-1" x="90.12" y="60.12" width="20" height="20"/>
+        <rect class="cls-1" x="160.12" y="70.12" width="10" height="10"/>
+        <rect class="cls-1" x="180.12" y="60.12" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".12" y="90.12" width="20" height="20"/>
+        <rect class="cls-1" x="40.12" y="100.12" width="10" height="10"/>
+        <rect class="cls-1" x="60.12" y="90.12" width="20" height="20"/>
+        <rect class="cls-1" x="90.12" y="90.12" width="20" height="20"/>
+        <rect class="cls-1" x="150.12" y="90.12" width="20" height="20"/>
+        <rect class="cls-1" x="180.12" y="90.12" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".12" y="120.12" width="20" height="20"/>
+        <rect class="cls-1" x="30.12" y="120.12" width="20" height="20"/>
+        <rect class="cls-1" x="60.12" y="120.12" width="20" height="20"/>
+        <rect class="cls-1" x="90.12" y="120.12" width="20" height="20"/>
+        <rect class="cls-1" x="130.12" y="130.12" width="10" height="10"/>
+        <rect class="cls-1" x="150.12" y="120.12" width="20" height="20"/>
+        <rect class="cls-1" x="180.12" y="120.12" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="30.12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="60.12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="90.12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="120.12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="150.12" y="150.12" width="20" height="20"/>
+        <rect class="cls-1" x="180.12" y="150.12" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="30.12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="60.12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="90.12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="120.12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="150.12" y="180.12" width="20" height="20"/>
+        <rect class="cls-1" x="180.12" y="180.12" width="20" height="20"/>
+      </g>
     </g>
   </g>
 </svg>
