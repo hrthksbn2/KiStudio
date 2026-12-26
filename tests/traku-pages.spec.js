@@ -335,7 +335,6 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  console.log("EVT 9 category applied");
  await page.evaluate(()=>{eventDraftDate=new Date(2027,0,15);initEventDateWheels()});
  console.log("EVT 9a date wheels set");
- await page.locator("#eventRepeatToggle").click();
  await page.locator('[data-event-repeat="monthly"]').click();
  console.log("EVT 9b repeat selected");
  await page.locator("#eventSave").click();
