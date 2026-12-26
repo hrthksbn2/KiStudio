@@ -1005,3 +1005,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #eventSheet .event-repeat-options button{display:flex;align-items:center;justify-content:flex-start;min-height:36px;padding:0 8px;border:0;border-top:1px solid var(--c-sln,var(--line));background:transparent;color:var(--c-sit,var(--ink));font-family:inherit;font-size:var(--s-sit,14px);text-align:left}
 #eventSheet .event-repeat-options button[aria-pressed=true]{color:var(--c-selectedItem,var(--ink));font-weight:800}
 #eventSheet .ts-actions{justify-content:center}
+
+/* Event category choices use the standard selectable-item arrow, not the generic row arrow. */
+#eventCategoryChoices .event-category-choice::after{content:none!important;display:none!important}
+#eventCategoryChoices .event-category-choice{padding-right:4px!important}
+#eventSheet .event-repeat-options button::before{content:">";display:inline-block;flex:0 0 12px;width:12px;margin-right:9px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:12px;text-align:center}
+#eventSheet .event-repeat-options button{padding-left:4px}
