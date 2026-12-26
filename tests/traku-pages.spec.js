@@ -339,9 +339,13 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  console.log("EVT 9b repeat selected");
  await page.locator("#eventSave").click();
  console.log("EVT 10 event saved");
- await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ await expect(familyTripEvent).toHaveCount(1);
+ await expect(familyTripEvent).toContainText("Family Trip");
  await page.evaluate(()=>{cur=new Date(2027,1,1);renderCal()});
- await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ await expect(familyTripEvent).toHaveCount(1);
+ await expect(familyTripEvent).toContainText("Family Trip");
  await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();document.querySelector("#ss").hidden=false});
  console.log("EVT 12 settings tag");
  await expect(page.locator("#ss #sb .nr")).toContainText("DELETE CATEGORY");
@@ -358,7 +362,9 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Personal");
  await page.evaluate(()=>{cur=new Date(2027,1,1);setPage("cal")});
  console.log("EVT 11 next month");
- await expect(page.locator("#cal .cevent-name")).toContainText("Family Trip");
+ const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ await expect(familyTripEvent).toHaveCount(1);
+ await expect(familyTripEvent).toContainText("Family Trip");
  await expect(page.locator("#cal .cevent-meta")).toContainText("Personal");
 });
 

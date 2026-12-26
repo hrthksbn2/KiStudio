@@ -21,7 +21,7 @@ test("Installed Traku opens and retains edits offline",async({page,context})=>{
     const sw=await (await fetch("./sw.js")).text();
     const cacheName=sw.match(/CACHE_NAME\s*=\s*"([^"]+)"/)?.[1];
     const c=await caches.open(cacheName);
-    const paths=["index.html","styles.css","app.js","pwa.js","manifest.json","LOGO.jpeg","fonts/Square.ttf","fonts/Symtext.ttf","fonts/TT Octosquares Trial Bold.ttf"];
+    const paths=["index.html","styles.css","app.js","pwa.js","manifest.json","LOGO.jpeg","fonts/Square.ttf","fonts/Symtext.ttf","fonts/TT Octosquares Trial Bold.ttf","fonts/Digital Play St.ttf","fonts/Pixel Digivolve.otf","fonts/digitalism.ttf","fonts/wwDigital.ttf","fonts/ARCADECLASSIC.TTF","fonts/ELEKTRA_.ttf"];
     return (await Promise.all(paths.map(async p=>await c.match(new URL(p,location.href))?null:p))).filter(Boolean);
   });
   expect(missing).toEqual([]);
