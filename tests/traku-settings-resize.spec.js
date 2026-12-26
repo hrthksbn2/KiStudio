@@ -179,7 +179,7 @@ test("Today Cell keeps independent weekday and date colors with inherited defaul
  }));
  expect(defaults.letter).toBe(defaults.weekday);
  expect(defaults.date).toBe(defaults.dateDefault);
- await page.evaluate(()=>{S.ui.col.twd="#ff0000";S.ui.col.tdd="#0000ff";applyUI()});
+ const debug=await page.evaluate(()=>{S.ui.col.twd="#ff0000";S.ui.col.tdd="#0000ff";applyUI();return {saved:S.ui.col.twd,inline:document.documentElement.style.getPropertyValue("--c-twd"),computedVar:getComputedStyle(document.documentElement).getPropertyValue("--c-twd"),color:getComputedStyle(document.querySelector("thead th.td i")).color}});console.log("TODAY_COLOR_DEBUG",JSON.stringify(debug));
  await expect(page.locator("thead th.td i")).toHaveCSS("color","rgb(255, 0, 0)");
  await expect(page.locator("thead th.td b")).toHaveCSS("color","rgb(0, 0, 255)");
  await page.evaluate(()=>{delete S.ui.col.twd;delete S.ui.col.tdd;applyUI()});
