@@ -1018,3 +1018,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #eventCategoryPrompt .category-add-toggle[aria-expanded="true"]::before{transform:rotate(90deg)}
 #eventCategoryPrompt .category-add-toggle span{flex:1 1 auto;min-width:0;text-align:left;color:var(--c-sit,var(--ink));font-family:inherit!important;font-size:var(--s-sit,14px)!important}
 #eventCategoryPrompt .category-add-toggle::after{content:none!important;display:none!important}
+
+/* Explicitly suppress the inherited .nr trailing chevron on Add Category. */
+#eventCategoryPrompt #eventCategoryAddToggle::after{content:none!important;display:none!important;visibility:hidden!important}
