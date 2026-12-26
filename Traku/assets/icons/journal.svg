@@ -1,4 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges" fill="currentColor" role="img" aria-label="Book">
-  <path d="M2 3h5v2H4v10h4v2H2z M13 3h5v14h-6v-2h4V5h-3z M7 3h2v2H7z M11 3h2v2h-2z M9 4h2v12H9z M4 15h4v2H4z M12 15h4v2h-4z"/>
-  <path d="M4 7h4v1H4z M12 7h4v1h-4z M4 10h4v1H4z M12 10h4v1h-4z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <rect class="cls-1" x="20.12" y="20.12" width="30" height="10"/>
+        <rect class="cls-1" x="90.12" y="20.12" width="10" height="10"/>
+        <rect class="cls-1" x="110.12" y="20.12" width="10" height="10"/>
+      </g>
+      <rect class="cls-1" x="30.12" y="40.12" width="80" height="10"/>
+      <rect class="cls-1" x="20.12" y="60.12" width="90" height="10"/>
+      <rect class="cls-1" x="20.12" y="80.12" width="90" height="10"/>
+      <rect class="cls-1" x="30.12" y="100.12" width="80" height="10"/>
+      <rect class="cls-1" x="20.12" y="120.12" width="60" height="10"/>
+      <g>
+        <rect class="cls-1" x="20.12" y="140.12" width="40" height="10"/>
+        <rect class="cls-1" x="70.12" y="140.12" width="40" height="10"/>
+      </g>
+      <g>
+        <path class="cls-1" d="m190.12,40.12v-10h-20V.12H.12v180h120v-10H10.12V10.12h150v20h-30v10h-10v130h10v-10h60v10h10V40.12h-10Zm-60,40h10v50h-10v-50Zm60,70h-60v-10h60v10Zm-40-20v-50h20v50h-20Zm40,0h-10v-50h10v50Zm0-60h-60v-20h10v-10h40v10h10v20Z"/>
+        <rect class="cls-1" x="130.12" y="170.12" width="10" height="10"/>
+        <rect class="cls-1" x="180.12" y="170.12" width="10" height="10"/>
+      </g>
+      <polygon class="cls-1" points="180.12 180.12 180.12 190.12 170.12 190.12 170.12 200.12 150.12 200.12 150.12 190.12 140.12 190.12 140.12 180.12 180.12 180.12"/>
+    </g>
+  </g>
 </svg>
