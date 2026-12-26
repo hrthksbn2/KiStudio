@@ -688,7 +688,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 html.org #tw{max-height:none;overflow:auto}
 
 /* Shared confirmation controls: Organize and edited past journals. */
-.confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:var(--c-confirmBtn,#222)!important;color:var(--c-selectedItem,color-mix(in srgb,var(--on-confirmBtn,#fff) var(--confirmBtn-opacity,100%),transparent))!important;font-family:"Symtext",sans-serif!important;font-size:var(--s-confirmBtn,12px)!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
+.confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:#222!important;color:var(--c-selectedItem,#fff)!important;font-family:"Symtext",sans-serif!important;font-size:12px!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
 .confirm-button .action-arrow{font-family:"Symtext",sans-serif!important;font-size:inherit!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important}
 .confirm-button:disabled{cursor:not-allowed!important}
 #journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,32px);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
@@ -734,7 +734,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-role-hint{font-size:10px;color:var(--mute);margin:6px 0 0}
 #ss #sb .theme-installer-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:18px}
 #ss #sb .theme-installer-actions .btn{min-width:0;padding:10px 5px;font-size:11px}
-#ss #sb .theme-installer-actions .btn.confirm-button{grid-column:auto;justify-self:stretch;width:100%;min-width:0;padding:0 6px!important;font-size:var(--s-confirmBtn,12px)!important;height:40px!important}
+#ss #sb .theme-installer-actions .btn.confirm-button{grid-column:auto;justify-self:stretch;width:100%;min-width:0;padding:0 6px!important;font-size:12px!important;height:40px!important}
 #ss #sb .theme-installer-actions .btn:disabled{opacity:.42;cursor:not-allowed}
 #ss #sb .theme-installer-note{font-size:10px;color:var(--mute);line-height:1.4;text-align:center;margin:9px 4px 0}
 @media(max-width:370px){#ss #sb .theme-role-head{grid-template-columns:minmax(0,1fr) 78px 40px 30px;gap:5px}#ss #sb .theme-color-preview{width:40px}#ss #sb .theme-role-name{font-size:11px}}
@@ -1023,5 +1023,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #eventCategoryPrompt #eventCategoryAddToggle::after{content:none!important;display:none!important;visibility:hidden!important}
 
 
-/* Global Symbol settings: shared size and color for Traku pixel symbols. */
-.add-icon,.organize-icon,.symbol-icon,.hold-orb .organize-icon,.obar .om .organize-icon{width:var(--s-symbol,20px);height:var(--s-symbol,20px);background-color:var(--c-symbol,currentColor)}
+/* Action symbols use their size/opacity settings and an automatically detected contrast color. */
+:root{--c-actionDark:#000000;--c-actionLight:#ffffff;--action-symbol-opacity:1}
+.add-icon,.organize-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);background-color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
+.hold-orb .organize-icon{width:24px;height:24px}
