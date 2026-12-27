@@ -1516,8 +1516,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Subsettings are Default Items until the user explicitly selects one. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open,
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy,
-#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy{
  color:var(--c-sit,var(--ink))!important;
  -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
 }
@@ -1569,3 +1568,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 #pk .pk-actions .mb{color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important}
 #pk .pk-actions .mb.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
+
+/* Keep hidden confirmation bars truly hidden despite the shared grid display. */
+.confirm-actions[hidden],#journalConfirmBar[hidden]{display:none!important}
