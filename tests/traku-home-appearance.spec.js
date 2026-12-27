@@ -261,3 +261,26 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  const saved=await page.evaluate(()=>S.habits.map(h=>({name:h.n,cat:h.cat})));
  expect(saved).toEqual([{name:"Read",cat:"catA"}]);
 });
+
+
+test("Saved Themes and Categories subsettings use the same aligned list",async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"keep-theme",name:"Keep theme"}])));
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];save();
+  setStack=["ui","pages","cats"];renderSet();document.querySelector("#ss").hidden=false;
+ });
+ const category=page.locator("#cat-row-catA");await category.locator("[data-cat-toggle]").click();
+ const catActions=category.locator(".category-subsetting-buttons");
+ await expect(catActions.locator(".theme-action-text")).toHaveCount(3);
+ const cat=await catActions.evaluate(el=>({display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,padding:getComputedStyle(el).paddingLeft,labels:[...el.querySelectorAll(".theme-action-text")].map(b=>getComputedStyle(b,"::before").content)}));
+ expect(cat.display).toBe("flex");expect(cat.direction).toBe("column");expect(cat.gap).toBe("10px");expect(cat.padding).toBe("23px");
+ expect(cat.labels).toEqual(['"Rename"','"Color"','"Delete"']);
+ await page.evaluate(()=>{setStack=["ui","themes"];themeSelectedId=null;renderSet();document.querySelector("#ss").hidden=false});
+ await page.locator('[data-tselect="keep-theme"]').click();
+ const themeActions=page.locator('[data-theme-row="keep-theme"] .theme-actions');
+ await expect(themeActions.locator(".theme-action-text")).toHaveCount(4);
+ const theme=await themeActions.evaluate(el=>({display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,padding:getComputedStyle(el).paddingLeft,labels:[...el.querySelectorAll(".theme-action-text")].map(b=>getComputedStyle(b,"::before").content)}));
+ expect(theme.display).toBe("flex");expect(theme.direction).toBe("column");expect(theme.gap).toBe("10px");expect(theme.padding).toBe("23px");
+ expect(theme.labels).toEqual(['"Apply"','"Overwrite"','"Rename"','"Delete"']);
+});
