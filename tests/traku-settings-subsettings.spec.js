@@ -125,7 +125,7 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
  const values=await page.evaluate(()=>{
   const expandable=getComputedStyle(document.querySelector("#r-sbt .element-label-arrow")).fontSize;
   const label=document.querySelector("#r-sbt .setting-name .element-label-text").textContent;
-  setStack=["ui"];renderSet();document.querySelector("#ss").hidden=false;
+  setStack=["pages"];renderSet();document.querySelector("#ss").hidden=false;
   const nav=document.querySelector("#ss #sb .nl .nr:not(.lr)");
   const normal=getComputedStyle(nav,"::before").fontSize;
   return {expandable,normal,label};
@@ -133,4 +133,38 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
  expect(values.label).toBe("Bullet Point");
  expect(parseFloat(values.expandable)).toBeCloseTo(23,0);
  expect(parseFloat(values.normal)).toBeCloseTo(23,0);
+});
+
+test("Symbol settings expose expandable General, Action and Table CFSO groups",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const expected=[["symbolGeneral","General"],["actionSymbol","Action"],["tableSymbols","Table"]];
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
+ for(const [key,name] of expected){
+  const row=page.locator("#r-"+key);
+  await expect(row.locator(".element-label-text")).toHaveText(name);
+  await row.locator(".setting-layer-toggle").click();
+  await expect(row.locator('[data-inline-setting="'+key+':font"]')).toBeVisible();
+  await expect(row.locator('[data-inline-setting="'+key+':size"]')).toBeVisible();
+  await expect(row.locator('[data-sw="'+key+'"]')).toBeVisible();
+  await expect(row.locator('[data-inline-setting="'+key+':opacity"]')).toBeVisible();
+ }
+ const result=await page.evaluate(()=>{
+  S.ui.col.actionSymbol="#123456";
+  S.ui.col.tableSymbols="#654321";
+  S.ui.sz.tableSymbols=24;
+  S.ui.opacity.tableSymbols=55;
+  applyUI();
+  const icon=document.createElement("span");icon.className="add-icon";document.body.append(icon);syncActionSymbolContrast();
+  const actionColor=getComputedStyle(icon).color;icon.remove();
+  const journal=document.querySelector("#v .jcell.blank svg");
+  return {
+   actionColor,
+   tableSize:journal?getComputedStyle(journal).width:"",
+   tableColor:getComputedStyle(document.documentElement).getPropertyValue("--c-tableSymbols").trim()
+  };
+ });
+ expect(result.actionColor).toBe("rgb(18, 52, 86)");
+ expect(result.tableSize).toBe("24px");
+ expect(result.tableColor).toContain("#654321");
 });
