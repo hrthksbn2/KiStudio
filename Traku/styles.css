@@ -1174,3 +1174,117 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
  font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;
 }
+
+
+/* Build 359 — all subsettings are text-only; remove frames from controls and their layout. */
+#ss #sb .setting-list-row.has-subsettings,
+#ss #sb .setting-list-row.has-subsettings > .setting-mini,
+#ss #sb .setting-list-row.has-subsettings > .setting-mini-reset-only,
+#ss #sb .setting-list-row.has-subsettings .tick-color-tools,
+#ss #sb .setting-list-row.has-subsettings .tick-size-tools,
+#ss #sb .theme-actions,
+#ss #sb .theme-rename-subsetting,
+#ss #sb .theme-action-confirm,
+#ss #sb .theme-add-subsetting,
+#ss #sb .category-subsetting-buttons,
+#ss #sb .category-inline-panel,
+#ss #sb .category-color-row,
+#ss #sb .category-delete-confirm,
+#ss #sb .category-rename-row {
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+#ss #sb .setting-list-row.has-subsettings {
+  border:0!important;
+  border-radius:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-copy,
+#ss #sb .setting-list-row.has-subsettings .setting-open,
+#ss #sb .theme-actions .theme-action-text,
+#ss #sb .theme-rename-subsetting .theme-action-text,
+#ss #sb .theme-add-subsetting .theme-action-text,
+#ss #sb .category-subsetting-buttons .theme-action-text,
+#ss #sb .category-inline-panel .theme-action-text,
+#ss #sb .category-color-row .theme-action-text,
+#ss #sb .confirm-actions .confirm-button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:3px 4px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:var(--c-sbt,var(--ink))!important;
+  -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+  font:inherit!important;
+  font-size:var(--s-sit,13px)!important;
+  font-weight:500!important;
+  line-height:1.3!important;
+  text-decoration:none!important;
+}
+#ss #sb .setting-list-row.has-subsettings .setting-copy:focus,
+#ss #sb .setting-list-row.has-subsettings .setting-copy:focus-visible,
+#ss #sb .theme-action-text:focus,
+#ss #sb .theme-action-text:focus-visible,
+#ss #sb .confirm-button:focus,
+#ss #sb .confirm-button:focus-visible {
+  outline:0!important;
+  box-shadow:none!important;
+}
+#ss #sb .theme-actions,
+#ss #sb .category-subsetting-buttons {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(24px,auto)!important;
+  align-items:center!important;
+  justify-items:start!important;
+  gap:4px 12px!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:2px 4px 6px 28px!important;
+  box-sizing:border-box!important;
+}
+#ss #sb .theme-rename-subsetting,
+#ss #sb .theme-add-subsetting,
+#ss #sb .category-rename-row,
+#ss #sb .category-color-row,
+#ss #sb .category-delete-confirm,
+#ss #sb .theme-action-confirm {
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:6px 4px 8px 28px!important;
+  box-sizing:border-box!important;
+}
+#ss #sb .category-color-row .rh {
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  border:0!important;
+  background:transparent!important;
+}
+#ss #sb .category-color-row .rh>span {flex:1 1 auto!important}
+#ss #sb .category-color-row #pk {border:0!important;box-shadow:none!important}
+#ss #sb .theme-row,
+#ss #sb .category-settings-row,
+#ss #sb .category-add-row,
+#ss #sb .theme-add-row {
+  border-top:0!important;
+  box-shadow:none!important;
+}
