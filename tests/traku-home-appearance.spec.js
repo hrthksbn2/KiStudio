@@ -1,120 +1,67 @@
 const {test,expect}=require("@playwright/test");
 
-test("Every UI Pages subsetting follows A1 A2 B1 B2 C1 on mobile",async({page})=>{
+test("Every UI Pages subsetting uses one aligned list on mobile",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  const pages=["home:header","home:table","home:bar","dash","journal","calendar","settings"];
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});
   for(const path of pages){
-   await page.evaluate(p=>{setStack=["ui","pages",p];renderSet();document.querySelector("#ss").hidden=false},path);
+   await page.evaluate(p=>{setStack=["ui","pages",p];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},path);
    const rows=page.locator("#ss #sb .setting-list-row.has-subsettings");
-   const count=await rows.count();
-   expect(count,path+" should render subsetting rows").toBeGreaterThan(0);
+   const count=await rows.count();expect(count,path+" should render subsetting rows").toBeGreaterThan(0);
    for(let i=0;i<count;i++){
-    const row=rows.nth(i);
-    await expect(row.locator(".setting-name")).toBeVisible();
-    await row.locator(".setting-layer-toggle").click();
+    const row=rows.nth(i);await row.locator(".setting-layer-toggle").click();
     const layout=await row.evaluate(el=>{
-     const s=getComputedStyle(el),name=el.querySelector(".setting-name"),nr=name.getBoundingClientRect(),r=el.getBoundingClientRect();
+     const name=el.querySelector(".setting-name"),label=name.querySelector(".element-label-text"),nr=name.getBoundingClientRect(),tr=label.getBoundingClientRect(),r=el.getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(node=>{
-      const b=node.getBoundingClientRect(),st=getComputedStyle(node);
-      return {x:b.x,y:b.y,width:b.width,slot:node.dataset.slot||"",gridColumn:st.gridColumn,gridRow:st.gridRow,color:node.classList.contains("setting-mini-color")};
+      const g=node.getBoundingClientRect(),open=node.querySelector(".setting-open"),actions=[...node.querySelectorAll(".setting-copy")];
+      return {x:g.x,y:g.y,width:g.width,height:g.height,labelX:open?.getBoundingClientRect().x??null,right:actions.at(-1)?.getBoundingClientRect().right??node.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,actionCount:actions.length,borders:actions.map(b=>getComputedStyle(b).borderTopWidth)};
      });
-     return {display:s.display,columns:s.gridTemplateColumns.trim().split(/\s+/).length,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameX:nr.x,nameWidth:nr.width,nameY:nr.y,nameHeight:nr.height,groups};
+     return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameBottom:nr.bottom,textX:tr.x,groups};
     });
-    expect(layout.display,path+" row "+i).toBe("grid");
-    expect(layout.columns,path+" row "+i+" must have two columns").toBe(2);
-    expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
+    expect(layout.display,path+" row "+i).toBe("flex");
+    expect(layout.direction,path+" row "+i).toBe("column");
+    expect(layout.gap,path+" row "+i).toBe("10px");
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
-    expect(layout.groups[0].y,path+" row "+i+" label must be above first subsetting").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
-    const slotOrder=["a1","b1","a2","b2","a3","b3"];
-    const isTick=await row.evaluate(el=>el.classList.contains("tick-settings-row"));
-    if(!isTick){
-     expect(layout.groups.some(g=>g.slot==="a1"),path+" row "+i+" must fill A1").toBeTruthy();
-     const color=layout.groups.find(g=>g.color);
-     if(color){const isTableBackground=path==="home:table"&&await row.getAttribute("id")==="r-bg";const isSingleSubsetting=layout.groups.length===1;expect(color.slot,path+" row "+i+" Color position").toBe(isSingleSubsetting||isTableBackground?"a1":"b1");}
-     if(await row.locator(":scope > .setting-mini-opacity").count()){
-      const opacitySlot=await row.locator(":scope > .setting-mini-opacity").getAttribute("data-slot");
-      expect(opacitySlot,path+" row "+i+" Opacity must never occupy B1").not.toBe("b1");
-     }
-     const occupied=layout.groups.map(g=>g.slot);
-     expect(new Set(occupied).size,path+" row "+i+" subsettings must not overlap grid slots").toBe(occupied.length);
-     for(const cell of layout.groups){
-      expect(slotOrder,path+" row "+i+" slot must be valid").toContain(cell.slot);
-      expect(cell.width,path+" row "+i+" group at "+cell.slot+" must occupy one column").toBeLessThan(layout.width*.65);
-      const slot=slotOrder.indexOf(cell.slot),column=slot%2,rowIndex=Math.floor(slot/2);
-      if(column===0)expect(cell.x,path+" row "+i+" "+cell.slot+" must start at left column").toBeLessThan(layout.nameX+layout.nameWidth*.55);
-      else expect(cell.x,path+" row "+i+" "+cell.slot+" must start at right column").toBeGreaterThan(layout.nameX+layout.nameWidth*.45);
-      const sameRow=layout.groups.filter(g=>Math.floor(slotOrder.indexOf(g.slot)/2)===rowIndex);
-      for(const peer of sameRow)expect(Math.abs(cell.y-peer.y),path+" row "+i+" cells in grid row "+(rowIndex+1)+" must align").toBeLessThanOrEqual(1);
-      expect(cell.y,path+" row "+i+" "+cell.slot+" must sit below label").toBeGreaterThanOrEqual(layout.nameY+layout.nameHeight-1);
-     }
-    }
-    const copyMetrics=await row.locator(".setting-copy").evaluateAll(nodes=>nodes.map(el=>{
-     const s=getComputedStyle(el),r=el.getBoundingClientRect();
-     return [r.width,r.height,s.fontSize,s.borderTopWidth,s.borderTopStyle].join("|");
-    }));
-    expect(new Set(copyMetrics).size,path+" row "+i+" Copy/Paste/Reset controls must match").toBeLessThanOrEqual(1);
-    for(const group of await row.locator(".setting-mini").all()){
-     const plain=await group.evaluate(el=>el.classList.contains("setting-mini-plain"));
-     const resetOnly=await group.evaluate(el=>el.classList.contains("setting-mini-reset-only"));
-     const noReset=await group.evaluate(el=>el.classList.contains("no-reset"));
-     expect(await group.locator(".setting-copy").count()).toBe(resetOnly?1:noReset?2:plain?0:3);
-     expect(await group.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+    expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
+    expect(layout.groups[0].y-layout.nameBottom,path+" row "+i+" first subsetting spacing").toBeCloseTo(10,0);
+    for(let j=0;j<layout.groups.length;j++){
+     const group=layout.groups[j];
+     expect(Math.abs(group.labelX-(group.x+23)),path+" row "+i+" subsetting label inset").toBeLessThanOrEqual(1);
+     if(j)expect(group.y-(layout.groups[j-1].y+layout.groups[j-1].height),path+" row "+i+" subsetting vertical spacing").toBeCloseTo(10,0);
+     if(group.actionCount)expect(Math.abs(group.right-(group.x+group.width)),path+" row "+i+" action buttons right alignment").toBeLessThanOrEqual(1);
+     for(const border of group.borders)expect(border).toBe("0px");
     }
    }
-  }
-  if(width===390){
-   await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
-   const weekend=page.locator('#ss #sb .setting-list-row.has-subsettings').filter({has:page.locator('.setting-name',{hasText:"Weekend Background"})});
-   await expect(weekend).toHaveCount(1);
-   await weekend.locator(".setting-layer-toggle").click();
-   const background=page.locator("#ss #sb #r-bg");
-   await expect(background).toHaveCount(1);
-   await background.locator(".setting-layer-toggle").click();
-   const backgroundGroups=background.locator(":scope > .setting-mini");
-   await expect(backgroundGroups).toHaveCount(1);
-   await expect(backgroundGroups.first()).toHaveAttribute("data-slot","a1");
-   await expect(backgroundGroups.first().locator(".setting-copy")).toHaveCount(3);
-   await expect(background.locator(".setting-mini-reset-only")).toHaveCount(0);
-   const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,slot:n.dataset.slot,color:n.classList.contains("setting-mini-color")}}));
-   expect(weekendGroups).toHaveLength(2);
-   expect(weekendGroups.find(g=>g.color).slot).toBe("b1");
-   expect(weekendGroups.find(g=>g.slot==="a1")).toBeTruthy();
-   expect(weekendGroups.find(g=>g.slot==="a1").x).toBeLessThan(weekendGroups.find(g=>g.color).x+1);
-   expect(Math.abs(weekendGroups.find(g=>g.slot==="a1").y-weekendGroups.find(g=>g.color).y)).toBeLessThanOrEqual(1);
-   for(const label of ["Grid Line","Today Cell"]){
-    const target=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:label})});
-    await expect(target).toHaveCount(1);
-    await expect(target.locator(":scope > .setting-mini-color")).toHaveAttribute("data-slot","b1");
-    await expect(target.locator(":scope > .setting-mini-opacity")).toHaveAttribute("data-slot","a1");
-   }
-   await page.evaluate(()=>{setStack=["ui","pages","home:table"];renderSet();document.querySelector("#ss").hidden=false});
-   const tick=page.locator("#ss #sb .tick-settings-row");
-   const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
-   expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
-   const tickSlots=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({cls:[...n.classList],area:getComputedStyle(n).gridArea})));
-   expect(await tick.locator(":scope > .setting-mini-type").getAttribute("data-slot")).toBe("a1");
-   expect(await tick.locator(":scope > .setting-mini-color").getAttribute("data-slot")).toBe("b1");
-   expect(await tick.locator(":scope > .setting-mini-size").getAttribute("data-slot")).toBe("a2");
-   expect(await tick.locator(":scope > .setting-mini-animation").getAttribute("data-slot")).toBe("b2");
-   expect(await tick.locator(":scope > .setting-mini-opacity").getAttribute("data-slot")).toBe("a3");
-  }
-  for(const id of ["r-holdMain","r-holdSecond"]){
-   await page.evaluate(()=>{setStack=["ui","pages","home:bar"];renderSet();document.querySelector("#ss").hidden=false});
-   const row=page.locator("#ss #sb #"+id);
-   await expect(row).toHaveCount(1);
-   await row.locator(".setting-layer-toggle").click();
-   const single=await row.locator(":scope > .setting-mini").evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {x:r.x,width:r.width,parentX:p.x,parentWidth:p.width}});
-   expect(single.x).toBeLessThan(single.parentX+single.parentWidth*.55);
-   expect(single.width).toBeLessThan(single.parentWidth*.65);
   }
  }
  expect(errors).toEqual([]);
 });
 
-
+test("Background and Tick subsettings keep their original controls in list order",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:table"];renderSet();document.querySelector("#ss").hidden=false});
+ const background=page.locator("#ss #sb #r-bg");await background.locator(".setting-layer-toggle").click();
+ await expect(background.locator(":scope > .setting-mini")).toHaveCount(1);
+ await expect(background.locator(".setting-mini-color .setting-copy")).toHaveCount(3);
+ const weekend=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:"Weekend Background"})});
+ await expect(weekend).toHaveCount(1);await weekend.locator(".setting-layer-toggle").click();
+ const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({y:n.getBoundingClientRect().y,label:n.querySelector(".setting-open")?.textContent})));
+ expect(weekendGroups).toHaveLength(2);expect(weekendGroups[0].y).toBeLessThan(weekendGroups[1].y);
+ for(const label of ["Grid Line","Today Cell"]){
+  const target=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:label})});
+  await expect(target).toHaveCount(1);
+  await expect(target.locator(":scope > .setting-mini-color")).toHaveCount(1);
+  await expect(target.locator(":scope > .setting-mini-opacity")).toHaveCount(1);
+ }
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:table"];renderSet();document.querySelector("#ss").hidden=false});
+ const tick=page.locator("#ss #sb .tick-settings-row");
+ const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
+ expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
+ const positions=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));
+ for(let i=1;i<positions.length;i++)expect(positions[i]).toBeGreaterThan(positions[i-1]);
+});
 test("Header Arrows always exposes a working Font selector",async({page})=>{
  await page.goto("/Traku/index.html");
  for(const width of [390,320]){
