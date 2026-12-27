@@ -15,7 +15,7 @@ test("Only user-created calendar events get settings, edit and delete controls",
  await expect(staticRow.locator("[data-event-settings]")).toHaveCount(0);
  await expect(userRow.locator("[data-event-settings]")).toBeVisible();
  const settingMask=await userRow.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).maskImage);
- expect(settingMask).toContain("setting.svg?v=376");
+ expect(settingMask).toContain("settings.svg?v=344");
  await expect(userRow.locator("[data-event-edit]")).toBeHidden();
  await expect(userRow.locator("[data-event-delete]")).toBeHidden();
 
