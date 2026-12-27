@@ -1032,3 +1032,13 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .add-icon,.organize-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);flex-basis:var(--s-actionSymbol,20px);color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
 .event-add-button svg,.hold-orb .add-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);flex-basis:var(--s-actionSymbol,20px);color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
 .hold-orb .dashboard-icon,.hold-orb .settings-icon{width:var(--s-actionSymbol,24px);height:var(--s-actionSymbol,24px)}
+
+/* One exclusive inline subsetting panel per item; panels occupy the full settings row. */
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{grid-column:1/-1!important;grid-row:auto!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 8px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:8px!important;overflow:visible!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs:not(.tick-shapes){display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs:not(.tick-shapes) button{width:100%!important;min-height:38px!important;justify-content:flex-start!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes button{width:100%!important;min-height:0!important;justify-content:center!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .rw{width:100%!important;box-sizing:border-box!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .sz{width:100%!important;box-sizing:border-box!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel input[type=range]{width:100%!important;min-width:0!important}
