@@ -1236,7 +1236,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.ssa){const c=S.cats.find(x=>x.id===d.ssa);if(c){c.subs=c.subs||[];c.subs.push({id:uid(),s:Math.max(20,100-20*(c.subs.length+1))});save();render();renderSet()}return}
  if(d.ssx){const q=d.ssx.split(":"),c=S.cats.find(x=>x.id===q[0]);if(c){c.subs=(c.subs||[]).filter(x=>x.id!==q[1]);save();render();renderSet()}return}
  if(d.edit)return openSheet(d.edit);
- if(d.sw){const row=t.closest(".setting-list-row.has-subsettings");if(row){expandedSettingRow=row.id;activeInlineSetting=["actionDark","actionLight"].includes(d.sw)?"actionSymbol:"+d.sw:row.id.replace(/^r-/,"")+":color";row.querySelectorAll(".setting-open").forEach(b=>b.classList.toggle("is-selected",b===t));row.querySelector(".setting-inline-panel")?.remove();}return openPk(d.sw);}
+ if(d.sw){const row=t.closest(".setting-list-row.has-subsettings");if(row){expandedSettingRow=row.id;activeInlineSetting=["actionDark","actionLight"].includes(d.sw)?"actionSymbol:"+d.sw:row.id.replace(/^r-/,"")+":color";row.querySelectorAll(".setting-open").forEach(b=>{b.classList.toggle("is-selected",b===t);b.closest(".setting-contrast-row")?.classList.toggle("is-selected",b===t)});row.querySelector(".setting-inline-panel")?.remove();}return openPk(d.sw);}
  if(d.cc){sCat=sCat===d.cc?null:d.cc;sSub=null;catChips();subUI();return}
  if(d.sb!==undefined){sSub=d.sb||null;subUI();return}
  if(d.sa){const c=S.cats.find(x=>x.id===sCat);if(c){c.subs=c.subs||[];const n={id:uid(),s:Math.max(20,100-20*(c.subs.length+1))};c.subs.push(n);sSub=n.id;save();render();subUI()}return}
