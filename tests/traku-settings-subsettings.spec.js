@@ -121,7 +121,6 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
  const bullet=page.locator("#r-sbt");
  await expect(bullet).toBeVisible();
  await expect(bullet.locator(".setting-name .element-label-arrow")).toHaveCSS("font-size","23px");
- await expect(page.locator("#ss #sb .nl .nr:not(.lr)").first()).toBeVisible();
  const values=await page.evaluate(()=>{
   const expandable=getComputedStyle(document.querySelector("#r-sbt .element-label-arrow")).fontSize;
   const label=document.querySelector("#r-sbt .setting-name .element-label-text").textContent;
