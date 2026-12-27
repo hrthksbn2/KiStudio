@@ -65,3 +65,31 @@ test("Color and Reset subsetting icons render visibly",async({page})=>{
  await catRow.locator("[data-cat-toggle]").click();
  await visibleMask(catRow.locator("[data-cat-action=\"color\"] .traku-action-icon"),"color");
 });
+
+test("Six newly uploaded setting icons are visible in their matching settings",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ const show=async stack=>page.evaluate(stack=>{setStack=stack;expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},stack);
+ const check=async(locator,asset,width=18)=>{
+  await expect(locator).toBeVisible();
+  const v=await locator.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {mask:s.webkitMaskImage||s.maskImage,width:r.width,height:r.height}});
+  expect(v.mask).toContain(asset+".svg?v=392");
+  expect(v.width).toBeGreaterThanOrEqual(width-1);
+  expect(v.height).toBeGreaterThan(0);
+ };
+ await show(["home:header"]);
+ await page.locator("#r-app .setting-layer-toggle").click();
+ await check(page.locator("#r-app .icon-font"),"font");
+ await check(page.locator("#r-app .icon-size"),"size");
+ await check(page.locator("#r-app .icon-opacity"),"opacity");
+
+ await show(["home:table"]);
+ await page.locator("#r-tk .setting-layer-toggle").click();
+ await check(page.locator("#r-tk .icon-type"),"type");
+
+ await show(["dash"]);
+ await check(page.locator("#ss #sb .setting-section-title .icon-graph"),"graph");
+
+ await show(["journal"]);
+ await check(page.locator("#r-jhint .icon-swipe"),"swipe",27);
+});
