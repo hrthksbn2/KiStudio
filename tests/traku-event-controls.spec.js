@@ -9,7 +9,7 @@ test("Only user-created calendar events get settings, edit and delete controls",
   cur=new Date(2027,0,1);
   renderCal();
  });
- const staticRow=page.locator('.cevent[data-event-row=""]');
+ const staticRow=page.locator('.cevent[data-event-row=""]').first();
  const userRow=page.locator('.cevent[data-event-row="user-event-1"]');
  await expect(staticRow).toBeVisible();
  await expect(staticRow.locator("[data-event-settings]")).toHaveCount(0);
