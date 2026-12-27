@@ -542,7 +542,7 @@ function renderSet(){
  if(pkK!==null){pk.remove();pkK=null;}
  syncEventCategoryTokens();
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
- if(!u.col)u.col={};if(!u.sz)u.sz={};if(!u.fonts)u.fonts={};if(!u.opacity)u.opacity={};
+ if(!u.col)u.col={};if(!u.sz)u.sz={};if(!u.fonts)u.fonts={};if(!u.opacity)u.opacity={};if(u.col.actionSymbol){if(!u.col.actionDark)u.col.actionDark=u.col.actionSymbol;if(!u.col.actionLight)u.col.actionLight=u.col.actionSymbol;delete u.col.actionSymbol;}
  const backupActions=document.querySelector(".backup-actions");if(backupActions)backupActions.hidden=pg!=="system:backup";
  const nav=(go,label,val="")=>`<button class="nr" data-go="${go}">${String(go).endsWith(":color")?`<span class="color-setting-icon" aria-hidden="true"></span>`:""}<span>${label}</span>${val!==""?`<em>${val}</em>`:""}</button>`;
  const list=items=>`<div class="nl">${items.join("")}</div>`;
