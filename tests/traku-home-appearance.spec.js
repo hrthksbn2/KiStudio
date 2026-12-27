@@ -180,7 +180,7 @@ test("Every font-controlled element across all Pages has its own Size subsetting
     if(!(await sizeRow.evaluate(el=>el.classList.contains("is-expanded"))))await sizeRow.locator(".setting-layer-toggle").click();
     await sizeButton.click();
     const slider=page.locator('#ss #sb #r-'+key+' .setting-inline-panel input[type="range"][data-z="'+key+'"]');
-    await expect(slider,path+" / "+key).toHaveAttribute("min",key==="expandArrow"?"8":"7");
+    await expect(slider,path+" / "+key).toHaveAttribute("min",["expandArrow","actionSymbol"].includes(key)?"8":"7");
     await expect(slider,path+" / "+key).toHaveAttribute("max",key==="expandArrow"?"32":"40");
    }
   }
