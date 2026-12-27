@@ -1328,7 +1328,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-subsetting-buttons{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
  gap:10px!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;
- padding:10px 0 10px 23px!important;box-sizing:border-box!important;
+ padding:10px 0 10px 21px!important;box-sizing:border-box!important;
 }
 #ss #sb .theme-actions .theme-action-text,
 #ss #sb .category-subsetting-buttons .theme-action-text{
@@ -1355,7 +1355,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-inline-panel,
 #ss #sb .category-rename-row{
  display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;
- margin:0!important;padding:10px 0 10px 23px!important;box-sizing:border-box!important;
+ margin:0!important;padding:10px 0 10px 21px!important;box-sizing:border-box!important;
 }
 #ss #sb .theme-rename-subsetting input,
 #ss #sb .theme-add-subsetting input,
@@ -1370,13 +1370,13 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
  font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;
 }
-#ss #sb .category-color-row{padding:10px 0 10px 23px!important;border:0!important}
+#ss #sb .category-color-row{padding:10px 0 10px 21px!important;border:0!important}
 #ss #sb .category-color-row .rh{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important}
 #ss #sb .category-color-row .rh>span{flex:1 1 auto!important;text-align:left!important}
 #ss #sb .category-delete-confirm,
 #ss #sb .theme-action-confirm{
  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
- gap:10px!important;width:100%!important;margin:0!important;padding:10px 0 10px 23px!important;
+ gap:10px!important;width:100%!important;margin:0!important;padding:10px 0 10px 21px!important;
  border:0!important;box-shadow:none!important;box-sizing:border-box!important;
 }
 #ss #sb .category-delete-confirm>span,
