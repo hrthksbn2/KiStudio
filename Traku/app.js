@@ -457,19 +457,19 @@ function rowHTML(k){
   save();applyUI();render();renderSet();
  }
  function renderThemes(){
-  const themes=allThemes(),deletable=themes.filter(t=>t.id!=="__original__");
+  const themes=allThemes();
   const rows=themes.map(t=>{
-   if(themeDeleteMode){
-    if(t.id==="__original__")return '<div class="theme-row theme-row-original"><span class="theme-name">'+esc(t.name)+'</span></div>';
-    return '<label class="theme-row theme-pick"><input type="checkbox" data-tpick="'+esc(t.id)+'" '+(selectedThemeDeletes.has(t.id)?'checked':'')+'><span class="theme-name">'+esc(t.name)+'</span></label>';
+   if(themeDeleteMode){if(t.id==="__original__")return '<div class="theme-row theme-row-original"><span class="theme-name">'+esc(t.name)+'</span></div>';return '<label class="theme-row theme-pick"><input type="checkbox" data-tpick="'+esc(t.id)+'" '+(selectedThemeDeletes.has(t.id)?'checked':'')+'><span class="theme-name">'+esc(t.name)+'</span></label>'}
+   const selected=themeSelectedId===t.id,renaming=themeRenameId===t.id;
+   let html='<div class="theme-row'+(selected?' is-selected':'')+'"><button type="button" class="theme-select" data-tselect="'+esc(t.id)+'" aria-expanded="'+String(selected)+'"><span class="theme-name">'+esc(t.name)+'</span></button>';
+   if(renaming)html+='<div class="theme-rename-subsetting"><input id="themeRenameName" maxlength="32" placeholder="Rename theme" aria-label="Rename theme" value="'+esc(t.name)+'"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-trename-save="'+esc(t.id)+'" aria-label="Save renamed theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-trename-cancel="1" aria-label="Cancel rename" title="Cancel">X</button></div></div>';
+   else if(selected){html+='<div class="theme-actions"><button type="button" class="setting-copy theme-symbol-action" data-tload="'+esc(t.id)+'" aria-label="Apply theme" title="Apply">A</button><button type="button" class="setting-copy theme-symbol-action" data-tover="'+esc(t.id)+'" aria-label="Overwrite theme" title="Overwrite">O</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-trename="'+esc(t.id)+'" aria-label="Rename theme" title="Rename">R</button>':'')+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-tdelete="'+esc(t.id)+'" aria-label="Delete theme" title="Delete">D</button>':'')+'</div>';
+    if(themePendingAction&&themePendingAction.id===t.id)html+='<div class="theme-action-confirm"><span>'+(themePendingAction.type==="apply"?'Apply this theme?':'Overwrite this theme with the current appearance?')+'</span><div class="confirm-actions"><button type="button" class="confirm-button" data-tconfirm-no="1">No</button><button type="button" class="confirm-button" data-tconfirm-yes="1">Yes</button></div></div>';
    }
-   const selected=themeSelectedId===t.id;
-    const renaming=themeRenameId===t.id;
-    return '<div class="theme-row'+(selected?' is-selected':'')+'"><button type="button" class="theme-select" data-tselect="'+esc(t.id)+'" aria-expanded="'+String(selected)+'"><span class="theme-name">'+esc(t.name)+'</span></button>'+(renaming?'<div class="theme-rename-subsetting"><input id="themeRenameName" maxlength="32" placeholder="Rename theme" aria-label="Rename theme" value="'+esc(t.name)+'"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-trename-save="'+esc(t.id)+'" aria-label="Save renamed theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-trename-cancel="1" aria-label="Cancel rename" title="Cancel">X</button></div></div>':(selected?'<div class="theme-actions"><button type="button" class="setting-copy theme-symbol-action" data-tload="'+esc(t.id)+'" aria-label="Apply theme" title="Apply">A</button><button type="button" class="setting-copy theme-symbol-action" data-tover="'+esc(t.id)+'" aria-label="Overwrite theme" title="Overwrite">O</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-trename="'+esc(t.id)+'" aria-label="Rename theme" title="Rename">R</button>':'')+'<button type="button" class="setting-copy theme-symbol-action" data-tunselect="1" aria-label="Cancel" title="Cancel">X</button>'+(t.id!=="__original__"?'<button type="button" class="setting-copy theme-symbol-action" data-tdelete="'+esc(t.id)+'" aria-label="Delete theme" title="Delete">D</button>':'')+'</div>':''))+'</div>';
+   html+='</div>';return html;
   }).join("");
-  let html='<div class="theme-add-row"><button type="button" class="nr theme-add-toggle" data-theme-add-toggle="1" aria-expanded="'+String(themeAddOpen)+'"><span>Add New Theme</span></button><div class="theme-add-subsetting" '+(themeAddOpen?'':'hidden')+'><input id="themeName" maxlength="32" placeholder="New theme name" aria-label="New theme name"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-tnew="1" aria-label="Save theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-theme-add-cancel="1" aria-label="Cancel" title="Cancel">X</button></div></div></div>';
-  html+='<div class="theme-list">'+rows+'</div>';
-  if(themeDeleteConfirm)html+='<div class="theme-confirm-backdrop"><div class="theme-confirm-card" role="dialog" aria-modal="true" aria-labelledby="themeConfirmTitle"><h3 id="themeConfirmTitle">Are You Sure?</h3><p>Delete '+selectedThemeDeletes.size+' Selected Theme'+(selectedThemeDeletes.size===1?'':'s')+'? This Cannot Be Undone.</p><div class="acts"><button type="button" class="btn confirm-button" data-tyes="1">YES</button><button type="button" class="btn confirm-button" data-tno="1">NO</button></div></div></div>';
+  let html='<div class="theme-add-row"><button type="button" class="nr theme-add-toggle" data-theme-add-toggle="1" aria-expanded="'+String(themeAddOpen)+'"><span>Add New Theme</span></button><div class="theme-add-subsetting" '+(themeAddOpen?'':'hidden')+'><input id="themeName" maxlength="32" placeholder="New theme name" aria-label="New theme name"><div class="theme-add-actions"><button type="button" class="setting-copy theme-symbol-action" data-tnew="1" aria-label="Save theme" title="Save">S</button><button type="button" class="setting-copy theme-symbol-action" data-theme-add-cancel="1" aria-label="Cancel" title="Cancel">X</button></div></div></div><div class="theme-list">'+rows+'</div>';
+  if(themeDeleteConfirm)html+='<div class="theme-action-confirm theme-delete-confirm"><p>Are you sure? This can\'t be undone.</p><div class="confirm-actions"><button type="button" class="confirm-button" data-tno="1">No</button><button type="button" class="confirm-button" data-tyes="1">Yes</button></div></div>';
   return html;
  }
  function saveThemeAsNew(){
@@ -480,7 +480,7 @@ function rowHTML(k){
  }
  function overwriteTheme(id){
   const themes=readThemes();let theme=themes.find(t=>t.id===id);if(!theme&&id==="__original__"){theme=originalTheme();themes.unshift(theme)}if(!theme)return;
-  if(!confirm('Overwrite "'+theme.name+'" With The Current Appearance?'))return;
+  
   theme.snapshot=themeSnapshot();theme.updatedAt=Date.now();writeThemes(themes);renderSet();
  }
 
