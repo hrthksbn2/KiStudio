@@ -148,7 +148,7 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
   if(key==="actionSymbol"){
    await expect(row.locator('[data-sw="actionLight"]')).toBeVisible();
    await expect(row.locator('[data-sw="actionDark"]')).toBeVisible();
-   await expect(row.locator(".setting-contrast-row")).toHaveCount(2);
+   await expect(row.locator(".setting-mini-contrast")).toHaveCount(2);
   }else await expect(row.locator('[data-sw="'+key+'"]')).toBeVisible();
   await expect(row.locator('[data-inline-setting="'+key+':opacity"]')).toBeVisible();
  }
