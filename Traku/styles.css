@@ -86,7 +86,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .sz{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:13px;color:var(--mute)}
 .sz input{flex:1;accent-color:var(--ink)}
 .sz output{min-width:42px;text-align:right}
-.pkbar{position:relative;height:26px;border-radius:13px;margin-top:6px;touch-action:none;overflow:visible}.hue{background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}.pk-label{font-size:11px;font-weight:600;margin:10px 0 4px;opacity:.7}.pk-cc{display:flex;align-items:center;gap:8px;margin-top:12px}.pk-cc label{font-size:12px;font-weight:700}.pk-cc input{flex:1;min-width:0;height:42px;border:1px solid var(--ink);border-radius:999px;background:none;padding:0 14px;font-size:15px;font-family:ui-monospace,monospace;letter-spacing:.04em}
+.pkbar{position:relative;height:26px;border-radius:13px;margin-top:6px;touch-action:none;overflow:visible}.hue{background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}.pk-label{font-size:11px;font-weight:600;margin:10px 0 4px;opacity:.7}.pk-cc{display:flex;align-items:center;gap:8px;margin-top:12px;width:100%;min-width:0}.pk-cc input{flex:1 1 auto;width:100%;min-width:0}.pk-actions{display:flex;align-items:center;justify-content:flex-start;gap:clamp(8px,3vw,16px);width:100%;margin-top:8px}.pk-actions .mb{min-width:0;flex:0 1 auto}.pk-cc label{font-size:12px;font-weight:700}.pk-cc input{flex:1;min-width:0;height:42px;border:1px solid var(--ink);border-radius:999px;background:none;padding:0 14px;font-size:15px;font-family:ui-monospace,monospace;letter-spacing:.04em}
 .knob{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #000;transform:translate(-50%,-50%);pointer-events:none}
 #rs{margin-top:0;width:100%}
 #sh .sheet,#catPrompt .sheet{background:var(--bg);color:var(--ink);border-color:var(--line)}
@@ -579,7 +579,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 
 
 /* Expand/collapse arrow appearance defaults and navigation arrow styling. */
-:root{--c-expandArrow:var(--c-sbt,var(--ink))}
+:root{--c-sbt:var(--c-sbt,var(--ink))}
 /* Settings navigation arrows: reuse the same simple chevron shape as the page back control */
 #ss #sb .nl .nr:not(.lr)::before,
 #ss #sb .settings-grid .nr:not(.lr)::before,
@@ -606,9 +606,9 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
   min-width:14px!important;
   height:auto!important;
   margin:0!important;
-  color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important;
+  color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;
   font-family:inherit!important;
-  font-size:var(--s-expandArrow,12px)!important;
+  font-size:var(--s-sbt,12px)!important;
   font-weight:400!important;
   line-height:1!important;
 }
@@ -636,8 +636,8 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 }
 #ss #sb .setting-list-row.has-subsettings .element-label-arrow{
  display:inline-flex!important;flex:0 0 14px!important;align-items:center!important;justify-content:flex-start!important;
- width:14px!important;min-width:14px!important;margin:0!important;color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important;
- font-size:var(--s-expandArrow,16px)!important;line-height:1!important;
+ width:14px!important;min-width:14px!important;margin:0!important;color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;
+ font-size:var(--s-sbt,16px)!important;line-height:1!important;
 }
 #ss #sb .setting-list-row.has-subsettings .element-label-arrow::before{content:none!important;display:none!important}
 #ss #sb .setting-list-row.has-subsettings .element-label-text{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;text-align:left!important}
@@ -998,7 +998,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Calendar Start Day: Selected Item color applies only to the selected day name. */
 #ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;border-color:var(--line)!important}
-#ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important;-webkit-text-fill-color:var(--c-expandArrow,var(--c-sbt,var(--ink)))!important}
+#ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;-webkit-text-fill-color:var(--c-sbt,var(--c-sbt,var(--ink)))!important}
 
 
 /* Calendar Add Event — Build 323 */
