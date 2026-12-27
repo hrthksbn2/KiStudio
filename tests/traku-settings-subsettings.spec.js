@@ -124,9 +124,11 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
  await expect(page.locator("#ss #sb .nl .nr:not(.lr)").first()).toBeVisible();
  const values=await page.evaluate(()=>{
   const expandable=getComputedStyle(document.querySelector("#r-sbt .element-label-arrow")).fontSize;
+  const label=document.querySelector("#r-sbt .setting-name .element-label-text").textContent;
+  setStack=["ui"];renderSet();document.querySelector("#ss").hidden=false;
   const nav=document.querySelector("#ss #sb .nl .nr:not(.lr)");
   const normal=getComputedStyle(nav,"::before").fontSize;
-  return {expandable,normal,label:document.querySelector("#r-sbt .setting-name .element-label-text").textContent};
+  return {expandable,normal,label};
  });
  expect(values).toEqual({expandable:"23px",normal:"23px",label:"Bullet Point"});
 });
