@@ -37,6 +37,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tw thead tr:last-child th.nm{z-index:16}
 #tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{position:sticky;bottom:0;z-index:14;background:var(--bg)}
 #tw.at-bottom tfoot>tr>th.nm{z-index:16}
+#tw.at-bottom tfoot>tr>th,#tw.at-bottom tfoot>tr>td{border-bottom:0}
 
 
 
