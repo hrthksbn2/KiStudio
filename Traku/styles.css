@@ -681,7 +681,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 }
 #ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>#pk{display:none!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
- order:20!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;
+ order:20!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;align-self:stretch!important;
 }
 #ss #sb .setting-open-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
 #ss #sb .setting-list-row.has-subsettings .setting-layer-toggle{cursor:pointer!important;user-select:none!important}
