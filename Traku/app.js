@@ -613,7 +613,7 @@ function renderSet(){
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">Clear all data?<br>Action can&#39;t be undone.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-clear-yes>'+actionText("save","Yes")+'</button><button type="button" class="confirm-button" data-clear-backup>'+actionText("save","Backup")+'</button></div></div>':clearDataConfirmStep===2?
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">Are you sure?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-clear-cancel>'+actionText("cancel","Cancel")+'</button><button type="button" class="confirm-button" data-clear-proceed>'+actionText("save","Proceed")+'</button></div></div>':resetConfirmStep===1?
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next>'+actionText("save","Reset")+'</button></div></div>':resetConfirmStep===2?
- '<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-yes>'+actionText("save","Yes")+'</button></div></div>':
+ '<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel","No")+'</button><button type="button" class="confirm-button" data-reset-yes>'+actionText("save","Yes")+'</button></div></div>':
  '<div class="nl system-grid">'+[nav("system:lang",l.lg),nav("system:backup","Backup Files"),'<button class="nr" id="rs" type="button"><span>'+l.rs+'</span></button>','<button class="nr" id="clearAllData" type="button"><span>Clear All Data</span></button>'].join("")+'</div>';
  else if(pg==="system:backup")h="";
  
@@ -1326,15 +1326,15 @@ window.addEventListener("focus",scheduleStartupTableFit);
 
 function decorateActionIcons(root=document){
  const rules=[
-  ['[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-reset-next],[data-reset-yes],#rs','reset','Reset'],
+  ['[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-reset-next],#rs','reset','Reset'],
   ['[data-cat-action="color"]','color','Color'],
   ['[data-theme-action="overwrite"]','overwrite','Overwrite'],
   ['[data-theme-action="rename"],[data-cat-action="rename"]','rename','Rename'],
   ['[data-theme-action="delete"],[data-cat-action="delete"],#dl,[data-tdelete]','delete','Delete'],
   ['[data-trename-save],[data-crename-save],[data-cat-add-save],[data-tnew]','save','Save'],
   ['[data-trename-cancel],[data-crename-cancel],[data-cat-add-cancel],[data-theme-add-cancel]','cancel','Cancel'],
-  ['[data-cat-delete-no],[data-tconfirm-no],[data-tno],[data-reset-cancel],[data-reset-no],[data-clear-cancel]','cancel','Cancel'],
-  ['[data-cat-delete-yes],[data-tconfirm-yes],[data-tyes],[data-reset-yes],[data-clear-proceed]','save','Confirm'],
+  ['[data-cat-delete-no],[data-tconfirm-no],[data-tno],[data-reset-cancel],[data-clear-cancel]','cancel','Cancel'],
+  ['[data-cat-delete-yes],[data-tconfirm-yes],[data-tyes],[data-clear-proceed]','save','Confirm'],
   ['[data-cp],[data-szc],[data-fcopy],[data-ocp],[data-pkcopy]','copy','Copy'],
   ['[data-ps],[data-szp],[data-fpaste],[data-ops],[data-pkpaste]','paste','Paste'],
   ['[data-pkundo],[data-theme-undo]','undo','Undo'],
