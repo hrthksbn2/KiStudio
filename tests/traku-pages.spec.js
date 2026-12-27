@@ -420,3 +420,16 @@ test("Calendar Event appearance controls remain separate from the Tag category p
  }
  expect(result.tagNav).toBe(true);
 });
+
+test("Write row and Bottom Bar share one separator when table reaches the bar",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const edges=await page.evaluate(()=>{
+  const tw=document.querySelector("#tw"),cell=tw.querySelector("tfoot td"),bar=document.querySelector(".bar");
+  const normal=getComputedStyle(cell).borderBottomWidth;
+  tw.classList.add("at-bottom");
+  return {normal,bottom:getComputedStyle(cell).borderBottomWidth,barTop:getComputedStyle(bar).borderTopWidth};
+ });
+ expect(edges.normal).not.toBe("0px");
+ expect(edges.bottom).toBe("0px");
+ expect(edges.barTop).not.toBe("0px");
+});
