@@ -1574,3 +1574,17 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Fixed full-width confirmation bars already span the viewport; keep their 25/75 grid in place. */
 .obar .obar-actions.confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
 #journalConfirmBar.confirm-actions{width:100%!important;margin-left:0!important}
+
+/* Newly uploaded setting icons — v392 */
+.setting-symbol-icon{display:inline-block;flex:none;width:18px;height:18px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}
+.setting-symbol-icon.icon-font{-webkit-mask-image:url("./assets/icons/font.svg?v=392");mask-image:url("./assets/icons/font.svg?v=392")}
+.setting-symbol-icon.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=392");mask-image:url("./assets/icons/graph.svg?v=392")}
+.setting-symbol-icon.icon-opacity{-webkit-mask-image:url("./assets/icons/opacity.svg?v=392");mask-image:url("./assets/icons/opacity.svg?v=392")}
+.setting-symbol-icon.icon-size{-webkit-mask-image:url("./assets/icons/size.svg?v=392");mask-image:url("./assets/icons/size.svg?v=392")}
+.setting-symbol-icon.icon-swipe{width:27px;height:12px;margin-right:6px;-webkit-mask-image:url("./assets/icons/swipe.svg?v=392");mask-image:url("./assets/icons/swipe.svg?v=392")}
+.setting-symbol-icon.icon-type{-webkit-mask-image:url("./assets/icons/type.svg?v=392");mask-image:url("./assets/icons/type.svg?v=392")}
+#ss .setting-mini-font .setting-open,#ss .setting-mini-size .setting-open,#ss .setting-mini-opacity .setting-open,#ss .setting-mini-type .setting-open{display:grid;place-items:center;min-width:34px;width:34px;padding:0}
+#ss .setting-mini-font .setting-symbol-icon,#ss .setting-mini-size .setting-symbol-icon,#ss .setting-mini-opacity .setting-symbol-icon,#ss .setting-mini-type .setting-symbol-icon{width:18px;height:18px}
+#ss .setting-section-title{display:flex;align-items:center;gap:7px}
+#ss .setting-section-title .setting-symbol-icon{width:17px;height:17px}
+#ss .element-label-text .icon-swipe{vertical-align:-2px}
