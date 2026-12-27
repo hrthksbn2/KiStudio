@@ -57,7 +57,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
 });
 
 
@@ -96,7 +96,7 @@ test("Settings navigation rows match collapsed expandable row height",async({pag
 });
 
 
-test("Selected Item is color-only and colors only an expanded item label",async({page})=>{
+test("Selected Item font is available and colors only an expanded item label",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";applyUI();applyUI();
@@ -105,7 +105,7 @@ test("Selected Item is color-only and colors only an expanded item label",async(
  const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
  await expect(selected).toHaveCount(1);
  await expect(selected.locator('[data-sw="selectedItem"]')).toHaveCount(1);
- await expect(selected.locator(':scope > .setting-mini [data-inline-setting]')).toHaveCount(0);
+ await expect(selected.locator(':scope > .setting-mini [data-inline-setting="selectedItem:font"]')).toHaveCount(1);
  await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet()});
  const target=page.locator("#ss #sb .setting-list-row.has-subsettings").first();
  await target.locator(".setting-layer-toggle").click();
