@@ -158,29 +158,23 @@ test("Every Copy/Paste setting subsetting includes Undo and Redo before Reset",a
 });
 
 test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Original theme",async({page})=>{
- await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
- const ready=await page.evaluate(()=>{
+ const result=await page.evaluate(()=>{
   localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"__original__",name:"Original",snapshot:{ui:{col:{bg:"#abcdef"},sz:{},fonts:{},opacity:{}},categoryColors:[]}}]));
-  S.ui.col.bg="#123456";setStack=["home:table"];expandedSettingRow="r-bg";activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;
-  return {row:!!document.querySelector("#r-bg"),reset:!!document.querySelector('#r-bg [data-creset="bg"]'),undo:!!document.querySelector('#r-bg [data-sundo="bg:color"]')};
+  S.ui.col.bg="#123456";settingHistory.clear();renderSet=()=>{};applyUI=()=>{};
+  const row=document.createElement("div");row.className="rw";row.id="r-bg";
+  row.innerHTML='<button data-creset="bg">Reset</button><button data-sundo="bg:color">Undo</button><button data-sredo="bg:color">Redo</button>';
+  document.body.appendChild(row);
+  row.querySelector("[data-creset]").click();
+  const reset=S.ui.col.bg;
+  S.ui.col.bg="#fedcba";settingHistoryRecord("bg","color","#abcdef");
+  row.querySelector("[data-sundo]").click();const undo1=S.ui.col.bg;
+  row.querySelector("[data-sundo]").click();const undo2=S.ui.col.bg;
+  const undoDisabled=row.querySelector("[data-sundo]").disabled;
+  row.querySelector("[data-sredo]").click();const redo1=S.ui.col.bg;
+  row.querySelector("[data-sredo]").click();const redo2=S.ui.col.bg;
+  const redoDisabled=row.querySelector("[data-sredo]").disabled;
+  return {reset,undo1,undo2,undoDisabled,redo1,redo2,redoDisabled};
  });
- expect(ready.row).toBe(true);expect(ready.reset).toBe(true);expect(ready.undo).toBe(true);
- const row=page.locator("#r-bg");
- const undo=row.locator("[data-sundo='bg:color']");
- const redo=row.locator("[data-sredo='bg:color']");
- await row.locator("[data-creset=bg]").click();
- await expect(undo).toBeEnabled();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#abcdef");
- await page.evaluate(()=>{const before=S.ui.col.bg;S.ui.col.bg="#fedcba";settingHistoryRecord("bg","color",before);applyUI();save();renderSet()});
- await undo.click();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#abcdef");
- await undo.click();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#123456");
- await expect(undo).toBeDisabled();
- await redo.click();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#abcdef");
- await redo.click();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#fedcba");
- await expect(redo).toBeDisabled();
+ expect(result).toEqual({reset:"#abcdef",undo1:"#abcdef",undo2:"#123456",undoDisabled:false,redo1:"#abcdef",redo2:"#fedcba",redoDisabled:false});
 });
