@@ -208,7 +208,8 @@ function syncActionSymbolContrast(){
   }
   const linear=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
   const luminance=.2126*linear(rgb[0])+.7152*linear(rgb[1])+.0722*linear(rgb[2]);
-  const chosen=luminance>.18?dark:light;
+  const custom=getComputedStyle(document.documentElement).getPropertyValue("--c-actionSymbol").trim();
+  const chosen=custom||(luminance>.18?dark:light);
   if(icon.style.getPropertyValue("--action-symbol-color")!==chosen)icon.style.setProperty("--action-symbol-color",chosen);
  });
 }
