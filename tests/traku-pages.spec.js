@@ -57,7 +57,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Placeholder Text","Expand Arrow"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text"]);
 });
 
 
