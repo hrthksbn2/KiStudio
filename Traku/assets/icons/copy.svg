@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 201">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-1" d="m.5,60.5v140h140V60.5H.5Zm120,120H20.5v-100h100v100Z"/>
+      <polygon class="cls-1" points="200.5 .5 200.5 140.5 160.5 140.5 160.5 120.5 180.5 120.5 180.5 20.5 80.5 20.5 80.5 40.5 60.5 40.5 60.5 .5 200.5 .5"/>
+    </g>
+  </g>
+</svg>
