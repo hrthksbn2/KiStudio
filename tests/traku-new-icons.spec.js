@@ -137,7 +137,7 @@ test("Every Copy/Paste setting subsetting includes Undo and Redo before Reset",a
  await page.evaluate(()=>{setStack=["home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const row=page.locator("#r-app");
  await row.locator("[data-layer-toggle]").click();
- const groups=row.locator(".setting-mini").filter({has:page.locator("button[data-fpaste],button[data-ps],button[data-szp],button[data-ops]")});
+ const groups=row.locator(".setting-mini:has(button[data-fpaste]),.setting-mini:has(button[data-ps]),.setting-mini:has(button[data-szp]),.setting-mini:has(button[data-ops])");
  const count=await groups.count();
  expect(count).toBeGreaterThan(0);
  for(let i=0;i<count;i++){
