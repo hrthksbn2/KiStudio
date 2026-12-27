@@ -305,9 +305,10 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await page.evaluate(()=>{setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator('#ss [data-go="cats"]')).toBeVisible();
  await page.locator('#ss [data-go="cats"]').click();
- const category=page.locator("#ss #sb #r-cat_catA");
+ const category=page.locator("#ss #sb #cat-row-catA");
  await expect(category).toBeVisible();
- await category.click();
+ await category.locator("[data-cat-toggle]").click();
+ await category.locator("[data-sw]").click();
  await expect(page.locator("#ss #sb #pkCC")).toBeVisible();
  const saved=await page.evaluate(()=>S.habits.map(h=>({name:h.n,cat:h.cat})));
  expect(saved).toEqual([{name:"Read",cat:"catA"}]);
