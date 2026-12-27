@@ -114,7 +114,6 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await page.locator("#ss #sb #r-app [data-app-toggle]").click();
  await expect(page.locator(".app")).toBeHidden();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(false);
- await page.locator("#ss #sb #r-app .setting-layer-toggle").click();
  await page.locator("#ss #sb #r-app [data-app-toggle]").click();
  await expect(page.locator(".app")).toBeVisible();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(true);

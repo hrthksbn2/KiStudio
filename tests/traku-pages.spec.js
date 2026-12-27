@@ -57,7 +57,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Confirm Button","Placeholder Text","Expand Arrow"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Item Names","Selected Item","Buttons","Dividers","Placeholder Text","Expand Arrow"]);
 });
 
 
@@ -365,7 +365,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  
  await expect(familyTripEvent).toHaveCount(1);
  await expect(familyTripEvent).toContainText("Family Trip");
- await expect(page.locator("#cal .cevent-meta")).toContainText("Personal");
+ await expect(page.locator('#cal .cevent-meta').filter({hasText:"Personal"})).toHaveCount(1);
 });
 
 test("Calendar Weekend, Gregorian and Hijri appearance settings affect only their named targets",async({page})=>{

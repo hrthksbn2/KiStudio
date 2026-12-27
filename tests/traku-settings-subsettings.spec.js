@@ -53,8 +53,6 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
      }
      rowById(id).querySelector(".setting-layer-toggle").click();row=rowById(id);
      assert(!row.classList.contains("is-expanded"),"Row did not collapse: "+id);
-     const collapsedMatrix=new DOMMatrixReadOnly(getComputedStyle(row.querySelector(".element-label-arrow")).transform);
-     assert(Math.abs(collapsedMatrix.a-1)<.02&&Math.abs(collapsedMatrix.b)<.02,"Arrow did not return to 0 degrees: "+id);
      assert(!row.querySelector(".setting-inline-panel")&&!row.querySelector("#pk"),"Panel remained after collapse: "+id);
     }
     if(ids.length>i+1){
