@@ -114,25 +114,18 @@ test("Confirm Button uses font-matched arrow labels without button borders",asyn
 });
 
 
-test("Home > Table > Background Color control is positioned in A1",async({page})=>{
- await page.setViewportSize({width:390,height:844});
- await page.goto("/Traku/index.html");
+test("Home > Table > Background Color uses the aligned list row",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
- await page.locator('#ss [data-go="ui"]').click();
- await page.locator('#ss [data-go="pages"]').click();
- await page.locator('#ss [data-go="home"]').click();
- await page.locator('#ss [data-go="home:table"]').click();
- const row=page.locator("#r-bg");
- await expect(row).toBeVisible();
- const colorGroup=row.locator('.setting-mini[data-slot="a1"]');
- await expect(colorGroup.locator(".setting-open")).toHaveText("Color");
- await expect(colorGroup.locator(".setting-copy")).toHaveCount(3);
- await expect(row.locator('.setting-mini[data-slot="b1"]')).toHaveCount(0);
- await expect(row.locator(".setting-mini")).toHaveCount(1);
- const colorCell=await colorGroup.evaluate(el=>getComputedStyle(el).gridArea);
- expect(colorCell).toContain("2 / 1");
+ for(const path of ["ui","pages","home","home:table"])await page.locator('#ss [data-go="'+path+'"]').click();
+ const row=page.locator("#r-bg");await expect(row).toBeVisible();await row.locator(".setting-layer-toggle").click();
+ const group=row.locator(":scope > .setting-mini");await expect(group).toHaveCount(1);
+ await expect(group.locator(".setting-open")).toHaveText("Color");
+ await expect(group.locator(".setting-copy")).toHaveCount(3);
+ const positions=await group.evaluate(el=>{const r=el.getBoundingClientRect(),label=el.querySelector(".setting-open").getBoundingClientRect(),actions=[...el.querySelectorAll(".setting-copy")],last=actions.at(-1).getBoundingClientRect();return {labelX:label.x,expectedX:r.x+23,right:last.right,edge:r.right}});
+ expect(Math.abs(positions.labelX-positions.expectedX)).toBeLessThanOrEqual(1);
+ expect(Math.abs(positions.right-positions.edge)).toBeLessThanOrEqual(1);
 });
-
 
 test("Reset to Default requires two confirmations and preserves habit data",async({page})=>{
  await page.setViewportSize({width:390,height:844});
