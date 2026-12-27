@@ -82,3 +82,28 @@ test("Tick subsettings retain all original Type and Animation choices",async({pa
  await row.locator('[data-inline-setting="tk:animation"]').click();await expect(row.locator(".tick-animation-options [data-tick-animation]")).toHaveCount(2);
  await row.locator('[data-tick-animation="light"]').click();await expect.poll(()=>page.evaluate(()=>S.ui.tickAnimation)).toBe("light");
 });
+
+
+test("Color subsettings open HSBC directly and keep copy/paste only beside CC",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:table"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-bg");
+ await row.locator(".setting-layer-toggle").click();
+ await row.locator('.setting-mini-color [data-sw="bg"]').click();
+ await expect(row.locator("#pk .hue")).toBeVisible();
+ await expect(row.locator("#pk .sat")).toBeVisible();
+ await expect(row.locator("#pk .bri")).toBeVisible();
+ await expect(row.locator("#pk .pk-cc")).toBeVisible();
+ await expect(row.locator("#pk .pk-cc [data-pkcopy]")).toHaveCount(1);
+ await expect(row.locator("#pk .pk-cc [data-pkpaste]")).toHaveCount(1);
+ await expect(row.locator('.setting-mini-color [data-cp],.setting-mini-color [data-ps]')).toHaveCount(0);
+ await expect(row.locator("#pk [data-pkcopy],#pk [data-pkpaste]")).toHaveCount(2);
+ const category=await page.evaluate(()=>{S.cats=S.cats&&S.cats.length?S.cats:[{id:"testcat",n:"Test",col:"#123456",subs:[]}];categoryExpandedId=S.cats[0].id;categoryActiveSetting=null;setStack=["cats"];renderSet();return S.cats[0].id});
+ const catRow=page.locator("#cat-row-"+category);
+ await catRow.locator('[data-cat-action="color"]').click();
+ await expect(catRow.locator("#pk .hue")).toBeVisible();
+ await expect(catRow.locator(".category-color-row .swb")).toHaveCSS("border-radius","0px");
+ await expect(catRow.locator(".category-color-row [data-cp],.category-color-row [data-ps]')).toHaveCount(0);
+ await expect(catRow.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(2);
+});
