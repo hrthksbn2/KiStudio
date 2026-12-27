@@ -291,7 +291,7 @@ test("Calendar Tag categories inherit Item Names font and expose Color and Size 
  const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go)}))}))});
  expect(rows.map(row=>row.label)).toEqual(["Birthday","Anniversary","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
  const keys=["evBirthday","evAnniversary","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
- rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Color",route:"color"},{label:"Size",route:keys[i]+":size"}]));
+ rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Size",route:keys[i]+":size"},{label:"Color",route:"color"}]));
 });
 test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
  await page.goto("/Traku/index.html");
@@ -415,8 +415,8 @@ test("Calendar Event appearance controls remain separate from the Tag category p
  });
  expect(result.full).toHaveLength(6);
  for(const row of result.full){
-  expect(row.controls).toEqual(["Font","Color","Size","Opacity"]);
-  expect(row.routes).toEqual([row.id+":font","color",row.id+":size",row.id+":opacity"]);
+  expect(row.controls).toEqual(["Font","Size","Color","Opacity"]);
+  expect(row.routes).toEqual([row.id+":font",row.id+":size","color",row.id+":opacity"]);
  }
  expect(result.tagNav).toBe(true);
 });
