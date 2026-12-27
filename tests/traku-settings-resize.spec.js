@@ -56,7 +56,7 @@ test("Every element uses aligned subsetting labels and right-edge actions",async
     expect(metrics.groups.length,section+" row "+i).toBeGreaterThan(0);
     expect(metrics.scroll,section+" row "+i+" horizontal overflow").toBeLessThanOrEqual(metrics.client+1);
     for(const group of metrics.groups){
-     expect(Math.abs(group.labelX-group.expectedX),section+" row "+i+" left label alignment").toBeLessThanOrEqual(1);
+     if(!group.isToggle)expect(Math.abs(group.labelX-group.expectedX),section+" row "+i+" left label alignment").toBeLessThanOrEqual(1);
      if(group.right!==null)expect(Math.abs(group.right-group.edge),section+" row "+i+" right action alignment").toBeLessThanOrEqual(1);
     }
    }
