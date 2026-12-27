@@ -37,7 +37,7 @@ S=normalizeState(S);
 for(const group of ["col","sz","opacity","fonts"]){if(S.ui[group].sbt==null&&S.ui[group].expandArrow!=null)S.ui[group].sbt=S.ui[group].expandArrow;delete S.ui[group].expandArrow;}
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">&gt;${esc(label||name)}&lt;</span>`;
-const actionText=(kind,label)=>iconMarkup(kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
+const actionText=(kind,label)=>iconMarkup(label==="Yes"?"yes":label==="No"?"no":label==="Apply"?"apply":kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 
