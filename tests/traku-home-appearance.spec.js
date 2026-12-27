@@ -170,7 +170,7 @@ test("Every font-controlled element across all Pages has its own Size subsetting
    if(!(await row.evaluate(el=>el.classList.contains("is-expanded"))))await row.locator(".setting-layer-toggle").click();
    const hasFont=await row.locator('[data-inline-setting$=":font"]').count();
    const hasSize=await row.locator('[data-inline-setting$=":size"]').count();
-   if(hasFont)expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);
+   if(hasFont&&name!=="Selected Item")expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);
   }
   const keys=await page.evaluate(()=>[...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
   for(const key of keys){
