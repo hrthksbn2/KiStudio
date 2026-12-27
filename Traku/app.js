@@ -36,7 +36,7 @@ function normalizeState(value){
 S=normalizeState(S);
 for(const group of ["col","sz","opacity","fonts"]){if(S.ui[group].sbt==null&&S.ui[group].expandArrow!=null)S.ui[group].sbt=S.ui[group].expandArrow;delete S.ui[group].expandArrow;}
 const L=()=>T[S.lang==="ms"?"ms":"en"];
-const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">${esc(label||name)}</span>`;
+const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">&gt;${esc(label||name)}&lt;</span>`;
 const actionText=(kind,label)=>iconMarkup(kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -1335,6 +1335,9 @@ function decorateActionIcons(root=document){
  ];
  const scan=el=>{
   if(!el)return;
+  const labelButton=btn=>{if(btn&&btn.querySelector(".traku-action-icon")&&!btn.hasAttribute("aria-label")){const text=btn.querySelector(".traku-sr-only")?.textContent||"";btn.setAttribute("aria-label",text.replace(/^>/,"").replace(/<$/,""))}};
+  if(el.nodeType===1&&el.matches("button"))labelButton(el);
+  if(el.querySelectorAll)el.querySelectorAll("button").forEach(labelButton);
   for(const [selector,name,label] of rules){
    if(el.nodeType===1&&el.matches(selector))apply(el,name,label);
    el.querySelectorAll(selector).forEach(btn=>apply(btn,name,label));
@@ -1344,6 +1347,7 @@ function decorateActionIcons(root=document){
   if(btn.dataset.trakuIconReady==="1")return;
   const keep=[...btn.children].filter(child=>child.tagName==="I"||child.classList.contains("szv"));
   btn.innerHTML=iconMarkup(name,label);
+  if(!btn.hasAttribute("aria-label"))btn.setAttribute("aria-label",label);
   keep.forEach(child=>btn.appendChild(child));
   btn.dataset.trakuIconReady="1";
  };
