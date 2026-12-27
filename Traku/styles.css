@@ -672,6 +672,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain .setting-open{flex:1 1 auto!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain [data-app-toggle]{flex:0 0 auto!important;margin-left:auto!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy:disabled{opacity:.35!important}
+#ss #sb .setting-list-row.has-subsettings:not(.is-expanded){padding-top:11px!important;padding-bottom:11px!important}
 #ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>.setting-mini{display:none!important}
 #ss #sb .setting-list-row.has-subsettings.is-expanded>.setting-mini{display:flex!important}
 #ss #sb .setting-list-row.has-subsettings>#pk{
