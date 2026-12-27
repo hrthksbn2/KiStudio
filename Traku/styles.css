@@ -1089,3 +1089,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #pk .pk-history .mb:disabled{opacity:.3}
 
 #journalPage #journalSwipeHint{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+
+#ss #sb .theme-role-history{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px}
+#ss #sb .theme-role-history .mb{min-width:42px;padding:5px 4px;border:0;border-radius:0;background:transparent;color:var(--c-sbt,var(--ink));font:inherit;font-size:12px}
+#ss #sb .theme-role-history .mb:disabled{opacity:.3}
+#ss #sb .category-settings-row{border-bottom:1px solid var(--c-sln,var(--line))!important}
