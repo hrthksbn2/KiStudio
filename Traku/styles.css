@@ -1094,3 +1094,57 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-role-history .mb{min-width:42px;padding:5px 4px;border:0;border-radius:0;background:transparent;color:var(--c-sbt,var(--ink));font:inherit;font-size:12px}
 #ss #sb .theme-role-history .mb:disabled{opacity:.3}
 #ss #sb .category-settings-row{border-bottom:1px solid var(--c-sln,var(--line))!important}
+
+
+/* Unified text-only subsettings and confirmation controls. */
+#ss #sb .setting-copy,
+#ss #sb .setting-open,
+#ss #sb .theme-symbol-action,
+#ss #sb .theme-action-text,
+#ss #sb .confirm-button,
+#ss #sb .theme-actions button,
+#ss #sb .theme-add-actions button{
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+ background:transparent!important;padding:3px 4px!important;min-width:0!important;min-height:0!important;
+ color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+ font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;
+}
+#ss #sb .setting-copy:focus-visible,
+#ss #sb .setting-open:focus-visible,
+#ss #sb .theme-action-text:focus-visible,
+#ss #sb .confirm-button:focus-visible{outline:1px solid var(--c-sln,var(--line))!important;outline-offset:2px!important}
+#ss #sb .confirm-actions{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(18px,6vw,32px)!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#ss #sb .confirm-actions .confirm-button{flex:0 0 auto!important;width:auto!important;min-width:32px!important;padding:5px 8px!important}
+#ss #sb .theme-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;background:transparent!important}
+#ss #sb .theme-row::before{content:none!important;display:none!important}
+#ss #sb .theme-select{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:9px 0!important;border:0!important;background:transparent!important;text-align:left!important}
+#ss #sb .theme-select .element-label-arrow{display:inline-block!important;flex:0 0 12px!important;width:12px!important;transition:transform .16s ease!important}
+#ss #sb .theme-row.is-selected .theme-select .element-label-arrow{transform:rotate(90deg)!important}
+#ss #sb .theme-select .theme-name{flex:1 1 auto!important;min-width:0!important}
+#ss #sb .theme-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:32px!important;padding:2px 0 8px 28px!important;box-sizing:border-box!important}
+#ss #sb .theme-rename-subsetting,
+#ss #sb .theme-action-confirm{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:8px 0 12px 28px!important;box-sizing:border-box!important;border:0!important;background:transparent!important}
+#ss #sb .theme-rename-subsetting input,
+#ss #sb .category-rename-row input{flex:1 1 auto!important;width:100%!important;min-width:0!important}
+#ss #sb .theme-action-confirm{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+#ss #sb .theme-action-confirm>span,#ss #sb .theme-action-confirm>p{text-align:center!important;margin:0!important}
+#ss #sb .theme-action-confirm .confirm-actions{justify-content:center!important}
+#ss #sb .theme-add-row{display:block!important;margin:0!important}
+#ss #sb .theme-add-toggle{border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
+#ss #sb .theme-add-subsetting{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 4px 12px 28px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
+#ss #sb .theme-add-subsetting[hidden]{display:none!important}
+#ss #sb .category-settings-row,#ss #sb .category-add-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;background:transparent!important;box-shadow:none!important}
+#ss #sb .category-settings-name{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;min-height:42px!important;margin:0!important;padding:9px 0!important;border:0!important;background:transparent!important;text-align:left!important}
+#ss #sb .category-settings-name .element-label-arrow{display:inline-block!important;flex:0 0 12px!important;width:12px!important;transition:transform .16s ease!important}
+#ss #sb .category-settings-row.is-expanded>.category-settings-name .element-label-arrow,
+#ss #sb .category-add-row:has(.category-inline-panel)>.category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
+#ss #sb .category-settings-name .element-label-text{flex:1 1 auto!important}
+#ss #sb .category-settings-preview{margin-left:auto!important}
+#ss #sb .category-subsetting-buttons{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:32px!important;padding:2px 0 8px 28px!important;box-sizing:border-box!important}
+#ss #sb .category-inline-panel{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:8px 0 12px 28px!important;border:0!important;background:transparent!important;box-sizing:border-box!important}
+#ss #sb .category-color-row .rh{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important}
+#ss #sb .category-color-row .rh>span{flex:1 1 auto!important}
+#ss #sb .category-delete-confirm{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+#ss #sb .category-delete-confirm>span{text-align:center!important}
+#ss #sb .category-delete-confirm .confirm-actions{justify-content:center!important}
+#ss #sb .category-add-row .category-settings-name{border:0!important}
