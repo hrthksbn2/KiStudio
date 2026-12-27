@@ -44,7 +44,7 @@ test("Background and Tick subsettings keep their original controls in list order
  await page.evaluate(()=>{setStack=["ui","pages","home","home:table"];renderSet();document.querySelector("#ss").hidden=false});
  const background=page.locator("#ss #sb #r-bg");await background.locator(".setting-layer-toggle").click();
  await expect(background.locator(":scope > .setting-mini")).toHaveCount(1);
- await expect(background.locator(".setting-mini-color .setting-copy")).toHaveCount(3);
+ await expect(background.locator(".setting-mini-color .setting-copy")).toHaveCount(5);
  const weekend=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".setting-name .element-label-text",{hasText:"Weekend Background"})});
  await expect(weekend).toHaveCount(1);await weekend.locator(".setting-layer-toggle").click();
  const weekendGroups=await weekend.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>({y:n.getBoundingClientRect().y,label:n.querySelector(".setting-open")?.textContent})));
