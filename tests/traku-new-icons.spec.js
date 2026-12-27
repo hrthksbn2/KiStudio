@@ -52,4 +52,16 @@ test("Color and Reset subsetting icons render visibly",async({page})=>{
  await expect(page.locator("#rs")).toBeVisible();
  await expect(reset).toHaveAttribute("data-icon","reset");
  await visibleMask(reset,"reset");
+
+ await page.evaluate(()=>{
+  setStack=["cats"];
+  S.cats=[{id:"icon-category",n:"Icon category",col:"#123456"}];
+  categoryExpandedId=null;
+  categoryActiveSetting=null;
+  renderSet();
+ });
+ await visibleMask(page.locator("#ss .category-add-toggle .add2-inline-icon"),"add2");
+ const catRow=page.locator("#cat-row-icon-category");
+ await catRow.locator("[data-cat-toggle]").click();
+ await visibleMask(catRow.locator("[data-cat-action=\"color\"] .traku-action-icon"),"color");
 });
