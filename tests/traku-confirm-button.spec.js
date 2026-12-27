@@ -158,9 +158,8 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
 test("Reset to Default label matches System navigation font size",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["system"];renderSet();document.querySelector("#ss").hidden=false});
- const sizes=await page.locator("#ss .system-grid .nr span").evaluateAll(es=>es.map(e=>({text:e.textContent,size:getComputedStyle(e).fontSize,className:e.className,button:e.parentElement.id||e.parentElement.className})));
- console.log("SYSTEM_NAV_FONT_DEBUG",JSON.stringify(sizes));
- expect(new Set(sizes.map(x=>x.size)).size).toBe(1);
+ const sizes=await page.locator("#ss .system-grid .nr span").evaluateAll(es=>es.map(e=>getComputedStyle(e).fontSize));
+ expect(new Set(sizes).size).toBe(1);
 });
 
 test("Save and Cancel labels use the same arrow direction across all editors",async({page})=>{
