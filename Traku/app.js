@@ -36,7 +36,8 @@ function normalizeState(value){
 S=normalizeState(S);
 for(const group of ["col","sz","opacity","fonts"]){if(S.ui[group].sbt==null&&S.ui[group].expandArrow!=null)S.ui[group].sbt=S.ui[group].expandArrow;delete S.ui[group].expandArrow;}
 const L=()=>T[S.lang==="ms"?"ms":"en"];
-const actionText=(kind,label)=>{const word=label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx);return '<span class="action-arrow">&gt;</span>'+word+'<span class="action-arrow">&lt;</span>'};
+const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">${esc(label||name)}</span>`;
+const actionText=(kind,label)=>iconMarkup(kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 
@@ -1317,4 +1318,38 @@ document.addEventListener("keydown",e=>{const layer=e.target.closest&&e.target.c
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();scheduleStartupTableFit()}});
 window.addEventListener("pageshow",scheduleStartupTableFit);
 window.addEventListener("focus",scheduleStartupTableFit);
+
+function decorateActionIcons(root=document){
+ const rules=[
+  ['[data-theme-action="overwrite"]','overwrite','Overwrite'],
+  ['[data-theme-action="rename"],[data-cat-action="rename"]','rename','Rename'],
+  ['[data-theme-action="delete"],[data-cat-action="delete"],#dl,[data-tdelete]','delete','Delete'],
+  ['[data-trename-save],[data-crename-save],[data-cat-add-save],[data-tnew]','save','Save'],
+  ['[data-trename-cancel],[data-crename-cancel],[data-cat-add-cancel],[data-theme-add-cancel]','cancel','Cancel'],
+  ['[data-cat-delete-no],[data-tconfirm-no],[data-tno],[data-reset-cancel],[data-reset-no],[data-clear-cancel]','cancel','Cancel'],
+  ['[data-cat-delete-yes],[data-tconfirm-yes],[data-tyes],[data-reset-yes],[data-clear-proceed]','save','Confirm'],
+  ['[data-cp],[data-szc],[data-fcopy],[data-ocp],[data-pkcopy]','copy','Copy'],
+  ['[data-ps],[data-szp],[data-fpaste],[data-ops],[data-pkpaste]','paste','Paste'],
+  ['[data-pkundo],[data-theme-undo]','undo','Undo'],
+  ['[data-pkredo],[data-theme-redo]','redo','Redo']
+ ];
+ const scan=el=>{
+  if(!el||el.nodeType!==1)return;
+  for(const [selector,name,label] of rules){
+   if(el.matches(selector))apply(el,name,label);
+   el.querySelectorAll(selector).forEach(btn=>apply(btn,name,label));
+  }
+ };
+ const apply=(btn,name,label)=>{
+  if(btn.dataset.trakuIconReady==="1")return;
+  const keep=[...btn.children].filter(child=>child.tagName==="I"||child.classList.contains("szv"));
+  btn.innerHTML=iconMarkup(name,label);
+  keep.forEach(child=>btn.appendChild(child));
+  btn.dataset.trakuIconReady="1";
+ };
+ scan(root);
+}
+
+decorateActionIcons();
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)decorateActionIcons(node)}))).observe(document.body,{childList:true,subtree:true});
 try{render();window.__TRAKU_BOOT_COMPLETE__=true;scheduleStartupTableFit()}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
