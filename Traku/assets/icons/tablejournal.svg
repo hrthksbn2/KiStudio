@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-1" d="m.12.12v200h200V.12H.12Zm190,190h-40v-10h10v-10h-10v-20h20v10h10v-10h10v40Zm0-50h-50v50H40.12V10.12h90v30h10V10.12h30v30h10V10.12h10v130Z"/>
+        <rect class="cls-1" x="60.12" y="170.12" width="70" height="10"/>
+        <rect class="cls-1" x="60.12" y="150.12" width="70" height="10"/>
+        <rect class="cls-1" x="60.12" y="130.12" width="70" height="10"/>
+        <rect class="cls-1" x="60.12" y="110.12" width="120" height="10"/>
+        <rect class="cls-1" x="60.12" y="90.12" width="120" height="10"/>
+        <rect class="cls-1" x="60.12" y="70.12" width="120" height="10"/>
+        <rect class="cls-1" x="60.12" y="50.12" width="60" height="10"/>
+        <rect class="cls-1" x="60.12" y="30.12" width="50" height="10"/>
+        <rect class="cls-1" x="140.12" y="40.12" width="10" height="10"/>
+        <rect class="cls-1" x="150.12" y="50.12" width="10" height="10"/>
+        <rect class="cls-1" x="160.12" y="40.12" width="10" height="10"/>
+      </g>
+      <rect class="cls-1" x="160.12" y="160.12" width="10" height="10"/>
+    </g>
+  </g>
+</svg>
