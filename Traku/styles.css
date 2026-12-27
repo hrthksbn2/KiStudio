@@ -79,7 +79,8 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .category-subsetting-buttons [data-cat-action="color"]{display:inline-grid;place-items:center}
 .category-add-toggle .add2-inline-icon{margin-right:7px}
 .category-settings-name .add2-inline-icon{vertical-align:-3px}
-.event-add-icon{width:18px;height:18px}
+.event-add-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);flex-basis:var(--s-actionSymbol,20px);color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
+.category-add-toggle .add2-inline-icon{flex:0 0 18px;width:18px;min-width:18px;height:18px;margin-right:7px}
 .add svg{display:block;width:20px;height:20px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--c-bar);border-top:var(--ln) solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .cell{height:64px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
@@ -1453,6 +1454,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .traku-action-icon[data-icon="redo"]{mask-image:url("./assets/icons/redo.svg?v=375");-webkit-mask-image:url("./assets/icons/redo.svg?v=375")}
 .traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset.svg?v=377");-webkit-mask-image:url("./assets/icons/reset.svg?v=377")}
 .traku-action-icon[data-icon="color"]{mask-image:url("./assets/icons/color.svg?v=377");-webkit-mask-image:url("./assets/icons/color.svg?v=377")}
+.traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset.svg?v=377");-webkit-mask-image:url("./assets/icons/reset.svg?v=377")}
 .traku-action-icon[data-icon="yes"]{mask-image:url("./assets/icons/yes.svg?v=376");-webkit-mask-image:url("./assets/icons/yes.svg?v=376")}
 .traku-action-icon[data-icon="no"]{mask-image:url("./assets/icons/no.svg?v=376");-webkit-mask-image:url("./assets/icons/no.svg?v=376")}
 .traku-action-icon[data-icon="apply"]{mask-image:url("./assets/icons/apply.svg?v=376");-webkit-mask-image:url("./assets/icons/apply.svg?v=376")}
