@@ -41,9 +41,8 @@ test("Confirm Button settings and past journal edits require explicit confirmati
  await page.locator('#ss [data-go="pages"]').click();
  await page.locator('#ss [data-go="settings"]').click();
  await page.locator("#r-confirmBtn .setting-layer-toggle").click();
- for(const key of ["font","color","size","opacity"]){
-  await expect(page.locator('#ss [data-go="el:confirmBtn:'+key+'"]')).toBeVisible();
- }
+ await expect(page.locator("#r-confirmBtn")).toHaveCount(0);
+  expect(await page.evaluate(()=>SETTING_ELEMENTS.settings.includes("confirmBtn"))).toBe(false);
  expect(errors).toEqual([]);
 });
 
@@ -203,7 +202,7 @@ test("Dashboard Chart Line and Chart Label settings control graph lines and axis
  await expect(page.locator("#r-dclb .setting-name .element-label-text")).toHaveText("Chart Label");
  for(const key of ["dch","dclb"]){
   await page.locator("#r-"+key+" .setting-layer-toggle").click();
-  await expect(page.locator('#ss [data-go="el:'+key+':color"]')).toBeVisible();
+  await expect(page.locator('#ss [data-sw="'+key+'"]')).toBeVisible();
  }
  const colors=await page.evaluate(()=>{
   applyUI();

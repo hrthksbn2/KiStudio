@@ -119,26 +119,25 @@ test("Header Arrows always exposes a working Font selector",async({page})=>{
  await page.goto("/Traku/index.html");
  for(const width of [390,320]){
   await page.setViewportSize({width,height:844});
-  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
   await page.locator("#r-ar .setting-layer-toggle").click();
-  const font=page.locator('#ss #sb [data-go="el:ar:font"]');
+  const font=page.locator('#ss #sb [data-inline-setting="ar:font"]');
   await expect(font).toHaveCount(1);
   await expect(font).toBeVisible();
   await font.click();
   await expect(page.locator('#ss #sb .font-preview')).toHaveCount(13);
   await expect(page.locator('#ss #sb [data-efc^="ar:"]')).toHaveCount(13);
-  await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar"];renderSet()});
-  await expect(page.locator('#ss #sb [data-go="el:ar:font"]')).toBeVisible();
+  await expect(page.locator('#ss #sb [data-inline-panel="ar:font"]')).toBeVisible();
  }
 });
 
 test("Header Arrows exposes Font control and opens its font choices",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];renderSet();document.querySelector("#ss").hidden=false});
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  await page.locator("#r-ar .setting-layer-toggle").click();
  const arrows=page.locator('#ss #sb .setting-list-row').filter({has:page.locator('.setting-name .element-label-text',{hasText:"Arrows"})});
  await expect(arrows).toHaveCount(1);
- const font=arrows.locator(':scope > .setting-mini-font [data-go="el:ar:font"]');
+ const font=arrows.locator(':scope > .setting-mini-font [data-inline-setting="ar:font"]');
  await expect(font).toBeVisible();
  await font.click();
  await expect(page.locator('#ss [data-efc^="ar:"]')).toHaveCount(13);
@@ -147,7 +146,7 @@ test("Header Arrows exposes Font control and opens its font choices",async({page
 
 test("Uploaded fonts are selectable and available as offline app assets",async({page,request})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","home","home:header","el:ar:font"];renderSet();document.querySelector("#ss").hidden=false});
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];expandedSettingRow="r-ar";activeInlineSetting="ar:font";renderSet();document.querySelector("#ss").hidden=false});
  const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
  const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","ARCADECLASSIC.TTF","ELEKTRA_.ttf"];
  await expect(page.locator("#ss #sb .font-preview")).toHaveCount(13);
@@ -215,27 +214,27 @@ test("Font families are calibrated against Symtext across all 52 letters",async(
 
 test("Every font-controlled element across all Pages has its own Size subsetting",async({page})=>{
  await page.goto("/Traku/index.html");
- const pages=["home:header","home:table","home:bar","dash","journal","calendar","settings"];
- const report=[];
+ const pages=["home:header","home:table","home:bar","dash","journal","calendar","settings"],report=[];
  for(const path of pages){
-  await page.evaluate(p=>{setStack=["ui","pages",p];renderSet();document.querySelector("#ss").hidden=false},path);
-  const rows=page.locator("#ss #sb .setting-list-row.has-subsettings");
-  for(const row of await rows.all()){
-   const name=await row.locator(".element-label-text").innerText().catch(()=> "");
-   await row.locator(".setting-layer-toggle").click();
-   const hasFont=await row.locator('[data-go$=":font"]').count();
-   const hasSize=await row.locator('[data-go$=":size"]').count();
-   if(hasFont){expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);}
+  await page.evaluate(p=>{setStack=["ui","pages",p];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},path);
+  const rows=page.locator("#ss #sb .setting-list-row.has-subsettings"),count=await rows.count();
+  for(let i=0;i<count;i++){
+   const row=rows.nth(i),name=await row.locator(".element-label-text").innerText().catch(()=> "");
+   if(!(await row.evaluate(el=>el.classList.contains("is-expanded"))))await row.locator(".setting-layer-toggle").click();
+   const hasFont=await row.locator('[data-inline-setting$=":font"]').count();
+   const hasSize=await row.locator('[data-inline-setting$=":size"]').count();
+   if(hasFont)expect(hasSize,path+" / "+name+" must expose a separate Size subsetting").toBe(1);
   }
   const keys=await page.evaluate(()=>[...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
   for(const key of keys){
-   const exists=await page.locator('#ss #sb [data-go="el:'+key+':size"]').count();
-   if(exists){
-    await page.evaluate(({p,k})=>{setStack=["ui","pages",p,"el:"+k+":size"];renderSet();document.querySelector("#ss").hidden=false},{p:path,k:key});
-    const slider=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
+   const sizeButton=page.locator('#ss #sb #r-'+key+' [data-inline-setting="'+key+':size"]');
+   if(await sizeButton.count()){
+    const sizeRow=page.locator("#ss #sb #r-"+key);
+    if(!(await sizeRow.evaluate(el=>el.classList.contains("is-expanded"))))await sizeRow.locator(".setting-layer-toggle").click();
+    await sizeButton.click();
+    const slider=page.locator('#ss #sb #r-'+key+' .setting-inline-panel input[type="range"][data-z="'+key+'"]');
     await expect(slider,path+" / "+key).toHaveAttribute("min",key==="expandArrow"?"8":"7");
     await expect(slider,path+" / "+key).toHaveAttribute("max",key==="expandArrow"?"32":"40");
-    await page.evaluate(p=>{setStack=["ui","pages",p];renderSet()},path);
    }
   }
   report.push(path);

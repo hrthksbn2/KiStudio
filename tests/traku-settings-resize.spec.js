@@ -85,7 +85,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
  expect(itemColor).toMatch(/(?:rgba?\(255,\s*0,\s*0|color\(srgb 1 0 0)/g);
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit"))).toContain("50%");
- await page.evaluate(()=>{setStack=["ui","pages","settings","el:sit:font"];renderSet()});
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow="r-sit";activeInlineSetting="sit:font";renderSet()});
  const selected=page.locator('#ss .font-preview[data-efc="sit:IBM Plex Mono"]');
  await expect(selected).toHaveAttribute("aria-pressed","true");
  const marker=await selected.evaluate(el=>({content:getComputedStyle(el,"::before").content,color:getComputedStyle(el,"::before").color,text:getComputedStyle(el.querySelector("span")).color,background:getComputedStyle(el).backgroundColor}));
@@ -164,7 +164,7 @@ test("Home Table settings are grouped and ordered as requested",async({page})=>{
  await expect(page.locator("#ss #sb .lb")).toHaveText(["Table","Label","Journal Icon","Clock"]);
  const labels=await page.locator("#ss #sb .setting-list-row .element-label-text").allTextContents();
  expect(labels).toEqual(["Tick","Background","Weekend Background","Today Cell","Grid Line","Week Border","Row","Habit","Category","Weekday Letters","Week Number","Dates","Today Letter","Today Date","Wake up Time","Sleep Time","Empty","Written","Time & Date"]);
- await expect(page.locator("#ss #sb [data-go='el:timePicker:font']")).toHaveCount(1);
+ await expect(page.locator("#ss #sb [data-inline-setting='timePicker:font']")).toHaveCount(1);
 });
 test("Today Cell keeps independent weekday and date colors with inherited defaults",async({page})=>{
  await page.goto("/Traku/index.html");

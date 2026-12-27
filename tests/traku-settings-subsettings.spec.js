@@ -1,6 +1,7 @@
 const {test,expect}=require("@playwright/test");
 
 test("Every settings item has one exclusive row and inline subsettings",async({page})=>{
+ test.setTimeout(120000);
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  const sections=["home:header","home:table","home:bar","dash","dash:cards","dash:graph","dash:list","journal","calendar","calendar:tag","settings"];

@@ -25,12 +25,12 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
   await page.locator('#ss [data-go="'+path+'"]').click();
  }
  await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
- await expect(page.locator('#ss [data-go="tick:type"]')).toBeVisible();
- await page.locator('#ss [data-go="tick:type"]').click();
+ await expect(page.locator('#ss [data-inline-setting="tk:type"]')).toBeVisible();
+ await page.locator('#ss [data-inline-setting="tk:type"]').click();
  await expect(page.locator('#ss .tick-shapes button')).toHaveCount(5);
- await page.locator('#ss [data-bk]').first().click();
  await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
- await expect(page.locator('#ss [data-go="tick:type"]')).toBeVisible();
+ await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
+ await expect(page.locator('#ss [data-inline-setting="tk:type"]')).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
 });
@@ -73,7 +73,7 @@ test("TODAY TEXT has independent Font, Color, Size and Opacity settings",async({
  await expect(row.locator(".element-label-text")).toHaveText("TODAY TEXT");
  await expect(row.locator(".setting-mini")).toHaveCount(4);
  await row.locator(".setting-layer-toggle").click();
- for(const sub of ["font","color","size","opacity"])await expect(row.locator('[data-go="el:jtoday:'+sub+'"]')).toBeVisible();
+ for(const selector of ['[data-inline-setting="jtoday:font"]','[data-sw="jtoday"]','[data-inline-setting="jtoday:size"]','[data-inline-setting="jtoday:opacity"]'])await expect(row.locator(selector)).toBeVisible();
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const today=page.locator("#journalDate .today-label");
  await expect(today).toHaveText(" · TODAY");
@@ -104,8 +104,8 @@ test("Selected Item is color-only and colors only an expanded item label",async(
  });
  const selected=page.locator("#ss #sb .setting-list-row").filter({has:page.locator(".element-label-text",{hasText:"Selected Item"})});
  await expect(selected).toHaveCount(1);
- await expect(selected.locator('[data-go$=":color"]')).toHaveCount(1);
- await expect(selected.locator(':scope > [data-go$=":font"],:scope > [data-go$=":size"],:scope > [data-go$=":opacity"]')).toHaveCount(0);
+ await expect(selected.locator('[data-sw="selectedItem"]')).toHaveCount(1);
+ await expect(selected.locator(':scope > .setting-mini [data-inline-setting]')).toHaveCount(0);
  await page.evaluate(()=>{setStack=["ui","pages","home:header"];renderSet()});
  const target=page.locator("#ss #sb .setting-list-row.has-subsettings").first();
  await target.locator(".setting-layer-toggle").click();
@@ -127,7 +127,7 @@ test("Tick color preview stays at the right edge of its item label",async({page}
   const row=document.querySelector("#ss #sb .tick-settings-row");
   const label=row?.querySelector(".setting-name");
   const preview=label?.querySelector(".setting-color-preview");
-  const colorButton=row?.querySelector('[data-go="el:tk:color"]');
+  const colorButton=row?.querySelector('[data-sw="tk"]');
   return {previewInsideLabel:!!preview,previewIsLast:!!preview&&label.lastElementChild===preview,previewOutsideColorControl:!!colorButton&&!colorButton.querySelector(".setting-color-preview"),previewSize:preview?getComputedStyle(preview).width:null};
  });
  expect(result.previewInsideLabel).toBe(true);
@@ -171,7 +171,7 @@ test("Tick Animation uses Selected Item color and a plain > list marker",async({
  await page.goto("/Traku/index.html");
  const animation=await page.evaluate(()=>{
   S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.selectedItem="#123456";
-  setStack=["tick:animation"];renderSet();document.querySelector("#ss").hidden=false;applyUI();
+  setStack=["home:table"];expandedSettingRow="r-tk";activeInlineSetting="tk:animation";renderSet();document.querySelector("#ss").hidden=false;applyUI();
   return [...document.querySelectorAll("#ss #sb [data-tick-animation]")].map(el=>({pressed:el.getAttribute("aria-pressed"),text:el.textContent.trim(),color:getComputedStyle(el).color,before:getComputedStyle(el,"::before").content,after:getComputedStyle(el,"::after").content}));
  });
  expect(animation).toHaveLength(2);
