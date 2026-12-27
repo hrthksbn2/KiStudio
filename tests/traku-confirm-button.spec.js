@@ -137,7 +137,7 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await page.locator("#rs").click();
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
  await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
- await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","flex");
+ await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","grid");
  const resetActions=await page.locator(".reset-confirm-actions").boundingBox();
  expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
  await expect(page.locator("[data-reset-cancel]")).toHaveText(">Cancel<");
@@ -272,4 +272,51 @@ test("Dashboard Best Day card shows date as value and weekday plus percentage as
  const card=page.locator("#dash .fc").filter({has:page.locator("small", {hasText:"Best day"})});
  await expect(card.locator("b")).toHaveText("20 Dec");
  await expect(card.locator("span")).toHaveText("Sunday · 50%");
+});
+
+
+test("Expandable subsettings stay Default Item until individually selected",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34",sit:"#2468AC",sbt:"#D02020"},sz:{},opacity:{},fonts:{}}})));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;applyUI();renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-actionSymbol");
+ await row.locator(".setting-layer-toggle").click();
+ await expect(row.locator(".setting-name .element-label-text")).toHaveCSS("color","rgb(18, 171, 52)");
+ const childButtons=row.locator(":scope > .setting-mini .setting-open");
+ await expect(childButtons).not.toHaveCount(0);
+ for(const button of await childButtons.all())await expect(button).toHaveCSS("color","rgb(36, 104, 172)");
+ for(const button of await row.locator(":scope > .setting-mini .setting-copy").all())await expect(button).toHaveCSS("color","rgb(36, 104, 172)");
+ await row.locator('[data-inline-setting="actionSymbol:font"]').click();
+ await expect(row.locator('[data-inline-setting="actionSymbol:font"]')).toHaveCSS("color","rgb(18, 171, 52)");
+});
+test("Color picker Copy Paste Undo Redo use Default Item until pressed",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34",sit:"#2468AC",sbt:"#D02020"},sz:{},opacity:{},fonts:{}}})));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;applyUI();renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-actionSymbol");await row.locator(".setting-layer-toggle").click();
+ await row.locator('[data-sw="actionDark"]').click();
+ const actions=page.locator("#pk .pk-actions button");
+ await expect(actions).toHaveCount(4);
+ for(const button of await actions.all())await expect(button).toHaveCSS("color","rgb(36, 104, 172)");
+ await page.locator("#pk [data-pkcopy]").click();
+ await expect(page.locator("#pk [data-pkcopy]")).toHaveCSS("color","rgb(18, 171, 52)");
+});
+test("Journal edit uses Journal icon and event settings uses Settings icon",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ const k=await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()-1);const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");S.journals[key]={title:"Past",text:"Entry",createdAt:new Date(key+"T10:00:00").toISOString()};save();openJournal(key,false);return key});
+ await expect(page.locator("#journalEdit .journal-icon")).toBeVisible();
+ await expect(page.locator("#journalEdit .table-journal-icon")).toHaveCount(0);
+ await expect(page.locator("#journalEdit .journal-icon")).toHaveCSS("-webkit-mask-image",/journal\.svg/);
+ await page.evaluate(()=>{closeJournal();const d=new Date();S.events=[{id:"user-event",name:"Test event",date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),categoryKey:"evBirthday",categoryName:"Birthday",repeat:"never"}];renderCal()});
+ await expect(page.locator(".cevent-settings")).toBeVisible();
+ await expect(page.locator(".cevent-settings i")).toHaveCSS("-webkit-mask-image",/settings\.svg/);
+});
+test("Add Habit confirmation buttons are centered at 25 and 75 percent",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ await page.evaluate(()=>openSheet(null));
+ const cancel=await page.locator("#dl").boundingBox(),save=await page.locator("#sv").boundingBox();
+ expect(cancel.x+cancel.width/2).toBeCloseTo(97.5,0);
+ expect(save.x+save.width/2).toBeCloseTo(292.5,0);
 });
