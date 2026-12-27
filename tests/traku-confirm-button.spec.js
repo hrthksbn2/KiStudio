@@ -227,7 +227,8 @@ test("Selected Item font applies to confirm buttons and child subsettings retain
  await selected.locator(".setting-layer-toggle").click();
  await selected.locator('[data-inline-setting="selectedItem:font"]').click();
  await selected.locator('[data-efc="selectedItem:Inter"]').click();
- await expect.poll(()=>page.locator("#r-selectedItem [data-efc="selectedItem\\:Inter"]')).toHaveAttribute("aria-pressed","true");
+ await expect(selected.locator('[data-efc="selectedItem:Inter"]')).toHaveAttribute("aria-pressed","true");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
  const confirmFont=await page.evaluate(()=>getComputedStyle(document.createElement("button")).fontFamily);
  const actual=await page.evaluate(()=>{const b=document.createElement("button");b.className="confirm-button";document.body.append(b);const v=getComputedStyle(b).fontFamily;b.remove();return v});
  expect(actual).toContain("Inter");
