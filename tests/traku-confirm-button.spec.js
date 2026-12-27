@@ -217,31 +217,25 @@ test("Dashboard Chart Line and Chart Label settings control graph lines and axis
  expect(colors.sleepUsesLineColor).toBeTruthy();
 });
 
-test("Selected Item color highlights only the active copy or paste button",async({page})=>{
+test("Selected Item font applies to confirm buttons and child subsettings retain Default Item color",async({page})=>{
  await page.setViewportSize({width:390,height:844});
- await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34"},sz:{},opacity:{},fonts:{}}})));
+ await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34",sit:"#2468AC",sbt:"#D02020"},sz:{},opacity:{},fonts:{}}})));
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
- const row=page.locator("#r-holdMain");
- await row.locator(".setting-layer-toggle").click();
- const copy=row.locator(".setting-copy[data-cp]");
- const paste=row.locator(".setting-copy[data-ps]");
- const colors=async()=>Promise.all([copy.evaluate(el=>getComputedStyle(el).color),paste.evaluate(el=>getComputedStyle(el).color)]);
- const selected="rgb(18, 171, 52)";
- const defaults=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sbt").trim());
- const defaultColor=await copy.evaluate(el=>getComputedStyle(el).color);
- expect(defaultColor).not.toBe(selected);
- await copy.click();
- expect(await copy.evaluate(el=>getComputedStyle(el).color)).toBe(selected);
- expect(await paste.evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
- await paste.click();
- expect(await paste.evaluate(el=>getComputedStyle(el).color)).toBe(selected);
- expect(await copy.evaluate(el=>getComputedStyle(el).color)).not.toBe(selected);
- const themeAction=await page.evaluate(()=>{
-  const b=document.createElement("button");b.className="theme-symbol-action";b.textContent="A";document.querySelector("#sb").append(b);
-  return getComputedStyle(b).color;
- });
- expect(themeAction).not.toBe(selected);
+ await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const selected=page.locator("#r-selectedItem");
+ await expect(selected).toBeVisible();
+ await selected.locator(".setting-layer-toggle").click();
+ await selected.locator('[data-inline-setting="selectedItem:font"]').click();
+ await selected.locator('[data-efc="selectedItem:Inter"]').click();
+ await expect.poll(()=>page.locator("#r-selectedItem [data-efc="selectedItem\\:Inter"]')).toHaveAttribute("aria-pressed","true");
+ const confirmFont=await page.evaluate(()=>getComputedStyle(document.createElement("button")).fontFamily);
+ const actual=await page.evaluate(()=>{const b=document.createElement("button");b.className="confirm-button";document.body.append(b);const v=getComputedStyle(b).fontFamily;b.remove();return v});
+ expect(actual).toContain("Inter");
+ const item=page.locator("#r-sit");
+ await item.locator(".setting-layer-toggle").click();
+ await expect(item.locator(".setting-mini .setting-open").first()).toHaveCSS("color","rgb(36, 104, 172)");
+ const bullet=await page.evaluate(()=>getComputedStyle(document.querySelector("#r-sit .element-label-arrow")).color);
+ expect(bullet).toBe("rgb(208, 32, 32)");
 });
 test("Generic setting subpages do not repeat copy and paste controls",async({page})=>{
  await page.setViewportSize({width:390,height:844});
