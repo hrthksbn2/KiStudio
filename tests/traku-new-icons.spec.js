@@ -41,6 +41,7 @@ test("Color and Reset subsetting icons render visibly",async({page})=>{
   renderSet();
   document.querySelector("#ss").hidden=false;
  });
+ await page.locator("#r-bg .setting-layer-toggle").click();
  await visibleMask(page.locator("#r-bg .setting-mini-color .color-setting-icon"),"color");
 
  await page.evaluate(()=>{
