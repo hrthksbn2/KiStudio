@@ -19,14 +19,14 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
    if(spec.sw){
     assert(!!picker,"Color picker missing: "+id);
     assert(!panel,"Inline panel must close before Color picker: "+id);
-    assert(getComputedStyle(picker).gridColumn.startsWith("1 /"),"Color picker not full width: "+id);
+    assert(getComputedStyle(picker).alignSelf==="stretch","Color picker not stretched full width: "+id);
     const pickerWidth=picker.getBoundingClientRect().width,rowWidth=row.getBoundingClientRect().width;
     assert(pickerWidth>rowWidth*.85,"Color picker width too narrow: "+id+" ("+pickerWidth+" / "+rowWidth+", rowClass="+row.className+", display="+getComputedStyle(picker).display+", grid="+getComputedStyle(picker).gridColumn+", minWidth="+getComputedStyle(picker).minWidth+")");
    }else{
     assert(!!panel,"Inline panel missing: "+id+" / "+spec.inline);
     assert(panel.dataset.inlinePanel===spec.inline,"Wrong inline panel: "+id+" / "+spec.inline);
     assert(!picker,"Color picker must close before inline panel: "+id);
-    assert(getComputedStyle(panel).gridColumn.includes("1 / -1"),"Inline panel not full width: "+id+" / "+spec.inline);
+    assert(getComputedStyle(panel).alignSelf==="stretch","Inline panel not stretched full width: "+id+" / "+spec.inline);
     assert(panel.getBoundingClientRect().width>row.getBoundingClientRect().width*.85,"Inline panel width too narrow: "+id+" / "+spec.inline);
     if(spec.inline.endsWith(":font"))assert(panel.querySelectorAll(".font-preview").length>5,"Font options missing: "+id);
     if(spec.inline==="tk:type")assert(panel.querySelectorAll("[data-ts]").length===5,"Tick Type choices changed");
