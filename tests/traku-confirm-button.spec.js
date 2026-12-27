@@ -309,7 +309,7 @@ test("Journal edit uses Journal icon and event settings uses Settings icon",asyn
  await expect(page.locator("#journalEdit .journal-icon")).toBeVisible();
  await expect(page.locator("#journalEdit .table-journal-icon")).toHaveCount(0);
  expect(await page.locator("#journalEdit .journal-icon").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("journal.svg");
- await page.evaluate(()=>{closeJournal();const d=new Date();S.events=[{id:"user-event",name:"Test event",date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),categoryKey:"evBirthday",categoryName:"Birthday",repeat:"never"}];setPage("calendar")});
+ await page.evaluate(()=>{closeJournal();const d=new Date();S.events=[{id:"user-event",name:"Test event",date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),categoryKey:"evBirthday",categoryName:"Birthday",repeat:"never"}];setPage("cal")});
  await expect(page.locator(".cevent-settings")).toBeVisible();
  expect(await page.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("settings.svg");
 });
