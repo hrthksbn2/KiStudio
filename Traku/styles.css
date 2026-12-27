@@ -1521,8 +1521,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open.is-selected,
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy.is-selected-action,
-#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel [aria-pressed="true"]{
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy.is-selected-action{
  color:var(--c-selectedItem,var(--ink))!important;
  -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
 }
@@ -1571,3 +1570,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Keep hidden confirmation bars truly hidden despite the shared grid display. */
 .confirm-actions[hidden],#journalConfirmBar[hidden]{display:none!important}
+
+/* Fixed full-width confirmation bars already span the viewport; keep their 25/75 grid in place. */
+.obar .obar-actions.confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
+#journalConfirmBar.confirm-actions{width:100%!important;margin-left:0!important}
