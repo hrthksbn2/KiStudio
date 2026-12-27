@@ -1334,9 +1334,9 @@ function decorateActionIcons(root=document){
   ['[data-pkredo],[data-theme-redo]','redo','Redo']
  ];
  const scan=el=>{
-  if(!el||el.nodeType!==1)return;
+  if(!el)return;
   for(const [selector,name,label] of rules){
-   if(el.matches(selector))apply(el,name,label);
+   if(el.nodeType===1&&el.matches(selector))apply(el,name,label);
    el.querySelectorAll(selector).forEach(btn=>apply(btn,name,label));
   }
  };
@@ -1351,5 +1351,5 @@ function decorateActionIcons(root=document){
 }
 
 decorateActionIcons();
-new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)decorateActionIcons(node)}))).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(records=>records.forEach(record=>{decorateActionIcons(record.target);record.addedNodes.forEach(node=>{if(node.nodeType===1)decorateActionIcons(node)})})).observe(document.body,{childList:true,subtree:true});
 try{render();window.__TRAKU_BOOT_COMPLETE__=true;scheduleStartupTableFit()}catch(error){const box=document.getElementById("trakuBootError");if(box){box.hidden=false;box.textContent="Traku startup error: "+String(error&&error.message||error)}throw error}
