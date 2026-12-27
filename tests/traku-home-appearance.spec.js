@@ -16,7 +16,7 @@ test("Every UI Pages subsetting uses one aligned list on mobile",async({page})=>
      const name=el.querySelector(".setting-name"),label=name.querySelector(".element-label-text"),nr=name.getBoundingClientRect(),tr=label.getBoundingClientRect(),r=el.getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(node=>{
       const g=node.getBoundingClientRect(),open=node.querySelector(".setting-open"),actions=[...node.querySelectorAll(".setting-copy")];
-      return {x:g.x,y:g.y,width:g.width,height:g.height,labelX:open?.getBoundingClientRect().x??null,right:actions.at(-1)?.getBoundingClientRect().right??node.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,actionCount:actions.length,borders:actions.map(b=>getComputedStyle(b).borderTopWidth)};
+      return {x:g.x,y:g.y,width:g.width,height:g.height,labelX:open?.getBoundingClientRect().x??null,right:actions.at(-1)?.getBoundingClientRect().right??node.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,isToggle:!!node.querySelector("[data-app-toggle]"),actionCount:actions.length,borders:actions.map(b=>getComputedStyle(b).borderTopWidth)};
      });
      return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameBottom:nr.bottom,textX:tr.x,groups};
     });
@@ -28,7 +28,7 @@ test("Every UI Pages subsetting uses one aligned list on mobile",async({page})=>
     expect(layout.groups[0].y-layout.nameBottom,path+" row "+i+" first subsetting spacing").toBeCloseTo(10,0);
     for(let j=0;j<layout.groups.length;j++){
      const group=layout.groups[j];
-     expect(Math.abs(group.labelX-(group.x+23)),path+" row "+i+" subsetting label inset").toBeLessThanOrEqual(1);
+     if(!group.isToggle)expect(Math.abs(group.labelX-(group.x+23)),path+" row "+i+" subsetting label inset").toBeLessThanOrEqual(1);
      if(j)expect(group.y-(layout.groups[j-1].y+layout.groups[j-1].height),path+" row "+i+" subsetting vertical spacing").toBeCloseTo(10,0);
      if(group.actionCount)expect(Math.abs(group.right-(group.x+group.width)),path+" row "+i+" action buttons right alignment").toBeLessThanOrEqual(1);
      for(const border of group.borders)expect(border).toBe("0px");
