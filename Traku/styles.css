@@ -1578,7 +1578,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Newly uploaded setting icons — v392 */
 .setting-symbol-icon{display:inline-block;flex:none;width:18px;height:18px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}
 .setting-symbol-icon.icon-font{-webkit-mask-image:url("./assets/icons/font.svg?v=392");mask-image:url("./assets/icons/font.svg?v=392")}
-.setting-symbol-icon.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=392");mask-image:url("./assets/icons/graph.svg?v=392")}
+.setting-symbol-icon.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=392")}
 .setting-symbol-icon.icon-opacity{-webkit-mask-image:url("./assets/icons/opacity.svg?v=392");mask-image:url("./assets/icons/opacity.svg?v=392")}
 .setting-symbol-icon.icon-size{-webkit-mask-image:url("./assets/icons/size.svg?v=392");mask-image:url("./assets/icons/size.svg?v=392")}
 .setting-symbol-icon.icon-swipe{width:27px;height:12px;margin-right:6px;-webkit-mask-image:url("./assets/icons/swipe.svg?v=392");mask-image:url("./assets/icons/swipe.svg?v=392")}
@@ -1588,3 +1588,5 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss .setting-section-title{display:flex;align-items:center;gap:7px}
 #ss .setting-section-title .setting-symbol-icon{width:17px;height:17px}
 #ss .element-label-text .icon-swipe{vertical-align:-2px}
+
+.global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
