@@ -8,7 +8,7 @@ async function visibleMask(locator,asset){
  });
  expect(state.width).toBeGreaterThan(0);
  expect(state.height).toBeGreaterThan(0);
- expect(state.mask).toContain(asset+".svg?v=379");
+ expect(state.mask).toContain(asset+".svg?v=380");
 }
 
 test("New uploaded SVGs render visibly in Table and action controls",async({page})=>{
