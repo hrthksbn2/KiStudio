@@ -156,7 +156,7 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
   applyUI();
   const icon=document.createElement("span");icon.className="add-icon";document.body.append(icon);syncActionSymbolContrast();
   const actionColor=getComputedStyle(icon).color;icon.remove();
-  const journal=document.querySelector("#v .jcell.blank svg");
+  const journal=document.querySelector("#v .jcell.blank .table-journal-icon");
   return {
    actionColor,
    tableSize:journal?getComputedStyle(journal).width:"",
