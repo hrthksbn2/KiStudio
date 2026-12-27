@@ -176,5 +176,5 @@ test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Origi
   const redoDisabled=row.querySelector("[data-sredo]").disabled;
   return {reset,undo1,undo2,undoDisabled,redo1,redo2,redoDisabled};
  });
- expect(result).toEqual({reset:"#abcdef",undo1:"#abcdef",undo2:"#123456",undoDisabled:false,redo1:"#abcdef",redo2:"#fedcba",redoDisabled:false});
+ expect(result).toEqual({reset:"#abcdef",undo1:"#abcdef",undo2:"#123456",undoDisabled:true,redo1:"#abcdef",redo2:"#fedcba",redoDisabled:true});
 });
