@@ -36,28 +36,33 @@ test("Last habit, sleep and write rows are reachable after repeated resizes",asy
  }
 });
 
-test("Every element's first subsetting starts at A1 across all Pages sections",async({page})=>{
+test("Every element uses aligned subsetting labels and right-edge actions",async({page})=>{
  await page.goto("/Traku/index.html");
- for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]){
-  await page.evaluate(s=>{setStack=[s];renderSet()},section);
-  const rows=page.locator("#ss .setting-list-row.has-subsettings");
-  const count=await rows.count();
-  for(let i=0;i<count;i++){
-   const row=rows.nth(i);
-   const minis=row.locator(":scope > .setting-mini");
-   const miniCount=await minis.count();
-   expect(miniCount,section+" row "+i+" should contain a subsetting").toBeGreaterThan(0);
-   if(miniCount===1)expect(await minis.first().getAttribute("data-slot"),section+" row "+i+" single subsetting must be A1").toBe("a1");else expect(await row.locator(":scope > .setting-mini[data-slot=\"a1\"]").count(),section+" row "+i+" must keep A1 occupied").toBeGreaterThan(0);
-   for(let j=0;j<miniCount;j++){
-    const mini=minis.nth(j);
-    expect(["a1","b1","a2","b2","a3","b3"]).toContain(await mini.getAttribute("data-slot"));
-    const buttons=mini.locator("button");
-    for(let k=0;k<await buttons.count();k++)expect(await buttons.nth(k).evaluate(b=>b.parentElement.classList.contains("setting-mini"))).toBeTruthy();
+ for(const width of [390,320]){
+  await page.setViewportSize({width,height:844});
+  for(const section of ["home:header","home:table","home:bar","dash","journal","calendar","settings"]){
+   await page.evaluate(s=>{setStack=[s];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},section);
+   const rows=page.locator("#ss #sb .setting-list-row.has-subsettings"),count=await rows.count();
+   for(let i=0;i<count;i++){
+    const row=rows.nth(i);await row.locator(".setting-layer-toggle").click();
+    const metrics=await row.evaluate(el=>{
+     const text=el.querySelector(".setting-name .element-label-text").getBoundingClientRect();
+     const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(g=>{
+      const r=g.getBoundingClientRect(),label=g.querySelector(".setting-open")?.getBoundingClientRect(),buttons=[...g.querySelectorAll(".setting-copy")];
+      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,edge:r.right};
+     });
+     return {textX:text.x,groups,scroll:el.scrollWidth,client:el.clientWidth};
+    });
+    expect(metrics.groups.length,section+" row "+i).toBeGreaterThan(0);
+    expect(metrics.scroll,section+" row "+i+" horizontal overflow").toBeLessThanOrEqual(metrics.client+1);
+    for(const group of metrics.groups){
+     expect(Math.abs(group.labelX-group.expectedX),section+" row "+i+" left label alignment").toBeLessThanOrEqual(1);
+     if(group.right!==null)expect(Math.abs(group.right-group.edge),section+" row "+i+" right action alignment").toBeLessThanOrEqual(1);
+    }
    }
   }
  }
 });
-
 
 test("Settings Item Names controls apply consistently to navigation and element labels",async({page})=>{
  await page.goto("/Traku/index.html");
@@ -106,7 +111,7 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(page.locator("#ss #sb #r-hd .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-app .element-label-text")).toHaveText("App Name");
  await page.locator("#ss #sb #r-app .setting-layer-toggle").click();
- await expect(page.locator("#ss #sb #r-app [data-slot=\"b3\"] [data-app-toggle]")).toBeVisible();
+ await expect(page.locator("#ss #sb #r-app [data-app-toggle]")).toBeVisible();
  await expect(page.locator("#ss #sb #r-hcb .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-hcf .element-label-text")).toHaveText("Text");
  await expect(page.locator('#ss #sb [data-go="hl"]')).toHaveText("Layout");
