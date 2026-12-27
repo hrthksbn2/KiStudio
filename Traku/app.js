@@ -1168,7 +1168,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(t.hasAttribute("data-event-category-delete-next")){if(eventCategoryDeleteSelection.size){eventCategoryDeleteConfirm=true;renderSet()}return}
  if(t.hasAttribute("data-event-category-delete-no")){eventCategoryDeleteConfirm=false;renderSet();return}
  if(t.hasAttribute("data-event-category-delete-yes")){setStack.pop();deleteSelectedEventCategories();return}
- if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=expandedSettingRow!==row.id;expandedSettingRow=open?row.id:null;activeInlineSetting=null;if(pkK!==null){pk.remove();pkK=null;}renderSet();return}
+ if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=!row.classList.contains("is-expanded");if(open){document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings.is-expanded").forEach(other=>{if(other!==row){other.classList.remove("is-expanded");const name=other.querySelector(".setting-layer-toggle");if(name)name.setAttribute("aria-expanded","false");other.querySelector(".setting-inline-panel")?.remove();}});if(pkK!==null){pk.remove();pkK=null;}document.querySelectorAll("#ss #sb .setting-inline-panel").forEach(panel=>panel.remove());expandedSettingRow=row.id;activeInlineSetting=null;row.classList.add("is-expanded");t.setAttribute("aria-expanded","true");}else{expandedSettingRow=null;activeInlineSetting=null;row.classList.remove("is-expanded");t.setAttribute("aria-expanded","false");row.querySelector(".setting-inline-panel")?.remove();if(pkK===row.id.replace(/^r-/,"")){pk.remove();pkK=null;}}return}
  if(d.startDay){S.ui=S.ui||{};S.ui.startDay=d.startDay;save();renderSet();renderCal();return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
@@ -1193,7 +1193,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.ssa){const c=S.cats.find(x=>x.id===d.ssa);if(c){c.subs=c.subs||[];c.subs.push({id:uid(),s:Math.max(20,100-20*(c.subs.length+1))});save();render();renderSet()}return}
  if(d.ssx){const q=d.ssx.split(":"),c=S.cats.find(x=>x.id===q[0]);if(c){c.subs=(c.subs||[]).filter(x=>x.id!==q[1]);save();render();renderSet()}return}
  if(d.edit)return openSheet(d.edit);
- if(d.sw){const row=t.closest(".setting-list-row.has-subsettings");if(row){expandedSettingRow=row.id;if(activeInlineSetting!==null){activeInlineSetting=null;renderSet();}}return openPk(d.sw);}
+ if(d.sw){const row=t.closest(".setting-list-row.has-subsettings");if(row){expandedSettingRow=row.id;if(activeInlineSetting!==null){activeInlineSetting=null;row.querySelector(".setting-inline-panel")?.remove();}}return openPk(d.sw);}
  if(d.cc){sCat=sCat===d.cc?null:d.cc;sSub=null;catChips();subUI();return}
  if(d.sb!==undefined){sSub=d.sb||null;subUI();return}
  if(d.sa){const c=S.cats.find(x=>x.id===sCat);if(c){c.subs=c.subs||[];const n={id:uid(),s:Math.max(20,100-20*(c.subs.length+1))};c.subs.push(n);sSub=n.id;save();render();subUI()}return}

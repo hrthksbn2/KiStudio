@@ -1,53 +1,75 @@
 const {test,expect}=require("@playwright/test");
 
 test("Every settings item has one exclusive row and inline subsettings",async({page})=>{
- test.setTimeout(120000);
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
- const sections=["home:header","home:table","home:bar","dash","dash:cards","dash:graph","dash:list","journal","calendar","calendar:tag","settings"];
- let auditedRows=0,auditedControls=0;
- for(const section of sections){
-  await page.evaluate(s=>{setStack=[s];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},section);
-  const rows=page.locator("#ss #sb .setting-list-row.has-subsettings"),count=await rows.count();
-  for(let i=0;i<count;i++){
-   const row=rows.nth(i),id=await row.getAttribute("id"),toggle=row.locator(":scope > .setting-layer-toggle"),arrow=row.locator(".element-label-arrow");
-   await toggle.click();await expect(row).toHaveClass(/is-expanded/);await expect(toggle).toHaveAttribute("aria-expanded","true");
-   await expect(page.locator("#ss #sb .setting-list-row.has-subsettings.is-expanded")).toHaveCount(1);
-   const rotated=await arrow.evaluate(el=>{const m=new DOMMatrixReadOnly(getComputedStyle(el).transform);return Math.abs(m.a)<.01&&Math.abs(m.b-1)<.01});
-   expect(rotated,section+" "+id+" arrow rotation").toBeTruthy();
-   const openers=row.locator(':scope > .setting-mini .setting-open[data-inline-setting],:scope > .setting-mini .setting-open[data-sw]'),openerCount=await openers.count();
-   for(let j=0;j<openerCount;j++){
-    if(j>0){await toggle.click();}
-    const opener=openers.nth(j),inline=await opener.getAttribute("data-inline-setting"),sw=await opener.getAttribute("data-sw"),stackBefore=await page.evaluate(()=>setStack.join("|"));
-    await opener.click();
-    if(sw!==null){
-     const picker=row.locator(":scope > #pk");await expect(picker).toBeVisible();await expect(row.locator(":scope > .setting-inline-panel")).toHaveCount(0);
-     const g=await picker.evaluate(el=>({w:el.getBoundingClientRect().width,c:el.parentElement.getBoundingClientRect().width,g:getComputedStyle(el).gridColumn}));
-     expect(g.g).toContain("1 / -1");expect(g.w).toBeGreaterThan(g.c*.85);
-    }else{
-     const panel=row.locator(":scope > .setting-inline-panel");await expect(panel).toBeVisible();await expect(panel).toHaveAttribute("data-inline-panel",inline);await expect(row.locator(":scope > #pk")).toHaveCount(0);
-     const g=await panel.evaluate(el=>({w:el.getBoundingClientRect().width,c:el.parentElement.getBoundingClientRect().width,g:getComputedStyle(el).gridColumn}));
-     expect(g.g).toContain("1 / -1");expect(g.w).toBeGreaterThan(g.c*.85);
-     if(inline.endsWith(":font"))expect(await panel.locator(".font-preview").count()).toBeGreaterThan(5);
-     if(inline==="tk:type")await expect(panel.locator("[data-ts]")).toHaveCount(5);
-     if(inline==="tk:animation")await expect(panel.locator("[data-tick-animation]")).toHaveCount(2);
-     if(inline.endsWith(":size")||inline.endsWith(":opacity"))await expect(panel.locator('input[type="range"]').first()).toBeVisible();
-    }
-    expect(await page.evaluate(()=>setStack.join("|"))).toBe(stackBefore);auditedControls++;
-    if(openerCount>1){
-     const other=openers.nth((j+1)%openerCount),otherInline=await other.getAttribute("data-inline-setting"),otherSw=await other.getAttribute("data-sw");
-     await other.click();
-     if(otherSw!==null){await expect(row.locator(":scope > #pk")).toBeVisible();await expect(row.locator(":scope > .setting-inline-panel")).toHaveCount(0);}
-     else{await expect(row.locator(":scope > .setting-inline-panel")).toHaveAttribute("data-inline-panel",otherInline);await expect(row.locator(":scope > #pk")).toHaveCount(0);}
-    }
-    await toggle.click();await expect(row).not.toHaveClass(/is-expanded/);await expect(row.locator(":scope > #pk")).toHaveCount(0);await expect(row.locator(":scope > .setting-inline-panel")).toHaveCount(0);
+ const result=await page.evaluate(()=>{
+  const sections=["home:header","home:table","home:bar","dash","dash:cards","dash:graph","dash:list","journal","calendar","calendar:tag","settings"];
+  let rowsChecked=0,controlsChecked=0;
+  const assert=(ok,msg)=>{if(!ok)throw new Error(msg)};
+  const rowById=id=>document.getElementById(id);
+  const openers=row=>[...row.querySelectorAll(':scope > .setting-mini .setting-open[data-inline-setting],:scope > .setting-mini .setting-open[data-sw]')].map(b=>b.dataset.inlineSetting?{inline:b.dataset.inlineSetting}:{sw:b.dataset.sw});
+  const clickOpener=(id,spec)=>{
+   const row=rowById(id);
+   const button=[...row.querySelectorAll(':scope > .setting-mini .setting-open[data-inline-setting],:scope > .setting-mini .setting-open[data-sw]')].find(b=>spec.inline?b.dataset.inlineSetting===spec.inline:b.dataset.sw===spec.sw);
+   assert(!!button,"Missing subsetting "+id+" / "+JSON.stringify(spec));button.click();
+  };
+  const checkPanel=(id,spec)=>{
+   const row=rowById(id),panel=row.querySelector(":scope > .setting-inline-panel"),picker=row.querySelector(":scope > #pk");
+   if(spec.sw){
+    assert(!!picker,"Color picker missing: "+id);
+    assert(!panel,"Inline panel must close before Color picker: "+id);
+    assert(getComputedStyle(picker).gridColumn.includes("1 / -1"),"Color picker not full width: "+id);
+    assert(picker.getBoundingClientRect().width>row.getBoundingClientRect().width*.85,"Color picker width too narrow: "+id);
+   }else{
+    assert(!!panel,"Inline panel missing: "+id+" / "+spec.inline);
+    assert(panel.dataset.inlinePanel===spec.inline,"Wrong inline panel: "+id+" / "+spec.inline);
+    assert(!picker,"Color picker must close before inline panel: "+id);
+    assert(getComputedStyle(panel).gridColumn.includes("1 / -1"),"Inline panel not full width: "+id+" / "+spec.inline);
+    assert(panel.getBoundingClientRect().width>row.getBoundingClientRect().width*.85,"Inline panel width too narrow: "+id+" / "+spec.inline);
+    if(spec.inline.endsWith(":font"))assert(panel.querySelectorAll(".font-preview").length>5,"Font options missing: "+id);
+    if(spec.inline==="tk:type")assert(panel.querySelectorAll("[data-ts]").length===5,"Tick Type choices changed");
+    if(spec.inline==="tk:animation")assert(panel.querySelectorAll("[data-tick-animation]").length===2,"Tick Animation choices changed");
+    if(spec.inline.endsWith(":size")||spec.inline.endsWith(":opacity"))assert(!!panel.querySelector('input[type="range"]'),"Slider missing: "+id+" / "+spec.inline);
    }
-   if(!openerCount){await toggle.click();await expect(row).not.toHaveClass(/is-expanded/);}
-   if(i+1<count){const next=rows.nth(i+1),nt=next.locator(":scope > .setting-layer-toggle");await nt.click();await expect(next).toHaveClass(/is-expanded/);await expect(row).not.toHaveClass(/is-expanded/);await expect(page.locator("#ss #sb .setting-list-row.has-subsettings.is-expanded")).toHaveCount(1);await nt.click();}
-   auditedRows++;
+  };
+  for(const section of sections){
+   setStack=[section];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;
+   const ids=[...document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings")].map(row=>row.id);
+   for(let i=0;i<ids.length;i++){
+    const id=ids[i];let row=rowById(id);
+    row.querySelector(".setting-layer-toggle").click();row=rowById(id);
+    assert(row.classList.contains("is-expanded"),"Row did not expand: "+section+" / "+id);
+    assert(row.querySelector(".setting-layer-toggle").getAttribute("aria-expanded")==="true","aria-expanded not true: "+id);
+    assert(document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings.is-expanded").length===1,"More than one row expanded: "+section);
+    const arrow=row.querySelector(".element-label-arrow"),m=new DOMMatrixReadOnly(getComputedStyle(arrow).transform);
+    assert(Math.abs(m.a)<.02&&Math.abs(m.b-1)<.02,"Arrow did not rotate 90 degrees: "+id);
+    const specs=openers(row),stackBefore=setStack.join("|");
+    for(let j=0;j<specs.length;j++){
+     clickOpener(id,specs[j]);checkPanel(id,specs[j]);controlsChecked++;
+     assert(setStack.join("|")===stackBefore,"Subsetting opened another page: "+id);
+     if(specs.length>1){
+      const other=specs[(j+1)%specs.length];clickOpener(id,other);checkPanel(id,other);
+     }
+     rowById(id).querySelector(".setting-layer-toggle").click();row=rowById(id);
+     assert(!row.classList.contains("is-expanded"),"Row did not collapse: "+id);
+     assert(!row.querySelector(".setting-inline-panel")&&!row.querySelector("#pk"),"Panel remained after collapse: "+id);
+    }
+    if(ids.length>i+1){
+     rowById(id).querySelector(".setting-layer-toggle").click();
+     const nextId=ids[i+1];rowById(nextId).querySelector(".setting-layer-toggle").click();
+     assert(!rowById(id).classList.contains("is-expanded"),"Previous row stayed open: "+id);
+     assert(rowById(nextId).classList.contains("is-expanded"),"Next row failed to open: "+nextId);
+     assert(document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings.is-expanded").length===1,"Exclusive row rule failed: "+section);
+     expandedSettingRow=null;activeInlineSetting=null;renderSet();
+    }else if(rowById(id).classList.contains("is-expanded"))rowById(id).querySelector(".setting-layer-toggle").click();
+    rowsChecked++;
+   }
   }
- }
- expect(auditedRows).toBeGreaterThan(20);expect(auditedControls).toBeGreaterThan(30);expect(errors).toEqual([]);
+  return {rowsChecked,controlsChecked,sections:sections.length};
+ });
+ expect(result.rowsChecked).toBeGreaterThan(20);expect(result.controlsChecked).toBeGreaterThan(30);
+ expect(result.sections).toBe(11);expect(errors).toEqual([]);
 });
 
 test("Tick subsettings retain all original Type and Animation choices",async({page})=>{

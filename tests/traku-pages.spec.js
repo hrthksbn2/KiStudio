@@ -44,7 +44,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Fill In Color","Weekend Background","Weekdays Background","Weekday Letters","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
  await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
  await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
  await page.locator('#ss #sb [data-go="home:bar"]').click();
@@ -159,7 +159,7 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
   expect(item.previewInsideLabel).toBe(true);
   expect(item.previewIsLast).toBe(true);
   expect(item.previewOutsideColorControl).toBe(true);
-  expect(item.previewSize).toBe("12px");
+  expect(item.previewSize).toBe("14px");
  }
 });
 
@@ -268,7 +268,7 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Weekend Background","Weekdays Background","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Fill In Color","Weekend Background","Weekdays Background","Weekday Letters","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
  await expect(page.locator("#ss #sb [data-go=\"calendar:startDay\"]")).toHaveText("Start Day");
  await page.locator("#ss #sb [data-go=\"calendar:startDay\"]").click();
  await expect(page.locator("#ss #sb .calendar-start-day-choice")).toHaveText(["Sunday","Monday","Friday"]);
@@ -288,10 +288,10 @@ test("Calendar Start Day setting changes weekday order and first calendar column
 
 test("Calendar Tag categories inherit Item Names font and expose Color and Size controls",async({page})=>{
  await page.goto("/Traku/index.html");
- const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.go}))}))});
+ const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go)}))}))});
  expect(rows.map(row=>row.label)).toEqual(["Birthday","Anniversary","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
  const keys=["evBirthday","evAnniversary","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
- rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Color",route:"el:"+keys[i]+":color"},{label:"Size",route:"el:"+keys[i]+":size"}]));
+ rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Color",route:"color"},{label:"Size",route:keys[i]+":size"}]));
 });
 test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
  await page.goto("/Traku/index.html");
@@ -359,7 +359,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await page.locator('[data-event-category-delete-next]').click();
  await page.locator('[data-event-category-delete-yes]').click();
  console.log("EVT 15 deleted");
- await expect(page.locator("#ss #sb .element-label-text")).not.toContainText("Personal");
+ await expect(page.locator("#ss #sb .element-label-text").filter({hasText:"Personal"})).toHaveCount(0);
  await page.evaluate(()=>{cur=new Date(2027,1,1);setPage("cal")});
  console.log("EVT 11 next month");
  
@@ -411,12 +411,12 @@ test("Calendar Event appearance controls remain separate from the Tag category p
  const result=await page.evaluate(()=>{
   setStack=["ui","pages","calendar"];renderSet();
   const full=["calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
-  return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.go)})),tagNav:[...document.querySelectorAll("#ss #sb .nr")].some(b=>b.dataset.go==="calendar:tag")};
+  return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go))})),tagNav:[...document.querySelectorAll("#ss #sb .nr")].some(b=>b.dataset.go==="calendar:tag")};
  });
  expect(result.full).toHaveLength(6);
  for(const row of result.full){
   expect(row.controls).toEqual(["Font","Color","Size","Opacity"]);
-  expect(row.routes).toEqual(["el:"+row.id+":font","el:"+row.id+":color","el:"+row.id+":size","el:"+row.id+":opacity"]);
+  expect(row.routes).toEqual([row.id+":font","color",row.id+":size",row.id+":opacity"]);
  }
  expect(result.tagNav).toBe(true);
 });

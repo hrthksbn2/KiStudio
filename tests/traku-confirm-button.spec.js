@@ -40,7 +40,6 @@ test("Confirm Button settings and past journal edits require explicit confirmati
  await page.locator('#ss [data-go="ui"]').click();
  await page.locator('#ss [data-go="pages"]').click();
  await page.locator('#ss [data-go="settings"]').click();
- await page.locator("#r-confirmBtn .setting-layer-toggle").click();
  await expect(page.locator("#r-confirmBtn")).toHaveCount(0);
   expect(await page.evaluate(()=>SETTING_ELEMENTS.settings.includes("confirmBtn"))).toBe(false);
  expect(errors).toEqual([]);
@@ -229,8 +228,8 @@ test("Selected Item color highlights only the active copy or paste button",async
  await page.setViewportSize({width:390,height:844});
  await page.addInitScript(()=>localStorage.setItem("tabiat.v1",JSON.stringify({habits:[],logs:{},journals:{},tm:{},cats:[],lang:"en",t:1,ui:{col:{selectedItem:"#12AB34"},sz:{},opacity:{},fonts:{}}})));
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet();document.querySelector("#ss").hidden=false});
- const row=page.locator("#r-confirmBtn");
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-holdMain");
  await row.locator(".setting-layer-toggle").click();
  const copy=row.locator(".setting-copy[data-cp]");
  const paste=row.locator(".setting-copy[data-ps]");
