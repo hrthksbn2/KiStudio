@@ -385,7 +385,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cevents{padding:18px 0 10px}
 .cevents-title{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-kwd)}
 .cevent-list{display:grid;gap:0}
-.cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr) auto;align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}.cevent-dates{display:grid;gap:3px;min-width:0}.cevent-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}.cevent-action,.cevent-settings{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:3px 5px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.cevent-action .traku-action-icon{width:15px;height:15px}.cevent-settings{width:28px;height:28px;padding:5px}.cevent-settings i{display:block;width:18px;height:18px;background:currentColor;-webkit-mask:url("./assets/icons/setting.svg?v=376") center/contain no-repeat;mask:url("./assets/icons/setting.svg?v=376") center/contain no-repeat}.cevent-delete-warning{grid-column:1/-1;margin-top:9px}.cevent-actions [hidden]{display:none!important}
+.cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr) auto;align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}.cevent-dates{display:grid;gap:3px;min-width:0}.cevent-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}.cevent-action,.cevent-settings{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:3px 5px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.cevent-action .traku-action-icon{width:15px;height:15px}.cevent-settings{width:28px;height:28px;padding:5px}.cevent-settings i{display:block;width:18px;height:18px;background:currentColor;-webkit-mask:url("./assets/icons/setting.svg?v=376") center/contain no-repeat;mask:url("./assets/icons/settings.svg?v=344") center/contain no-repeat}.cevent-delete-warning{grid-column:1/-1;margin-top:9px}.cevent-actions [hidden]{display:none!important}
 .cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--event-tag-color,var(--c-eventTag,var(--ac)));image-rendering:pixelated}
 .cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventGregorianDate,11px);color:var(--c-eventGregorianDate,var(--c-kwd));white-space:nowrap}.cevent-hijri-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventHijriDate,10px);color:var(--c-eventHijriDate,var(--c-kwd));white-space:nowrap}
 .cevent-name{min-width:0;color:var(--ink)}
@@ -1513,3 +1513,32 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .setting-mini-contrast .setting-open .color-setting-icon{flex:0 0 18px!important;width:18px!important;height:18px!important}
 #ss #sb .setting-mini-contrast .setting-open.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
 #ss #sb .setting-mini-contrast .setting-open.is-selected .color-setting-icon{background:var(--c-selectedItem,var(--ink))!important}
+
+/* Subsettings are Default Items until the user explicitly selects one. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy,
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
+ color:var(--c-sit,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open.is-selected,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy.is-selected-action,
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel [aria-pressed="true"]{
+ color:var(--c-selectedItem,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
+/* Shared confirmation layout: two actions centered at the 25% / 75% positions. */
+.confirm-actions:not(:has(> .confirm-button:nth-of-type(3))){
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:center!important;justify-items:center!important;justify-content:stretch!important;
+ gap:0!important;width:calc(100% + 40px)!important;min-width:0!important;
+ margin-left:-20px!important;box-sizing:border-box!important;
+}
+.confirm-actions:not(:has(> .confirm-button:nth-of-type(3)))>.confirm-button{
+ display:inline-flex!important;flex:none!important;width:min(112px,90%)!important;
+ min-width:0!important;max-width:112px!important;margin:0!important;
+ justify-self:center!important;grid-column:auto!important;
+}
+#journalConfirmBar.confirm-actions>span{display:none!important}
+#sh .acts{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;gap:0!important;width:calc(100% + 40px)!important;margin:16px 0 0 -20px!important;box-sizing:border-box!important}
+#sh .acts>.btn{width:min(112px,90%)!important;max-width:112px!important;min-width:0!important;flex:none!important;margin:0!important;justify-self:center!important}
