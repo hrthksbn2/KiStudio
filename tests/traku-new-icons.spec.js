@@ -98,6 +98,7 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
 test("Sun global symbol appears between PM label and graph axis and is precached",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
+ await page.evaluate(()=>setPage("dash"));
  const sun=page.locator(".sleep-chart image[href*='sun.svg?v=393']");
  await expect(sun).toHaveCount(1);
  await expect(sun).toBeVisible();
