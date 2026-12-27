@@ -157,19 +157,28 @@ test("Every Copy/Paste setting subsetting includes Undo and Redo before Reset",a
  }
 });
 
-test("Subsetting Undo and Redo restore and reapply the setting value",async({page})=>{
+test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Original theme",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{S.ui.col.bg="#123456";setStack=["home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ await page.evaluate(()=>{
+  localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"__original__",name:"Original",snapshot:{ui:{col:{app:"#abcdef"},sz:{},fonts:{},opacity:{}},categoryColors:[]}}]));
+  S.ui.col.app="#123456";setStack=["home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;
+ });
  const row=page.locator("#r-app");
  await row.locator("[data-layer-toggle]").click();
- await row.locator("[data-creset=bg]").click();
- const undo=row.locator("[data-sundo='bg:color']");
+ await row.locator("[data-creset=app]").click();
+ const undo=row.locator("[data-sundo='app:color']");
+ const redo=row.locator("[data-sredo='app:color']");
+ await expect(undo).toBeEnabled();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBe("#abcdef");
+ await undo.click();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBe("#123456");
+ await redo.click();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBe("#abcdef");
  await expect(undo).toBeEnabled();
  await undo.click();
- expect(await page.evaluate(()=>S.ui.col.bg)).toBe("#123456");
- const redo=row.locator("[data-sredo='app:color']");
+ await undo.click();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBe("#123456");
+ await expect(undo).toBeDisabled();
  await expect(redo).toBeEnabled();
- await redo.click();
- expect(await page.evaluate(()=>S.ui.col.app)).toBeUndefined();
 });
