@@ -1193,6 +1193,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.ts){S.ui.tick=d.ts;applyUI();save();document.querySelectorAll("[data-ts]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ts===d.ts));return}
  if(d.crenameSave){const category=S.cats.find(x=>x.id===d.crenameSave),input=$("#categoryRenameName"),name=input&&input.value.trim();if(category&&name){category.n=name.slice(0,30);categoryExpandedId=null;categoryActiveSetting=null;save();renderSet()}return}
  if(d.crenameCancel){categoryActiveSetting=null;renderSet();return}
+  if(d.ac){categoryAddOpen=!categoryAddOpen;categoryExpandedId=null;categoryActiveSetting=null;themeSelectedId=null;themeActionMode=null;themePendingAction=null;renderSet();if(categoryAddOpen)$("#categorySettingsNewName")?.focus();return}
   if(d.catToggle){categoryExpandedId=categoryExpandedId===d.catToggle?null:d.catToggle;categoryActiveSetting=null;expandedSettingRow=null;activeInlineSetting=null;themeSelectedId=null;themeActionMode=null;themePendingAction=null;categoryAddOpen=false;if(pkK!==null){pk.remove();pkK=null;}renderSet();return}
   if(d.catAction){categoryActiveSetting=categoryActiveSetting===d.catAction?null:d.catAction;categoryDeleteConfirmId=null;if(pkK!==null){pk.remove();pkK=null;}renderSet();return}
   if(d.catAddSave){const input=$("#categorySettingsNewName"),name=input&&input.value.trim();if(!name){input?.focus();return}const c={id:uid(),n:name.slice(0,30),col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);categoryAddOpen=false;save();render();renderSet();return}
