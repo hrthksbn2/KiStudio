@@ -121,7 +121,7 @@ test("Home > Table > Background Color uses the aligned list row",async({page})=>
  const row=page.locator("#r-bg");await expect(row).toBeVisible();await row.locator(".setting-layer-toggle").click();
  const group=row.locator(":scope > .setting-mini");await expect(group).toHaveCount(1);
  await expect(group.locator(".setting-open")).toHaveText("Color");
- await expect(group.locator(".setting-copy")).toHaveCount(3);
+ await expect(group.locator(".setting-copy")).toHaveCount(5);
  const positions=await group.evaluate(el=>{const r=el.getBoundingClientRect(),label=el.querySelector(".setting-open").getBoundingClientRect(),actions=[...el.querySelectorAll(".setting-copy")],last=actions.at(-1).getBoundingClientRect();return {labelX:label.x,expectedX:r.x+23,right:last.right,edge:r.right}});
  expect(Math.abs(positions.labelX-positions.expectedX)).toBeLessThanOrEqual(1);
  expect(Math.abs(positions.right-positions.edge)).toBeLessThanOrEqual(1);
