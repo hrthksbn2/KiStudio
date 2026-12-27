@@ -95,18 +95,38 @@ test("Color subsettings open HSBC directly and keep copy/paste only beside CC",a
  await expect(row.locator("#pk .sat")).toBeVisible();
  await expect(row.locator("#pk .bri")).toBeVisible();
  await expect(row.locator("#pk .pk-cc")).toBeVisible();
- await expect(row.locator("#pk .pk-cc [data-pkcopy]")).toHaveCount(1);
- await expect(row.locator("#pk .pk-cc [data-pkpaste]")).toHaveCount(1);
+ await expect(row.locator("#pk .pk-cc input")).toHaveAttribute("placeholder","#000000");
+ await expect(row.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(0);
+ await expect(row.locator("#pk .pk-actions [data-pkcopy],#pk .pk-actions [data-pkpaste],#pk .pk-actions [data-pkundo],#pk .pk-actions [data-pkredo]")).toHaveCount(4);
  await expect(row.locator('.setting-mini-color [data-cp]')).toBeVisible();
  await expect(row.locator('.setting-mini-color [data-ps]')).toBeVisible();
  await expect(row.locator('.setting-mini-color .setting-reset')).toBeVisible();
- await expect(row.locator("#pk [data-pkcopy],#pk [data-pkpaste]")).toHaveCount(2);
+ await expect(row.locator("#pk .pk-actions [data-pkcopy],#pk .pk-actions [data-pkpaste],#pk .pk-actions [data-pkundo],#pk .pk-actions [data-pkredo]")).toHaveCount(4);
  const category=await page.evaluate(()=>{S.cats=S.cats&&S.cats.length?S.cats:[{id:"testcat",n:"Test",col:"#123456",subs:[]}];categoryExpandedId=S.cats[0].id;categoryActiveSetting=null;setStack=["cats"];renderSet();return S.cats[0].id});
  const catRow=page.locator("#cat-row-"+category);
  await catRow.locator('[data-cat-action="color"]').click();
  await expect(catRow.locator("#pk .hue")).toBeVisible();
  await expect(catRow.locator(".category-color-row .swb")).toHaveCount(0);
  await expect(catRow.locator('.category-color-row [data-cp],.category-color-row [data-ps]')).toHaveCount(0);
- await expect(catRow.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(2);
+ await expect(catRow.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(0);
+ await expect(catRow.locator("#pk .pk-actions [data-pkcopy],#pk .pk-actions [data-pkpaste],#pk .pk-actions [data-pkundo],#pk .pk-actions [data-pkredo]")).toHaveCount(4);
  await expect(catRow.locator(".category-color-row")).toBeVisible();
+});
+
+
+test("Global Bullet Point controls both expandable and non-expandable settings arrows live",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["settings"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;S.ui.sz.sbt=23;applyUI()});
+ const bullet=page.locator("#r-sbt");
+ await expect(bullet).toBeVisible();
+ await expect(bullet.locator(".setting-name .element-label-arrow")).toHaveCSS("font-size","23px");
+ await expect(page.locator("#ss #sb .nl .nr:not(.lr)").first()).toBeVisible();
+ const values=await page.evaluate(()=>{
+  const expandable=getComputedStyle(document.querySelector("#r-sbt .element-label-arrow")).fontSize;
+  const nav=document.querySelector("#ss #sb .nl .nr:not(.lr)");
+  const normal=getComputedStyle(nav,"::before").fontSize;
+  return {expandable,normal,label:document.querySelector("#r-sbt .setting-name .element-label-text").textContent};
+ });
+ expect(values).toEqual({expandable:"23px",normal:"23px",label:"Bullet Point"});
 });
