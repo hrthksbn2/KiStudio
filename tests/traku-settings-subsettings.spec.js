@@ -145,25 +145,28 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
   await row.locator(".setting-layer-toggle").click();
   await expect(row.locator('[data-inline-setting="'+key+':font"]')).toBeVisible();
   await expect(row.locator('[data-inline-setting="'+key+':size"]')).toBeVisible();
-  await expect(row.locator('[data-sw="'+key+'"]')).toBeVisible();
+  if(key==="actionSymbol"){
+   await expect(row.locator('[data-sw="actionLight"]')).toBeVisible();
+   await expect(row.locator('[data-sw="actionDark"]')).toBeVisible();
+   await expect(row.locator(".setting-contrast-row")).toHaveCount(2);
+  }else await expect(row.locator('[data-sw="'+key+'"]')).toBeVisible();
   await expect(row.locator('[data-inline-setting="'+key+':opacity"]')).toBeVisible();
  }
  const result=await page.evaluate(()=>{
-  S.ui.col.actionSymbol="#123456";
+  S.ui.col.actionDark="#123456";
+  S.ui.col.actionLight="#abcdef";
   S.ui.col.tableSymbols="#654321";
   S.ui.sz.tableSymbols=24;
   S.ui.opacity.tableSymbols=55;
   applyUI();
-  const icon=document.createElement("span");icon.className="add-icon";document.body.append(icon);syncActionSymbolContrast();
-  const actionColor=getComputedStyle(icon).color;icon.remove();
+  const darkBg=document.createElement("div");darkBg.style.background="#000000";const lightIcon=document.createElement("span");lightIcon.className="add-icon";darkBg.append(lightIcon);document.body.append(darkBg);
+  const lightBg=document.createElement("div");lightBg.style.background="#ffffff";const darkIcon=document.createElement("span");darkIcon.className="add-icon";lightBg.append(darkIcon);document.body.append(lightBg);syncActionSymbolContrast();
+  const lightOnDark=lightIcon.style.getPropertyValue("--action-symbol-color"),darkOnLight=darkIcon.style.getPropertyValue("--action-symbol-color");darkBg.remove();lightBg.remove();
   const journal=document.querySelector("#v .jcell.blank .table-journal-icon");
-  return {
-   actionColor,
-   tableSize:journal?getComputedStyle(journal).width:"",
-   tableColor:getComputedStyle(document.documentElement).getPropertyValue("--c-tableSymbols").trim()
-  };
+  return {lightOnDark,darkOnLight,tableSize:journal?getComputedStyle(journal).width:"",tableColor:getComputedStyle(document.documentElement).getPropertyValue("--c-tableSymbols").trim()};
  });
- expect(result.actionColor).toBe("rgb(18, 52, 86)");
+ expect(result.lightOnDark).toBe("#abcdef");
+ expect(result.darkOnLight).toBe("#123456");
  expect(result.tableSize).toBe("24px");
  expect(result.tableColor).toContain("#654321");
 });
