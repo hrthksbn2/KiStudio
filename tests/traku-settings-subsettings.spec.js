@@ -16,7 +16,7 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
    expect(rotated,section+" "+id+" arrow rotation").toBeTruthy();
    const openers=row.locator(':scope > .setting-mini .setting-open[data-inline-setting],:scope > .setting-mini .setting-open[data-sw]'),openerCount=await openers.count();
    for(let j=0;j<openerCount;j++){
-    if(j>0){await toggle.click();await toggle.click();}
+    if(j>0){await toggle.click();}
     const opener=openers.nth(j),inline=await opener.getAttribute("data-inline-setting"),sw=await opener.getAttribute("data-sw"),stackBefore=await page.evaluate(()=>setStack.join("|"));
     await opener.click();
     if(sw!==null){
