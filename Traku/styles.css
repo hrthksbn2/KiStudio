@@ -1438,6 +1438,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .traku-action-icon[data-icon="overwrite"]{mask-image:url("./assets/icons/overwrite.svg?v=375");-webkit-mask-image:url("./assets/icons/overwrite.svg?v=375")}
 .traku-action-icon[data-icon="undo"]{mask-image:url("./assets/icons/undo.svg?v=375");-webkit-mask-image:url("./assets/icons/undo.svg?v=375")}
 .traku-action-icon[data-icon="redo"]{mask-image:url("./assets/icons/redo.svg?v=375");-webkit-mask-image:url("./assets/icons/redo.svg?v=375")}
+.traku-action-icon[data-icon="yes"]{mask-image:url("./assets/icons/yes.svg?v=376");-webkit-mask-image:url("./assets/icons/yes.svg?v=376")}
+.traku-action-icon[data-icon="no"]{mask-image:url("./assets/icons/no.svg?v=376");-webkit-mask-image:url("./assets/icons/no.svg?v=376")}
+.traku-action-icon[data-icon="apply"]{mask-image:url("./assets/icons/apply.svg?v=376");-webkit-mask-image:url("./assets/icons/apply.svg?v=376")}
 .traku-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .setting-copy .traku-action-icon,.mb .traku-action-icon{width:16px;height:16px;flex-basis:16px}
 .setting-copy{display:inline-flex;align-items:center;justify-content:center;gap:4px}
