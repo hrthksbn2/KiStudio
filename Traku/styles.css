@@ -1495,3 +1495,11 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .category-add-subsetting button:last-of-type,#eventCategoryAddSub button:last-of-type,.ncw button:last-of-type{grid-column:3!important}
 #sh .acts{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:18px!important;width:100%!important;margin-top:10px!important}
 #sh .acts .btn{width:auto!important;min-width:0!important}
+
+#ss #sb .setting-mini-contrast .setting-contrast-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:32px!important;color:var(--c-sit,var(--ink))!important}
+#ss #sb .setting-mini-contrast .setting-contrast-row>span{flex:1 1 auto!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
+#ss #sb .setting-mini-contrast .setting-contrast-row .setting-open{display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;min-height:28px!important;padding:0!important}
+#ss #sb .setting-mini-contrast .setting-contrast-row .color-setting-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
+#ss #sb .setting-mini-contrast .setting-contrast-row.is-selected,
+#ss #sb .setting-mini-contrast .setting-contrast-row.is-selected>span{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
+#ss #sb .setting-mini-contrast .setting-contrast-row .setting-open.is-selected .color-setting-icon{background:var(--c-selectedItem,var(--ink))!important}
