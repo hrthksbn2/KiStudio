@@ -280,7 +280,7 @@ const indicatorFont=FONT_OPTIONS.includes(u.fonts.nm)?u.fonts.nm:"Plus Jakarta S
 #tsh #tsDayWheel .ts-wheel-item[aria-selected=true],#tsh #tsMonthWheel .ts-wheel-item[aria-selected=true],#tsh #tsYearWheel .ts-wheel-item[aria-selected=true]{font-size:calc(17px*var(--ts-font-scale,1))!important}
 #tsh .ts-wheel-wrap>span{font-size:calc(8px*var(--ts-font-scale,1))!important}
 #tsh #tsErr{font-size:calc(11px*var(--ts-font-scale,1))!important}
- .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{${u.col.selectedItem?`color:${u.col.selectedItem}!important;`:""}}
+ .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{color:var(--c-selectedItem,var(--ink))!important}
 `;
 syncActionSymbolContrast();watchActionSymbolBackgrounds();
 if(!FONT_NORMALIZATION_PROMISE){
@@ -296,6 +296,7 @@ function curHex(v){const e=document.createElement("i");e.style.color="var("+v+")
 function h2x(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return "#"+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
 function x2h(x){const n=parseInt(x.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,mx?d/mx:0,mx]}
 const pk=document.createElement("div");
+pk.id="pk";
 pk.innerHTML='<div class="pk-label">Hue</div><div class="pkbar hue"><i class="knob"></i></div><div class="pk-label">Saturation</div><div class="pkbar sat"><i class="knob"></i></div><div class="pk-label">Brightness</div><div class="pkbar bri"><i class="knob"></i></div><div class="pk-cc"><label for="pkCC">CC</label><input id="pkCC" type="text" maxlength="7" value="#000000" aria-label="Color code"><button type="button" class="mb" data-pkcopy="1">Copy</button><button type="button" class="mb" data-pkpaste="1" disabled>Paste</button></div>';
 let pkK=null,H=0,Sv=0,V=0,clipC=null,clipS=null,clipO=null,clipFont=null;
 const DEFCATS=[{id:"deen",n:"Deen",col:"#17A05D"},{id:"work",n:"Work",col:"#2B50FF"},{id:"music",n:"Music",col:"#7B4DFF"},{id:"photo",n:"Photography / Videography",col:"#E23D8C"},{id:"arts",n:"Arts",col:"#FF8A1F"},{id:"health",n:"Health",col:"#111111"}];
@@ -357,7 +358,7 @@ function drag(el,fn){const mv=e=>{const r=el.getBoundingClientRect();fn(Math.min
 drag(pk.querySelector(".hue"),x=>{H=x*360;setC()});
 drag(pk.querySelector(".sat"),x=>{Sv=x;setC()});
 drag(pk.querySelector(".bri"),x=>{V=x;setC()});
-function setC(){const x=h2x(H,Sv,V),cc=catOf(pkK);if(cc){cc.col=x;render()}else S.ui.col[pkK]=x;const sw=$("#r-"+pkK+" .swb");if(sw)sw.style.background=x;applyUI();pkUI();save()}
+function setC(){const x=h2x(H,Sv,V),cc=catOf(pkK);if(cc){cc.col=x;render()}else S.ui.col[pkK]=x;const sw=$("#r-"+pkK+" .swb");if(sw)sw.style.background=x;const bubblePreview=$("#r-"+pkK+" .bubble-color-preview");if(bubblePreview)bubblePreview.style.backgroundColor=x;applyUI();pkUI();save()}
 function openPk(k){
  if(pkK===k){pk.remove();pkK=null;return}
  pkK=k;$("#r-"+k).appendChild(pk);pk.querySelector("[data-pkpaste]").disabled=!clipC;pk.querySelector(".category-delete-confirm")?.remove();pk.querySelector("[data-cat-delete]")?.remove();const category=catOf(k);if(category){pk.insertAdjacentHTML("beforeend",`<div class="category-delete-actions"><button type="button" class="btn ghost" data-cat-delete="${category.id}">Delete category</button><div class="category-delete-confirm" hidden><button type="button" class="btn ghost" data-cat-delete-cancel="1">Cancel</button><button type="button" class="btn" data-cat-delete-confirm="${category.id}">Confirm</button></div></div>`);}
@@ -526,6 +527,7 @@ let eventCategoryDeleteSelection=new Set(),eventCategoryDeleteConfirm=false,even
 function eventCategoryDeleteMarkup(){if(eventCategoryDeleteConfirm)return '<div class="reset-confirm-row"><span class="reset-confirm-warning">Are you sure?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-event-category-delete-no>'+actionText("cancel","No")+'</button><button type="button" class="confirm-button" data-event-category-delete-yes>'+actionText("save","Yes")+'</button></div></div>';const rows=(S.eventCategories||[]).map(c=>'<button type="button" class="nr event-category-delete-choice" data-event-category-delete-pick="'+esc(c.id)+'" aria-pressed="'+eventCategoryDeleteSelection.has(c.id)+'"><span>'+esc(c.name)+'</span><i class="setting-color-preview" style="background:'+c.color+'" aria-hidden="true"></i></button>').join("");return '<div class="nl dashboard-settings">'+(rows||'<p class="sub">No custom categories.</p>')+'<div class="category-chooser-actions confirm-actions"><button type="button" class="btn confirm-button" data-event-category-delete-cancel>'+actionText("cancel","Cancel")+'</button><button type="button" class="btn confirm-button" data-event-category-delete-next>'+actionText("save","Delete")+'</button></div></div>'}
 const FONT_OPTIONS=FONTS;
 function renderSet(){
+ if(pkK!==null){pk.remove();pkK=null;}
  syncEventCategoryTokens();
  const l=L(),u=S.ui||(S.ui={col:{},sz:{},fonts:{},opacity:{}}),pg=setStack[setStack.length-1]||"";
  if(!u.col)u.col={};if(!u.sz)u.sz={};if(!u.fonts)u.fonts={};if(!u.opacity)u.opacity={};
@@ -1147,7 +1149,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(t.hasAttribute("data-event-category-delete-next")){if(eventCategoryDeleteSelection.size){eventCategoryDeleteConfirm=true;renderSet()}return}
  if(t.hasAttribute("data-event-category-delete-no")){eventCategoryDeleteConfirm=false;renderSet();return}
  if(t.hasAttribute("data-event-category-delete-yes")){setStack.pop();deleteSelectedEventCategories();return}
- if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=row.classList.toggle("is-expanded");t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";return}
+ if(d.layerToggle!==undefined){const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=!row.classList.contains("is-expanded");row.classList.toggle("is-expanded",open);t.setAttribute("aria-expanded",String(open));const arrow=t.querySelector(".element-label-arrow");if(arrow)arrow.textContent="›";if(!open&&pkK===row.id.replace(/^r-/,"")){pk.remove();pkK=null;}return}
  if(d.startDay){S.ui=S.ui||{};S.ui.startDay=d.startDay;save();renderSet();renderCal();return}
  if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
@@ -1222,7 +1224,7 @@ if(d.ops){if(clipO==null)return;const k=d.ops,v=Math.max(0,Math.min(100,clipO));
 if(d.pkcopy){const v=$("#pkCC").value.trim();if(/^#?[0-9a-fA-F]{6}$/.test(v)){clipC=v.startsWith("#")?v:"#"+v;pk.querySelector("[data-pkpaste]").disabled=false}return}
  if(d.pkpaste){if(!clipC)return;$("#pkCC").value=clipC;pk.querySelector("#pkCC").dispatchEvent(new Event("change",{bubbles:true}));return}
  if(d.cp){const e=EL.find(x=>x[0]===d.cp);clipC=catOf(d.cp)?catOf(d.cp).col:S.ui.col[d.cp]||(d.cp==="tk"?tk0():e?curHex(e[1]):"#555555");document.querySelectorAll("[data-ps]").forEach(b=>{b.disabled=false;const i=b.querySelector("i");if(i)i.style.background=clipC});if(pk.querySelector("[data-pkpaste]"))pk.querySelector("[data-pkpaste]").disabled=false;return}
- if(d.ps){if(!clipC)return;if(catOf(d.ps)){catOf(d.ps).col=clipC;render()}else S.ui.col[d.ps]=clipC;const sw=$("#r-"+d.ps+" .swb");if(sw)sw.style.background=clipC;if(pkK===d.ps){[H,Sv,V]=x2h(clipC);pkUI()}applyUI();save();return}
+ if(d.ps){if(!clipC)return;if(catOf(d.ps)){catOf(d.ps).col=clipC;render()}else S.ui.col[d.ps]=clipC;const sw=$("#r-"+d.ps+" .swb");if(sw)sw.style.background=clipC;const bubblePreview=$("#r-"+d.ps+" .bubble-color-preview");if(bubblePreview)bubblePreview.style.backgroundColor=clipC;if(pkK===d.ps){[H,Sv,V]=x2h(clipC);pkUI()}applyUI();save();return}
  if(d.tpf){S.ui.fonts=S.ui.fonts||{};S.ui.fonts.timePicker=d.tpf;applyUI();save();renderSet();return}
  if(d.freset){S.ui.fonts=S.ui.fonts||{};delete S.ui.fonts[d.freset];if(["shd","sit","stx","sbt"].includes(d.freset))delete S.ui.fonts.settings;if(d.freset==="sit")delete S.ui.fonts.stx;applyUI();save();renderSet();return}
  if(d.creset){S.ui.col=S.ui.col||{};delete S.ui.col[d.creset];applyUI();save();renderSet();return}
