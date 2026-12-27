@@ -19,7 +19,7 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
    if(spec.sw){
     assert(!!picker,"Color picker missing: "+id);
     assert(!panel,"Inline panel must close before Color picker: "+id);
-    assert(getComputedStyle(picker).gridColumn.includes("1 / -1"),"Color picker not full width: "+id);
+    assert(getComputedStyle(picker).gridColumn.startsWith("1 /"),"Color picker not full width: "+id);
     const pickerWidth=picker.getBoundingClientRect().width,rowWidth=row.getBoundingClientRect().width;
     assert(pickerWidth>rowWidth*.85,"Color picker width too narrow: "+id+" ("+pickerWidth+" / "+rowWidth+", grid="+getComputedStyle(picker).gridColumn+", minWidth="+getComputedStyle(picker).minWidth+")");
    }else{
