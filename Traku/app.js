@@ -614,7 +614,7 @@ function renderSet(){
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">Are you sure?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-clear-cancel>'+actionText("cancel","Cancel")+'</button><button type="button" class="confirm-button" data-clear-proceed>'+actionText("save","Proceed")+'</button></div></div>':resetConfirmStep===1?
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">Reset all settings to default? Customisations will be lost. Your habit data will remain.</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-cancel>'+actionText("cancel")+'</button><button type="button" class="confirm-button" data-reset-next>'+actionText("save","Reset")+'</button></div></div>':resetConfirmStep===2?
  '<div class="reset-confirm-row"><span class="reset-confirm-warning">PROCEED TO RESET?</span><div class="reset-confirm-actions confirm-actions"><button type="button" class="confirm-button" data-reset-no>'+actionText("cancel","No")+'</button><button type="button" class="confirm-button" data-reset-yes>'+actionText("save","Yes")+'</button></div></div>':
- '<div class="nl system-grid">'+[nav("system:lang",l.lg),nav("system:backup","Backup Files"),'<button class="nr" id="rs" type="button"><span>'+l.rs+'</span></button>','<button class="nr" id="clearAllData" type="button"><span>Clear All Data</span></button>'].join("")+'</div>';
+ '<div class="nl system-grid">'+[nav("system:lang",l.lg),nav("system:backup","Backup Files"),'<button class="nr" id="rs" type="button" aria-label="'+esc(l.rs)+'"><i class="traku-action-icon" data-icon="reset" aria-hidden="true"></i><span>'+l.rs+'</span></button>','<button class="nr" id="clearAllData" type="button"><span>Clear All Data</span></button>'].join("")+'</div>';
  else if(pg==="system:backup")h="";
  
  else if(pg==="system:lang")h=list([["en","English"],["ms","Bahasa Melayu"]].map(x=>`<button class="nr lr" data-lang="${x[0]}" aria-pressed="${(S.lang==="ms")===(x[0]==="ms")}">${flag(x[0],"sm")}<span>${x[1]}</span></button>`));
@@ -1326,7 +1326,7 @@ window.addEventListener("focus",scheduleStartupTableFit);
 
 function decorateActionIcons(root=document){
  const rules=[
-  ['[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-reset-next],#rs','reset','Reset'],
+  ['[data-freset],[data-creset],[data-oreset],[data-szreset],[data-tkcolorreset],[data-tksizereset],[data-reset-next]','reset','Reset'],
   ['[data-cat-action="color"]','color','Color'],
   ['[data-theme-action="overwrite"]','overwrite','Overwrite'],
   ['[data-theme-action="rename"],[data-cat-action="rename"]','rename','Rename'],
