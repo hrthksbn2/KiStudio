@@ -274,7 +274,7 @@ test("Saved Themes and Categories subsettings use the same aligned list",async({
  const catActions=category.locator(".category-subsetting-buttons");
  await expect(catActions.locator(".theme-action-text")).toHaveCount(3);
  const cat=await catActions.evaluate(el=>{const parent=el.parentElement.querySelector(".category-settings-name .element-label-text").getBoundingClientRect(),buttons=[...el.querySelectorAll(".theme-action-text")],first=buttons[0].getBoundingClientRect(),r=el.getBoundingClientRect();return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,padding:getComputedStyle(el).paddingLeft,labels:buttons.map(b=>getComputedStyle(b,"::before").content),leftOffset:first.x-parent.x,topGap:first.y-el.parentElement.querySelector(".category-settings-name").getBoundingClientRect().bottom,rightOffset:buttons.at(-1).getBoundingClientRect().right-r.right,vertical:buttons.slice(1).map((b,i)=>b.getBoundingClientRect().y-(buttons[i].getBoundingClientRect().bottom))}});
- expect(cat.display).toBe("flex");expect(cat.direction).toBe("column");expect(cat.gap).toBe("10px");expect(cat.padding).toBe("21px");
+ expect(cat.display).toBe("flex");expect(cat.direction).toBe("column");expect(cat.gap).toBe("10px");expect(cat.padding).toBe("23px");
  expect(cat.labels).toEqual(['"Rename"','"Color"','"Delete"']);expect(Math.abs(cat.leftOffset)).toBeLessThanOrEqual(1);expect(cat.topGap).toBeCloseTo(10,0);expect(Math.abs(cat.rightOffset)).toBeLessThanOrEqual(1);cat.vertical.forEach(g=>expect(g).toBeCloseTo(10,0));
  await page.evaluate(()=>{setStack=["ui","themes"];themeSelectedId=null;renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('[data-tselect="keep-theme"]').click();
