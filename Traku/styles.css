@@ -1480,3 +1480,18 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-rename-row .theme-action-text:last-of-type,#ss #sb .theme-rename-subsetting .theme-action-text:last-of-type,#ss #sb .theme-add-subsetting .theme-action-text:last-of-type{grid-column:3!important}
 #ss #sb .category-color-row .rh>span{display:none!important}
 .obar .om{top:auto!important;bottom:env(safe-area-inset-bottom,0px)!important;height:40px!important;transform:translateX(-50%)!important;align-items:center!important}
+
+/* Selected color-picker actions use Selected Item only after interaction. */
+#pk .pk-actions button{color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important}
+#pk .pk-actions button.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
+
+/* Placeholder fields: confirmation controls sit below the field, aligned right. */
+.category-add-subsetting,#eventCategoryAddSub,.ncw{
+ display:grid!important;grid-template-columns:1fr auto auto!important;align-items:center!important;gap:8px!important;width:100%!important;box-sizing:border-box!important;
+}
+.category-add-subsetting input,#eventCategoryAddSub input,.ncw input{grid-column:1/-1!important;grid-row:1!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.category-add-subsetting button,#eventCategoryAddSub button,.ncw button{grid-row:2!important;justify-self:end!important}
+.category-add-subsetting button:first-of-type,#eventCategoryAddSub button:first-of-type,.ncw button:first-of-type{grid-column:2!important}
+.category-add-subsetting button:last-of-type,#eventCategoryAddSub button:last-of-type,.ncw button:last-of-type{grid-column:3!important}
+#sh .acts{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:18px!important;width:100%!important;margin-top:10px!important}
+#sh .acts .btn{width:auto!important;min-width:0!important}
