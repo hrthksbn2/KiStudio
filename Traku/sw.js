@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v378";
+const CACHE_NAME = "traku-pages-v379";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -35,11 +35,11 @@ const APP_SHELL = [
   "./assets/icons/no.svg?v=376",
   "./assets/icons/apply.svg?v=376",
   "./assets/icons/setting.svg?v=376",
-  "./assets/icons/tablejournal.svg?v=378",
-  "./assets/icons/tablewrite.svg?v=378",
-  "./assets/icons/add2.svg?v=378",
-  "./assets/icons/color.svg?v=378",
-  "./assets/icons/reset.svg?v=378"
+  "./assets/icons/tablejournal.svg?v=379",
+  "./assets/icons/tablewrite.svg?v=379",
+  "./assets/icons/add2.svg?v=379",
+  "./assets/icons/color.svg?v=379",
+  "./assets/icons/reset.svg?v=379"
 ];
 
 self.addEventListener("install", event => {
