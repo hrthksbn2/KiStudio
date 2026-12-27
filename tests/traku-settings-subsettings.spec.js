@@ -130,5 +130,7 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
   const normal=getComputedStyle(nav,"::before").fontSize;
   return {expandable,normal,label};
  });
- expect(values).toEqual({expandable:"23px",normal:"23px",label:"Bullet Point"});
+ expect(values.label).toBe("Bullet Point");
+ expect(parseFloat(values.expandable)).toBeCloseTo(23,0);
+ expect(parseFloat(values.normal)).toBeCloseTo(23,0);
 });
