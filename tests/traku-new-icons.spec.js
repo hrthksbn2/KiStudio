@@ -1,0 +1,54 @@
+const {test,expect}=require("@playwright/test");
+
+async function visibleMask(locator,asset){
+ await expect(locator).toBeVisible();
+ const state=await locator.evaluate(el=>{
+  const s=getComputedStyle(el),r=el.getBoundingClientRect();
+  return {width:r.width,height:r.height,mask:s.maskImage||s.webkitMaskImage,color:s.color,background:s.backgroundColor};
+ });
+ expect(state.width).toBeGreaterThan(0);
+ expect(state.height).toBeGreaterThan(0);
+ expect(state.mask).toContain(asset+".svg?v=377");
+}
+
+test("New uploaded SVGs render visibly in Table and action controls",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+
+ await visibleMask(page.locator("#v .jcell .table-journal-icon").first(),"tablejournal");
+ await visibleMask(page.locator("#v .jcell .table-write-icon").first(),"tablewrite");
+ await visibleMask(page.locator("#ad .add-icon"),"add2");
+
+ await page.evaluate(()=>setPage("cal"));
+ await visibleMask(page.locator("#eventAddButton .event-add-icon"),"add2");
+
+ await page.evaluate(()=>{openSheet(null);openCategoryPrompt()});
+ await visibleMask(page.locator("#catPrompt .category-add-toggle .add2-inline-icon"),"add2");
+ await page.locator("#catPrompt").evaluate(el=>el.hidden=true);
+
+ await page.evaluate(()=>openEventCategoryPrompt());
+ await visibleMask(page.locator("#eventCategoryAddToggle .add2-inline-icon"),"add2");
+ await page.locator("#eventCategoryPrompt").evaluate(el=>el.hidden=true);
+});
+
+test("Color and Reset subsetting icons render visibly",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  setStack=["home:table"];
+  expandedSettingRow=null;
+  activeInlineSetting=null;
+  renderSet();
+  document.querySelector("#ss").hidden=false;
+ });
+ await visibleMask(page.locator("#r-bg .setting-mini-color .color-setting-icon"),"color");
+
+ await page.evaluate(()=>{
+  setStack=["system"];
+  renderSet();
+ });
+ const reset=page.locator("#rs .traku-action-icon");
+ await expect(page.locator("#rs")).toBeVisible();
+ await expect(reset).toHaveAttribute("data-icon","reset");
+ await visibleMask(reset,"reset");
+});
