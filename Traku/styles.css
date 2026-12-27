@@ -1505,3 +1505,11 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .setting-mini-contrast .setting-contrast-row .setting-open.is-selected .color-setting-icon{background:var(--c-selectedItem,var(--ink))!important}
 
 .category-add-subsetting[hidden],#eventCategoryAddSub[hidden],#sh .ncw[hidden]{display:none!important}
+
+/* Action contrast pickers follow the same left label and right symbol alignment. */
+#ss #sb .setting-mini-contrast{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;padding:0 0 0 23px!important;box-sizing:border-box!important}
+#ss #sb .setting-mini-contrast .setting-open{display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:space-between!important;width:auto!important;min-width:0!important;min-height:28px!important;padding:4px 0!important;color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important}
+#ss #sb .setting-mini-contrast .setting-open>span:first-child{flex:1 1 auto!important;text-align:left!important}
+#ss #sb .setting-mini-contrast .setting-open .color-setting-icon{flex:0 0 18px!important;width:18px!important;height:18px!important}
+#ss #sb .setting-mini-contrast .setting-open.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
+#ss #sb .setting-mini-contrast .setting-open.is-selected .color-setting-icon{background:var(--c-selectedItem,var(--ink))!important}
