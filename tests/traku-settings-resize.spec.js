@@ -53,6 +53,7 @@ test("Every element uses aligned subsetting labels and right-edge actions",async
      });
      return {textX:text.x,groups,scroll:el.scrollWidth,client:el.clientWidth};
     });
+    if(section==="home:header"&&i===1)console.log("ALIGN_DEBUG",JSON.stringify(metrics));
     expect(metrics.groups.length,section+" row "+i).toBeGreaterThan(0);
     expect(metrics.scroll,section+" row "+i+" horizontal overflow").toBeLessThanOrEqual(metrics.client+1);
     for(const group of metrics.groups){
