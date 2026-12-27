@@ -104,6 +104,6 @@ test("Color subsettings open HSBC directly and keep copy/paste only beside CC",a
  await catRow.locator('[data-cat-action="color"]').click();
  await expect(catRow.locator("#pk .hue")).toBeVisible();
  await expect(catRow.locator(".category-color-row .swb")).toHaveCSS("border-radius","0px");
- await expect(catRow.locator(".category-color-row [data-cp],.category-color-row [data-ps]')).toHaveCount(0);
+ await expect(catRow.locator('.category-color-row [data-cp],.category-color-row [data-ps]')).toHaveCount(0);
  await expect(catRow.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(2);
 });
