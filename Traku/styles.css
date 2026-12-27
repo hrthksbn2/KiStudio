@@ -1212,7 +1212,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 }
 
 
-/* Build 359 — all subsettings are text-only; remove frames from controls and their layout. */
+/* Text-only subsettings and confirmation controls. */
 #ss #sb .setting-list-row.has-subsettings,
 #ss #sb .setting-list-row.has-subsettings > .setting-mini,
 #ss #sb .setting-list-row.has-subsettings > .setting-mini-reset-only,
@@ -1396,3 +1396,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-inline-panel,
 #ss #sb .category-rename-row{padding-left:23px!important}
 
+
+
+/* Keep exactly 10px between a selected subsetting action and its inline editor. */
+#ss #sb .category-subsetting-buttons:has(+ .category-inline-panel){padding-bottom:0!important}
+#ss #sb .theme-actions:has(+ .theme-rename-subsetting),
+#ss #sb .theme-actions:has(+ .theme-action-confirm){padding-bottom:0!important}
