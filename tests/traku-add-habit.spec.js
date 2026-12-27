@@ -33,10 +33,11 @@ test("Category settings open the category Color picker directly",async({page})=>
  const result=await page.evaluate(()=>{
   S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
   applyUI();setStack=["cats"];renderSet();document.querySelector("#ss").hidden=false;
-  const row=document.querySelector("#ss #sb #r-cat_catA.category-settings-row");
-  const directColor=!!row&&row.dataset.go==="cat:catA:color";
+  const row=document.querySelector("#ss #sb #cat-row-catA");
+  const directColor=!!row&&!row.hasAttribute("data-go")&&!!row.querySelector("[data-cat-toggle]");
   const label=row&&row.querySelector(".element-label-text")?.textContent;
-  if(row)row.click();
+  row?.querySelector("[data-cat-toggle]")?.click();
+  row?.querySelector("[data-sw]")?.click();
   const pickerOpen=!!document.querySelector("#ss #sb #pkCC");
   return {directColor,label,pickerOpen};
  });
