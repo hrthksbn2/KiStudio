@@ -7,7 +7,7 @@ test("Only user-created calendar events get settings, edit and delete controls",
  await page.evaluate(()=>{
   S.events=[{id:"user-event-1",name:"My event",date:"2027-01-02",categoryKey:"evBirthday",categoryName:"Birthday",categoryColor:"#123456",repeat:"annually"}];
   cur=new Date(2027,0,1);
-  renderCal();
+  setPage("cal");
  });
  const staticRow=page.locator('.cevent[data-event-row=""]').first();
  const userRow=page.locator('.cevent[data-event-row="user-event-1"]');
