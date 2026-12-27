@@ -3,6 +3,7 @@ const {test,expect}=require("@playwright/test");
 test("Only user-created calendar events get settings, edit and delete controls",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
+ await expect(page.locator("#eventCategoryApply .traku-action-icon")).toHaveAttribute("data-icon","apply");
  await page.evaluate(()=>{
   S.events=[{id:"user-event-1",name:"My event",date:"2027-01-02",categoryKey:"evBirthday",categoryName:"Birthday",categoryColor:"#123456",repeat:"annually"}];
   cur=new Date(2027,0,1);
@@ -13,6 +14,8 @@ test("Only user-created calendar events get settings, edit and delete controls",
  await expect(staticRow).toBeVisible();
  await expect(staticRow.locator("[data-event-settings]")).toHaveCount(0);
  await expect(userRow.locator("[data-event-settings]")).toBeVisible();
+ const settingMask=await userRow.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).maskImage);
+ expect(settingMask).toContain("setting.svg?v=376");
  await expect(userRow.locator("[data-event-edit]")).toBeHidden();
  await expect(userRow.locator("[data-event-delete]")).toBeHidden();
 
@@ -26,7 +29,7 @@ test("Only user-created calendar events get settings, edit and delete controls",
  await expect(page.locator("#eventSheet")).toBeVisible();
  await expect(page.locator("#eventSheetTitle")).toHaveText("EDIT EVENT");
  await expect(page.locator("#eventNameInput")).toHaveValue("My event");
- const editState=await page.evaluate(()=>({date:eventDraftDate.toISOString().slice(0,10),repeat:eventDraftRepeat,category:eventDraftCategory}));
+ const editState=await page.evaluate(()=>({date:eventDateKey(eventDraftDate),repeat:eventDraftRepeat,category:eventDraftCategory}));
  expect(editState).toEqual({date:"2027-01-02",repeat:"annually",category:"evBirthday"});
  await page.locator("#eventNameInput").fill("Updated event");
  await page.locator("#eventSave").click();
