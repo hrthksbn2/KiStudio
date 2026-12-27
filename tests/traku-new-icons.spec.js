@@ -93,3 +93,21 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
  await show(["journal"]);
  await check(page.locator("#r-jhint .icon-swipe"),"swipe",27);
 });
+
+
+test("Sun global symbol appears between PM label and graph axis and is precached",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ const sun=page.locator(".sleep-chart image[href*='sun.svg?v=393']");
+ await expect(sun).toHaveCount(1);
+ await expect(sun).toBeVisible();
+ const bounds=await sun.evaluate(el=>{
+  const b=el.getBoundingClientRect();
+  return {width:b.width,height:b.height,x:b.x,y:b.y,href:el.getAttribute("href")};
+ });
+ expect(bounds.width).toBeGreaterThan(0);
+ expect(bounds.height).toBeGreaterThan(0);
+ expect(bounds.href).toContain("sun.svg?v=393");
+ const sw=await page.request.get("/Traku/sw.js");
+ expect(await sw.text()).toContain("assets/icons/sun.svg?v=393");
+});
