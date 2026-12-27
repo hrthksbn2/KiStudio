@@ -97,13 +97,16 @@ test("Color subsettings open HSBC directly and keep copy/paste only beside CC",a
  await expect(row.locator("#pk .pk-cc")).toBeVisible();
  await expect(row.locator("#pk .pk-cc [data-pkcopy]")).toHaveCount(1);
  await expect(row.locator("#pk .pk-cc [data-pkpaste]")).toHaveCount(1);
- await expect(row.locator('.setting-mini-color [data-cp],.setting-mini-color [data-ps]')).toHaveCount(0);
+ await expect(row.locator('.setting-mini-color [data-cp]')).toBeVisible();
+ await expect(row.locator('.setting-mini-color [data-ps]')).toBeVisible();
+ await expect(row.locator('.setting-mini-color .setting-reset')).toBeVisible();
  await expect(row.locator("#pk [data-pkcopy],#pk [data-pkpaste]")).toHaveCount(2);
  const category=await page.evaluate(()=>{S.cats=S.cats&&S.cats.length?S.cats:[{id:"testcat",n:"Test",col:"#123456",subs:[]}];categoryExpandedId=S.cats[0].id;categoryActiveSetting=null;setStack=["cats"];renderSet();return S.cats[0].id});
  const catRow=page.locator("#cat-row-"+category);
  await catRow.locator('[data-cat-action="color"]').click();
  await expect(catRow.locator("#pk .hue")).toBeVisible();
- await expect(catRow.locator(".category-color-row .swb")).toHaveCSS("border-radius","0px");
+ await expect(catRow.locator(".category-color-row .swb")).toHaveCount(0);
  await expect(catRow.locator('.category-color-row [data-cp],.category-color-row [data-ps]')).toHaveCount(0);
  await expect(catRow.locator("#pk .pk-cc [data-pkcopy],#pk .pk-cc [data-pkpaste]")).toHaveCount(2);
+ await expect(catRow.locator(".category-color-row")).toBeVisible();
 });
