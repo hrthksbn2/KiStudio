@@ -1542,3 +1542,27 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #journalConfirmBar.confirm-actions>span{display:none!important}
 #sh .acts{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;gap:0!important;width:calc(100% + 40px)!important;margin:16px 0 0 -20px!important;box-sizing:border-box!important}
 #sh .acts>.btn{width:min(112px,90%)!important;max-width:112px!important;min-width:0!important;flex:none!important;margin:0!important;justify-self:center!important}
+
+/* High-specificity overrides keep every two-button confirmation row on the same 25/75 grid. */
+#ss #sb .confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
+#catPrompt .confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
+#eventCategoryPrompt .confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
+#eventSheet .confirm-actions:not(:has(> .confirm-button:nth-of-type(3))),
+#journalConfirmBar.confirm-actions,
+.cevent-delete-warning .confirm-actions,
+.theme-action-confirm .confirm-actions{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:center!important;justify-items:center!important;justify-content:stretch!important;
+ gap:0!important;width:calc(100% + 40px)!important;min-width:0!important;
+ margin-left:-20px!important;box-sizing:border-box!important;
+}
+#ss #sb .confirm-actions:not(:has(> .confirm-button:nth-of-type(3)))>.confirm-button,
+#catPrompt .confirm-actions:not(:has(> .confirm-button:nth-of-type(3)))>.confirm-button,
+#eventCategoryPrompt .confirm-actions:not(:has(> .confirm-button:nth-of-type(3)))>.confirm-button,
+#eventSheet .confirm-actions:not(:has(> .confirm-button:nth-of-type(3)))>.confirm-button,
+#journalConfirmBar.confirm-actions>.confirm-button,
+.cevent-delete-warning .confirm-actions>.confirm-button,
+.theme-action-confirm .confirm-actions>.confirm-button{
+ display:inline-flex!important;flex:none!important;width:min(112px,90%)!important;
+ min-width:0!important;max-width:112px!important;margin:0!important;justify-self:center!important;
+}
