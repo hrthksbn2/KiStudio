@@ -256,7 +256,6 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  await expect(category).toBeVisible();
  await category.locator("[data-cat-toggle]").click();
  await category.locator("[data-cat-action=\"color\"]").click();
- await page.locator("#ss #sb #r-cat_catA [data-sw]").click();
  await expect(page.locator("#ss #sb #pkCC")).toBeVisible();
  const saved=await page.evaluate(()=>S.habits.map(h=>({name:h.n,cat:h.cat})));
  expect(saved).toEqual([{name:"Read",cat:"catA"}]);
