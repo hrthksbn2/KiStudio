@@ -56,7 +56,7 @@ test("Background and Tick subsettings keep their original controls in list order
   await expect(target.locator(":scope > .setting-mini-opacity")).toHaveCount(1);
  }
  await page.evaluate(()=>{setStack=["ui","pages","home","home:table"];renderSet();document.querySelector("#ss").hidden=false});
- const tick=page.locator("#ss #sb .tick-settings-row");
+ const tick=page.locator("#ss #sb .tick-settings-row");await tick.locator(".setting-layer-toggle").click();
  const order=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>[...n.classList].find(c=>c.startsWith("setting-mini-")&&!["setting-mini","setting-mini-plain"].includes(c))));
  expect(order).toEqual(["setting-mini-type","setting-mini-size","setting-mini-animation","setting-mini-color","setting-mini-opacity"]);
  const positions=await tick.locator(":scope > .setting-mini").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().y));
