@@ -579,7 +579,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 
 
 /* Expand/collapse arrow appearance defaults and navigation arrow styling. */
-:root{--c-sbt:var(--c-sbt,var(--ink))}
+
 /* Settings navigation arrows: reuse the same simple chevron shape as the page back control */
 #ss #sb .nl .nr:not(.lr)::before,
 #ss #sb .settings-grid .nr:not(.lr)::before,
@@ -606,7 +606,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
   min-width:14px!important;
   height:auto!important;
   margin:0!important;
-  color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;
+  color:var(--c-sbt,var(--ink))!important;
   font-family:inherit!important;
   font-size:var(--s-sbt,12px)!important;
   font-weight:400!important;
@@ -636,8 +636,8 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 }
 #ss #sb .setting-list-row.has-subsettings .element-label-arrow{
  display:inline-flex!important;flex:0 0 14px!important;align-items:center!important;justify-content:flex-start!important;
- width:14px!important;min-width:14px!important;margin:0!important;color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;
- font-size:var(--s-sbt,16px)!important;line-height:1!important;
+ width:14px!important;min-width:14px!important;margin:0!important;color:var(--c-sbt,var(--ink))!important;
+ font-size:var(--s-sbt,12px)!important;line-height:1!important;
 }
 #ss #sb .setting-list-row.has-subsettings .element-label-arrow::before{content:none!important;display:none!important}
 #ss #sb .setting-list-row.has-subsettings .element-label-text{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;text-align:left!important}
@@ -998,7 +998,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Calendar Start Day: Selected Item color applies only to the selected day name. */
 #ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;border-color:var(--line)!important}
-#ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-sbt,var(--c-sbt,var(--ink)))!important;-webkit-text-fill-color:var(--c-sbt,var(--c-sbt,var(--ink)))!important}
+#ss #sb .nl .nr.calendar-start-day-choice[aria-pressed="true"]::before{color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important}
 
 
 /* Calendar Add Event — Build 323 */
@@ -1404,3 +1404,13 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-actions:has(+ .theme-rename-subsetting),
 #ss #sb .theme-actions:has(+ .theme-action-confirm){padding-bottom:0!important}
 
+
+
+/* One shared Bullet Point control for expandable and non-expandable settings rows. */
+#ss #sb .element-label-arrow,
+#ss #sb .nl .nr:not(.lr)::before,
+#ss #sb .settings-grid .nr:not(.lr)::before,
+#ss #sb .system-grid .nr:not(.lr)::before{
+ color:var(--c-sbt,var(--ink))!important;
+ font-size:var(--s-sbt,12px)!important;
+}
