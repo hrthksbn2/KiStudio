@@ -49,11 +49,10 @@ test("Every element uses aligned subsetting labels and right-edge actions",async
      const text=el.querySelector(".setting-name .element-label-text").getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(g=>{
       const r=g.getBoundingClientRect(),label=g.querySelector(".setting-open")?.getBoundingClientRect(),buttons=[...g.querySelectorAll(".setting-copy")];
-      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,edge:r.right};
+      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,edge:r.right,isToggle:!!g.querySelector("[data-app-toggle]")};
      });
      return {textX:text.x,groups,scroll:el.scrollWidth,client:el.clientWidth};
     });
-    if(section==="home:header"&&i===1)console.log("ALIGN_DEBUG",JSON.stringify(metrics));
     expect(metrics.groups.length,section+" row "+i).toBeGreaterThan(0);
     expect(metrics.scroll,section+" row "+i+" horizontal overflow").toBeLessThanOrEqual(metrics.client+1);
     for(const group of metrics.groups){
