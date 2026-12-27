@@ -1157,3 +1157,20 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-color-row .rh{flex:0 0 auto!important}
 #ss #sb .category-subsetting-buttons .theme-action-text,
 #ss #sb .theme-actions .theme-action-text{border:0!important}
+
+
+/* Saved Themes and Categories use the same compact, text-only subsetting rhythm. */
+#ss #sb .theme-actions,
+#ss #sb .category-subsetting-buttons,
+#ss #sb .theme-rename-subsetting,
+#ss #sb .category-inline-panel{gap:8px!important}
+#ss #sb .theme-actions .theme-action-text,
+#ss #sb .category-subsetting-buttons .theme-action-text,
+#ss #sb .theme-rename-subsetting .theme-action-text,
+#ss #sb .category-inline-panel .theme-action-text{
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ background:transparent!important;min-width:0!important;min-height:0!important;
+ padding:3px 4px!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+ font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;
+}
