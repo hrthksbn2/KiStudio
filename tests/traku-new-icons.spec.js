@@ -129,3 +129,47 @@ test("Graph is a neutral global symbol beside both dashboard section titles",asy
   expect(state.color).not.toBe("rgba(0, 0, 0, 0)");
  }
 });
+
+
+test("Every Copy/Paste setting subsetting includes Undo and Redo before Reset",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-app");
+ await row.locator("[data-layer-toggle]").click();
+ const groups=row.locator(".setting-mini").filter({has:page.locator("button[data-fpaste],button[data-ps],button[data-szp],button[data-ops]")});
+ const count=await groups.count();
+ expect(count).toBeGreaterThan(0);
+ for(let i=0;i<count;i++){
+  const group=groups.nth(i);
+  const paste=group.locator("[data-fpaste],[data-ps],[data-szp],[data-ops]").first();
+  const undo=group.locator("[data-sundo]");
+  const redo=group.locator("[data-sredo]");
+  const reset=group.locator("[data-freset],[data-creset],[data-szreset],[data-oreset]").first();
+  await expect(paste).toBeVisible();
+  await expect(undo).toBeVisible();
+  await expect(redo).toBeVisible();
+  if(await reset.count())await expect(reset).toBeVisible();
+  const order=await group.evaluate(el=>Array.from(el.querySelectorAll("button")).map(b=>b.dataset.fpaste!==undefined||b.dataset.ps!==undefined||b.dataset.szp!==undefined||b.dataset.ops!==undefined?"paste":b.dataset.sundo!==undefined?"undo":b.dataset.sredo!==undefined?"redo":b.dataset.freset!==undefined||b.dataset.creset!==undefined||b.dataset.szreset!==undefined||b.dataset.oreset!==undefined?"reset":"other"));
+  expect(order.indexOf("paste")).toBeLessThan(order.indexOf("undo"));
+  expect(order.indexOf("undo")).toBeLessThan(order.indexOf("redo"));
+  if(order.includes("reset"))expect(order.indexOf("redo")).toBeLessThan(order.indexOf("reset"));
+ }
+});
+
+test("Subsetting Undo and Redo restore and reapply the setting value",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{S.ui.col.app="#123456";setStack=["home:header"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-app");
+ await row.locator("[data-layer-toggle]").click();
+ await row.locator("[data-creset=app]").click();
+ const undo=row.locator("[data-sundo='app:color']");
+ await expect(undo).toBeEnabled();
+ await undo.click();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBe("#123456");
+ const redo=row.locator("[data-sredo='app:color']");
+ await expect(redo).toBeEnabled();
+ await redo.click();
+ expect(await page.evaluate(()=>S.ui.col.app)).toBeUndefined();
+});
