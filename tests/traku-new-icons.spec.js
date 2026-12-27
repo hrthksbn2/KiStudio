@@ -112,3 +112,20 @@ test("Sun global symbol appears between PM label and graph axis and is precached
  const sw=await page.request.get("/Traku/sw.js");
  expect(await sw.text()).toContain("assets/icons/sun.svg?v=393");
 });
+
+ 
+test("Graph is a neutral global symbol beside both dashboard section titles",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>setPage("dash"));
+ const wake=page.locator("#dash .dh").filter({hasText:/Wake up|Bangun/i});
+ const trend=page.locator("#dash .dh").filter({hasText:/Trend/i});
+ await expect(wake.locator(".global-symbol.icon-graph")).toBeVisible();
+ await expect(trend.locator(".global-symbol.icon-graph")).toBeVisible();
+ for(const icon of [wake.locator(".global-symbol"),trend.locator(".global-symbol")]){
+  const state=await icon.evaluate(el=>({color:getComputedStyle(el).backgroundColor,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,mask:getComputedStyle(el).webkitMaskImage||getComputedStyle(el).maskImage}));
+  expect(state.width).toBeGreaterThan(0);expect(state.height).toBeGreaterThan(0);
+  expect(state.mask).toContain("graph.svg?v=394");
+  expect(state.color).not.toBe("rgba(0, 0, 0, 0)");
+ }
+});
