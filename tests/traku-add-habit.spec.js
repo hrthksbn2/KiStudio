@@ -37,6 +37,7 @@ test("Category settings open the category Color picker directly",async({page})=>
   const directColor=!!row&&!row.hasAttribute("data-go")&&!!row.querySelector("[data-cat-toggle]");
   const label=row&&row.querySelector(".element-label-text")?.textContent;
   row?.querySelector("[data-cat-toggle]")?.click();
+  row?.querySelector("[data-cat-action=\"color\"]")?.click();
   document.querySelector("#ss #sb #r-cat_catA [data-sw]")?.click();
   const pickerOpen=!!document.querySelector("#ss #sb #pkCC");
   return {directColor,label,pickerOpen};
