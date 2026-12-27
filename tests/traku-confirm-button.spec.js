@@ -308,10 +308,10 @@ test("Journal edit uses Journal icon and event settings uses Settings icon",asyn
  const k=await page.evaluate(()=>{const d=new Date();d.setDate(d.getDate()-1);const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");S.journals[key]={title:"Past",text:"Entry",createdAt:new Date(key+"T10:00:00").toISOString()};save();openJournal(key,false);return key});
  await expect(page.locator("#journalEdit .journal-icon")).toBeVisible();
  await expect(page.locator("#journalEdit .table-journal-icon")).toHaveCount(0);
- await expect(page.locator("#journalEdit .journal-icon")).toHaveCSS("-webkit-mask-image",/journal\.svg/);
+ expect(await page.locator("#journalEdit .journal-icon").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("journal.svg");
  await page.evaluate(()=>{closeJournal();const d=new Date();S.events=[{id:"user-event",name:"Test event",date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),categoryKey:"evBirthday",categoryName:"Birthday",repeat:"never"}];renderCal()});
  await expect(page.locator(".cevent-settings")).toBeVisible();
- await expect(page.locator(".cevent-settings i")).toHaveCSS("-webkit-mask-image",/settings\.svg/);
+ expect(await page.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("settings.svg");
 });
 test("Add Habit confirmation buttons are centered at 25 and 75 percent",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
