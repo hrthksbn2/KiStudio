@@ -1426,3 +1426,25 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #v tr.jr .jcell.blank{color:var(--c-tableSymbols,var(--c-jblank,var(--ink)))}
 #v tr.jr .jcell.written{color:var(--c-tableSymbols,var(--c-jwritten,var(--ac)))}
 #v tr.jr .jcell svg{width:var(--s-tableSymbols,17px);height:var(--s-tableSymbols,17px)}
+
+/* Action icons use the live foreground color, including custom dark/light themes. */
+.traku-action-icon{display:inline-block;flex:0 0 18px;width:18px;height:18px;background:currentColor;mask-repeat:no-repeat;mask-position:center;mask-size:contain;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:contain;vertical-align:middle}
+.traku-action-icon[data-icon="copy"]{mask-image:url("./assets/icons/copy.svg?v=375");-webkit-mask-image:url("./assets/icons/copy.svg?v=375")}
+.traku-action-icon[data-icon="paste"]{mask-image:url("./assets/icons/paste.svg?v=375");-webkit-mask-image:url("./assets/icons/paste.svg?v=375")}
+.traku-action-icon[data-icon="save"]{mask-image:url("./assets/icons/save.svg?v=375");-webkit-mask-image:url("./assets/icons/save.svg?v=375")}
+.traku-action-icon[data-icon="cancel"]{mask-image:url("./assets/icons/cancel.svg?v=375");-webkit-mask-image:url("./assets/icons/cancel.svg?v=375")}
+.traku-action-icon[data-icon="delete"]{mask-image:url("./assets/icons/delete.svg?v=375");-webkit-mask-image:url("./assets/icons/delete.svg?v=375")}
+.traku-action-icon[data-icon="rename"]{mask-image:url("./assets/icons/rename.svg?v=375");-webkit-mask-image:url("./assets/icons/rename.svg?v=375")}
+.traku-action-icon[data-icon="overwrite"]{mask-image:url("./assets/icons/overwrite.svg?v=375");-webkit-mask-image:url("./assets/icons/overwrite.svg?v=375")}
+.traku-action-icon[data-icon="undo"]{mask-image:url("./assets/icons/undo.svg?v=375");-webkit-mask-image:url("./assets/icons/undo.svg?v=375")}
+.traku-action-icon[data-icon="redo"]{mask-image:url("./assets/icons/redo.svg?v=375");-webkit-mask-image:url("./assets/icons/redo.svg?v=375")}
+.traku-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.setting-copy .traku-action-icon,.mb .traku-action-icon{width:16px;height:16px;flex-basis:16px}
+.setting-copy{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#ss #sb .theme-actions [data-theme-action="overwrite"]::before,
+#ss #sb .theme-actions [data-theme-action="rename"]::before,
+#ss #sb .theme-actions [data-theme-action="delete"]::before,
+#ss #sb .category-subsetting-buttons [data-cat-action="rename"]::before,
+#ss #sb .category-subsetting-buttons [data-cat-action="delete"]::before{content:none!important;display:none!important}
+#ss #sb .theme-actions .theme-action-text:has(.traku-action-icon),
+#ss #sb .category-subsetting-buttons .theme-action-text:has(.traku-action-icon){display:inline-flex!important;align-items:center!important;justify-content:center!important}
