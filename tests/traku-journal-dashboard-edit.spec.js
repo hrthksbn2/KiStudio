@@ -130,7 +130,7 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
 
 test("Swipe Indicator exposes Font and Opacity controls and applies them to the correct elements",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack.push("journal");renderSet();});
+ await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();});
  const row=page.locator("#r-jhint");
  await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
  await row.locator(".setting-layer-toggle").click();
