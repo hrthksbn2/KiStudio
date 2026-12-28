@@ -1,4 +1,5 @@
 const {test,expect}=require("@playwright/test");
+const fs=require("node:fs");
 
 test("Add Habit category chooser supports selection, existing-category edit and new-category creation",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -15,6 +16,8 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-selected/);
  await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveText("Edit");
  await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
+ fs.mkdirSync("test-results/ui-audit",{recursive:true});
+ await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
  const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const r=n.getBoundingClientRect();const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect();return {right:r.right,editRight:e.right}});
  expect(Math.abs(chooserGeometry.right-chooserGeometry.editRight)).toBeLessThan(2);
  expect(chooserPreview).toEqual({width:12,height:12});
@@ -64,6 +67,7 @@ test("Settings Categories expands one item and provides rename, color and two-st
  const geometry=await actions.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
  expect(Math.max(...geometry.map(x=>x.y))-Math.min(...geometry.map(x=>x.y))).toBeLessThan(1);
  expect(Math.max(...geometry.map(x=>x.width))-Math.min(...geometry.map(x=>x.width))).toBeLessThan(1);
+ await page.screenshot({path:"test-results/ui-audit/mobile-settings-categories-expanded.png"});
  await row.locator('[data-cat-action="rename"]').click();
  await expect(row.locator("#categoryRenameName")).toHaveAttribute("placeholder","Placeholder");
  await expect(row.locator("[data-cat-edit-cancel]")).toBeVisible();
