@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v455";
+const CACHE_NAME = "traku-pages-v456";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -44,7 +44,7 @@ const APP_SHELL = [
   "./assets/icons/graph.svg?v=394",
   "./assets/icons/opacity.svg?v=392",
   "./assets/icons/size.svg?v=392",
-  "./assets/icons/swipe.svg?v=455",
+  "./assets/icons/swipe.svg?v=456",
   "./assets/icons/sunrise.svg?v=409",
   "./assets/icons/sun2.svg?v=409",
   "./assets/icons/sunset.svg?v=409",
