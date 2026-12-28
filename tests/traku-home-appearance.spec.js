@@ -240,7 +240,7 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  expect(sheetBox.y).toBeGreaterThanOrEqual(0.40*page.viewportSize().height);
  expect(await page.locator("#catPrompt .category-chooser").evaluate(el=>getComputedStyle(el).borderRadius)).toBe(settingsRadius);
  await page.locator("[data-cat-add-toggle]").click();
- await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
+ await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","New category name");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-cat-prompt-cancel]")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-cat-prompt-save]")).toBeVisible();
