@@ -123,9 +123,14 @@ test("Uploaded sunrise, sun2, sunset, moonrise and moonset SVGs render in the sl
   expect(Number(await grid.getAttribute("y1"))).toBeCloseTo(result.centerY,4);
   await expect(chart.locator('text[data-hour-label="'+hour+'"]')).toHaveText(label);
  }
- for(const hour of [6,19]){\n  const line=chart.locator("line[data-hour-grid="+hour+"]");\n  await expect(line).toHaveAttribute("stroke-width","1");\n  expect(Number(await line.getAttribute("stroke-opacity"))).toBeCloseTo(.69,2);\n }\n const sw=await page.request.get("/Traku/sw.js");
+ for(const hour of [6,19]){
+  const line=chart.locator('line[data-hour-grid="'+hour+'"]');
+  await expect(line).toHaveAttribute("stroke-width","1");
+  expect(Number(await line.getAttribute("stroke-opacity"))).toBeCloseTo(.69,2);
+ }
+ const sw=await page.request.get("/Traku/sw.js");
  const cache=await sw.text();
- expect(cache).toContain("traku-pages-v412");
+ expect(cache).toContain("traku-pages-v414");
  for(const [slot,file] of expected)expect(cache).toContain("./assets/icons/"+file+"?v=409");
 });
  
@@ -214,7 +219,7 @@ test("Wake/sleep graph hour labels run in clock order and every symbol shares it
   if(i)expect(actual[i].y).toBeLessThan(actual[i-1].y);
  }
  for(const {hour,meridiem} of expected.filter(x=>x.meridiem)){
-  await expect(chart.locator('text[data-hour-meridiem="'+hour+'"]')).toHaveText(meridiem);
+  await expect(chart.locator('text[data-hour-meridiem="'+hour+'"]').first()).toHaveText(meridiem);
  }
  for(const [slot,hour] of [["sunrise",6],["sun2",12],["sunset",19],["moonrise",22],["moonset",3]]){
   const icon=chart.locator('svg.chart-symbol-global[data-symbol-slot="'+slot+'"]');
