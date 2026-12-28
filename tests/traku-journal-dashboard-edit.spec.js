@@ -160,11 +160,12 @@ test("Swipe Indicator exposes Font and Opacity controls and applies them to the 
  await page.evaluate(()=>{S.ui.col.jhint="#E63946";S.ui.opacity.jhint=35;S.ui.fonts.jhint=FONT_OPTIONS[1];applyUI();openJournal(key(new Date()),false)});
  const hint=page.locator("#journalSwipeHint"),symbol=hint.locator(".jswipe-symbol");
  await expect(symbol).toHaveCount(1);
+ const expectedFont=await page.evaluate(()=>FONT_OPTIONS[1]);
  const styles=await hint.evaluate(el=>({text:getComputedStyle(el).color,symbol:getComputedStyle(el.querySelector(".jswipe-symbol")).backgroundColor,labelFont:getComputedStyle(el.querySelector(".jswipe-label")).fontFamily,symbolFont:getComputedStyle(el.querySelector(".jswipe-symbol")).fontFamily}));
  expect(styles.text).not.toBe("rgb(230, 57, 70)");
  expect(styles.symbol).toBe(styles.text);
- expect(styles.labelFont).toContain(FONT_OPTIONS[1]);
- expect(styles.symbolFont).not.toContain(FONT_OPTIONS[1]);
+ expect(styles.labelFont).toContain(expectedFont);
+ expect(styles.symbolFont).not.toContain(expectedFont);
 });
 
 test("Journal summary card keeps comfortable size and spacing below the clock",async({page})=>{
