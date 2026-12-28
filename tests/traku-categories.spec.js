@@ -64,6 +64,11 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await row.locator("#pkCC").dispatchEvent("change");
  await row.locator("[data-cat-edit-cancel]").click();
  await expect.poll(()=>page.evaluate(()=>S.cats.find(c=>c.id==="deen").col)).toBe("#123456");
+ await row.locator('[data-cat-action="color"]').click();
+ await row.locator("#pkCC").fill("#fedcba");
+ await row.locator("#pkCC").dispatchEvent("change");
+ await row.locator("[data-cat-edit-save]").click();
+ await expect.poll(()=>page.evaluate(()=>S.cats.find(c=>c.id==="deen").col.toLowerCase())).toBe("#fedcba");
  await row.locator('[data-cat-action="delete"]').click();
  await expect(row.locator(".category-delete-warning p")).toHaveText("Are you sure? This can't be undone.");
  await row.locator("[data-cat-delete-no]").click();
