@@ -269,9 +269,10 @@ const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
 }).join("\n");
 const hcfFont=FONT_OPTIONS.includes(u.fonts.hcf)?u.fonts.hcf:"Plus Jakarta Sans",hcfScale=FONT_NORMALIZATION[hcfFont]||1;
 const settingsFont=FONT_OPTIONS.includes(u.fonts.settings)?u.fonts.settings:"Plus Jakarta Sans";
+const defaultItemFont=FONT_OPTIONS.includes(u.fonts.sit)?u.fonts.sit:settingsFont;
 r.setProperty("--time-picker-font",'"'+(FONT_OPTIONS.includes(u.fonts.timePicker)?u.fonts.timePicker:settingsFont)+'",system-ui,sans-serif');
 const indicatorFont=FONT_OPTIONS.includes(u.fonts.nm)?u.fonts.nm:"Plus Jakarta Sans";
- fs.textContent=fontRules+`.cindicator-label{font-family:"${indicatorFont}",system-ui,sans-serif!important}\n
+ fs.textContent=fontRules+`.cindicator-label{font-family:"${indicatorFont}",system-ui,sans-serif!important}\n#sh .habit-delete-warning>.reset-confirm-warning,#sh .habit-delete-warning .confirm-button{font-family:"${defaultItemFont}",system-ui,sans-serif!important}\n
 #eventSheet #eventSheetTitle,#eventSheet .event-repeat-row{font-size:var(--s-sit,14px)!important;color:var(--c-sit,var(--ink))!important}
 #eventSheet .event-repeat-row[aria-pressed=true],#eventSheet .event-repeat-options button[aria-pressed=true],#eventCategoryChoices .event-category-choice[aria-pressed=true] span{color:var(--c-selectedItem,var(--ink))!important;font-weight:800!important}
 .sb small{font-size:calc(var(--s-hcf,13px)*.58*${hcfScale})!important}
