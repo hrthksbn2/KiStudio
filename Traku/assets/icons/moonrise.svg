@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150.25 160.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <rect class="cls-1" x="40.12" y=".12" width="90" height="10"/>
+      <g>
+        <rect class="cls-1" x="30.12" y="10.12" width="10" height="10"/>
+        <polygon class="cls-1" points="150.12 20.12 150.12 30.12 100.12 30.12 100.12 20.12 130.12 20.12 130.12 10.12 140.12 10.12 140.12 20.12 150.12 20.12"/>
+      </g>
+      <rect class="cls-1" x="20.12" y="20.12" width="10" height="10"/>
+      <g>
+        <rect class="cls-1" x="10.12" y="30.12" width="10" height="10"/>
+        <rect class="cls-1" x="90.12" y="30.12" width="10" height="10"/>
+      </g>
+      <rect class="cls-1" x="80.12" y="40.12" width="10" height="10"/>
+      <rect class="cls-1" x="70.12" y="50.12" width="10" height="60"/>
+      <g>
+        <rect class="cls-1" x=".12" y="40.12" width="10" height="80"/>
+        <rect class="cls-1" x="80.12" y="110.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="10.12" y="120.12" width="10" height="10"/>
+        <rect class="cls-1" x="90.12" y="120.12" width="10" height="10"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="20.12" y="130.12" width="10" height="10"/>
+        <polygon class="cls-1" points="150.12 130.12 150.12 140.12 140.12 140.12 140.12 150.12 130.12 150.12 130.12 140.12 100.12 140.12 100.12 130.12 150.12 130.12"/>
+      </g>
+      <rect class="cls-1" x="30.12" y="140.12" width="10" height="10"/>
+      <rect class="cls-1" x="40.12" y="150.12" width="90" height="10"/>
+    </g>
+  </g>
+</svg>

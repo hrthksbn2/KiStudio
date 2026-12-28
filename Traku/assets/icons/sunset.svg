@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200.25 200.25">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-1" d="m.12.12v180h50v-30h10v-10h10v-10h10v-10h40v10h10v10h10v10h10v30h50V.12H.12Zm40,170H10.12v-10h20v-10h10v20Zm20-50h-10v10h-20v-20h-10v-20h20v10h20v20Zm60-10h-40v-20h10v-20h10v10h10v20h10v10Zm20,10v-20h20v-10h20v20h-10v20h-20v-10h-10Zm50,50h-30v-20h10v10h20v10Z"/>
+      <rect class="cls-1" x=".12" y="190.12" width="200" height="10"/>
+    </g>
+  </g>
+</svg>
