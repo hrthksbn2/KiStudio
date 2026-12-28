@@ -2333,3 +2333,12 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 #journalPage .jsummary>div{gap:4px!important;min-width:0!important}
 #journalPage #journalSwipeHint{margin-top:8px!important}
 @media(max-height:700px){#journalPage .jsummary{min-height:52px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{gap:3px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
+
+
+/* Journal summary card: distribute its two text lines evenly between equal top and bottom insets. */
+#journalPage .jsummary{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;min-height:64px!important;margin-top:12px!important;padding:10px 14px!important;gap:10px!important;box-sizing:border-box!important}
+#journalPage .jsummary>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;min-width:0!important;min-height:42px!important}
+#journalPage #journalSwipeHint{margin-top:8px!important}
+@media(max-height:700px){#journalPage .jsummary{min-height:60px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{min-height:42px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
+/* Make the two requested Swipe Indicator controls explicit and readable in its expanded settings row. */
+#ss #sb #r-jhint .setting-mini-font .setting-open,#ss #sb #r-jhint .setting-mini-opacity .setting-open{display:flex!important;justify-content:flex-start!important;min-width:64px!important;font-size:var(--s-sit,14px)!important}
