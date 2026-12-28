@@ -99,23 +99,29 @@ test("Uploaded sunrise, sun2, sunset, moonrise and moonset SVGs render in the sl
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
-  document.documentElement.style.setProperty("--c-symbolGeneral","#e34a72");
   document.documentElement.style.setProperty("--c-tw","#2c7be5");
   setPage("dash");
+  document.documentElement.style.setProperty("--c-symbolGeneral","#e34a72");
  });
  const chart=page.locator(".sleep-chart");
- const expected=[["sunrise","sunrise.svg"],["sun2","sun2.svg"],["sunset","sunset.svg"],["moonrise","moonrise.svg"],["moonset","moonset.svg"]];
- for(const [slot,file] of expected){
+ const expected=[["sunrise","sunrise.svg",6,"6"],["sun2","sun2.svg",12,"12"],["sunset","sunset.svg",19,"7"],["moonrise","moonrise.svg",22,"10"],["moonset","moonset.svg",3,"3"]];
+ for(const [slot,file,hour,label] of expected){
   const icon=chart.locator('svg.chart-symbol-global[data-symbol-slot="'+slot+'"]');
   await expect(icon).toHaveCount(1);
   const result=await icon.evaluate(el=>{
    const image=el.querySelector("mask image"),rect=el.querySelector("rect"),b=el.getBoundingClientRect();
-   return {href:image?.getAttribute("href"),fill:getComputedStyle(rect).fill,width:b.width,height:b.height};
+   return {href:image?.getAttribute("href"),fill:getComputedStyle(rect).fill,width:b.width,height:b.height,hour:Number(el.getAttribute("data-hour")),centerY:Number(el.getAttribute("y"))+4.5,gridY:Number(el.getAttribute("data-grid-y"))};
   });
   expect(result.href).toContain(file+"?v=409");
   expect(result.fill).toBe("rgb(227, 74, 114)");
   expect(result.width).toBeGreaterThan(0);
   expect(result.height).toBeGreaterThan(0);
+  expect(result.hour).toBe(hour);
+  expect(result.centerY).toBeCloseTo(result.gridY,4);
+  const grid=chart.locator('line[data-hour-grid="'+hour+'"]');
+  await expect(grid).toHaveCount(1);
+  expect(Number(await grid.getAttribute("y1"))).toBeCloseTo(result.centerY,4);
+  await expect(chart.locator('text[data-hour-label="'+hour+'"]')).toHaveText(label);
  }
  const sw=await page.request.get("/Traku/sw.js");
  const cache=await sw.text();
