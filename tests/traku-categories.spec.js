@@ -11,7 +11,9 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toBeVisible();
  await page.locator("#catPromptChoices [data-assign-cat='deen']").click();
  const chooserPreview=await page.locator("#catPromptChoices .category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
- expect(chooserPreview).toEqual({width:12,height:12});\n await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-expanded/);\n const editBorder=await page.locator("[data-cat-prompt-edit='deen']").evaluate(n=>getComputedStyle(n).borderTopWidth);
+ expect(chooserPreview).toEqual({width:12,height:12});
+ await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-expanded/);
+ const editBorder=await page.locator("[data-cat-prompt-edit='deen']").evaluate(n=>getComputedStyle(n).borderTopWidth);
  expect(editBorder).toBe("0px");
  await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
