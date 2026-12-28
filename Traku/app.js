@@ -734,7 +734,7 @@ function clearTime(){
 /* 09 — Dashboard, charts and analytics */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0,dashOrgOn=false,dashDraftOrder=null;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
-function dashCardOrder(){const saved=Array.isArray(S.ui&&S.ui.dashOrder)?S.ui.dashOrder.filter(id=>DASH_CARD_IDS.includes(id)):[];return [...saved,...DASH_CARD_IDS.filter(id=>!saved.includes(id))]}
+function dashCardOrder(){const saved=Array.isArray(S.ui&&S.ui.dashOrder)?[...new Set(S.ui.dashOrder.filter(id=>DASH_CARD_IDS.includes(id)))]:[];return [...saved,...DASH_CARD_IDS.filter(id=>!saved.includes(id))]}
 function moveDashCard(id,direction){if(!dashDraftOrder)return;const from=dashDraftOrder.indexOf(id),to=from+(direction==="up"?-1:1);if(from<0||to<0||to>=dashDraftOrder.length)return;[dashDraftOrder[from],dashDraftOrder[to]]=[dashDraftOrder[to],dashDraftOrder[from]];renderDash()}
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
