@@ -27,9 +27,9 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
  fs.mkdirSync("test-results/ui-audit",{recursive:true});
  await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
- const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect(),p=n.querySelector(".category-settings-preview").getBoundingClientRect();return {editRight:e.right,previewLeft:p.left,editY:e.y,previewY:p.y}});
+ const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect(),p=n.querySelector(".category-settings-preview").getBoundingClientRect();return {editRight:e.right,previewLeft:p.left,editCenterY:e.y+e.height/2,previewCenterY:p.y+p.height/2}});
  expect(chooserGeometry.editRight).toBeLessThanOrEqual(chooserGeometry.previewLeft);
- expect(Math.abs((chooserGeometry.editY+6)-(chooserGeometry.previewY+6))).toBeLessThan(2);
+ expect(Math.abs(chooserGeometry.editCenterY-chooserGeometry.previewCenterY)).toBeLessThan(2);
  expect(chooserPreview).toEqual({width:12,height:12});
  await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
