@@ -35,7 +35,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  expect(Math.abs(chooserGeometry.editCenterY-chooserGeometry.previewCenterY)).toBeLessThan(2);
  expect(chooserPreview).toEqual({width:12,height:12});
  await page.locator("[data-cat-prompt-edit='deen']").click();
- await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
+ await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Rename category");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
  const placeholderFont=await page.evaluate(()=>{const f=FONT_OPTIONS.includes("Square")?"Square":FONT_OPTIONS[0];S.ui.fonts.placeholderText=f;applyUI();return f});
  const pickerFonts=await page.locator("#catPrompt").evaluate(n=>({label:getComputedStyle(n.querySelector(".pk-label")).fontFamily,sheet:getComputedStyle(n.querySelector(".sheet")).fontFamily,placeholder:getComputedStyle(n.querySelector("#catPromptInput"),"::placeholder").fontFamily,border:getComputedStyle(n.querySelector("#catPromptInput")).borderTopWidth,borderStyle:getComputedStyle(n.querySelector("#catPromptInput")).borderTopStyle,actions:[...n.querySelectorAll("#pk .pk-actions>*")].map(b=>({y:b.getBoundingClientRect().y,border:getComputedStyle(b).borderTopWidth}))}));
@@ -52,7 +52,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.locator("#catPromptChoices [data-cat-prompt-save]").click();
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toContainText("Faith");
  await page.locator("[data-cat-add-toggle]").click();
- await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
+ await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","New category name");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
  await page.locator("#catPromptInput").fill("Work");
  await page.locator("#catPrompt #pkCC").fill("#abcdef");
@@ -67,6 +67,8 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  expect(saved.cats).toContainEqual({n:"Faith",col:"#123456"});
  expect(saved.cats.find(c=>c.n==="Work").col.toLowerCase()).toBe("#abcdef");
  expect(saved.habits).toEqual([{n:"Morning Walk",cat:saved.workId}]);
+ await page.evaluate(()=>openSheet(S.habits[0].id));
+ await expect(page.locator("#in")).toHaveAttribute("placeholder","Rename habit");
  expect(errors).toEqual([]);
 });
 
@@ -103,7 +105,7 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await expect(row.locator(".category-default-item")).toHaveCSS("color","rgb(255, 136, 0)");
  await page.screenshot({path:"test-results/ui-audit/mobile-settings-categories-expanded.png"});
  await row.locator('[data-cat-action="rename"]').click();
- await expect(row.locator("#categoryRenameName")).toHaveAttribute("placeholder","Placeholder");
+ await expect(row.locator("#categoryRenameName")).toHaveAttribute("placeholder","Rename category");
  await expect(row.locator("[data-cat-edit-cancel]")).toBeVisible();
  await expect(row.locator("[data-cat-edit-save]")).toBeVisible();
  await row.locator("#categoryRenameName").fill("Faith");
