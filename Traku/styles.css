@@ -1592,22 +1592,21 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
 
 
-/* Layout correction: keep every subsetting control beside its parent item. */
+/* Restore the standard vertical subsetting list for all settings except Saved Themes. */
 #ss #sb .setting-list-row.has-subsettings{
- display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
- align-items:center!important;justify-content:flex-start!important;gap:6px 10px!important;
- overflow:visible!important;
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+ align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-name{
- order:0!important;flex:1 1 100%!important;width:100%!important;
+ order:0!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{
- order:1!important;display:inline-flex!important;flex:0 0 auto!important;
- width:auto!important;max-width:100%!important;align-items:center!important;
- padding:0!important;margin:0!important;
+ order:1!important;display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ align-items:center!important;padding:0 0 0 23px!important;margin:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
- order:2!important;flex:0 0 100%!important;width:100%!important;
+ order:2!important;display:block!important;flex:0 0 auto!important;width:100%!important;
  min-width:0!important;margin:4px 0 0!important;
 }
 /* Unselected confirmation and subsetting controls follow Default Item. */
