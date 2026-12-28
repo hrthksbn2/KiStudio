@@ -55,7 +55,7 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await expect(row.locator("[data-cat-edit-save]")).toBeVisible();
  await row.locator("#categoryRenameName").fill("Faith");
  await row.locator("[data-cat-edit-save]").click();
- await expect(row.locator(".category-default-item")).toHaveText("Faith");
+ await expect(row.locator(".category-default-item .element-label-text")).toHaveText("Faith");
  await row.locator('[data-cat-action="color"]').click();
  await expect(row.locator("#pk .hue")).toBeVisible();
  await expect(row.locator("[data-cat-edit-cancel]")).toBeVisible();
