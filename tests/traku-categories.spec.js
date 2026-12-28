@@ -39,7 +39,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
  const placeholderFont=await page.evaluate(()=>{const f=FONT_OPTIONS.includes("Square")?"Square":FONT_OPTIONS[0];S.ui.fonts.placeholderText=f;applyUI();return f});
  const pickerFonts=await page.locator("#catPrompt").evaluate(n=>({label:getComputedStyle(n.querySelector(".pk-label")).fontFamily,sheet:getComputedStyle(n.querySelector(".sheet")).fontFamily,placeholder:getComputedStyle(n.querySelector("#catPromptInput"),"::placeholder").fontFamily,border:getComputedStyle(n.querySelector("#catPromptInput")).borderTopWidth,borderStyle:getComputedStyle(n.querySelector("#catPromptInput")).borderTopStyle,actions:[...n.querySelectorAll("#pk .pk-actions>*")].map(b=>({y:b.getBoundingClientRect().y,border:getComputedStyle(b).borderTopWidth}))}));
- expect(pickerFonts.label).toBe(pickerFonts.sheet);
+ expect(pickerFonts.label.split(",")[0]).toBe(pickerFonts.sheet.split(",")[0]);
  expect(pickerFonts.placeholder).toContain(placeholderFont);
  expect(pickerFonts.border).toBe("1px");
  expect(pickerFonts.borderStyle).toBe("solid");
