@@ -130,7 +130,7 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
 
 test("Swipe Indicator subsettings list includes both Font and Opacity",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","journal","el:jhint"];renderSet();});
+ await page.evaluate(()=>{setStack=["ui","pages","journal","el:jhint"];renderSet();document.querySelector("#ss").hidden=false;});
  const options=page.locator("#ss #sb .nr");
  await expect(options.filter({hasText:/^Font$/})).toHaveCount(1);
  await expect(options.filter({hasText:/^Opacity$/})).toHaveCount(1);
