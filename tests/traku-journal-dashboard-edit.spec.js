@@ -142,7 +142,7 @@ test("Swipe Indicator subsettings list includes both Font and Opacity",async({pa
 
 test("Swipe Indicator exposes Font and Opacity controls and applies them to the correct elements",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();});
+ await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;});
  const row=page.locator("#r-jhint");
  await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
  await row.locator(".setting-layer-toggle").click();
