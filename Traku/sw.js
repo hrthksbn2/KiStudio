@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v465";
+const CACHE_NAME = "traku-pages-v466";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -70,7 +70,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const oldCaches = (await caches.keys()).filter(
-      name => name.startsWith("traku-pages-") && name !== CACHE_NAME
+      name => name.startsWith("traku-") && name !== CACHE_NAME
     );
     await Promise.all(oldCaches.map(name => caches.delete(name)));
     await self.clients.claim();
