@@ -9,7 +9,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  });
  await expect(page.locator("#catPrompt")).toBeVisible();
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toBeVisible();
- await page.locator("[data-cat-prompt-edit='deen']").click();
+ await page.locator("#catPromptChoices [data-assign-cat='deen']").click();\n await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-expanded/);\n await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
  await page.locator("#catPromptInput").fill("Faith");
