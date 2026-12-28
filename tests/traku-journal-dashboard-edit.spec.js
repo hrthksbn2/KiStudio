@@ -17,12 +17,18 @@ async function holdSelect(page,choice){
 
 test("Journal swipe hint keeps Yesterday and Tomorrow beside a text-sized symbol",async({page})=>{
  await page.goto("/Traku/index.html");
+ await expect(page.locator("#obar")).toBeHidden();
+ await expect(page.locator("#obar .confirm-button")).toHaveCount(2);
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const hint=page.locator("#journalSwipeHint");
  await expect(hint.locator(".jswipe-label")).toHaveText(["YESTERDAY","TOMORROW"]);
  await expect(hint.locator("img")).toHaveAttribute("src",/swipe\\.svg\\?v=457$/);
- const sizes=await hint.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),image:parseFloat(getComputedStyle(el.querySelector("img")).height)}));
+ const sizes=await hint.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),image:parseFloat(getComputedStyle(el.querySelector("img")).height),columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,labels:[...el.querySelectorAll(".jswipe-label")].map(x=>({width:x.getBoundingClientRect().width,center:x.getBoundingClientRect().left+x.getBoundingClientRect().width/2})),iconCenter:el.querySelector("img").getBoundingClientRect().left+el.querySelector("img").getBoundingClientRect().width/2,containerCenter:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2}));
  expect(sizes.image).toBeCloseTo(sizes.font,0);
+ expect(sizes.columns).toBe(3);
+ expect(sizes.labels[0].center).toBeLessThan(sizes.iconCenter);
+ expect(sizes.labels[1].center).toBeGreaterThan(sizes.iconCenter);
+ expect(sizes.iconCenter).toBeCloseTo(sizes.containerCenter,0);
  await expect(hint).not.toContainText("SWIPE");
 });
 
