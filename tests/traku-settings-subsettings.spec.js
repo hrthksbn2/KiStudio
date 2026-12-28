@@ -29,7 +29,7 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
     assert(getComputedStyle(panel).alignSelf==="stretch","Inline panel not stretched full width: "+id+" / "+spec.inline);
     assert(panel.getBoundingClientRect().width>row.getBoundingClientRect().width*.85,"Inline panel width too narrow: "+id+" / "+spec.inline);
     if(spec.inline.endsWith(":font"))assert(panel.querySelectorAll(".font-preview").length>5,"Font options missing: "+id);
-    if(spec.inline==="tk:type")assert(panel.querySelectorAll("[data-ts]").length===5,"Tick Type choices changed");
+    if(spec.inline==="tk:shape")assert(panel.querySelectorAll("[data-ts]").length===5,"Tick Type choices changed");
     if(spec.inline==="tk:animation")assert(panel.querySelectorAll("[data-tick-animation]").length===2,"Tick Animation choices changed");
     if(spec.inline.endsWith(":size")||spec.inline.endsWith(":opacity"))assert(!!panel.querySelector('input[type="range"]'),"Slider missing: "+id+" / "+spec.inline);
    }
@@ -73,11 +73,11 @@ test("Every settings item has one exclusive row and inline subsettings",async({p
  expect(result.sections).toBe(11);expect(errors).toEqual([]);
 });
 
-test("Tick subsettings retain all original Type and Animation choices",async({page})=>{
+test("Tick subsettings retain all original Shape and Animation choices",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["home:table"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const row=page.locator("#r-tk");await row.locator(".setting-layer-toggle").click();
- await row.locator('[data-inline-setting="tk:type"]').click();await expect(row.locator(".tick-shapes [data-ts]")).toHaveCount(5);
+ await row.locator('[data-inline-setting="tk:shape"]').click();await expect(row.locator(".tick-shapes [data-ts]")).toHaveCount(5);
  await row.locator('[data-ts="square"]').click();await expect.poll(()=>page.evaluate(()=>S.ui.tick)).toBe("square");
  await row.locator('[data-inline-setting="tk:animation"]').click();await expect(row.locator(".tick-animation-options [data-tick-animation]")).toHaveCount(2);
  await row.locator('[data-tick-animation="light"]').click();await expect.poll(()=>page.evaluate(()=>S.ui.tickAnimation)).toBe("light");
@@ -169,4 +169,33 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
  expect(result.darkOnLight).toBe("#123456");
  expect(result.tableSize).toBe("24px");
  expect(result.tableColor).toContain("#654321");
+});
+
+test("All visible subsettings follow the global Color, Font, Size, Opacity, Thickness, Shape, Animation order",async({page})=>{
+ await page.goto("/Traku/index.html");
+ const result=await page.evaluate(()=>{
+  const sections=["home:header","home:table","home:bar","dash","dash:cards","dash:graph","dash:list","journal","calendar","calendar:tag","settings"];
+  const order=["Color","Font","Size","Opacity","Thickness","Shape","Animation"];
+  const violations=[];
+  for(const section of sections){
+   setStack=[section];expandedSettingRow=null;activeInlineSetting=null;renderSet();
+   for(const row of document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings")){
+    const labels=[...row.querySelectorAll(":scope > .setting-mini")].map(group=>{
+     const button=group.querySelector(".setting-open");
+     return button?.getAttribute("aria-label")||"";
+    }).filter(label=>order.includes(label));
+    const positions=labels.map(label=>order.indexOf(label));
+    if(positions.some((value,index)=>index>0&&value<positions[index-1]))violations.push({section,row:row.id,labels});
+   }
+  }
+  setStack=["home:table"];expandedSettingRow=null;activeInlineSetting=null;renderSet();
+  const tick=document.querySelector("#r-tk");
+  const tickOrder=[...tick.querySelectorAll(":scope > .setting-mini")].map(group=>group.querySelector(".setting-open")?.getAttribute("aria-label")).filter(label=>order.includes(label));
+  const line=document.querySelector("#r-ln");
+  const lineOrder=line?[...line.querySelectorAll(":scope > .setting-mini")].map(group=>group.querySelector(".setting-open")?.getAttribute("aria-label")).filter(label=>order.includes(label)):[];
+  return {violations,tickOrder,lineOrder};
+ });
+ expect(result.violations).toEqual([]);
+ expect(result.tickOrder).toEqual(["Color","Size","Opacity","Shape","Animation"]);
+ expect(result.lineOrder).toEqual(["Color","Opacity","Thickness"]);
 });
