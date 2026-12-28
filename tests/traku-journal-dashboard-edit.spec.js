@@ -48,9 +48,7 @@ test("Dashboard cards can be reordered, saved and cancelled",async({page})=>{
  await expect(page.locator("#dash .fc")).toHaveCount(18);
  await holdSelect(page,"organize");
  await expect(page.locator("#dash .dash-card-handle")).toHaveCount(18);
- await page.locator("#dash .dash-card-handle").first().dispatchEvent("pointerdown",{pointerId:77,pointerType:"mouse",button:0,clientX:20,clientY:20});
- await page.waitForTimeout(240);
- await page.evaluate(()=>finishDashCardDrag());
+ await page.evaluate(()=>{const cards=[...document.querySelectorAll("#dash [data-dash-card]")],a=cards[0],b=cards[1],r=a.getBoundingClientRect(),q=b.getBoundingClientRect();startDashCardDrag(a,77,r.left+r.width/2,r.top+r.height/2);moveDashCardDrag(q.left+q.width/2,q.top+q.height*.8);finishDashCardDrag()});
  await page.locator("#dash [data-dash-save]").click();
  expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
  expect(await page.locator("#dash .fc").first().getAttribute("data-dash-card")).toBe("p2");
@@ -99,7 +97,8 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  await expect(page.locator("#sh .acts button").nth(0)).toHaveAttribute("id","shCancel");
  await expect(page.locator("#sh .acts button").nth(1)).toHaveAttribute("id","dl");
  await expect(page.locator("#sh .acts button").nth(2)).toHaveAttribute("id","sv");
- await expect(page.locator("#sv")).toHaveCSS("color",await page.locator("#sh #cl").evaluate(el=>getComputedStyle(el).color));
+ await expect(page.locator("#sv")).toHaveCSS("color",await page.locator("#v .default-time-row .tl").evaluate(el=>getComputedStyle(el).color));
+ await expect(page.locator("#sv")).toHaveCSS("font-size",await page.locator("#v .default-time-row .tl").evaluate(el=>getComputedStyle(el).fontSize));
  await page.locator("#dl").click();
  await expect(page.locator("#deleteWarning")).toBeVisible();
  await expect(page.locator("#deleteWarningText")).toHaveText("Are you sure?");
