@@ -137,7 +137,7 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await page.locator("#rs").click();
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
  await expect(page.locator("#ss .reset-confirm-warning")).toHaveCSS("text-align","center");
- await expect(page.locator("#ss .reset-confirm-row")).toHaveCSS("display","grid");
+ await expect(page.locator("#ss .reset-confirm-row")).toHaveCSS("display","flex");
  const resetActions=await page.locator("#ss .reset-confirm-row").boundingBox();
  expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
  const resetButtons=await Promise.all(["[data-reset-cancel]","[data-reset-next]"].map(sel=>page.locator(sel).boundingBox()));
@@ -339,7 +339,7 @@ test("Journal swipe indicator remains visible below the compact wake/sleep card"
  await expect(hint).toBeVisible();
  const symbol=hint.locator(".jswipe-symbol");
  await expect(symbol).toBeVisible();
- await expect(symbol).toHaveCSS("-webkit-mask-image",/swipe\\.svg\\?v=457/);
+ await expect(symbol).toHaveCSS("-webkit-mask-image",/swipe\.svg\?v=457/);
  await expect(hint.locator(".jswipe-label")).toHaveCount(2);
  await expect(hint).toHaveText("YESTERDAYTOMORROW");
  const geometry=await hint.evaluate(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {top:r.top,bottom:r.bottom,position:s.position,display:s.display,visibility:s.visibility,opacity:s.opacity}});
