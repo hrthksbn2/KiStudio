@@ -744,7 +744,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 html.org #tw{max-height:none;overflow:auto}
 
 /* Shared confirmation controls: Organize and edited past journals. */
-.confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:#222!important;color:var(--c-selectedItem,#fff)!important;font-family:"Symtext",sans-serif!important;font-size:12px!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
+.confirm-button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;height:40px!important;min-height:40px!important;min-width:0!important;padding:0 6px!important;border:0!important;border-radius:999px!important;box-shadow:none!important;background:#222!important;color:var(--c-sit,var(--ink))!important;font-family:"Symtext",sans-serif!important;font-size:12px!important;font-style:normal!important;font-weight:400!important;line-height:1.2!important;letter-spacing:0!important;text-decoration:none!important;text-transform:none!important;-webkit-text-fill-color:currentColor!important;opacity:1!important;cursor:pointer!important;white-space:nowrap!important}
 .confirm-button .action-arrow{font-family:"Symtext",sans-serif!important;font-size:inherit!important;font-weight:400!important;line-height:1!important;letter-spacing:0!important}
 .confirm-button:disabled{cursor:not-allowed!important}
 #journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,32px);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
@@ -1934,11 +1934,25 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #sh #dl .traku-action-icon{width:19px!important;height:19px!important;flex:0 0 19px!important}
 #sh #dl.delete-armed{color:var(--c-selectedItem,var(--ink))!important}
 
-/* Dashboard card organizer is entered from the shared Home popup bubble. */
-#dash .fc.is-organizing{position:relative;padding-top:34px;outline:1px dashed var(--c-sln,var(--line));outline-offset:-2px}
-#dash .dash-card-move{position:absolute;top:6px;right:7px;display:flex;gap:5px}
-#dash .dash-card-move button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--c-sln,var(--line));border-radius:5px;background:transparent;color:var(--c-sit,var(--ink));font-size:15px;line-height:1}
-#dash .dash-card-move button:disabled{opacity:.2}
+/* Dashboard card organizer: minimal three-line handle and floating drag. */
+#dash .fc.is-organizing{position:relative;outline:0!important;border:0!important}
+#dash .dash-card-handle{position:absolute;top:7px;right:7px;z-index:2;display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:transparent;color:var(--c-sit,var(--ink));touch-action:none;cursor:grab}
+#dash .dash-card-handle .organize-icon{display:block;width:16px;height:16px}
+#dash .fc.is-organizing{padding-right:25px}
+#dash .fc.dash-card-dragging{transform:scale(1.04);box-shadow:0 12px 28px rgba(0,0,0,.18);z-index:40}
+#dash .fc.dash-card-placeholder{visibility:hidden;pointer-events:none;box-shadow:none!important;border:0!important}
+#dash .fcg [data-dash-card]{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-action:none}
+#sh .acts{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:clamp(10px,4vw,20px)!important}
+#sh .acts>button{flex:1 1 0!important;min-width:0!important;width:auto!important}
+#sh #shCancel,#sh #dl{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
+#sh #sv{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
+#sh .habit-delete-warning{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 0;border-top:1px solid var(--c-sln,var(--line));color:var(--c-rl,var(--ink));font:inherit;font-size:var(--s-rl,14px)}
+#sh .habit-delete-warning[hidden]{display:none!important}
+#sh .habit-delete-warning>div{display:flex;gap:18px}
+#sh .habit-warning-action{border:0;background:transparent;padding:6px 8px;color:var(--c-rl,var(--ink));font:inherit;font-size:inherit;cursor:pointer}
+#sh .habit-warning-action:active{color:var(--c-selectedItem,var(--ink))}
+
 
 #sh #cp .edit-category-add::before{content:">";display:grid;place-items:center;flex:0 0 12px;width:12px;height:12px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:13px}
 
