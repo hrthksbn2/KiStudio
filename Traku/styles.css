@@ -1720,3 +1720,5 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-subsetting-buttons>.theme-action-text{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:34px!important;height:auto!important;margin:0!important;padding:5px 0!important;box-sizing:border-box!important}
 
 #ss #sb .category-settings-row.is-expanded .category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
+
+#catPrompt .category-choice-row.is-selected .category-choice-name .element-label-arrow{transform:rotate(90deg)!important}
