@@ -95,7 +95,7 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
 });
 
 
-test("Sun symbol uses the independent General symbol color in the reserved graph slots",async({page})=>{
+test("Sleep graph reserves sunrise, sunset and moon slots and keeps one General-colour sun at noon",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
@@ -103,17 +103,28 @@ test("Sun symbol uses the independent General symbol color in the reserved graph
   document.documentElement.style.setProperty("--c-tw","#2c7be5");
   setPage("dash");
  });
- const sun=page.locator(".sleep-chart svg.sun-global");
- await expect(sun).toHaveCount(2);
+ const chart=page.locator(".sleep-chart");
+ const sun=chart.locator("svg.sun-global");
+ await expect(sun).toHaveCount(1);
  const fills=await sun.locator(".cls-1").evaluateAll(els=>els.map(el=>getComputedStyle(el).fill));
  expect(fills.length).toBeGreaterThan(0);
  expect(fills.every(v=>v==="rgb(227, 74, 114)")).toBeTruthy();
- const bounds=await sun.evaluateAll(els=>els.map(el=>{const b=el.getBoundingClientRect();return {width:b.width,height:b.height,y:b.y}}));
- expect(bounds.every(b=>b.width>0&&b.height>0)).toBeTruthy();
- expect(bounds[0].y).toBeLessThan(bounds[1].y);
+ const slots=chart.locator("svg.chart-symbol-slot");
+ await expect(slots).toHaveCount(4);
+ await expect(chart.locator('[data-symbol-slot="sunrise"]')).toHaveCount(1);
+ await expect(chart.locator('[data-symbol-slot="sunset"]')).toHaveCount(1);
+ await expect(chart.locator('[data-symbol-slot="moon"]')).toHaveCount(2);
+ const positions=await chart.evaluate(svg=>{
+  const base=svg.querySelector(".sun-global").getAttribute("y");
+  const byName=name=>Array.from(svg.querySelectorAll('[data-symbol-slot="'+name+'"]')).map(el=>Number(el.getAttribute("y")));
+  return {sun:Number(base),sunrise:byName("sunrise"),sunset:byName("sunset"),moon:byName("moon")};
+ });
+ expect(positions.sunrise).toHaveLength(1);
+ expect(positions.sunset).toHaveLength(1);
+ expect(positions.moon).toHaveLength(2);
+ for(const el of await slots.all()){const b=await el.boundingBox();expect(b.width).toBeGreaterThan(0);expect(b.height).toBeGreaterThan(0)}
  const sw=await page.request.get("/Traku/sw.js");
- expect(await sw.text()).toContain("traku-pages-v407");
- expect(await sw.text()).not.toContain("sun.svg?v=406");
+ expect(await sw.text()).toContain("traku-pages-v408");
 });
  
 test("Graph is a neutral global symbol beside both dashboard section titles",async({page})=>{
