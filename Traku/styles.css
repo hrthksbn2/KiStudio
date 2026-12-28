@@ -2105,3 +2105,20 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
  .confirm-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%!important;gap:8px!important}
  .confirm-actions:has(> :nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* Enforce the same centered action geometry against older page-specific confirmation rules. */
+:is(#ss #sb .reset-confirm-actions,#sh .habit-delete-warning .reset-confirm-actions,.cevent-delete-warning .confirm-actions,.theme-action-confirm .confirm-actions,.theme-delete-confirm .confirm-actions,.category-chooser-actions.confirm-actions,.obar .obar-actions.confirm-actions,#journalConfirmBar.confirm-actions,#tsh .ts-actions.confirm-actions){
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,112px))!important;grid-auto-flow:column!important;
+ align-items:center!important;justify-content:center!important;justify-items:stretch!important;
+ gap:clamp(8px,3vw,16px)!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;
+}
+:is(#ss #sb .reset-confirm-actions,#sh .habit-delete-warning .reset-confirm-actions,.cevent-delete-warning .confirm-actions,.theme-action-confirm .confirm-actions,.theme-delete-confirm .confirm-actions,.category-chooser-actions.confirm-actions,.obar .obar-actions.confirm-actions,#journalConfirmBar.confirm-actions,#tsh .ts-actions.confirm-actions):has(> :nth-child(3)){
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:360px!important;
+}
+:is(#ss #sb .reset-confirm-actions,#sh .habit-delete-warning .reset-confirm-actions,.cevent-delete-warning .confirm-actions,.theme-action-confirm .confirm-actions,.theme-delete-confirm .confirm-actions,.category-chooser-actions.confirm-actions,.obar .obar-actions.confirm-actions,#journalConfirmBar.confirm-actions,#tsh .ts-actions.confirm-actions)>.confirm-button{
+ display:inline-flex!important;flex:none!important;justify-self:stretch!important;width:100%!important;max-width:112px!important;
+ min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;
+}
+:is(#ss #sb .reset-confirm-actions,#sh .habit-delete-warning .reset-confirm-actions,.cevent-delete-warning .confirm-actions,.theme-action-confirm .confirm-actions,.theme-delete-confirm .confirm-actions,.category-chooser-actions.confirm-actions,.obar .obar-actions.confirm-actions,#journalConfirmBar.confirm-actions,#tsh .ts-actions.confirm-actions):has(> :nth-child(3))>.confirm-button{max-width:none!important}
