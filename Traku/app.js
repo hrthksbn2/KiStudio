@@ -113,7 +113,7 @@ function render(){
   let pv=null;for(const h of hs){const sv=subSat(cat,h.sub);if(cat&&pv!==null&&sv!==pv)gb+=`<tr class="cs" style="--ck:${cat.col}"><th class="nm"></th><td colspan="${n}"></td></tr>`;pv=sv;let c="";
   for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d),on=done(h,k);
    c+=`<td class="${k===tk?"td ":""}${[0,6].includes(new Date(y,m,d).getDay())?"we":""}${d%7===0&&d<n?" wb":""}"><button class="c" data-t="${h.id}" data-k="${k}" aria-pressed="${on}" aria-label="${esc(h.n)}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${on?"•":""}</button></td>`}
-  gb+=`<tr data-hid="${h.id}" data-es="${sv}"${cat?` style="--ck:${mixc(cat.col,sv)}"`:""}><th scope="row" class="nm"><button type="button" data-edit="${h.id}" aria-label="Edit habit: ${esc(h.n)}"><span class="habit-name-text">${esc(h.n)}</span><span class="habit-edit-mark" aria-hidden="true"></span></button></th>${c}</tr>`}
+  gb+=`<tr data-hid="${h.id}" data-es="${sv}"${cat?` style="--ck:${mixc(cat.col,sv)}"`:""}><th scope="row" class="nm"><button type="button" data-edit="${h.id}" aria-label="Edit habit: ${esc(h.n)}"><span class="habit-name-text">${esc(h.n)}</span></button></th>${c}</tr>`}
   bd+=`<tbody class="grp" data-cid="${cat?cat.id:""}">${gb}</tbody>`}
  const bookIcon=`<span class="table-journal-icon" aria-hidden="true"></span>`;
  const pencilIcon=`<span class="table-write-icon" aria-hidden="true"></span>`;
@@ -337,7 +337,7 @@ function subUI(){
 const wdef=()=>lum(curHex("--bg"))>.4?47:56;
 const wLbl=(l,v)=>v<50?l.gd+" "+Math.round((50-v)*2)+"%":v>50?l.gl+" "+Math.round((v-50)*2)+"%":"0%";
 function addCat(){const n=$("#nci").value.trim();if(!n){$("#nci").focus();return}const c={id:uid(),n,col:CATCOL[S.cats.length%CATCOL.length]};S.cats.push(c);sCat=c.id;save();render();$("#nci").value="";$("#ncw").hidden=true;catChips();sSub=null;subUI()}
-function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" class="edit-category-item" data-cc="${c.id}" style="--ck:${c.col}" aria-pressed="${sCat===c.id}"><span class="edit-category-arrow" aria-hidden="true">›</span><span class="edit-category-label">${esc(c.n)}</span><i class="edit-category-color" aria-hidden="true"></i></button>`).join("")+`<button type="button" class="edit-category-add" data-nc="1"><span class="add2-inline-icon" aria-hidden="true"></span><span>${L().ac}</span></button>`}
+function catChips(){$("#cl").hidden=!S.cats.length;$("#cp").innerHTML=S.cats.map(c=>`<button type="button" class="edit-category-item" data-cc="${c.id}" aria-pressed="${sCat===c.id}"><span class="edit-category-arrow" aria-hidden="true">›</span><span class="edit-category-label">${esc(c.n)}</span></button>`).join("")+`<button type="button" class="edit-category-add" data-nc="1"><span class="add2-inline-icon" aria-hidden="true"></span><span>${L().ac}</span></button>`}
 function pickerBaseColor(k){
  const category=catOf(k);if(category)return category.col;
  const eventCategory=eventCategoryInfo(k);if(eventCategory)return eventCategoryColor(k,eventCategory.color);
@@ -845,8 +845,7 @@ function renderDash(){
  const byId=new Map(defs.map(x=>[x[0],x])),order=dashOrgOn&&dashDraftOrder?dashDraftOrder:dashCardOrder();
  const cards=order.map((id,index)=>{const d=byId.get(id);return d?card(...d,index):""}).join("");
  const sel=S.habits.find(h=>h.id===dashHabit);if(dashHabit&&!sel)dashHabit=null;
- const tools=dashOrgOn?`<div class="dash-organize-tools"><span>${l.og}</span><button type="button" data-dash-cancel="1">${l.cx}</button><button type="button" data-dash-save="1">${l.save}</button></div>`:`<div class="dash-organize-tools"><span></span><button type="button" data-dash-organize="1"><span class="organize-icon" aria-hidden="true"></span>${l.og}</button></div>`;
- $("#dash").innerHTML=`<div class="dwrap">${tools}<div class="fcg">${cards}</div>
+ $("#dash").innerHTML=`<div class="dwrap"><div class="fcg">${cards}</div>
  <p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.n_ws} · 40 ${S.lang==="ms"?"hari":"days"}</p>${sleepChartSVG()}
  <div class="fs drp"><p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.dtr} · ${sel?esc(sel.n):l.dall} · ${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}</p><button data-dr="cycle" aria-label="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}" title="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V5m-4 4 4-4 4 4M16 5v14m-4-4 4 4 4-4"/></svg></button></div>
  ${chartSVG(trendData(dashRange,sel?sel.id:null))}
@@ -1202,17 +1201,17 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const journalOpen=!$("#journalPage").hidden;
   const currentPage=journalOpen?"journal":pgN;
-  const choices=currentPage==="cal"?["settings","dashboard","journal"]:currentPage==="dash"?["settings","calendar","journal"]:currentPage==="journal"?["settings","dashboard","calendar"]:["settings","organize","journal","dashboard","calendar"];
+  const choices=currentPage==="cal"?["settings","dashboard","journal"]:currentPage==="dash"?["settings","organize","calendar","journal"]:currentPage==="journal"?["settings","dashboard","calendar"]:["settings","organize","journal","dashboard","calendar"];
   const crown=(ids)=>{const offsets=ids.length===5?[[-132,-48],[-66,-100],[0,-124],[66,-100],[132,-48]]:ids.length===3?[[-86,-70],[0,-116],[86,-70]]:[[-112,-58],[-42,-108],[42,-108],[112,-58]];const out={};ids.forEach((id,i)=>{const [dx,dy]=offsets[i];out[id]={x:clamp(ox+dx,34,innerWidth-34),y:clamp(oy+dy,34,innerHeight-34)}});return out};
   holdTargets=crown(choices);
   const iconClass={add:"add-icon",settings:"settings-icon",organize:"organize-icon",dashboard:"dashboard-icon",calendar:"calendar-icon",table:"home-icon",journal:"journal-icon"};
-  const labels={add:"Add Habit",settings:"Settings",organize:"Organize Table",dashboard:"Dashboard",calendar:"Calendar",table:"Table",journal:"Add Journal Today"};
+  const labels={add:"Add Habit",settings:"Settings",organize:currentPage==="dash"?"Organize Dashboard":"Organize Table",dashboard:"Dashboard",calendar:"Calendar",table:"Table",journal:"Add Journal Today"};
   choices.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="hold-orb shown opening";b.dataset.choice=id;b.setAttribute("aria-label",labels[id]);b.innerHTML=`<span class="${iconClass[id]}" aria-hidden="true"></span>`;b.style.left=ox+"px";b.style.top=oy+"px";document.body.appendChild(b);holdMenu.push(b)});
   requestAnimationFrame(()=>{Object.keys(holdTargets).forEach(id=>{const b=holdMenu.find(q=>q.dataset.choice===id),p=holdTargets[id];if(b){b.style.left=p.x+"px";b.style.top=p.y+"px"}});updateHoldMenu(x,y);setTimeout(()=>holdMenu.forEach(b=>b.classList.remove("opening")),420)});
  };
  $("#ad").addEventListener("pointerdown",e=>{if(e.button!==0)return;holdPointer=e.pointerId;holdMoved=false;clearTimeout(addHoldTimer);addHoldTimer=setTimeout(()=>showHoldMenu(e.clientX,e.clientY),320)},{passive:true});
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
- document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN!=="table")setPage("table");enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
+ document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN==="dash"){dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()}else if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
