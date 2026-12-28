@@ -2342,3 +2342,9 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 @media(max-height:700px){#journalPage .jsummary{min-height:60px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{min-height:42px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
 /* Make the two requested Swipe Indicator controls explicit and readable in its expanded settings row. */
 #ss #sb #r-jhint .setting-mini-font .setting-open,#ss #sb #r-jhint .setting-mini-opacity .setting-open{display:flex!important;justify-content:flex-start!important;min-width:64px!important;font-size:var(--s-sit,14px)!important}
+
+
+/* Final Journal summary sizing: override legacy fixed-height rules so both lines fit and retain equal insets. */
+#journalPage .jsummary{height:auto!important;min-height:64px!important;max-height:none!important;flex:0 0 auto!important;padding:10px 14px!important;box-sizing:border-box!important}
+#journalPage .jsummary>div{min-height:42px!important;justify-content:space-between!important}
+@media(max-height:700px){#journalPage .jsummary{height:auto!important;min-height:60px!important;max-height:none!important;flex:0 0 auto!important;padding:8px 12px!important}#journalPage .jsummary>div{min-height:42px!important}}
