@@ -261,7 +261,7 @@ const fontRules=[...FONT_KEYS].filter(k=>targets[k]).map(k=>{
   const font=FONT_OPTIONS.includes(u.fonts[k])?u.fonts[k]:inheritedFont;
  const scale=FONT_NORMALIZATION[font]||1,entry=EL.find(e=>e[0]===k);
  if(k==="timePicker")return `${targets[k]}{font-family:"${font}",system-ui,sans-serif!important;--ts-font-scale:calc(var(--s-timePicker,16px)/16*${scale})!important}`;
- const sizeRule=k==="placeholderText"?`font-size:calc(var(--placeholder-size,14px)*${scale})!important;`:entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";
+ const sizeRule=k==="placeholderText"?`font-size:var(--placeholder-size,14px)!important;`:entry&&entry[2]?`font-size:calc(var(--s-${k},${entry[2]}px)*${scale})!important;`:"";
  const fixedFont=font;
  return `${targets[k]}{font-family:"${fixedFont}",system-ui,sans-serif!important;${sizeRule}}`;
 }).join("\n");
