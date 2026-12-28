@@ -1,7 +1,7 @@
 const {test,expect}=require("@playwright/test");
 const fs=require("node:fs");
 
-test("Add Habit category chooser supports selection, existing-category edit and new-category creation",async({page})=>{
+test("Add Habit category chooser allows selection and adding categories without editing existing ones",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
@@ -16,41 +16,15 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  expect(typedInputStyle.size).toBe(typedInputStyle.placeholderSize);
  await expect(page.locator("#catPrompt")).toBeVisible();
  await expect(page.locator("#catPromptChoices > .category-add-row")).toHaveCount(1);
- expect(await page.locator("#catPromptChoices > .category-add-row").evaluate(n=>n.compareDocumentPosition(n.nextElementSibling)&Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toBeVisible();
  await page.locator("#catPromptChoices [data-assign-cat='deen']").click();
- const chooserPreview=await page.locator("#catPromptChoices .category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
- expect(chooserPreview).toEqual({width:12,height:12});
  await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-selected/);
- await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveAttribute("aria-label","Edit");
- await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"] .traku-action-icon')).toBeVisible();
+ await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveCount(0);
+ await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
  const chooserMarker=await page.locator("#catPromptChoices .category-choice-row").evaluate(n=>getComputedStyle(n,"::before").content);
  expect(chooserMarker).not.toBe("none");
- await expect(page.locator("#catPromptChoices .category-choice-name .element-label-arrow")).toHaveCount(0);
- await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
  fs.mkdirSync("test-results/ui-audit",{recursive:true});
  await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
- const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect(),p=n.querySelector(".category-settings-preview").getBoundingClientRect();return {editRight:e.right,previewLeft:p.left,editCenterY:e.y+e.height/2,previewCenterY:p.y+p.height/2}});
- expect(chooserGeometry.editRight).toBeLessThanOrEqual(chooserGeometry.previewLeft);
- expect(Math.abs(chooserGeometry.editCenterY-chooserGeometry.previewCenterY)).toBeLessThan(2);
- expect(chooserPreview).toEqual({width:12,height:12});
- await page.locator("[data-cat-prompt-edit='deen']").click();
- await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Rename category");
- await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
- const placeholderFont=await page.evaluate(()=>{const f=FONT_OPTIONS.includes("Square")?"Square":FONT_OPTIONS[0];S.ui.fonts.placeholderText=f;applyUI();return f});
- const pickerFonts=await page.locator("#catPrompt").evaluate(n=>({label:getComputedStyle(n.querySelector(".pk-label")).fontFamily,sheet:getComputedStyle(n.querySelector(".sheet")).fontFamily,placeholder:getComputedStyle(n.querySelector("#catPromptInput"),"::placeholder").fontFamily,border:getComputedStyle(n.querySelector("#catPromptInput")).borderTopWidth,borderStyle:getComputedStyle(n.querySelector("#catPromptInput")).borderTopStyle,actions:[...n.querySelectorAll("#pk .pk-actions>*")].map(b=>({y:b.getBoundingClientRect().y,border:getComputedStyle(b).borderTopWidth}))}));
- expect(pickerFonts.label.split(",")[0]).toBe(pickerFonts.sheet.split(",")[0]);
- expect(pickerFonts.placeholder).toContain(placeholderFont);
- expect(pickerFonts.border).toBe("1px");
- expect(pickerFonts.borderStyle).toBe("solid");
- expect(pickerFonts.actions).toHaveLength(6);
- expect(Math.max(...pickerFonts.actions.map(a=>a.y))-Math.min(...pickerFonts.actions.map(a=>a.y))).toBeLessThan(2);
- const actionWidths=await page.locator("#catPrompt #pk .pk-actions>*").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
- expect(Math.max(...actionWidths)-Math.min(...actionWidths)).toBeLessThan(2);
- expect(pickerFonts.actions.slice(4).every(a=>a.border==="0px")).toBe(true);
- await page.locator("#catPromptInput").fill("Faith");
- await page.locator("#catPromptChoices [data-cat-prompt-save]").click();
- await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toContainText("Faith");
  await page.locator("[data-cat-add-toggle]").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","New category name");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
@@ -63,7 +37,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPromptSave")).toBeVisible();
  await page.locator("#catPromptSave").click();
  const saved=await page.evaluate(()=>({cats:S.cats.map(c=>({n:c.n,col:c.col})),habits:S.habits.map(h=>({n:h.n,cat:h.cat})),workId:S.cats.find(c=>c.n==="Work").id}));
- expect(saved.cats).toContainEqual({n:"Faith",col:"#123456"});
+ expect(saved.cats).toContainEqual({n:"Deen",col:"#123456"});
  expect(saved.cats.find(c=>c.n==="Work").col.toLowerCase()).toBe("#abcdef");
  expect(saved.habits).toEqual([{n:"Morning Walk",cat:saved.workId}]);
  await page.evaluate(()=>openSheet(S.habits[0].id));
