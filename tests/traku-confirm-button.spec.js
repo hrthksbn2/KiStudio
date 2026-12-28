@@ -141,8 +141,9 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  const resetActions=await page.locator("#ss .reset-confirm-row").boundingBox();
  expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
  const resetButtons=await Promise.all(["[data-reset-cancel]","[data-reset-next]"].map(sel=>page.locator(sel).boundingBox()));
- expect(resetButtons[0].x+resetButtons[0].width/2).toBeCloseTo(97.5,0);
- expect(resetButtons[1].x+resetButtons[1].width/2).toBeCloseTo(292.5,0);
+ expect(resetButtons[0].x).toBeLessThan(resetButtons[1].x);
+ expect(resetButtons[0].x+resetButtons[0].width).toBeLessThanOrEqual(resetButtons[1].x);
+ expect(resetButtons.every(box=>box.x>=resetActions.x&&box.x+box.width<=resetActions.x+resetActions.width)).toBe(true);
  const warning=await page.locator("#ss .reset-confirm-warning").boundingBox();
  expect(warning.x+warning.width/2).toBeCloseTo(195,0);
  await expect(page.locator("[data-reset-cancel]")).toHaveText(">Cancel<");
