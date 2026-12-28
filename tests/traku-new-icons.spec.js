@@ -193,3 +193,35 @@ test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Origi
  });
  expect(result).toEqual({reset:"#abcdef",undo1:"#abcdef",undo2:"#123456",undoDisabled:true,redo1:"#abcdef",redo2:"#fedcba",redoDisabled:true});
 });
+
+test("Wake/sleep graph hour labels run in clock order and every symbol shares its exact hour grid",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>setPage("dash"));
+ const chart=page.locator(".sleep-chart");
+ const expected=Array.from({length:25},(_,i)=>{
+  const offset=i-12,hour=(12+offset+24)%24;
+  return {hour,label:String(hour%12||12),meridiem:hour===12?"PM":hour===0?"AM":""};
+ });
+ const actual=await chart.locator("text[data-hour-label]").evaluateAll(nodes=>nodes.map(el=>({
+  hour:Number(el.getAttribute("data-hour-label")),label:el.textContent,
+  y:Number(el.getAttribute("y"))-2.2
+ })));
+ expect(actual).toHaveLength(25);
+ for(let i=0;i<expected.length;i++){
+  expect(actual[i].hour).toBe(expected[i].hour);
+  expect(actual[i].label).toBe(expected[i].label);
+  if(i)expect(actual[i].y).toBeGreaterThan(actual[i-1].y);
+ }
+ for(const {hour,meridiem} of expected.filter(x=>x.meridiem)){
+  await expect(chart.locator('text[data-hour-meridiem="'+hour+'"]')).toHaveText(meridiem);
+ }
+ for(const [slot,hour] of [["sunrise",6],["sun2",12],["sunset",19],["moonrise",22],["moonset",3]]){
+  const icon=chart.locator('svg.chart-symbol-global[data-symbol-slot="'+slot+'"]');
+  const values=await icon.evaluate(el=>({hour:Number(el.dataset.hour),center:Number(el.getAttribute("y"))+4.5,grid:Number(el.dataset.gridY)}));
+  expect(values.hour).toBe(hour);
+  expect(values.center).toBeCloseTo(values.grid,4);
+  const line=chart.locator('line[data-hour-grid="'+hour+'"]');
+  expect(Number(await line.getAttribute("y1"))).toBeCloseTo(values.center,4);
+ }
+});
