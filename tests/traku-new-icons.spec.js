@@ -95,21 +95,25 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
 });
 
 
-test("Sun global symbols mark 5 AM and 7 PM and are precached",async({page})=>{
+test("Sun global symbols use the General symbol color and are precached",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>setPage("dash"));
- const sun=page.locator(".sleep-chart image[href*='sun.svg?v=393']");
+ await page.evaluate(()=>{
+  document.documentElement.style.setProperty("--c-symbolGeneral","#e34a72");
+  setPage("dash");
+ });
+ const sun=page.locator(".sleep-chart svg.sun-global");
  await expect(sun).toHaveCount(2);
  await expect(sun.first()).toBeVisible();
  await expect(sun.last()).toBeVisible();
- const bounds=await sun.evaluateAll(els=>els.map(el=>{const b=el.getBoundingClientRect();return {width:b.width,height:b.height,y:b.y,href:el.getAttribute("href")};}));
- expect(bounds.every(b=>b.width>0&&b.height>0&&b.href.includes("sun.svg?v=393"))).toBeTruthy();
+ const colors=await sun.locator("rect").evaluateAll(els=>els.map(el=>getComputedStyle(el).fill));
+ expect(colors).toEqual(["rgb(227, 74, 114)","rgb(227, 74, 114)"]);
+ const bounds=await sun.evaluateAll(els=>els.map(el=>{const b=el.getBoundingClientRect();return {width:b.width,height:b.height,y:b.y};}));
+ expect(bounds.every(b=>b.width>0&&b.height>0)).toBeTruthy();
  expect(bounds[0].y).toBeLessThan(bounds[1].y);
  const sw=await page.request.get("/Traku/sw.js");
- expect(await sw.text()).toContain("assets/icons/sun.svg?v=393");
+ expect(await sw.text()).toContain("assets/icons/sun.svg?v=406");
 });
-
  
 test("Graph is a neutral global symbol beside both dashboard section titles",async({page})=>{
  await page.setViewportSize({width:390,height:844});
