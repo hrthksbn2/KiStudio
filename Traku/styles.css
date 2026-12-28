@@ -1582,9 +1582,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .setting-symbol-icon.icon-opacity{-webkit-mask-image:url("./assets/icons/opacity.svg?v=392");mask-image:url("./assets/icons/opacity.svg?v=392")}
 .setting-symbol-icon.icon-size{-webkit-mask-image:url("./assets/icons/size.svg?v=392");mask-image:url("./assets/icons/size.svg?v=392")}
 .setting-symbol-icon.icon-swipe{width:27px;height:12px;margin-right:6px;-webkit-mask-image:url("./assets/icons/swipe.svg?v=392");mask-image:url("./assets/icons/swipe.svg?v=392")}
-.setting-symbol-icon.icon-type{-webkit-mask-image:url("./assets/icons/type.svg?v=392");mask-image:url("./assets/icons/type.svg?v=392")}
-#ss .setting-mini-font .setting-open,#ss .setting-mini-size .setting-open,#ss .setting-mini-opacity .setting-open,#ss .setting-mini-type .setting-open{display:grid;place-items:center;min-width:34px;width:34px;padding:0}
-#ss .setting-mini-font .setting-symbol-icon,#ss .setting-mini-size .setting-symbol-icon,#ss .setting-mini-opacity .setting-symbol-icon,#ss .setting-mini-type .setting-symbol-icon{width:18px;height:18px}
+.setting-symbol-icon.icon-shape{-webkit-mask-image:url("./assets/icons/type.svg?v=392");mask-image:url("./assets/icons/type.svg?v=392")}
+#ss .setting-mini-font .setting-open,#ss .setting-mini-size .setting-open,#ss .setting-mini-opacity .setting-open,#ss .setting-mini-shape .setting-open{display:grid;place-items:center;min-width:34px;width:34px;padding:0}
+#ss .setting-mini-font .setting-symbol-icon,#ss .setting-mini-size .setting-symbol-icon,#ss .setting-mini-opacity .setting-symbol-icon,#ss .setting-mini-shape .setting-symbol-icon{width:18px;height:18px}
 #ss .setting-section-title{display:flex;align-items:center;gap:7px}
 #ss .setting-section-title .setting-symbol-icon{width:17px;height:17px}
 #ss .element-label-text .icon-swipe{vertical-align:-2px}
