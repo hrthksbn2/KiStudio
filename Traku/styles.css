@@ -2320,3 +2320,9 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
  max-width:100%!important;
  object-fit:contain!important;
 }
+
+
+/* Swipe Indicator is one colorable, font-scaled unit. Use the SVG as a mask so its color follows Settings > Journal > Swipe Indicator. */
+#journalPage #journalSwipeHint{color:var(--c-jhint,var(--mute))!important;font-family:inherit!important;font-size:var(--s-jhint,11px)!important}
+#journalPage #journalSwipeHint .jswipe-symbol{display:block!important;justify-self:center!important;align-self:center!important;width:3.33em!important;height:1em!important;max-width:100%!important;background-color:currentColor!important;-webkit-mask-image:url("./assets/icons/swipe.svg?v=457");mask-image:url("./assets/icons/swipe.svg?v=457");-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-size:contain!important;mask-size:contain!important}
+#journalPage #journalSwipeHint img{display:none!important}
