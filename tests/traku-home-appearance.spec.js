@@ -200,7 +200,7 @@ test("Font normalization remains isolated between separate elements",async({page
  });
  const actual=await page.evaluate(()=>({
   journalDate:getComputedStyle(document.querySelector("#journalDate")).fontFamily,
-  journalHint:getComputedStyle(document.querySelector("#journalSwipeHint")).fontFamily,
+  journalHint:getComputedStyle(document.querySelector("#journalSwipeHint .jswipe-label")).fontFamily,
   rowLabel:getComputedStyle(document.querySelector(".tl")).fontFamily
  }));
  expect(actual.journalDate).toContain("Symtext");
