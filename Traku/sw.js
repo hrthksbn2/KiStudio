@@ -46,7 +46,7 @@ const APP_SHELL = [
   "./assets/icons/size.svg?v=392",
   "./assets/icons/swipe.svg?v=392",
   "./assets/icons/type.svg?v=392",
-  "./assets/icons/sun.svg?v=393"
+  "./assets/icons/sun.svg?v=404"
 ];
 
 self.addEventListener("install", event => {
