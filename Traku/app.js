@@ -1141,14 +1141,14 @@ function finishSaveSheet(catId){
 function openCategoryPrompt(){
  const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;if(pkK!==null){pk.remove();pkK=null;}categoryPromptDraft=null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
- $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save","Proceed");
+ $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save");
  renderCategoryChoices();$("#catPrompt").hidden=false;
 }
 function renderCategoryChoices(){
  const editing=!!categoryPromptDraft,editingId=categoryPromptDraft?.id||null;
  const editor=()=>'<div class="category-prompt-editor"><input id="catPromptInput" maxlength="30" autocomplete="off" placeholder="Placeholder" aria-label="Category name"><div class="category-prompt-color" id="r-cat_prompt"></div><div class="category-editor-actions"><button type="button" class="theme-action-text" data-cat-prompt-cancel="1" aria-label="Cancel" title="Cancel">'+iconMarkup("cancel","Cancel")+'</button><button type="button" class="theme-action-text" data-cat-prompt-save="1" aria-label="Save" title="Save">'+iconMarkup("save","Save")+'</button></div></div>';
  const choices=S.cats.map(c=>'<div class="category-choice category-choice-row'+(pendingCatId===c.id?' is-selected':'')+'">'+(editing&&editingId===c.id?editor():'<div class="category-choice-heading"><button type="button" class="category-choice-name" data-assign-cat="'+esc(c.id)+'" aria-pressed="'+(pendingCatId===c.id)+'"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">'+esc(c.n)+'</span></button><button type="button" class="category-rename-trigger" data-cat-prompt-edit="'+esc(c.id)+'" aria-label="Rename category" title="Rename">'+iconMarkup("rename","Rename")+'</button><i class="category-settings-preview setting-color-preview" style="background:'+c.col+'" aria-hidden="true"></i></div>')+'</div>').join("");
- const add=editing&&editingId==="new"?editor():(!editing?'<div class="category-add-row"><button type="button" class="category-add-toggle" data-cat-add-toggle="1"><span class="element-label-arrow" aria-hidden="true">›</span><span class="category-add-label">New Category</span></button></div>':'');
+ const add=editing&&editingId==="new"?editor():(!editing?'<div class="category-add-row"><button type="button" class="category-add-toggle" data-cat-add-toggle="1"><span class="element-label-arrow" aria-hidden="true">›</span><i class="add2-inline-icon" aria-hidden="true"></i><span class="category-add-label">New Category</span></button></div>':'');
  $("#catPromptChoices").innerHTML=(choices||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+"</p>")+add;
 }
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
