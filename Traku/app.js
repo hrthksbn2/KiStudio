@@ -37,7 +37,7 @@ S=normalizeState(S);
 for(const group of ["col","sz","opacity","fonts"]){if(S.ui[group].sbt==null&&S.ui[group].expandArrow!=null)S.ui[group].sbt=S.ui[group].expandArrow;delete S.ui[group].expandArrow;}
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">&gt;${esc(label||name)}&lt;</span>`;
-const actionText=(kind,label)=>iconMarkup(label==="Yes"?"yes":label==="No"?"no":label==="Apply"?"tick":kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
+const actionText=(kind,label)=>iconMarkup(label==="Yes"?"yes":label==="No"?"no":kind==="clear"?"delete":kind,label||(kind==="save"?L().save:kind==="clear"?L().tcl:L().cx));
 let cur=new Date(),scr=true,ref=null,tm,ed=null,dz=false;
 cur=new Date(cur.getFullYear(),cur.getMonth(),1);
 
@@ -483,7 +483,7 @@ function rowHTML(k){
     if(selected){
      html+='<div class="theme-actions"><button type="button" class="theme-action-text" data-theme-action="apply" data-theme-id="'+esc(t.id)+'" aria-label="Apply theme" title="Apply">'+iconMarkup("tick","Apply")+'</button><button type="button" class="theme-action-text" data-theme-action="overwrite" data-theme-id="'+esc(t.id)+'" aria-label="Overwrite theme" title="Overwrite">O</button>'+(t.id!=="__original__"?'<button type="button" class="theme-action-text" data-theme-action="rename" data-theme-id="'+esc(t.id)+'" aria-label="Rename theme" title="Rename">R</button><button type="button" class="theme-action-text" data-theme-action="delete" data-theme-id="'+esc(t.id)+'" aria-label="Delete theme" title="Delete">D</button>':'')+'</div>';
      if(renaming)html+='<div class="theme-rename-subsetting"><input id="themeRenameName" maxlength="32" placeholder="Rename theme" aria-label="Rename theme" value="'+esc(t.name)+'"><button type="button" class="theme-action-text" data-trename-save="'+esc(t.id)+'" aria-label="Save theme name" title="Save">S</button><button type="button" class="theme-action-text" data-trename-cancel="1" aria-label="Cancel renaming theme" title="Cancel">X</button></div>';
-     else if(themePendingAction&&themePendingAction.id===t.id)html+='<div class="theme-action-confirm"><span>'+(themePendingAction.type==="apply"?'Apply this theme?':themePendingAction.type==="overwrite"?'Overwrite this theme with the current appearance?':"Are you sure? This can't be undone.")+'</span><div class="confirm-actions"><button type="button" class="confirm-button" data-tconfirm-no="1" aria-label="No" title="No">N</button><button type="button" class="confirm-button" data-tconfirm-yes="1" aria-label="Yes" title="Yes">Y</button></div></div>';
+     else if(themePendingAction&&themePendingAction.id===t.id)html+='<div class="theme-action-confirm"><span>'+(themePendingAction.type==="apply"?'Use this theme?':themePendingAction.type==="overwrite"?'Overwrite this theme with the current appearance?':"Are you sure? This can't be undone.")+'</span><div class="confirm-actions"><button type="button" class="confirm-button" data-tconfirm-no="1" aria-label="No" title="No">N</button><button type="button" class="confirm-button" data-tconfirm-yes="1" aria-label="Yes" title="Yes">Y</button></div></div>';
     }
     html+='</div>';return html;
    }).join("");
