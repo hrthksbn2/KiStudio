@@ -1139,7 +1139,7 @@ function finishSaveSheet(catId){
  if(ed){const h=S.habits.find(x=>x.id===ed);if(!h)return;h.n=n;h.cat=catId;h.sub=catId&&sCat===catId?sSub:null}else S.habits.push({id:uid(),n,cat:catId,sub:null});
  pendingHabitName="";pendingCatId=null;save();$("#catPrompt").hidden=true;closeSheet();render()}
 function openCategoryPrompt(){
- const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;categoryPromptDraft=null;
+ const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;if(pkK!==null){pk.remove();pkK=null;}categoryPromptDraft=null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
  $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save","Proceed");
  renderCategoryChoices();$("#catPrompt").hidden=false;
@@ -1153,7 +1153,7 @@ function renderCategoryChoices(){
 }
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
 function addPromptCategory(){const n=$("#catPromptInput")?.value.trim();if(!n){$("#catPromptInput")?.focus();return}if(categoryPromptDraft?.id&&categoryPromptDraft.id!=="new"){const c=S.cats.find(x=>x.id===categoryPromptDraft.id);if(!c)return;c.n=n.slice(0,30);c.col=categoryPromptDraft.col;pendingCatId=c.id}else{const c={id:uid(),n:n.slice(0,30),col:categoryPromptDraft?.col||CATCOL[S.cats.length%CATCOL.length],subs:[]};S.cats.push(c);pendingCatId=c.id}categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}save();renderCategoryChoices()}
-function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}finishSaveSheet(pendingCatId)}
+function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}finishSaveSheet(pendingCatId)}
 function delHabit(){
  if(!dz){dz=true;$("#dl").textContent=L().del2;return}
  S.habits=S.habits.filter(h=>h.id!==ed);
@@ -1233,7 +1233,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
   if(d.themeRedo!==undefined){themeMoveHistory(+d.themeRedo,1);return}
   if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;if(themeOpenRole!==null){themeDraftHistory[i]=[themeDraft[i]||"#808080"];themeDraftHistoryIndex[i]=0;}renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
- if(d.assignCat){pendingCatId=d.assignCat;renderCategoryChoices();return}
+ if(d.assignCat){pendingCatId=d.assignCat;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}renderCategoryChoices();return}
  if(d.catPromptEdit){const c=S.cats.find(x=>x.id===d.catPromptEdit);if(!c)return;categoryPromptDraft={id:c.id,n:c.n,col:c.col,subs:c.subs||[]};renderCategoryChoices();openPk("cat_prompt");$("#catPromptInput")?.focus();return}
  if(d.catAddToggle){categoryPromptDraft={id:"new",n:"",col:CATCOL[S.cats.length%CATCOL.length],subs:[]};renderCategoryChoices();openPk("cat_prompt");$("#catPromptInput")?.focus();return}
  if(d.catPromptSave){addPromptCategory();return}
