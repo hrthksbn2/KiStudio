@@ -137,9 +137,12 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await page.locator("#rs").click();
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
  await expect(page.locator("#ss .reset-confirm-warning")).toHaveCSS("text-align","center");
- await expect(page.locator("#ss .reset-confirm-actions")).toHaveCSS("display","grid");
- const resetActions=await page.locator(".reset-confirm-actions").boundingBox();
+ await expect(page.locator("#ss .reset-confirm-row")).toHaveCSS("display","grid");
+ const resetActions=await page.locator("#ss .reset-confirm-row").boundingBox();
  expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
+ const resetButtons=await Promise.all(["[data-reset-cancel]","[data-reset-next]"].map(sel=>page.locator(sel).boundingBox()));
+ expect(resetButtons[0].x+resetButtons[0].width/2).toBeCloseTo(97.5,0);
+ expect(resetButtons[1].x+resetButtons[1].width/2).toBeCloseTo(292.5,0);
  await expect(page.locator("[data-reset-cancel]")).toHaveText(">Cancel<");
  await expect(page.locator("[data-reset-next]")).toHaveText(">Reset<");
  await page.locator("[data-reset-next]").click();
@@ -342,7 +345,7 @@ test("Journal swipe indicator remains visible below the compact wake/sleep card"
  expect(geometry.visibility).toBe("visible");
  expect(Number(geometry.opacity)).toBeGreaterThan(0);
  const card=await page.locator("#journalPage .jsummary").boundingBox();
- expect(card.height).toBeLessThanOrEqual(44);
+ expect(card.height).toBeLessThanOrEqual(42);
  expect(geometry.top).toBeGreaterThanOrEqual(card.y+card.height);
  expect(geometry.bottom).toBeLessThanOrEqual(844);
 });
