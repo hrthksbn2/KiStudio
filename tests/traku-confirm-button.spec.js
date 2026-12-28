@@ -136,7 +136,7 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  const before=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
  await page.locator("#rs").click();
  await expect(page.getByText("Reset all settings to default? Customisations will be lost. Your habit data will remain.")).toBeVisible();
- await expect(page.locator(".reset-confirm-warning")).toHaveCSS("text-align","center");
+ await expect(page.locator("#ss .reset-confirm-warning")).toHaveCSS("text-align","center");
  await expect(page.locator(".reset-confirm-actions")).toHaveCSS("display","grid");
  const resetActions=await page.locator(".reset-confirm-actions").boundingBox();
  expect(resetActions.x+resetActions.width/2).toBeCloseTo(195,0);
