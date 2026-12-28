@@ -7,13 +7,13 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.evaluate(()=>{
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]}];
   S.ui.fonts=S.ui.fonts||{};S.ui.fonts.placeholderText="IBM Plex Mono";
-  applyUI();openSheet(null);$("#in").value="Morning Walk";const typedStyle=getComputedStyle($("#in"));window.__typedInputStyle={font:typedStyle.fontFamily,size:typedStyle.fontSize};saveSheet();
+  applyUI();openSheet(null);$("#in").value="Morning Walk";const typedStyle=getComputedStyle($("#in"));window.__typedInputStyle={font:typedStyle.fontFamily,size:typedStyle.fontSize,placeholderSize:getComputedStyle($("#in"),"::placeholder").fontSize};saveSheet();
  });
  const newHabitPlaceholder=await page.locator("#in").evaluate(n=>getComputedStyle(n,"::placeholder").fontFamily);
  expect(newHabitPlaceholder).toContain(await page.evaluate(()=>S.ui.fonts.placeholderText));
  const typedInputStyle=await page.evaluate(()=>window.__typedInputStyle);
  expect(typedInputStyle.font).toContain("IBM Plex Mono");
- expect(typedInputStyle.size).toBe("14px");
+ expect(typedInputStyle.size).toBe(typedInputStyle.placeholderSize);
  await expect(page.locator("#catPrompt")).toBeVisible();
  await expect(page.locator("#catPromptChoices > .category-add-row")).toHaveCount(1);
  expect(await page.locator("#catPromptChoices > .category-add-row").evaluate(n=>n.compareDocumentPosition(n.nextElementSibling)&Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
