@@ -95,7 +95,7 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
 });
 
 
-test("Sun global symbol appears between PM label and graph axis and is precached",async({page})=>{
+test("Sun global symbols mark 5 AM and 7 PM and are precached",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>setPage("dash"));
