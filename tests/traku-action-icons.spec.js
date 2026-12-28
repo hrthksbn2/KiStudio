@@ -49,14 +49,14 @@ test("Action SVGs are visible and loaded in their matching Traku controls",async
 });
 
 
-test("Apply buttons use the uploaded Tick SVG and its asset is cached",async({page})=>{
+test("Theme confirmation uses only the Tick symbol and its asset is cached",async({page})=>{
  await page.addInitScript(()=>localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"tick-theme",name:"Tick theme"}])));
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   const button=document.createElement("button");
   button.id="apply-icon-test";
-  button.innerHTML=actionText("save","Apply");
+  button.innerHTML=iconMarkup("tick","Use theme");
   document.body.appendChild(button);
  });
  const icon=page.locator("#apply-icon-test .traku-action-icon");
@@ -72,11 +72,14 @@ test("Apply buttons use the uploaded Tick SVG and its asset is cached",async({pa
  await page.locator('[data-tselect="tick-theme"]').click();
  const themeApply=page.locator('[data-theme-action="apply"][data-theme-id="tick-theme"]');
  await expect(themeApply.locator('.traku-action-icon')).toHaveAttribute("data-icon","tick");
+ await expect(themeApply).not.toContainText("Apply");
+ await expect(themeApply).toHaveAttribute("aria-label","Use theme");
  const themeMask=await themeApply.locator(".traku-action-icon").evaluate(el=>getComputedStyle(el).maskImage||getComputedStyle(el).webkitMaskImage);
  expect(themeMask).toContain("/assets/icons/tick.svg?v=417");
+ await expect(page.locator("#apply-icon-test")).not.toContainText("Apply");
  const sw=await page.request.get("/Traku/sw.js");
  const source=await sw.text();
- expect(source).toContain("traku-pages-v418");
+ expect(source).toContain("traku-pages-v419");
  expect(source).toContain("./assets/icons/tick.svg?v=417");
  expect(source).not.toContain("./assets/icons/apply.svg");
 });
