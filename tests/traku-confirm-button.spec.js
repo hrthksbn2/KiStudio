@@ -320,3 +320,26 @@ test("Add Habit confirmation buttons are centered at 25 and 75 percent",async({p
  expect(cancel.x+cancel.width/2).toBeCloseTo(97.5,0);
  expect(save.x+save.width/2).toBeCloseTo(292.5,0);
 });
+
+
+test("Journal swipe indicator remains visible below the compact wake/sleep card",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  const d=new Date(),k=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  S.journals[k]={title:"Today",text:"Journal entry",createdAt:d.toISOString()};
+  save();openJournal(k,true);
+ });
+ const hint=page.locator("#journalSwipeHint");
+ await expect(hint).toBeVisible();
+ await expect(hint).toContainText("SWIPE");
+ const geometry=await hint.evaluate(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,position:s.position,display:s.display,visibility:s.visibility,opacity:s.opacity}});
+ expect(geometry.position).toBe("fixed");
+ expect(geometry.display).not.toBe("none");
+ expect(geometry.visibility).toBe("visible");
+ expect(Number(geometry.opacity)).toBeGreaterThan(0);
+ expect(geometry.y).toBeGreaterThan(700);
+ const card=await page.locator("#journalPage .jsummary").boundingBox();
+ expect(card.height).toBeLessThanOrEqual(44);
+ expect(geometry.bottom).toBeLessThanOrEqual(844);
+});
