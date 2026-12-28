@@ -17,7 +17,8 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveAttribute("aria-label","Edit");
  await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"] .traku-action-icon')).toBeVisible();
  const chooserMarker=await page.locator("#catPromptChoices .category-choice-row").evaluate(n=>getComputedStyle(n,"::before").content);
- expect(chooserMarker).toBe("none");
+ expect(chooserMarker).not.toBe("none");
+ await expect(page.locator("#catPromptChoices .category-choice-name .element-label-arrow")).toHaveCount(0);
  await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
  fs.mkdirSync("test-results/ui-audit",{recursive:true});
  await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
