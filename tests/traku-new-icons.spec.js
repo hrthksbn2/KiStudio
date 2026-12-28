@@ -130,7 +130,7 @@ test("Uploaded sunrise, sun2, sunset, moonrise and moonset SVGs render in the sl
  }
  const sw=await page.request.get("/Traku/sw.js");
  const cache=await sw.text();
- expect(cache).toContain("traku-pages-v417");
+ expect(cache).toContain("traku-pages-v418");
  for(const [slot,file] of expected)expect(cache).toContain("./assets/icons/"+file+"?v=409");
 });
  
