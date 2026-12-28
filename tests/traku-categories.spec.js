@@ -12,9 +12,12 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.locator("#catPromptChoices [data-assign-cat='deen']").click();
  const chooserPreview=await page.locator("#catPromptChoices .category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
  expect(chooserPreview).toEqual({width:12,height:12});
- await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-expanded/);
- const editBorder=await page.locator("[data-cat-prompt-edit='deen']").evaluate(n=>getComputedStyle(n).borderTopWidth);
- expect(editBorder).toBe("0px");
+ await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-selected/);
+ await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveText("Edit");
+ await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
+ const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const r=n.getBoundingClientRect();const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect();return {right:r.right,editRight:e.right}});
+ expect(Math.abs(chooserGeometry.right-chooserGeometry.editRight)).toBeLessThan(2);
+ expect(chooserPreview).toEqual({width:12,height:12});
  await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
@@ -50,6 +53,8 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await expect(row.locator(".category-settings-preview")).toBeVisible();
  const previewSize=await row.locator(".category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
  expect(previewSize).toEqual({width:12,height:12});
+ const collapsedHeight=await row.evaluate(n=>n.getBoundingClientRect().height);
+ expect(collapsedHeight).toBeLessThanOrEqual(44);
  await expect(row.locator(".category-subsetting-buttons")).toHaveCount(0);
  await row.locator("[data-cat-select]").click();
  const actions=row.locator(".category-subsetting-buttons .theme-action-text");
