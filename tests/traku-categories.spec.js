@@ -25,10 +25,10 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(2);
  await expect(page.locator("#catPromptSave")).toBeVisible();
  await page.locator("#catPromptSave").click();
- const saved=await page.evaluate(()=>({cats:S.cats.map(c=>({n:c.n,col:c.col})),habits:S.habits.map(h=>({n:h.n,cat:h.cat}))}));
+ const saved=await page.evaluate(()=>({cats:S.cats.map(c=>({n:c.n,col:c.col})),habits:S.habits.map(h=>({n:h.n,cat:h.cat})),workId:S.cats.find(c=>c.n==="Work").id}));
  expect(saved.cats).toContainEqual({n:"Faith",col:"#123456"});
  expect(saved.cats).toContainEqual({n:"Work",col:"#abcdef"});
- expect(saved.habits).toEqual([{n:"Morning Walk",cat:S.cats.find(c=>c.n==="Work").id}]);
+ expect(saved.habits).toEqual([{n:"Morning Walk",cat:saved.workId}]);
  expect(errors).toEqual([]);
 });
 
@@ -56,7 +56,6 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await row.locator("#categoryRenameName").fill("Faith");
  await row.locator("[data-cat-edit-save]").click();
  await expect(row.locator(".category-default-item")).toHaveText("Faith");
- await row.locator("[data-cat-select]").click();
  await row.locator('[data-cat-action="color"]').click();
  await expect(row.locator("#pk .hue")).toBeVisible();
  await expect(row.locator("[data-cat-edit-cancel]")).toBeVisible();
