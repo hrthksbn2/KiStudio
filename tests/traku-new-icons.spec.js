@@ -123,7 +123,7 @@ test("Uploaded sunrise, sun2, sunset, moonrise and moonset SVGs render in the sl
   expect(Number(await grid.getAttribute("y1"))).toBeCloseTo(result.centerY,4);
   await expect(chart.locator('text[data-hour-label="'+hour+'"]')).toHaveText(label);
  }
- for(const hour of [6,19]){\n  const line=chart.locator("line[data-hour-grid=\\\""+hour+"\\\"]");\n  await expect(line).toHaveAttribute("stroke-width","1");\n  expect(Number(await line.getAttribute("stroke-opacity"))).toBeCloseTo(.69,2);\n }\n const sw=await page.request.get("/Traku/sw.js");
+ for(const hour of [6,19]){\n  const line=chart.locator("line[data-hour-grid="+hour+"]");\n  await expect(line).toHaveAttribute("stroke-width","1");\n  expect(Number(await line.getAttribute("stroke-opacity"))).toBeCloseTo(.69,2);\n }\n const sw=await page.request.get("/Traku/sw.js");
  const cache=await sw.text();
  expect(cache).toContain("traku-pages-v412");
  for(const [slot,file] of expected)expect(cache).toContain("./assets/icons/"+file+"?v=409");
