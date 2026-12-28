@@ -70,10 +70,10 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  const show=async stack=>page.evaluate(stack=>{setStack=stack;expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false},stack);
- const check=async(locator,asset,width=18)=>{
+ const check=async(locator,asset,width=18,version=392)=>{
   await expect(locator).toBeVisible();
   const v=await locator.evaluate(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {mask:s.webkitMaskImage||s.maskImage,width:r.width,height:r.height}});
-  expect(v.mask).toContain(asset+".svg?v=392");
+  expect(v.mask).toContain(asset+".svg?v="+version);
   expect(v.width).toBeGreaterThanOrEqual(width-1);
   expect(v.height).toBeGreaterThan(0);
  };
@@ -91,7 +91,7 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
  await check(page.locator("#ss #sb .setting-section-title .icon-graph"),"graph");
 
  await show(["journal"]);
- await check(page.locator("#r-jhint .icon-swipe"),"swipe",27);
+ await check(page.locator("#r-jhint .icon-swipe"),"swipe",27,457);
 });
 
 
