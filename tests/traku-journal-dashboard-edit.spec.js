@@ -53,7 +53,7 @@ test("Dashboard cards can be reordered, saved and cancelled",async({page})=>{
  expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
  expect(await page.locator("#dash .fc").first().getAttribute("data-dash-card")).toBe("p2");
  await holdSelect(page,"organize");
- await page.locator("#dash [data-dash-move='p2:down']").click();
+ await page.evaluate(()=>{const cards=[...document.querySelectorAll("#dash [data-dash-card]")],a=cards[0],b=cards[1],r=a.getBoundingClientRect(),q=b.getBoundingClientRect();startDashCardDrag(a,78,r.left+r.width/2,r.top+r.height/2);moveDashCardDrag(q.left+q.width/2,q.top+q.height*.8);finishDashCardDrag()});
  await page.locator("#dash [data-dash-cancel]").click();
  expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
 });
