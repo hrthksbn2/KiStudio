@@ -73,7 +73,7 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  await expect(page.locator("#cp .edit-category-add")).toContainText("Add category");
  const styles=await page.evaluate(()=>{
   const category=getComputedStyle($("#cp .edit-category-item"));
-  const defaultItem=getComputedStyle($("#v .default-time-row .tl"));
+  const defaultItem=getComputedStyle($("#v .default-time-row .tl").firstElementChild||$("#v .default-time-row .tl"));
   const saturation=getComputedStyle($("#sl"));
   const dot=getComputedStyle($("#sp .dot[aria-pressed=true]"));
   return {categoryWeight:category.fontWeight,defaultColor:getComputedStyle($("#cl")).color,saturationColor:saturation.color,defaultSize:category.fontSize,tableDefaultSize:defaultItem.fontSize,saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
@@ -97,8 +97,8 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  await expect(page.locator("#sh .acts button").nth(0)).toHaveAttribute("id","shCancel");
  await expect(page.locator("#sh .acts button").nth(1)).toHaveAttribute("id","dl");
  await expect(page.locator("#sh .acts button").nth(2)).toHaveAttribute("id","sv");
- await expect(page.locator("#sv")).toHaveCSS("color",await page.locator("#v .default-time-row .tl").evaluate(el=>getComputedStyle(el).color));
- await expect(page.locator("#sv")).toHaveCSS("font-size",await page.locator("#v .default-time-row .tl").evaluate(el=>getComputedStyle(el).fontSize));
+ await expect(page.locator("#sv")).toHaveCSS("color",await page.locator("#v .default-time-row .tl").first().evaluate(el=>getComputedStyle(el).color));
+ await expect(page.locator("#sv")).toHaveCSS("font-size",await page.locator("#v .default-time-row .tl").first().evaluate(el=>getComputedStyle(el).fontSize));
  await page.locator("#dl").click();
  await expect(page.locator("#deleteWarning")).toBeVisible();
  await expect(page.locator("#deleteWarningText")).toHaveText("Are you sure?");
