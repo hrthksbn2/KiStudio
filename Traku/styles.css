@@ -1765,8 +1765,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
  -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
 }
 #ss #sb .category-subsetting-buttons{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- justify-content:flex-end!important;gap:20px!important;width:100%!important;
+ display:grid!important;grid-template-columns:repeat(3,22px)!important;grid-auto-flow:column!important;
+ align-items:center!important;justify-content:end!important;column-gap:20px!important;row-gap:0!important;width:100%!important;
  min-height:34px!important;height:34px!important;margin:0!important;
  padding:0 0 0 0!important;box-sizing:border-box!important;
 }
@@ -1783,7 +1783,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-subsetting-buttons [data-cat-action="color"]::before{content:none!important;display:none!important}
 
 /* Add Habit category: one arrow only; selected row reveals the Overwrite symbol at the far right. */
-#catPrompt .category-choice-row::before{content:none!important;display:none!important}
+
 #catPrompt .category-choice-name{gap:8px!important}
 #catPrompt .category-choice-name .element-label-arrow{
  display:inline-block!important;flex:0 0 12px!important;width:12px!important;
