@@ -8,7 +8,11 @@ test("Add Habit category chooser supports selection, existing-category edit and 
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]}];
   applyUI();openSheet(null);$("#in").value="Morning Walk";saveSheet();
  });
+ const newHabitPlaceholder=await page.locator("#in").evaluate(n=>getComputedStyle(n,"::placeholder").fontFamily);
+ expect(newHabitPlaceholder).toContain(await page.evaluate(()=>S.ui.fonts.placeholderText));
  await expect(page.locator("#catPrompt")).toBeVisible();
+ await expect(page.locator("#catPromptChoices > .category-add-row")).toHaveCount(1);
+ expect(await page.locator("#catPromptChoices > .category-add-row").evaluate(n=>n.compareDocumentPosition(n.nextElementSibling)&Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toBeVisible();
  await page.locator("#catPromptChoices [data-assign-cat='deen']").click();
  const chooserPreview=await page.locator("#catPromptChoices .category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
@@ -37,6 +41,8 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  expect(pickerFonts.borderStyle).toBe("solid");
  expect(pickerFonts.actions).toHaveLength(6);
  expect(Math.max(...pickerFonts.actions.map(a=>a.y))-Math.min(...pickerFonts.actions.map(a=>a.y))).toBeLessThan(2);
+ const actionWidths=await page.locator("#catPrompt #pk .pk-actions>*").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
+ expect(Math.max(...actionWidths)-Math.min(...actionWidths)).toBeLessThan(2);
  expect(pickerFonts.actions.slice(4).every(a=>a.border==="0px")).toBe(true);
  await page.locator("#catPromptInput").fill("Faith");
  await page.locator("#catPromptChoices [data-cat-prompt-save]").click();
@@ -68,6 +74,10 @@ test("Settings Categories expands one item and provides rename, color and two-st
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]},{id:"work",n:"Work",col:"#654321",subs:[]}];
   S.ui.col.selectedItem="#ff8800";applyUI();save();setStack=["cats"];renderSet();$("#ss").hidden=false;
  });
+ await expect(page.locator("#ss #sb > .category-add-row").first()).toBeVisible();
+ const addRowIndex=await page.locator("#ss #sb > .category-add-row").first().evaluate(n=>[...n.parentElement.children].indexOf(n));
+ const firstCategoryIndex=await page.locator("#cat-row-deen").evaluate(n=>[...n.parentElement.children].indexOf(n));
+ expect(addRowIndex).toBeLessThan(firstCategoryIndex);
  const row=page.locator("#cat-row-deen");
  await expect(row.locator(".category-settings-preview")).toBeVisible();
  const previewSize=await row.locator(".category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
@@ -99,6 +109,12 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await expect(row.locator("#pk .hue")).toBeVisible();
  await expect(row.locator("[data-cat-edit-cancel]")).toBeVisible();
  await expect(row.locator("[data-cat-edit-save]")).toBeVisible();
+ const categoryPickerActions=row.locator("#pk .pk-actions>*");
+ await expect(categoryPickerActions).toHaveCount(6);
+ const categoryActionGeometry=await categoryPickerActions.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
+ expect(Math.max(...categoryActionGeometry.map(x=>x.y))-Math.min(...categoryActionGeometry.map(x=>x.y))).toBeLessThan(2);
+ expect(Math.max(...categoryActionGeometry.map(x=>x.width))-Math.min(...categoryActionGeometry.map(x=>x.width))).toBeLessThan(2);
+ expect(categoryActionGeometry[0].x).toBeLessThan(categoryActionGeometry[5].x);
  await row.locator("#pkCC").fill("#abcdef");
  await row.locator("#pkCC").dispatchEvent("change");
  await row.locator("[data-cat-edit-cancel]").click();
