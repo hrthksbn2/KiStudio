@@ -59,8 +59,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.locator("#catPrompt #pkCC").dispatchEvent("change");
  await page.locator("#catPromptChoices [data-cat-prompt-save]").click();
  await expect(page.locator("#catPromptChoices [data-assign-cat]")).toHaveCount(2);
- await expect(page.locator("#catPrompt #pk [data-cat-prompt-cancel]")).toBeVisible();
- await expect(page.locator("#catPrompt #pk [data-cat-prompt-save]")).toBeVisible();
+ await expect(page.locator("#catPrompt #pk")).toHaveCount(0);
  await expect(page.locator("#catPromptSave")).toBeVisible();
  await page.locator("#catPromptSave").click();
  const saved=await page.evaluate(()=>({cats:S.cats.map(c=>({n:c.n,col:c.col})),habits:S.habits.map(h=>({n:h.n,cat:h.cat})),workId:S.cats.find(c=>c.n==="Work").id}));
