@@ -27,6 +27,8 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
  await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
+ const pickerFonts=await page.locator("#catPrompt").evaluate(n=>({label:getComputedStyle(n.querySelector(".pk-label")).fontFamily,name:getComputedStyle(n.querySelector(".category-choice-name")).fontFamily}));
+ expect(pickerFonts.label).toBe(pickerFonts.name);
  await page.locator("#catPromptInput").fill("Faith");
  await page.locator("#catPromptChoices [data-cat-prompt-save]").click();
  await expect(page.locator("#catPromptChoices [data-assign-cat='deen']")).toContainText("Faith");
@@ -53,7 +55,7 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]},{id:"work",n:"Work",col:"#654321",subs:[]}];
-  save();setStack=["cats"];renderSet();$("#ss").hidden=false;
+  S.ui.col.selectedItem="#ff8800";applyUI();save();setStack=["cats"];renderSet();$("#ss").hidden=false;
  });
  const row=page.locator("#cat-row-deen");
  await expect(row.locator(".category-settings-preview")).toBeVisible();
@@ -73,6 +75,7 @@ test("Settings Categories expands one item and provides rename, color and two-st
  expect(Math.abs(geometry[2].right-(await row.locator(".category-subsetting-buttons").evaluate(n=>n.getBoundingClientRect().right)))).toBeLessThan(2);
  expect(geometry.every(x=>x.width===22)).toBe(true);
  await expect(row).toHaveClass(/is-selected/);
+ await expect(row.locator(".category-default-item")).toHaveCSS("color","rgb(255, 136, 0)");
  await page.screenshot({path:"test-results/ui-audit/mobile-settings-categories-expanded.png"});
  await row.locator('[data-cat-action="rename"]').click();
  await expect(row.locator("#categoryRenameName")).toHaveAttribute("placeholder","Placeholder");
