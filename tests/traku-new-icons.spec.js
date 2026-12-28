@@ -85,7 +85,7 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
 
  await show(["home:table"]);
  await page.locator("#r-tk .setting-layer-toggle").click();
- await check(page.locator("#r-tk .icon-type"),"type");
+ await check(page.locator("#r-tk .icon-shape"),"type");
 
  await show(["dash"]);
  await check(page.locator("#ss #sb .setting-section-title .icon-graph"),"graph");
