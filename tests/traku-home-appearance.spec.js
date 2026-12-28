@@ -240,9 +240,10 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
  expect(sheetBox.y).toBeGreaterThanOrEqual(0.40*page.viewportSize().height);
  expect(await page.locator("#catPrompt .category-chooser").evaluate(el=>getComputedStyle(el).borderRadius)).toBe(settingsRadius);
  await page.locator("[data-cat-add-toggle]").click();
- await expect(page.locator("#catPromptInput")).toBeVisible();
- await expect(page.locator("#catPromptAdd")).toHaveText("S");
- await expect(page.locator("#catPromptAddCancel")).toHaveText("X");
+ await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
+ await expect(page.locator("#catPrompt #pk .hue")).toBeVisible();
+ await expect(page.locator("#catPromptChoices [data-cat-prompt-cancel]")).toBeVisible();
+ await expect(page.locator("#catPromptChoices [data-cat-prompt-save]")).toBeVisible();
  await expect(page.locator("#catPromptSettings")).toHaveCount(0);
  await expect(page.locator("#catPromptSave")).toBeVisible();
  await expect(page.locator("#catPromptCancel")).toBeVisible();
@@ -272,9 +273,10 @@ test("Saved Themes and Categories subsettings use the same aligned list",async({
  const category=page.locator("#cat-row-catA");await category.locator("[data-cat-toggle]").click();
  const catActions=category.locator(".category-subsetting-buttons");
  await expect(catActions.locator(".theme-action-text")).toHaveCount(3);
- const cat=await catActions.evaluate(el=>{const parent=el.parentElement.querySelector(".category-settings-name .element-label-text").getBoundingClientRect(),buttons=[...el.querySelectorAll(".theme-action-text")],first=buttons[0].getBoundingClientRect(),r=el.getBoundingClientRect();return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,padding:getComputedStyle(el).paddingLeft,labels:buttons.map(b=>getComputedStyle(b,"::before").content),leftOffset:first.x-parent.x,topGap:first.y-el.parentElement.querySelector(".category-settings-name").getBoundingClientRect().bottom,rightOffset:buttons.at(-1).getBoundingClientRect().right-r.right,vertical:buttons.slice(1).map((b,i)=>b.getBoundingClientRect().y-(buttons[i].getBoundingClientRect().bottom))}});
- expect(cat.display).toBe("flex");expect(cat.direction).toBe("column");expect(cat.gap).toBe("10px");expect(cat.padding).toBe("23px");
- expect(cat.labels).toEqual(['"Rename"','"Color"','"Delete"']);expect(Math.abs(cat.leftOffset)).toBeLessThanOrEqual(1);expect(cat.topGap).toBeCloseTo(10,0);expect(Math.abs(cat.rightOffset)).toBeLessThanOrEqual(1);cat.vertical.forEach(g=>expect(g).toBeCloseTo(10,0));
+ const cat=await catActions.evaluate(el=>{const buttons=[...el.querySelectorAll(".theme-action-text")],rects=buttons.map(b=>b.getBoundingClientRect()),r=el.getBoundingClientRect();return {display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,labels:buttons.map(b=>b.getAttribute("aria-label")),widths:rects.map(b=>b.width),ys:rects.map(b=>b.y),left:rects[0].left-r.left,right:rects[2].right-r.right}});
+ expect(cat.display).toBe("grid");expect(cat.columns).toBe(3);expect(cat.labels).toEqual(["Rename","Color","Delete"]);
+ cat.widths.forEach(w=>expect(w).toBeCloseTo(cat.widths[0],0));cat.ys.forEach(y=>expect(y).toBeCloseTo(cat.ys[0],0));
+ expect(Math.abs(cat.left)).toBeLessThanOrEqual(1);expect(Math.abs(cat.right)).toBeLessThanOrEqual(1);
  await page.evaluate(()=>{setStack=["ui","themes"];themeSelectedId=null;renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('[data-tselect="keep-theme"]').click();
  const themeActions=page.locator('[data-theme-row="keep-theme"] .theme-actions');
