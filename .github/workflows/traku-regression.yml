@@ -7,6 +7,10 @@ on:
       - 'Traku/**'
       - '.github/workflows/traku-regression.yml'
   workflow_dispatch:
+concurrency:
+  group: traku-regression-main
+  cancel-in-progress: true
+
 jobs:
   browser:
     runs-on: ubuntu-latest
