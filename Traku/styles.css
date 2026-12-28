@@ -1951,3 +1951,5 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #dash .dash-card-move button:disabled{opacity:.2}
 
 #sh #cp .edit-category-add::before{content:">";display:grid;place-items:center;flex:0 0 12px;width:12px;height:12px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:13px}
+
+#sh #cp[hidden],#sh #ncw[hidden]{display:none!important}
