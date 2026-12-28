@@ -1,12 +1,10 @@
 name: Deploy Traku to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "Traku/**"
-      - ".github/workflows/deploy-traku-pages.yml"
+  workflow_run:
+    workflows: ["Traku regression"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,13 +18,16 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout tested commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
