@@ -30,6 +30,7 @@ const APP_SHELL = [
   "./assets/icons/rename.svg?v=375",
   "./assets/icons/undo.svg?v=375",
   "./assets/icons/redo.svg?v=375",
+  "./assets/icons/overwrite.svg?v=375",
   "./assets/icons/yes.svg?v=376",
   "./assets/icons/no.svg?v=376",
   "./assets/icons/tick.svg?v=417",
