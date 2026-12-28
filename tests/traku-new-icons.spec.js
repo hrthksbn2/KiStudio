@@ -125,7 +125,7 @@ test("Uploaded sunrise, sun2, sunset, moonrise and moonset SVGs render in the sl
  }
  const sw=await page.request.get("/Traku/sw.js");
  const cache=await sw.text();
- expect(cache).toContain("traku-pages-v409");
+ expect(cache).toContain("traku-pages-v412");
  for(const [slot,file] of expected)expect(cache).toContain("./assets/icons/"+file+"?v=409");
 });
  
@@ -224,4 +224,11 @@ test("Wake/sleep graph hour labels run in clock order and every symbol shares it
   const line=chart.locator('line[data-hour-grid="'+hour+'"]');
   expect(Number(await line.getAttribute("y1"))).toBeCloseTo(values.center,4);
  }
+ const symbols=await chart.locator("svg.chart-symbol-global").evaluateAll(nodes=>nodes.map(el=>({slot:el.dataset.symbolSlot,x:el.getBoundingClientRect().x,width:el.getBoundingClientRect().width})));
+ expect(symbols).toHaveLength(5);
+ for(const symbol of symbols)expect(symbol.x).toBeCloseTo(symbols[0].x,3);
+ const pm=await chart.locator('text[data-hour-meridiem="12"]').evaluate(el=>{const b=el.getBBox();return {right:b.x+b.width}});
+ const noon=await chart.locator('text[data-hour-label="12"]').evaluate(el=>{const b=el.getBBox();return {left:b.x}});
+ const noonSymbol=await chart.locator('svg.chart-symbol-global[data-symbol-slot="sun2"]').evaluate(el=>{const b=el.getBBox();return {center:b.x+b.width/2}});
+ expect(Math.abs(noonSymbol.center-(pm.right+noon.left)/2)).toBeLessThanOrEqual(1);
 });
