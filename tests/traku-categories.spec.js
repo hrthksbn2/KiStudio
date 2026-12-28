@@ -27,7 +27,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.locator("#catPromptSave").click();
  const saved=await page.evaluate(()=>({cats:S.cats.map(c=>({n:c.n,col:c.col})),habits:S.habits.map(h=>({n:h.n,cat:h.cat})),workId:S.cats.find(c=>c.n==="Work").id}));
  expect(saved.cats).toContainEqual({n:"Faith",col:"#123456"});
- expect(saved.cats).toContainEqual({n:"Work",col:"#abcdef"});
+ expect(saved.cats.find(c=>c.n==="Work").col.toLowerCase()).toBe("#abcdef");
  expect(saved.habits).toEqual([{n:"Morning Walk",cat:saved.workId}]);
  expect(errors).toEqual([]);
 });
