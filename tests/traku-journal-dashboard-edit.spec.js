@@ -14,6 +14,18 @@ async function holdSelect(page,choice){
  await page.locator("#ad").evaluate(button=>button.click());
 }
 
+
+test("Journal swipe hint keeps Yesterday and Tomorrow beside a text-sized symbol",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ const hint=page.locator("#journalSwipeHint");
+ await expect(hint.locator(".jswipe-label")).toHaveText(["YESTERDAY","TOMORROW"]);
+ await expect(hint.locator("img")).toHaveAttribute("src",/swipe\\.svg\\?v=457$/);
+ const sizes=await hint.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),image:parseFloat(getComputedStyle(el.querySelector("img")).height)}));
+ expect(sizes.image).toBeCloseTo(sizes.font,0);
+ await expect(hint).not.toContainText("SWIPE");
+});
+
 test("Holding Home from Journal routes directly to Dashboard and Calendar",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
