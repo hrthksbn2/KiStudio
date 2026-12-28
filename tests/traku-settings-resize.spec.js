@@ -3,10 +3,10 @@ test("All settings sections render and return without errors",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=[];renderSet();document.querySelector("#ss").hidden=false});
- for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:type","tick:animation"]){
+ for(const section of ["ui","pages","home","home:header","home:table","home:bar","dash","journal","calendar","settings","system","system:lang","system:backup","themes","tick:shape","tick:animation"]){
   await page.evaluate(s=>{setStack=[s];renderSet()},section);
   await expect(page.locator("#ss")).toBeVisible();
-  if(section==="tick:type") await expect(page.locator("#ss .tick-shapes button")).toHaveCount(5);
+  if(section==="tick:shape") await expect(page.locator("#ss .tick-shapes button")).toHaveCount(5);
   else if(section!=="system:backup") await expect(page.locator("#ss #sb"),"Empty settings section: "+section).not.toBeEmpty();
   const overflow=await page.locator("#ss .sheet").evaluate(e=>({height:e.clientHeight,scroll:e.scrollHeight}));
   expect(overflow.height).toBeGreaterThan(0);
@@ -154,7 +154,7 @@ test("Selected options across Settings use Item Names color and leading marker",
  const langStyle=await language.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el.querySelector("span")).color,expected:getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim()}));
  expect(langStyle.marker).toBe('">"');
  expect(langStyle.color).toBe("rgb(255, 0, 0)");
- await page.evaluate(()=>{setStack=["tick:type"];renderSet()});
+ await page.evaluate(()=>{setStack=["tick:shape"];renderSet()});
  const shape=page.locator('#ss #sb .fs button[aria-pressed="true"]');
  await expect(shape).toHaveCount(1);
  const shapeStyle=await shape.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el).color}));
