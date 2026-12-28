@@ -6,6 +6,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]}];
+  S.ui.fonts=S.ui.fonts||{};S.ui.fonts.placeholderText=FONT_OPTIONS[0];
   applyUI();openSheet(null);$("#in").value="Morning Walk";saveSheet();
  });
  const newHabitPlaceholder=await page.locator("#in").evaluate(n=>getComputedStyle(n,"::placeholder").fontFamily);
