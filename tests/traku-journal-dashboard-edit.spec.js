@@ -134,10 +134,26 @@ test("Swipe Indicator settings control the complete Journal swipe row color",asy
  const row=page.locator("#r-jhint");
  await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
  await expect(row.locator(".setting-symbol-icon")).toHaveCount(0);
- await page.evaluate(()=>{S.ui.col.jhint="#E63946";applyUI();openJournal(key(new Date()),false)});
+ await expect(row.locator('[data-inline-setting="jhint:font"]')).toHaveCount(1);
+ await expect(row.locator('[data-inline-setting="jhint:opacity"]')).toHaveCount(1);
+ await page.evaluate(()=>{S.ui.col.jhint="#E63946";S.ui.opacity.jhint=35;S.ui.fonts.jhint=FONT_OPTIONS[1];applyUI();openJournal(key(new Date()),false)});
  const hint=page.locator("#journalSwipeHint"),symbol=hint.locator(".jswipe-symbol");
  await expect(symbol).toHaveCount(1);
- const colors=await hint.evaluate(el=>({text:getComputedStyle(el).color,symbol:getComputedStyle(el.querySelector(".jswipe-symbol")).backgroundColor}));
- expect(colors.text).toBe("rgb(230, 57, 70)");
- expect(colors.symbol).toBe("rgb(230, 57, 70)");
+ const styles=await hint.evaluate(el=>({text:getComputedStyle(el).color,symbol:getComputedStyle(el.querySelector(".jswipe-symbol")).backgroundColor,labelFont:getComputedStyle(el.querySelector(".jswipe-label")).fontFamily,symbolFont:getComputedStyle(el.querySelector(".jswipe-symbol")).fontFamily}));
+ expect(styles.text).not.toBe("rgb(230, 57, 70)");
+ expect(styles.symbol).toBe(styles.text);
+ expect(styles.labelFont).toContain(FONT_OPTIONS[1]);
+ expect(styles.symbolFont).not.toContain(FONT_OPTIONS[1]);
+});
+
+test("Journal summary card keeps comfortable size and spacing below the clock",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ const card=page.locator("#journalPage .jsummary");
+ const layout=await card.evaluate(el=>{const s=getComputedStyle(el);return{height:el.getBoundingClientRect().height,minHeight:parseFloat(s.minHeight),marginTop:parseFloat(s.marginTop),paddingTop:parseFloat(s.paddingTop),paddingBottom:parseFloat(s.paddingBottom)}});
+ expect(layout.minHeight).toBeGreaterThanOrEqual(58);
+ expect(layout.marginTop).toBeGreaterThanOrEqual(12);
+ expect(layout.paddingTop).toBeGreaterThanOrEqual(10);
+ expect(layout.paddingBottom).toBeGreaterThanOrEqual(10);
 });
