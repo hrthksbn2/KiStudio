@@ -47,3 +47,29 @@ test("Action SVGs are visible and loaded in their matching Traku controls",async
  await verify(actions.locator('[data-theme-action="rename"]'),"rename");
  await verify(actions.locator('[data-theme-action="delete"]'),"delete");
 });
+
+
+test("Apply buttons use the uploaded Tick SVG and its asset is cached",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  const button=document.createElement("button");
+  button.id="apply-icon-test";
+  button.innerHTML=actionText("save","Apply");
+  document.body.appendChild(button);
+ });
+ const icon=page.locator("#apply-icon-test .traku-action-icon");
+ await expect(icon).toHaveAttribute("data-icon","tick");
+ const state=await icon.evaluate(el=>({mask:getComputedStyle(el).maskImage||getComputedStyle(el).webkitMaskImage,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}));
+ expect(state.mask).toContain("/assets/icons/tick.svg?v=417");
+ expect(state.width).toBeGreaterThan(0);expect(state.height).toBeGreaterThan(0);
+ await expect(page.locator('.traku-action-icon[data-icon="apply"]')).toHaveCount(0);
+ const response=await page.request.get("/Traku/assets/icons/tick.svg?v=417");
+ expect(response.ok()).toBeTruthy();
+ expect(await response.text()).toContain("<svg");
+ const sw=await page.request.get("/Traku/sw.js");
+ const source=await sw.text();
+ expect(source).toContain("traku-pages-v417");
+ expect(source).toContain("./assets/icons/tick.svg?v=417");
+ expect(source).not.toContain("./assets/icons/apply.svg");
+});
