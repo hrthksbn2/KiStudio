@@ -2308,7 +2308,8 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
  width:100%!important;
  min-width:0!important;
  text-align:center!important;
- font:inherit!important;
+ font-size:inherit!important;
+ font-weight:inherit!important;
  line-height:1!important;
 }
 #journalPage #journalSwipeHint img{
