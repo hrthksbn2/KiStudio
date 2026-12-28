@@ -1945,8 +1945,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-action:none}
 #sh .acts{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:clamp(10px,4vw,20px)!important}
 #sh .acts>button{flex:1 1 0!important;min-width:0!important;width:auto!important}
-#sh #shCancel,#sh #dl{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
-#sh #sv{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
+#sh #shCancel,#sh #dl{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;font-weight:500!important;opacity:1!important}
+#sh #sv{color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;font-weight:500!important;opacity:1!important}
 #sh .habit-delete-warning{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 0;border-top:1px solid var(--c-sln,var(--line));color:var(--c-rl,var(--ink));font:inherit;font-size:var(--s-rl,14px)}
 #sh .habit-delete-warning[hidden]{display:none!important}
 #sh .habit-delete-warning>div{display:flex;gap:18px}
