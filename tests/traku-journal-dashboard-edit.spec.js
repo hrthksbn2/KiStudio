@@ -180,3 +180,17 @@ test("Journal summary card keeps comfortable size and spacing below the clock",a
  expect(Math.abs(insets.top-insets.bottom)).toBeLessThanOrEqual(1);
  expect(insets.gap).toBeGreaterThanOrEqual(4);
 });
+
+test("Journal settings map Card Label and Card Time Values to the correct controls",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();});
+ await expect(page.locator("#r-jcl .element-label-text")).toHaveText("Card Label");
+ await expect(page.locator("#r-jcv .element-label-text")).toHaveText("Card Time Values");
+ await expect(page.locator("#r-jblank")).toHaveCount(0);
+ await expect(page.locator("#r-jwritten")).toHaveCount(0);
+ await expect(page.locator("#ss #sb")).not.toContainText("Blank Journal Icon");
+ await expect(page.locator("#ss #sb")).not.toContainText("Written Journal Icon");
+ await page.evaluate(()=>{setStack=["ui","pages","home","home:table"];renderSet();});
+ await expect(page.locator("#r-jblank .element-label-text")).toHaveText("Empty");
+ await expect(page.locator("#r-jwritten .element-label-text")).toHaveText("Written");
+});
