@@ -1722,3 +1722,23 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-settings-row.is-expanded .category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
 
 #catPrompt .category-choice-row.is-selected .category-choice-name .element-label-arrow{transform:rotate(90deg)!important}
+
+
+/* Traku category rows: consistent divider rhythm and compact shared previews. */
+#ss #sb .category-settings-row,
+#catPrompt .category-choice-row{padding:12px 0!important;border-bottom:1px solid var(--line,rgba(128,128,128,.18))!important;box-sizing:border-box!important}
+#ss #sb .category-settings-heading,
+#catPrompt .category-choice-heading{min-height:28px!important;padding:0!important;gap:10px!important}
+#ss #sb .category-settings-heading .category-settings-preview,
+#catPrompt .category-choice-heading .category-settings-preview,
+#catPrompt .category-choice-heading .setting-color-preview{display:block!important;flex:0 0 12px!important;width:12px!important;min-width:12px!important;height:12px!important;min-height:12px!important;margin-left:auto!important;border:0!important;border-radius:0!important}
+#ss #sb .category-subsetting-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:center!important;justify-items:stretch!important;gap:0!important;width:100%!important;min-height:34px!important;margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important}
+#ss #sb .category-subsetting-buttons>.theme-action-text{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:34px!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;box-sizing:border-box!important}
+#ss #sb .category-subsetting-buttons>.theme-action-text .traku-action-icon{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#catPrompt .category-choice-name{min-height:28px!important;padding:0!important;border:0!important;background:transparent!important}
+#catPrompt .category-choice-name .element-label-arrow{display:inline-flex;flex:0 0 14px;width:14px;transition:transform .16s ease}
+#catPrompt .category-choice-row.is-expanded .category-choice-name .element-label-arrow{transform:rotate(90deg)}
+#catPrompt .category-choice-subsettings{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:30px;margin:8px 0 0;padding:0 0 0 23px;box-sizing:border-box}
+#catPrompt .category-choice-subsettings .category-rename-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;margin:0!important;padding:4px!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--c-sit,var(--ink))!important}
+#catPrompt .category-choice-subsettings .traku-action-icon{width:17px!important;height:17px!important}
+#catPrompt .category-choice-name:focus,#catPrompt .category-rename-trigger:focus{outline:0!important;box-shadow:none!important}
