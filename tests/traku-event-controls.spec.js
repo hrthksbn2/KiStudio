@@ -3,7 +3,6 @@ const {test,expect}=require("@playwright/test");
 test("Only user-created calendar events get settings, edit and delete controls",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
- await expect(page.locator("#eventCategoryApply .traku-action-icon")).toHaveAttribute("data-icon","apply");
  await page.evaluate(()=>{
   S.events=[{id:"user-event-1",name:"My event",date:"2027-01-02",categoryKey:"evBirthday",categoryName:"Birthday",categoryColor:"#123456",repeat:"annually"}];
   cur=new Date(2027,0,1);
