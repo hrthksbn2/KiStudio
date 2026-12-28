@@ -234,6 +234,6 @@ test("Wake/sleep graph hour labels run in clock order and every symbol shares it
  for(const symbol of symbols)expect(symbol.x).toBeCloseTo(symbols[0].x,3);
  const pm=await chart.locator('text[data-hour-meridiem="12"]').evaluate(el=>{const b=el.getBBox();return {right:b.x+b.width}});
  const noon=await chart.locator('text[data-hour-label="12"]').evaluate(el=>{const b=el.getBBox();return {left:b.x}});
- const noonSymbol=await chart.locator('svg.chart-symbol-global[data-symbol-slot="sun2"]').evaluate(el=>{const b=el.getBBox();return {center:b.x+b.width/2}});
+ const noonSymbol=await chart.locator('svg.chart-symbol-global[data-symbol-slot="sun2"]').evaluate(el=>({center:Number(el.getAttribute("x"))+Number(el.getAttribute("width"))/2}));
  expect(Math.abs(noonSymbol.center-(pm.right+noon.left)/2)).toBeLessThanOrEqual(1);
 });
