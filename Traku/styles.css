@@ -1911,3 +1911,41 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-settings-row #pk .pk-actions .traku-action-icon{
  display:block!important;width:18px!important;height:18px!important;
 }
+
+
+/* Edit Habit: categories and saturation follow the shared Default Item style. */
+#sh #cl,#sh #sl{margin:12px 0 0!important;padding:8px 4px!important;border-bottom:1px solid var(--c-sln,var(--line))!important;color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,14px)!important;font-weight:500!important;line-height:1.3!important}
+#sh #cp{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;margin:0!important;padding:0 4px!important}
+#sh #cp .edit-category-item,#sh #cp .edit-category-add{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;text-align:left!important;font-family:inherit!important;font-size:var(--s-sit,14px)!important;font-weight:400!important;line-height:1.3!important}
+#sh #cp .edit-category-item[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;font-weight:700!important}
+#sh #cp .edit-category-arrow{display:grid!important;place-items:center!important;flex:0 0 12px!important;width:12px!important;color:var(--c-sbt,var(--ink))!important;font-family:"Symtext",sans-serif!important;font-size:13px!important}
+#sh #cp .edit-category-item[aria-pressed="true"] .edit-category-arrow{transform:rotate(90deg)}
+#sh #cp .edit-category-label{flex:1 1 auto!important;min-width:0!important}
+#sh #cp .edit-category-color{display:block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;margin-left:auto!important;border-radius:0!important;background:var(--ck)!important}
+#sh #cp .edit-category-add{gap:9px!important}
+#sh #cp .edit-category-add .add2-inline-icon{flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important}
+#sh #ncw{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important;margin:0 4px!important;padding:10px 0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
+#sh #ncw input{grid-column:1/-1!important;grid-row:1!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#sh #ncw #ncc{grid-column:2!important;grid-row:2!important}
+#sh #ncw #ncb{grid-column:3!important;grid-row:2!important}
+#sh #sl{border-bottom:0!important}
+#sh #sp .dot{border:1px solid var(--c-sln,var(--line))!important;box-shadow:none!important;border-radius:4px!important}
+#sh #sp .dot[aria-pressed="true"]{border:1px solid var(--c-sln,var(--line))!important;box-shadow:none!important;outline:0!important}
+#sh #dl{display:grid!important;place-items:center!important;width:40px!important;min-width:40px!important;height:40px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important}
+#sh #dl .traku-action-icon{width:19px!important;height:19px!important;flex:0 0 19px!important}
+#sh #dl.delete-armed{color:var(--c-selectedItem,var(--ink))!important}
+
+/* Visible edit affordance on each habit row. */
+#v th.nm button{display:flex!important;align-items:center!important;gap:5px!important}
+#v th.nm .habit-name-text{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#v th.nm .habit-edit-mark{display:block!important;flex:0 0 11px!important;width:11px!important;height:11px!important;background:currentColor!important;opacity:.62!important;mask:url("./assets/icons/rename.svg?v=375") center/contain no-repeat!important;-webkit-mask:url("./assets/icons/rename.svg?v=375") center/contain no-repeat!important}
+
+/* Dashboard card organizer: tap arrows to reorder, then Save or Cancel. */
+#dash .dash-organize-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:36px;margin:0 0 10px}
+#dash .dash-organize-tools>span{flex:1 1 auto;color:var(--c-sit,var(--ink));font-size:var(--s-sit,14px)}
+#dash .dash-organize-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--c-sln,var(--line));border-radius:999px;background:transparent;color:var(--c-sit,var(--ink));font:inherit;font-size:12px}
+#dash .dash-organize-tools .organize-icon{width:15px;height:15px;flex-basis:15px}
+#dash .fc.is-organizing{position:relative;padding-top:34px;outline:1px dashed var(--c-sln,var(--line));outline-offset:-2px}
+#dash .dash-card-move{position:absolute;top:6px;right:7px;display:flex;gap:5px}
+#dash .dash-card-move button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--c-sln,var(--line));border-radius:5px;background:transparent;color:var(--c-sit,var(--ink));font-size:15px;line-height:1}
+#dash .dash-card-move button:disabled{opacity:.2}
