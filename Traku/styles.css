@@ -1943,7 +1943,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #dash .fc.dash-card-placeholder{visibility:hidden;pointer-events:none;box-shadow:none!important;border:0!important}
 #dash .fcg [data-dash-card]{transition:transform .4s cubic-bezier(.22,.75,.25,1)}
 #dash .dash-organize-actions{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin:0 2px 10px}
-#dash .dash-organize-actions .confirm-button{cursor:pointer}
+#dash .dash-organize-actions .confirm-button{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;min-width:36px;padding:0;border:0;background:transparent;color:var(--c-actionDark,var(--c-actionSymbol,var(--ink)));cursor:pointer}#dash .dash-organize-actions .confirm-button .traku-action-icon{width:22px;height:22px;flex:0 0 22px}
 body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-action:none}
 #sh .acts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important}
 #sh .acts:has(#shCancel[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
