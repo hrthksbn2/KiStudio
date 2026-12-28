@@ -22,9 +22,9 @@ test("Journal swipe hint keeps Yesterday and Tomorrow beside a text-sized symbol
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const hint=page.locator("#journalSwipeHint");
  await expect(hint.locator(".jswipe-label")).toHaveText(["YESTERDAY","TOMORROW"]);
- await expect(hint.locator("img")).toHaveAttribute("src",/swipe\\.svg\\?v=457$/);
- const sizes=await hint.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),image:parseFloat(getComputedStyle(el.querySelector("img")).height),columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,labels:[...el.querySelectorAll(".jswipe-label")].map(x=>({width:x.getBoundingClientRect().width,center:x.getBoundingClientRect().left+x.getBoundingClientRect().width/2})),iconCenter:el.querySelector("img").getBoundingClientRect().left+el.querySelector("img").getBoundingClientRect().width/2,containerCenter:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2}));
- expect(sizes.image).toBeCloseTo(sizes.font,0);
+ await expect(hint.locator(".jswipe-symbol")).toHaveCount(1);
+ const sizes=await hint.evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),symbol:parseFloat(getComputedStyle(el.querySelector(".jswipe-symbol")).height),columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,labels:[...el.querySelectorAll(".jswipe-label")].map(x=>({width:x.getBoundingClientRect().width,center:x.getBoundingClientRect().left+x.getBoundingClientRect().width/2})),iconCenter:el.querySelector(".jswipe-symbol").getBoundingClientRect().left+el.querySelector(".jswipe-symbol").getBoundingClientRect().width/2,containerCenter:el.getBoundingClientRect().left+el.getBoundingClientRect().width/2}));
+ expect(sizes.symbol).toBeCloseTo(sizes.font,0);
  expect(sizes.columns).toBe(3);
  expect(sizes.labels[0].center).toBeLessThan(sizes.iconCenter);
  expect(sizes.labels[1].center).toBeGreaterThan(sizes.iconCenter);
@@ -126,4 +126,18 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  await page.locator("#deleteWarningYes").click();
  await expect(page.locator("#sh")).toBeHidden();
  expect(await page.evaluate(()=>S.habits.some(h=>h.id==="h1"))).toBe(false);
+});
+
+test("Swipe Indicator settings control the complete Journal swipe row color",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack.push("journal");renderSet();});
+ const row=page.locator("#r-jhint");
+ await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
+ await expect(row.locator(".setting-symbol-icon")).toHaveCount(0);
+ await page.evaluate(()=>{S.ui.col.jhint="#E63946";applyUI();openJournal(key(new Date()),false)});
+ const hint=page.locator("#journalSwipeHint"),symbol=hint.locator(".jswipe-symbol");
+ await expect(symbol).toHaveCount(1);
+ const colors=await hint.evaluate(el=>({text:getComputedStyle(el).color,symbol:getComputedStyle(el.querySelector(".jswipe-symbol")).backgroundColor}));
+ expect(colors.text).toBe("rgb(230, 57, 70)");
+ expect(colors.symbol).toBe("rgb(230, 57, 70)");
 });
