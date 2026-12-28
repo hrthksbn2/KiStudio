@@ -74,12 +74,14 @@ test("Theme confirmation uses only the Tick symbol and its asset is cached",asyn
  await expect(themeApply.locator('.traku-action-icon')).toHaveAttribute("data-icon","tick");
  await expect(themeApply).not.toContainText("Apply");
  await expect(themeApply).toHaveAttribute("aria-label","Use theme");
+ const visiblePageText=await page.locator("body").innerText();
+ expect(visiblePageText).not.toMatch(/\\bApply\\b/i);
  const themeMask=await themeApply.locator(".traku-action-icon").evaluate(el=>getComputedStyle(el).maskImage||getComputedStyle(el).webkitMaskImage);
  expect(themeMask).toContain("/assets/icons/tick.svg?v=417");
  await expect(page.locator("#apply-icon-test")).not.toContainText("Apply");
  const sw=await page.request.get("/Traku/sw.js");
  const source=await sw.text();
- expect(source).toContain("traku-pages-v419");
+ expect(source).toContain("traku-pages-v420");
  expect(source).toContain("./assets/icons/tick.svg?v=417");
  expect(source).not.toContain("./assets/icons/apply.svg");
 });
