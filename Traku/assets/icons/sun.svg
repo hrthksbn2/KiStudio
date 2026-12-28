@@ -3,9 +3,13 @@
   <defs>
     <style>
       .cls-1, .cls-2 {
-        stroke: #000;
+        stroke: currentColor;
         stroke-miterlimit: 10;
         stroke-width: .25px;
+      }
+
+      .cls-1 {
+        fill: currentColor;
       }
 
       .cls-2 {
