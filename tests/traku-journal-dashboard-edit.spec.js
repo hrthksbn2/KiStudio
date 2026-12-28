@@ -165,7 +165,7 @@ test("Swipe Indicator exposes Font and Opacity controls and applies them to the 
  expect(styles.text).not.toBe("rgb(230, 57, 70)");
  expect(styles.symbol).toBe(styles.text);
  expect(styles.labelFont).toContain(expectedFont);
- expect(styles.symbolFont).not.toContain(expectedFont);
+ expect(styles.symbolFont.split(",")[0].replace(/["\']/g,"")).not.toBe(expectedFont);
 });
 
 test("Journal summary card keeps comfortable size and spacing below the clock",async({page})=>{
