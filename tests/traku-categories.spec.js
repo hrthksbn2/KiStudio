@@ -14,7 +14,10 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  const chooserPreview=await page.locator("#catPromptChoices .category-settings-preview").evaluate(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height}});
  expect(chooserPreview).toEqual({width:12,height:12});
  await expect(page.locator("#catPromptChoices .category-choice-row")).toHaveClass(/is-selected/);
- await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveText("Edit");
+ await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"]')).toHaveAttribute("aria-label","Edit");
+ await expect(page.locator('#catPromptChoices [data-cat-prompt-edit="deen"] .traku-action-icon')).toBeVisible();
+ const chooserMarker=await page.locator("#catPromptChoices .category-choice-row").evaluate(n=>getComputedStyle(n,"::before").content);
+ expect(chooserMarker).toBe("none");
  await expect(page.locator("#catPromptChoices .category-choice-subsettings")).toHaveCount(0);
  fs.mkdirSync("test-results/ui-audit",{recursive:true});
  await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
@@ -64,9 +67,12 @@ test("Settings Categories expands one item and provides rename, color and two-st
  await expect(actions).toHaveCount(3);
  const colorLabel=await row.locator('[data-cat-action="color"]').evaluate(n=>getComputedStyle(n,"::before").content);
  expect(colorLabel).toBe("none");
- const geometry=await actions.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width}}));
- expect(Math.max(...geometry.map(x=>x.y))-Math.min(...geometry.map(x=>x.y))).toBeLessThan(1);
- expect(Math.max(...geometry.map(x=>x.width))-Math.min(...geometry.map(x=>x.width))).toBeLessThan(1);
+ const geometry=await actions.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,right:r.right,y:r.y,width:r.width}}));
+ expect(geometry[0].x).toBeLessThan(geometry[1].x);
+ expect(geometry[1].x).toBeLessThan(geometry[2].x);
+ expect(Math.abs(geometry[2].right-(await row.locator(".category-subsetting-buttons").evaluate(n=>n.getBoundingClientRect().right)))).toBeLessThan(2);
+ expect(geometry.every(x=>x.width===22)).toBe(true);
+ await expect(row).toHaveClass(/is-selected/);
  await page.screenshot({path:"test-results/ui-audit/mobile-settings-categories-expanded.png"});
  await row.locator('[data-cat-action="rename"]').click();
  await expect(row.locator("#categoryRenameName")).toHaveAttribute("placeholder","Placeholder");
