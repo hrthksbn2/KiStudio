@@ -1867,3 +1867,47 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-prompt-action:focus-visible{outline:0!important;box-shadow:none!important}
 
 #catPrompt #pk .pk-cc input{border:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;box-shadow:none!important}
+
+
+/* Category placeholder controls always inherit Placeholder Text UI settings. */
+#sh #in::placeholder,
+#catPrompt #catPromptInput::placeholder,
+#catPrompt #pkCC::placeholder,
+#ss #sb #categoryRenameName::placeholder,
+#ss #sb #categorySettingsNewName::placeholder,
+#ss #sb #pkCC::placeholder{
+ font-family:var(--placeholder-font,inherit)!important;
+ font-size:var(--placeholder-size,14px)!important;
+ color:var(--placeholder-color,var(--ink))!important;
+ opacity:var(--placeholder-opacity,.6)!important;
+ -webkit-text-fill-color:var(--placeholder-color,var(--ink))!important;
+}
+/* Both category color pickers use one six-action row with equal horizontal distribution. */
+#catPrompt #pk .pk-actions,
+#ss #sb .category-settings-row #pk .pk-actions{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ grid-auto-flow:column!important;align-items:center!important;justify-items:stretch!important;
+ justify-content:stretch!important;gap:0!important;width:100%!important;
+ min-width:0!important;margin:10px 0 0!important;padding:0!important;
+}
+#catPrompt #pk .pk-actions>.mb,
+#catPrompt #pk .pk-actions>.category-prompt-action,
+#ss #sb .category-settings-row #pk .pk-actions>.mb,
+#ss #sb .category-settings-row #pk .pk-actions>.category-prompt-action{
+ display:flex!important;flex:initial!important;align-items:center!important;justify-content:center!important;
+ justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:34px!important;min-height:34px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+ font-family:inherit!important;font-size:10px!important;
+}
+#catPrompt #pk .pk-actions>.category-prompt-action,
+#ss #sb .category-settings-row #pk .pk-actions>.category-prompt-action{
+ color:var(--c-selectedItem,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
+#catPrompt #pk .pk-actions .traku-action-icon,
+#ss #sb .category-settings-row #pk .pk-actions .traku-action-icon{
+ display:block!important;width:18px!important;height:18px!important;
+}
