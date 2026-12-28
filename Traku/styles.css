@@ -1823,21 +1823,45 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-prompt-editor .category-editor-actions .theme-action-text:focus-visible{
  outline:0!important;box-shadow:none!important;
 }
-#catPrompt .category-prompt-editor input,
-#catPrompt .category-prompt-editor input::placeholder{
- font-family:var(--font-placeholderText,var(--font-sit,inherit))!important;
+/* Add Category uses generated font rules for Placeholder Text and Settings labels; no conflicting fallback overrides. */
+
+
+/* Add Habit > Add Category: bind each control to its own UI style category. */
+#catPrompt .category-choice-heading .category-rename-trigger{order:2!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;margin:0!important}
+#catPrompt .category-choice-heading .category-settings-preview{order:3!important;margin:0!important}
+#catPrompt .category-choice-name{order:1!important}
+#catPrompt .category-prompt-editor input{
+ border:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;
+ box-shadow:none!important;outline:0!important;
+ font-family:inherit!important;color:var(--c-sit,var(--ink))!important;
 }
-#catPrompt .pk-label,#catPrompt .pk-cc label{
- font-family:var(--font-sit,inherit)!important;
- font-size:var(--s-sit,14px)!important;
- color:var(--c-sit,var(--ink))!important;
- -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
-}
-#catPrompt #pk .pk-cc input{
- font-family:var(--font-sit,inherit)!important;
- color:var(--c-sit,var(--ink))!important;
- -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
-}
+#catPrompt .category-prompt-editor input::placeholder,
 #catPrompt #pk .pk-cc input::placeholder{
- font-family:var(--font-placeholderText,var(--font-sit,inherit))!important;
+ font-family:var(--placeholder-font,inherit)!important;
+ font-size:var(--placeholder-size,14px)!important;
+ color:var(--placeholder-color,var(--ink))!important;
+ opacity:var(--placeholder-opacity,.6)!important;
 }
+#catPrompt #pk .pk-actions{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:clamp(3px,1.2vw,7px)!important;
+ width:100%!important;min-width:0!important;
+}
+#catPrompt #pk .pk-actions>.mb{
+ flex:1 1 0!important;min-width:0!important;padding:0 4px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+ font-family:inherit!important;font-size:10px!important;
+}
+#catPrompt #pk .pk-actions>.category-prompt-action{
+ display:inline-flex!important;flex:0 0 24px!important;align-items:center!important;
+ justify-content:center!important;width:24px!important;min-width:24px!important;
+ height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;
+}
+#catPrompt .category-prompt-action .traku-action-icon{display:block!important;width:17px!important;height:17px!important}
+#catPrompt .category-prompt-action:focus,
+#catPrompt .category-prompt-action:focus-visible{outline:0!important;box-shadow:none!important}
