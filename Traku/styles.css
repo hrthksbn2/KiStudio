@@ -1590,3 +1590,57 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss .element-label-text .icon-swipe{vertical-align:-2px}
 
 .global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
+
+
+/* Layout correction: keep every subsetting control beside its parent item. */
+#ss #sb .setting-list-row.has-subsettings{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:6px 10px!important;
+ overflow:visible!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-name{
+ order:0!important;flex:1 1 100%!important;width:100%!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ order:1!important;display:inline-flex!important;flex:0 0 auto!important;
+ width:auto!important;max-width:100%!important;align-items:center!important;
+ padding:0!important;margin:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
+ order:2!important;flex:0 0 100%!important;width:100%!important;
+ min-width:0!important;margin:4px 0 0!important;
+}
+/* Unselected confirmation and subsetting controls follow Default Item. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy,
+#ss #sb .theme-actions .theme-action-text,
+#ss #sb .theme-rename-subsetting .theme-action-text,
+#ss #sb .theme-add-subsetting .theme-action-text,
+#ss #sb .category-subsetting-buttons .theme-action-text,
+#ss #sb .category-inline-panel .theme-action-text,
+#ss #sb .confirm-actions .confirm-button{
+ color:var(--c-sit,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open.is-selected,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy.is-selected-action,
+#ss #sb .theme-actions .theme-action-text.is-selected,
+#ss #sb .theme-rename-subsetting .theme-action-text.is-selected,
+#ss #sb .theme-add-subsetting .theme-action-text.is-selected,
+#ss #sb .category-subsetting-buttons .theme-action-text.is-selected,
+#ss #sb .category-inline-panel .theme-action-text.is-selected,
+#ss #sb .confirm-actions .confirm-button.is-selected{
+ color:var(--c-selectedItem,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open:active,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy:active,
+#ss #sb .theme-actions .theme-action-text:active,
+#ss #sb .theme-rename-subsetting .theme-action-text:active,
+#ss #sb .theme-add-subsetting .theme-action-text:active,
+#ss #sb .category-subsetting-buttons .theme-action-text:active,
+#ss #sb .category-inline-panel .theme-action-text:active,
+#ss #sb .confirm-actions .confirm-button:active{
+ color:var(--c-selectedItem,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
