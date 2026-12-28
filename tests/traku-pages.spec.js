@@ -25,12 +25,12 @@ test("Pages, settings and shared habit data remain usable",async({page})=>{
   await page.locator('#ss [data-go="'+path+'"]').click();
  }
  await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
- await expect(page.locator('#ss [data-inline-setting="tk:type"]')).toBeVisible();
- await page.locator('#ss [data-inline-setting="tk:type"]').click();
+ await expect(page.locator('#ss [data-inline-setting="tk:shape"]')).toBeVisible();
+ await page.locator('#ss [data-inline-setting="tk:shape"]').click();
  await expect(page.locator('#ss .tick-shapes button')).toHaveCount(5);
  await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
  await page.locator("#ss #sb .tick-settings-row .setting-layer-toggle").click();
- await expect(page.locator('#ss [data-inline-setting="tk:type"]')).toBeVisible();
+ await expect(page.locator('#ss [data-inline-setting="tk:shape"]')).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem("traku.themes.v1"))[0].id)).toBe("keep-theme");
  expect(errors).toEqual([]);
 });
@@ -291,7 +291,7 @@ test("Calendar Tag categories inherit Item Names font and expose Color and Size 
  const rows=await page.evaluate(()=>{setStack=["ui","pages","calendar","calendar:tag"];renderSet();return [...document.querySelectorAll("#ss #sb .setting-list-row")].map(row=>({label:row.querySelector(".element-label-text")?.textContent.trim(),controls:[...row.querySelectorAll(".setting-open")].map(b=>({label:b.textContent.trim(),route:b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go)}))}))});
  expect(rows.map(row=>row.label)).toEqual(["Birthday","Anniversary","Public Holiday","Islamic Event","Religious Festival","Cultural Festival","National Day","International Day","Awareness Day","Family & Appreciation"]);
  const keys=["evBirthday","evAnniversary","evPublicHoliday","evIslamicEvent","evReligiousFestival","evCulturalFestival","evNationalDay","evInternationalDay","evAwarenessDay","evFamilyAppreciation"];
- rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Size",route:keys[i]+":size"},{label:"Color",route:"color"}]));
+ rows.forEach((row,i)=>expect(row.controls).toEqual([{label:"Color",route:"color"},{label:"Size",route:keys[i]+":size"}]));
 });
 test("Calendar event markers and Indicator use their matching category colors",async({page})=>{
  await page.goto("/Traku/index.html");
@@ -331,7 +331,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  await page.locator("#eventCategoryNewName").fill("Personal");
  await page.locator("#eventCategoryAddSave").click();
  console.log("EVT 8 custom category saved");
- await page.locator("#eventCategoryApply").click();
+ await page.locator("#eventCategoryConfirm").click();
  console.log("EVT 9 category applied");
  await page.evaluate(()=>{eventDraftDate=new Date(2027,0,15);initEventDateWheels()});
  console.log("EVT 9a date wheels set");
@@ -415,8 +415,8 @@ test("Calendar Event appearance controls remain separate from the Tag category p
  });
  expect(result.full).toHaveLength(6);
  for(const row of result.full){
-  expect(row.controls).toEqual(["Font","Size","Color","Opacity"]);
-  expect(row.routes).toEqual([row.id+":font",row.id+":size","color",row.id+":opacity"]);
+  expect(row.controls).toEqual(["Color","Font","Size","Opacity"]);
+  expect(row.routes).toEqual(["color",row.id+":font",row.id+":size",row.id+":opacity"]);
  }
  expect(result.tagNav).toBe(true);
 });
