@@ -211,7 +211,7 @@ test("Wake/sleep graph hour labels run in clock order and every symbol shares it
  for(let i=0;i<expected.length;i++){
   expect(actual[i].hour).toBe(expected[i].hour);
   expect(actual[i].label).toBe(expected[i].label);
-  if(i)expect(actual[i].y).toBeGreaterThan(actual[i-1].y);
+  if(i)expect(actual[i].y).toBeLessThan(actual[i-1].y);
  }
  for(const {hour,meridiem} of expected.filter(x=>x.meridiem)){
   await expect(chart.locator('text[data-hour-meridiem="'+hour+'"]')).toHaveText(meridiem);
