@@ -1140,7 +1140,7 @@ function finishSaveSheet(catId){
 function openCategoryPrompt(){
  const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;categoryPromptDraft=null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
- $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save");
+ $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save","Proceed");
  renderCategoryChoices();$("#catPrompt").hidden=false;
 }
 function renderCategoryChoices(){
@@ -1243,9 +1243,9 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
   t.setAttribute("aria-pressed",i<0);t.textContent=i<0?"•":"";wiggleTick(t);if(i<0){playTickBurst(t);pixelTick()}save();renderStats();return}
  if(d.tickAnimation){S.ui=S.ui||{};S.ui.tickAnimation=d.tickAnimation;save();renderSet();return}
  if(d.ts){S.ui.tick=d.ts;applyUI();save();document.querySelectorAll("[data-ts]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ts===d.ts));return}
- if(d.catSelect){categoryExpandedId=categoryExpandedId===d.catSelect?null:d.catSelect;categoryActiveSetting=null;categoryEditOriginal=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}renderSet();return}
- if(d.catAction){const id=d.catId,category=S.cats.find(x=>x.id===id);if(!category)return;categoryExpandedId=id;categoryActiveSetting=d.catAction;categoryDeleteConfirmStep=d.catAction==="delete"?1:0;categoryEditOriginal={id:category.id,n:category.n,col:category.col};if(pkK!==null){pk.remove();pkK=null;}renderSet();if(d.catAction==="color")openPk("cat_"+id);if(d.catAction==="rename")$("#categoryRenameName")?.focus();return}
- if(d.catEditSave){const category=S.cats.find(x=>x.id===d.catEditSave),input=$("#categoryRenameName"),name=input&&input.value.trim();if(!category||!name){input?.focus();return}category.n=name.slice(0,30);categoryEditOriginal=null;categoryExpandedId=null;categoryActiveSetting=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}save();render();renderSet();return}
+ if(d.catSelect){if(categoryEditOriginal){const old=S.cats.find(x=>x.id===categoryEditOriginal.id);if(old){old.n=categoryEditOriginal.n;old.col=categoryEditOriginal.col}}categoryExpandedId=categoryExpandedId===d.catSelect?null:d.catSelect;categoryActiveSetting=null;categoryEditOriginal=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}render();renderSet();return}
+ if(d.catAction){if(categoryEditOriginal){const old=S.cats.find(x=>x.id===categoryEditOriginal.id);if(old){old.n=categoryEditOriginal.n;old.col=categoryEditOriginal.col}}const id=d.catId,category=S.cats.find(x=>x.id===id);if(!category)return;categoryExpandedId=id;categoryActiveSetting=d.catAction;categoryDeleteConfirmStep=d.catAction==="delete"?1:0;categoryEditOriginal={id:category.id,n:category.n,col:category.col};if(pkK!==null){pk.remove();pkK=null;}renderSet();if(d.catAction==="color")openPk("cat_"+id);if(d.catAction==="rename")$("#categoryRenameName")?.focus();return}
+ if(d.catEditSave){const category=S.cats.find(x=>x.id===d.catEditSave);if(!category)return;if(categoryActiveSetting==="color"){categoryEditOriginal=null;categoryExpandedId=null;categoryActiveSetting=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}save();render();renderSet();return}const input=$("#categoryRenameName"),name=input&&input.value.trim();if(!name){input?.focus();return}category.n=name.slice(0,30);categoryEditOriginal=null;categoryExpandedId=null;categoryActiveSetting=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}save();render();renderSet();return}
  if(d.catEditCancel){const category=S.cats.find(x=>x.id===d.catEditCancel);if(category&&categoryEditOriginal){category.n=categoryEditOriginal.n;category.col=categoryEditOriginal.col}categoryEditOriginal=null;categoryExpandedId=null;categoryActiveSetting=null;categoryDeleteConfirmStep=0;if(pkK!==null){pk.remove();pkK=null;}render();renderSet();return}
  if(d.catDeleteNo||d.catDeleteCancel){categoryEditOriginal=null;categoryActiveSetting=null;categoryDeleteConfirmStep=0;categoryExpandedId=null;renderSet();return}
  if(d.catDeleteYes){categoryDeleteConfirmStep=2;renderSet();return}
