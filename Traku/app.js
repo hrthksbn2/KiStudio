@@ -1124,7 +1124,7 @@ document.addEventListener("touchmove",ev=>{if(dragging)ev.preventDefault()},{pas
 const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMeta)viewportMeta.setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
 const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gesturestart",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gesturechange",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gestureend",blockSafariPinch,{capture:true,passive:false});document.addEventListener("touchmove",ev=>{if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{capture:true,passive:false});
 /* 13 — Habit and category dialogs */
-let pendingHabitName="",pendingCatId=null,categoryChoiceExpandedId=null;
+let pendingHabitName="",pendingCatId=null;
 function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id),isNew=!h;
  pendingHabitName="";pendingCatId=null;ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").textContent=L().go;sSub=h&&h.sub||null;subUI();
@@ -1139,7 +1139,7 @@ function finishSaveSheet(catId){
  if(ed){const h=S.habits.find(x=>x.id===ed);if(!h)return;h.n=n;h.cat=catId;h.sub=catId&&sCat===catId?sSub:null}else S.habits.push({id:uid(),n,cat:catId,sub:null});
  pendingHabitName="";pendingCatId=null;save();$("#catPrompt").hidden=true;closeSheet();render()}
 function openCategoryPrompt(){
- const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;categoryChoiceExpandedId=pendingCatId;if(pkK!==null){pk.remove();pkK=null;}categoryPromptDraft=null;
+ const ms=S.lang==="ms";pendingHabitName=$("#in").value.trim();pendingCatId=ed?(S.habits.find(x=>x.id===ed)||{}).cat||null:null;if(pkK!==null){pk.remove();pkK=null;}categoryPromptDraft=null;
  $("#catPromptTitle").textContent=ms?"Pilih kategori":"Choose Category";
  $("#catPromptCancel").innerHTML=actionText("cancel");$("#catPromptSave").innerHTML=actionText("save");
  renderCategoryChoices();$("#catPrompt").hidden=false;
@@ -1147,8 +1147,8 @@ function openCategoryPrompt(){
 function renderCategoryChoices(){
  const editing=!!categoryPromptDraft,editingId=categoryPromptDraft?.id||null;
  const editor=()=>'<div class="category-prompt-editor"><input id="catPromptInput" maxlength="30" autocomplete="off" placeholder="Placeholder" aria-label="Category name"><div class="category-prompt-color" id="r-cat_prompt"></div><div class="category-editor-actions"><button type="button" class="theme-action-text" data-cat-prompt-cancel="1" aria-label="Cancel" title="Cancel">'+iconMarkup("cancel","Cancel")+'</button><button type="button" class="theme-action-text" data-cat-prompt-save="1" aria-label="Save" title="Save">'+iconMarkup("save","Save")+'</button></div></div>';
- const choices=S.cats.map(c=>{const expanded=categoryChoiceExpandedId===c.id;return '<div class="category-choice category-choice-row'+(pendingCatId===c.id?' is-selected':'')+(expanded?' is-expanded':'')+'">'+(editing&&editingId===c.id?editor():'<div class="category-choice-heading"><button type="button" class="category-choice-name" data-assign-cat="'+esc(c.id)+'" aria-pressed="'+(pendingCatId===c.id)+'" aria-expanded="'+expanded+'"><span class="element-label-arrow" aria-hidden="true">›</span><span class="element-label-text">'+esc(c.n)+'</span></button><i class="category-settings-preview setting-color-preview" style="background:'+c.col+'" aria-hidden="true"></i></div>'+(expanded?'<div class="category-choice-subsettings"><button type="button" class="category-rename-trigger" data-cat-prompt-edit="'+esc(c.id)+'" aria-label="Edit category" title="Edit">'+iconMarkup("rename","Edit")+'</button></div>':''))+'</div>'}).join("");
- const add=editing&&editingId==="new"?editor():(!editing?'<div class="category-add-row"><button type="button" class="category-add-toggle" data-cat-add-toggle="1"><span class="element-label-arrow" aria-hidden="true">›</span><i class="add2-inline-icon" aria-hidden="true"></i><span class="category-add-label">New Category</span></button></div>':'');
+ const choices=S.cats.map(c=>'<div class="category-choice category-choice-row'+(pendingCatId===c.id?' is-selected':'')+'">'+(editing&&editingId===c.id?editor():'<div class="category-choice-heading"><button type="button" class="category-choice-name" data-assign-cat="'+esc(c.id)+'" aria-pressed="'+(pendingCatId===c.id)+'"><span class="element-label-text">'+esc(c.n)+'</span></button><i class="category-settings-preview setting-color-preview" style="background:'+c.col+'" aria-hidden="true"></i>'+(pendingCatId===c.id?'<button type="button" class="category-rename-trigger theme-action-text" data-cat-prompt-edit="'+esc(c.id)+'" aria-label="Edit" title="Edit">Edit</button>':'')+'</div>')+'</div>').join("");
+ const add=editing&&editingId==="new"?editor():(!editing?'<div class="category-add-row"><button type="button" class="category-add-toggle" data-cat-add-toggle="1"><i class="add2-inline-icon" aria-hidden="true"></i><span class="category-add-label">New Category</span></button></div>':'');
  $("#catPromptChoices").innerHTML=(choices||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+"</p>")+add;
 }
 function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
@@ -1233,7 +1233,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
   if(d.themeRedo!==undefined){themeMoveHistory(+d.themeRedo,1);return}
   if(d.themeToggle!==undefined){const i=+d.themeToggle;themeOpenRole=themeOpenRole===i?null:i;if(themeOpenRole!==null){themeDraftHistory[i]=[themeDraft[i]||"#808080"];themeDraftHistoryIndex[i]=0;}renderSet();return}
  if(d.themeCancel!==undefined){themeDraft=THEME_ROLE_DEFS.map(()=> "");saveThemeDraft();themeOpenRole=null;setStack.pop();renderSet();return}
- if(d.assignCat){pendingCatId=d.assignCat;categoryChoiceExpandedId=categoryChoiceExpandedId===d.assignCat?null:d.assignCat;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}renderCategoryChoices();return}
+ if(d.assignCat){pendingCatId=d.assignCat;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}renderCategoryChoices();return}
  if(d.catPromptEdit){const c=S.cats.find(x=>x.id===d.catPromptEdit);if(!c)return;categoryPromptDraft={id:c.id,n:c.n,col:c.col,subs:c.subs||[]};renderCategoryChoices();openPk("cat_prompt");$("#catPromptInput")?.focus();return}
  if(d.catAddToggle){categoryPromptDraft={id:"new",n:"",col:CATCOL[S.cats.length%CATCOL.length],subs:[]};renderCategoryChoices();openPk("cat_prompt");$("#catPromptInput")?.focus();return}
  if(d.catPromptSave){addPromptCategory();return}
