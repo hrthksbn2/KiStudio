@@ -753,16 +753,16 @@ function trendData(r,hid){
 function monthBands(data,xAt,yLine,yText){let indicators="",names="",i=0;while(i<data.length){let j=i;while(j+1<data.length&&data[j+1].monthKey===data[i].monthKey)j++;const x1=xAt(i),x2=xAt(j),mid=(x1+x2)/2,span=x2-x1,label=span<42?data[i].monthLabel.slice(0,3):data[i].monthLabel;indicators+='<path d="M'+x1.toFixed(1)+' '+yLine+'v3 M'+x1.toFixed(1)+' '+(yLine+3)+'H'+x2.toFixed(1)+' M'+x2.toFixed(1)+' '+(yLine+3)+'v-3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width=".8"/>';names+='<text x="'+mid.toFixed(1)+'" y="'+yText+'" text-anchor="middle" font-size="6" fill="var(--c-dclb)">'+label+'</text>';i=j+1}return {indicators,names}}
 function chartSVG(data){
  const axisFont=FONT_OPTIONS.includes(S.ui&&S.ui.fonts&&S.ui.fonts.dhd)?S.ui.fonts.dhd:"Plus Jakarta Sans";
- const W=340,pl=30,pr=8,pt=6,pb=42,iw=W-pl-pr,n=data.length,maxScale=Math.max(1,S.habits.length),gap=2,pixel=4.5,monthBoundaryGap=8.5,unit=pixel+gap,ih=maxScale*pixel+(maxScale-1)*gap,Ht=pt+ih+pb,bw=pixel,offset=pl+28,base=pt+ih;
+ const W=340,pl=30,pr=8,pt=6,pb=42,iw=W-pl-pr,n=data.length,maxScale=Math.max(1,S.habits.length),gap=2,pixel=4.5,monthBoundaryGap=8.5,unit=pixel+gap,ih=maxScale*pixel+(maxScale-1)*gap,Ht=pt+ih+pb,bw=pixel,offset=pl+28+10*(pixel+gap),base=pt+ih;
  const grid=Array.from({length:maxScale},(_,i)=>{const v=i+1,yy=base-v*unit+gap;return `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-width=".5" stroke-opacity=".12" shape-rendering="crispEdges"/><text x="${pl-6}" y="${yy+2.2}" text-anchor="end" font-size="6" fill="var(--c-dclb)">${v}</text>`}).join("");
- const xAt=i=>offset+i*(bw+gap)+data.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey&&z.monthKey!==data[k].monthKey?monthBoundaryGap-gap:0),0)+(n===30&&i===n-1?10*(bw+gap):0)+bw/2;
+ const xAt=i=>offset+i*(bw+gap)+data.slice(1,i+1).reduce((n,z,k)=>n+(z.monthKey&&z.monthKey!==data[k].monthKey?monthBoundaryGap-gap:0),0)+bw/2;
  let bars="";
  data.forEach((d,i)=>{const count=Math.min(maxScale,Math.max(0,Math.round(d.v))),x=xAt(i)-bw/2;for(let q=0;q<count;q++){const y=base-(q+1)*pixel-q*gap,color=d.colors&&d.colors[q]?d.colors[q]:"var(--ac)";bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${pixel.toFixed(1)}" height="${pixel.toFixed(1)}" fill="${color}" shape-rendering="crispEdges"/>`}});
  const labelY=base+20,lab=data.map((d,i)=>{const cx=xAt(i)+1.5;return `<text x="${cx.toFixed(1)}" y="${labelY}" text-anchor="middle" transform="rotate(-90 ${cx.toFixed(1)} ${labelY})" font-size="6" fill="var(--c-dclb)">${d.day||d.l}</text>`}).join("");const bands=data[0]&&data[0].monthKey?monthBands(data,xAt,base+7,base+34):{indicators:"",names:""};
  return `<svg viewBox="0 0 ${W} ${Ht}" class="chart" style="font-family:&quot;${axisFont}&quot;,system-ui,sans-serif" role="img" aria-label="Pixel meter bars showing daily tick counts out of ${maxScale} habits">${grid}<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${base}" stroke="currentColor" stroke-width="1" stroke-opacity=".5" shape-rendering="crispEdges"/> <line x1="${pl}" x2="${W-pr}" y1="${base}" y2="${base}" stroke="currentColor" stroke-width="1" stroke-opacity=".5" shape-rendering="crispEdges"/>${bars}${bands.indicators}${lab}${bands.names}</svg>`}
 function sleepChartSVG(){
  const axisFont=FONT_OPTIONS.includes(S.ui&&S.ui.fonts&&S.ui.fonts.dhd)?S.ui.fonts.dhd:"Plus Jakarta Sans";
- const W=340,pl=48,pr=8,pt=12,pb=42,ph=156,base=pt+ph/2,pixel=4.5,gap=2,monthBoundaryGap=8.5,unit=pixel+gap,days=[],offset=pl+8;
+ const W=340,pl=48,pr=8,pt=12,pb=42,ph=156,base=pt+ph/2,pixel=4.5,gap=2,monthBoundaryGap=8.5,unit=pixel+gap,days=[],offset=pl+8+10*(pixel+gap);
  const end=new Date(),today=new Date(end.getFullYear(),end.getMonth(),end.getDate());
  let endDate=new Date(today);
  const actualTimes={};
