@@ -1679,3 +1679,37 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-prompt-color .category-settings-preview{display:block;width:18px;height:18px;margin:0 0 8px auto}
 #catPrompt .category-prompt-editor .category-editor-actions{display:flex;align-items:center;gap:20px;width:100%;padding-top:4px}
 #catPrompt .category-prompt-editor .traku-action-icon{width:17px;height:17px}
+
+
+/* Add Habit > Category: selectable default items and inline draft editor. */
+#catPrompt .category-choice-row{width:100%;box-sizing:border-box;border-bottom:1px solid var(--line,rgba(128,128,128,.18))}
+#catPrompt .category-choice-heading{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 0;box-sizing:border-box}
+#catPrompt .category-choice-name{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;text-align:left;border:0;background:transparent;color:var(--c-sit,var(--ink));padding:7px 0}
+#catPrompt .category-choice-name[aria-pressed=true],#catPrompt .category-choice-row.is-selected .category-choice-name{color:var(--c-selectedItem,var(--ink));-webkit-text-fill-color:var(--c-selectedItem,var(--ink))}
+#catPrompt .category-choice-heading .category-rename-trigger{flex:0 0 28px}
+#catPrompt .category-choice-heading .category-settings-preview{flex:0 0 18px;width:18px;height:18px}
+#catPrompt .category-add-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:7px 0;border:0;background:transparent;color:var(--c-sit,var(--ink));text-align:left}
+#catPrompt .category-prompt-editor{display:flex;flex-direction:column;gap:10px;width:100%;padding:8px 0 12px;box-sizing:border-box}
+#catPrompt .category-prompt-editor input{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+#catPrompt .category-prompt-color{width:100%;min-width:0;padding:8px 0;box-sizing:border-box}
+#catPrompt .category-editor-actions{display:flex;align-items:center;gap:22px;padding-top:2px}
+#catPrompt .category-editor-actions .theme-action-text{min-width:28px}
+
+/* Settings > UI > Pages > Categories: one expanded Default Item, three equal subsettings. */
+#ss #sb .category-settings-row{width:100%;box-sizing:border-box;border-bottom:1px solid var(--line,rgba(128,128,128,.18))}
+#ss #sb .category-settings-heading{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 0;box-sizing:border-box}
+#ss #sb .category-default-item{flex:1 1 auto;min-width:0;min-height:30px;padding:5px 0;border:0;background:transparent;color:var(--c-sit,var(--ink));text-align:left}
+#ss #sb .category-settings-row.is-selected .category-default-item{color:var(--c-selectedItem,var(--ink));-webkit-text-fill-color:var(--c-selectedItem,var(--ink))}
+#ss #sb .category-settings-heading .category-settings-preview{flex:0 0 18px;width:18px;height:18px;margin-left:auto}
+#ss #sb .category-settings-heading>input{flex:1 1 auto;width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;background:var(--bg);color:var(--ink)}
+#ss #sb .category-subsetting-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:0;width:100%;padding:2px 0 10px;box-sizing:border-box}
+#ss #sb .category-subsetting-buttons>.theme-action-text{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:34px;margin:0;padding:5px 0;border:0;background:transparent}
+#ss #sb .category-subsetting-buttons .traku-action-icon{width:18px;height:18px}
+#ss #sb .category-editor{display:flex;flex-direction:column;gap:10px;width:100%;padding:8px 0 12px;box-sizing:border-box}
+#ss #sb .category-editor input{width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;background:var(--bg);color:var(--ink)}
+#ss #sb .category-editor .category-color-row{width:100%;min-width:0;padding:6px 0;box-sizing:border-box}
+#ss #sb .category-editor-actions{display:flex;align-items:center;gap:22px;width:100%;padding-top:2px}
+#ss #sb .category-editor-actions .theme-action-text{display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:4px}
+#ss #sb .category-editor-actions .traku-action-icon{width:17px;height:17px}
+#ss #sb .category-delete-warning{padding:8px 0 12px}
+#ss #sb .category-delete-warning p{margin:0 0 12px;color:var(--ink)}
