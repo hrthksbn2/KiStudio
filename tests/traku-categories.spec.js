@@ -6,7 +6,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
   S.cats=[{id:"deen",n:"Deen",col:"#123456",subs:[]}];
-  S.ui.fonts=S.ui.fonts||{};S.ui.fonts.placeholderText=FONT_OPTIONS[0];
+  S.ui.fonts=S.ui.fonts||{};S.ui.fonts.placeholderText="IBM Plex Mono";
   applyUI();openSheet(null);$("#in").value="Morning Walk";saveSheet();
  });
  const newHabitPlaceholder=await page.locator("#in").evaluate(n=>getComputedStyle(n,"::placeholder").fontFamily);
@@ -29,7 +29,7 @@ test("Add Habit category chooser supports selection, existing-category edit and 
  await page.screenshot({path:"test-results/ui-audit/mobile-add-habit-categories.png"});
  const chooserGeometry=await page.locator("#catPromptChoices .category-choice-heading").evaluate(n=>{const e=n.querySelector("[data-cat-prompt-edit]").getBoundingClientRect(),p=n.querySelector(".category-settings-preview").getBoundingClientRect();return {editRight:e.right,previewLeft:p.left,editY:e.y,previewY:p.y}});
  expect(chooserGeometry.editRight).toBeLessThanOrEqual(chooserGeometry.previewLeft);
- expect(Math.abs(chooserGeometry.editY-chooserGeometry.previewY)).toBeLessThan(2);
+ expect(Math.abs((chooserGeometry.editY+6)-(chooserGeometry.previewY+6))).toBeLessThan(2);
  expect(chooserPreview).toEqual({width:12,height:12});
  await page.locator("[data-cat-prompt-edit='deen']").click();
  await expect(page.locator("#catPromptInput")).toHaveAttribute("placeholder","Placeholder");
