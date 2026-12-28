@@ -128,14 +128,23 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  expect(await page.evaluate(()=>S.habits.some(h=>h.id==="h1"))).toBe(false);
 });
 
-test("Swipe Indicator settings control the complete Journal swipe row color",async({page})=>{
+test("Swipe Indicator exposes Font and Opacity controls and applies them to the correct elements",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack.push("journal");renderSet();});
  const row=page.locator("#r-jhint");
  await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
- await expect(row.locator(".setting-symbol-icon")).toHaveCount(0);
- await expect(row.locator('[data-inline-setting="jhint:font"]')).toHaveCount(1);
- await expect(row.locator('[data-inline-setting="jhint:opacity"]')).toHaveCount(1);
+ await row.locator(".setting-layer-toggle").click();
+ const fontButton=row.locator('[data-inline-setting="jhint:font"]');
+ const opacityButton=row.locator('[data-inline-setting="jhint:opacity"]');
+ await expect(fontButton).toBeVisible();
+ await expect(fontButton).toHaveText("Font");
+ await expect(opacityButton).toBeVisible();
+ await expect(opacityButton).toHaveText("Opacity");
+ await fontButton.click();
+ await expect(row.locator('[data-inline-panel="jhint:font"]')).toBeVisible();
+ await expect(row.locator(".font-preview").first()).toBeVisible();
+ await opacityButton.click();
+ await expect(row.locator('[data-inline-panel="jhint:opacity"] input[data-opacity="jhint"]')).toBeVisible();
  await page.evaluate(()=>{S.ui.col.jhint="#E63946";S.ui.opacity.jhint=35;S.ui.fonts.jhint=FONT_OPTIONS[1];applyUI();openJournal(key(new Date()),false)});
  const hint=page.locator("#journalSwipeHint"),symbol=hint.locator(".jswipe-symbol");
  await expect(symbol).toHaveCount(1);
@@ -152,8 +161,10 @@ test("Journal summary card keeps comfortable size and spacing below the clock",a
  await page.evaluate(()=>openJournal(key(new Date()),false));
  const card=page.locator("#journalPage .jsummary");
  const layout=await card.evaluate(el=>{const s=getComputedStyle(el);return{height:el.getBoundingClientRect().height,minHeight:parseFloat(s.minHeight),marginTop:parseFloat(s.marginTop),paddingTop:parseFloat(s.paddingTop),paddingBottom:parseFloat(s.paddingBottom)}});
- expect(layout.minHeight).toBeGreaterThanOrEqual(58);
+ expect(layout.minHeight).toBeGreaterThanOrEqual(64);
  expect(layout.marginTop).toBeGreaterThanOrEqual(12);
- expect(layout.paddingTop).toBeGreaterThanOrEqual(10);
- expect(layout.paddingBottom).toBeGreaterThanOrEqual(10);
+ expect(layout.paddingTop).toBe(layout.paddingBottom);
+ const insets=await card.evaluate(el=>{const r=el.getBoundingClientRect(),a=el.querySelector("small").getBoundingClientRect(),b=el.querySelector("b").getBoundingClientRect();return{top:a.top-r.top,bottom:r.bottom-b.bottom,gap:b.top-a.bottom}});
+ expect(Math.abs(insets.top-insets.bottom)).toBeLessThanOrEqual(1);
+ expect(insets.gap).toBeGreaterThanOrEqual(4);
 });
