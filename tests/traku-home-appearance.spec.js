@@ -276,7 +276,7 @@ test("Saved Themes and Categories subsettings use the same aligned list",async({
  const cat=await catActions.evaluate(el=>{const buttons=[...el.querySelectorAll(".theme-action-text")],rects=buttons.map(b=>b.getBoundingClientRect()),r=el.getBoundingClientRect();return {display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,labels:buttons.map(b=>b.getAttribute("aria-label")),widths:rects.map(b=>b.width),ys:rects.map(b=>b.y),left:rects[0].left-r.left,right:rects[2].right-r.right}});
  expect(cat.display).toBe("grid");expect(cat.columns).toBe(3);expect(cat.labels).toEqual(["Rename","Color","Delete"]);
  cat.widths.forEach(w=>expect(w).toBeCloseTo(cat.widths[0],0));cat.ys.forEach(y=>expect(y).toBeCloseTo(cat.ys[0],0));
- expect(Math.abs(cat.left)).toBeLessThanOrEqual(1);expect(Math.abs(cat.right)).toBeLessThanOrEqual(1);
+ expect(cat.widths.every(w=>Math.abs(w-22)<1)).toBe(true);expect(Math.abs(cat.right)).toBeLessThanOrEqual(1);expect(cat.left).toBeGreaterThan(0);
  await page.evaluate(()=>{setStack=["ui","themes"];themeSelectedId=null;renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('[data-tselect="keep-theme"]').click();
  const themeActions=page.locator('[data-theme-row="keep-theme"] .theme-actions');
