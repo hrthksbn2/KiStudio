@@ -1,0 +1,101 @@
+const {test,expect}=require("@playwright/test");
+
+async function holdSelect(page,choice){
+ await page.evaluate(()=>{
+  const b=document.querySelector("#ad"),r=b.getBoundingClientRect();
+  b.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:41,pointerType:"touch",button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));
+ });
+ await page.waitForTimeout(360);
+ await page.evaluate(choice=>{
+  const p=holdTargets[choice];
+  document.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,pointerId:41,pointerType:"touch",clientX:p.x,clientY:p.y}));
+  document.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,pointerId:41,pointerType:"touch",button:0,clientX:p.x,clientY:p.y}));
+ },choice);
+ await page.locator("#ad").evaluate(button=>button.click());
+}
+
+test("Holding Home from Journal routes directly to Dashboard and Calendar",async({page})=>{
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ await holdSelect(page,"dashboard");
+ await expect(page.locator("#journalPage")).toBeHidden();
+ await expect(page.locator("#dash")).toBeVisible();
+ await page.evaluate(()=>openJournal(key(new Date()),false));
+ await holdSelect(page,"calendar");
+ await expect(page.locator("#journalPage")).toBeHidden();
+ await expect(page.locator("#cal")).toBeVisible();
+ expect(errors).toEqual([]);
+});
+
+test("Journal edits are saved before a held Home navigation completes",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>openJournal(key(new Date()),true));
+ await page.locator("#journalText").fill("Keep this journal entry");
+ await holdSelect(page,"calendar");
+ await expect(page.locator("#journalPage")).toBeVisible();
+ await expect(page.locator("#journalConfirmBar")).toBeVisible();
+ await page.locator("#journalConfirmSave").click();
+ await expect(page.locator("#journalPage")).toBeHidden();
+ await expect(page.locator("#cal")).toBeVisible();
+ expect(await page.evaluate(()=>S.journals[key(new Date())]?.text)).toBe("Keep this journal entry");
+});
+
+test("Dashboard cards can be reordered, saved and cancelled",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{S.ui=S.ui||{};delete S.ui.dashOrder;setPage("dash")});
+ await expect(page.locator("#dash [data-dash-organize]")).toBeVisible();
+ await expect(page.locator("#dash .fc")).toHaveCount(18);
+ await page.locator("#dash [data-dash-organize]").click();
+ await expect(page.locator("#dash [data-dash-move='p1:down']")).toBeVisible();
+ await page.locator("#dash [data-dash-move='p1:down']").click();
+ await page.locator("#dash [data-dash-save]").click();
+ expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
+ expect(await page.locator("#dash .fc").first().getAttribute("data-dash-card")).toBe("p2");
+ await page.locator("#dash [data-dash-organize]").click();
+ await page.locator("#dash [data-dash-move='p2:down']").click();
+ await page.locator("#dash [data-dash-cancel]").click();
+ expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
+});
+
+test("Edit Habit exposes its action and uses Default Item styling for category and saturation",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.cats=[{id:"work",n:"Work",col:"#123456",subs:[{id:"low",s:65}]}];
+  S.habits=[{id:"h1",n:"Morning Walk",cat:"work",sub:"low"}];
+  S.logs={};applyUI();render();openSheet("h1");
+ });
+ await expect(page.locator("#tw [data-edit='h1'] .habit-edit-mark")).toBeVisible();
+ await expect(page.locator("#cl")).toHaveText("Categories");
+ await expect(page.locator("#cp .edit-category-item")).toHaveCount(1);
+ await expect(page.locator("#cp .edit-category-item")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#cp .edit-category-add")).toContainText("Add category");
+ const styles=await page.evaluate(()=>{
+  const category=getComputedStyle($("#cp .edit-category-item"));
+  const saturation=getComputedStyle($("#sl"));
+  const dot=getComputedStyle($("#sp .dot[aria-pressed=true]"));
+  return {categoryColor:category.color,defaultColor:getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim(),saturationColor:saturation.color,defaultSize:getComputedStyle(document.documentElement).getPropertyValue("--s-sit").trim(),saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
+ });
+ expect(styles.categoryColor).not.toBe(styles.defaultColor);
+ expect(styles.saturationColor).toBe(styles.defaultColor);
+ expect(styles.saturationSize).toBe(styles.defaultSize);
+ expect(styles.dotBorder).toBe("1px");
+ expect(styles.dotShadow).toBe("none");
+ await page.locator("#cp [data-nc]").click();
+ await expect(page.locator("#ncw")).toBeVisible();
+ await page.locator("#nci").fill("Personal");
+ await page.locator("#ncc").click();
+ await expect(page.locator("#ncw")).toBeHidden();
+ await page.locator("#cp [data-nc]").click();
+ await page.locator("#nci").fill("Personal");
+ await page.locator("#ncb").click();
+ await expect(page.locator("#cp [data-cc]")).toHaveCount(2);
+ await expect(page.locator("#dl .traku-action-icon")).toHaveAttribute("data-icon","delete");
+ await expect(page.locator("#dl")).toHaveAttribute("aria-label","Delete habit");
+ await page.locator("#dl").click();
+ await expect(page.locator("#dl .traku-action-icon")).toHaveAttribute("data-icon","delete");
+ await expect(page.locator("#dl")).toHaveAttribute("aria-label",/Tap again/);
+ await page.locator("#dl").click();
+ await expect(page.locator("#sh")).toBeHidden();
+ expect(await page.evaluate(()=>S.habits.some(h=>h.id==="h1"))).toBe(false);
+});
