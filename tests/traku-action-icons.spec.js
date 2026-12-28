@@ -37,8 +37,8 @@ test("Action SVGs are visible and loaded in their matching Traku controls",async
  await verify(category.locator('[data-cat-action="rename"]'),"rename");
  await verify(category.locator('[data-cat-action="delete"]'),"delete");
  await category.locator('[data-cat-action="rename"]').click();
- await verify(category.locator("[data-crename-save]"),"save");
- await verify(category.locator("[data-crename-cancel]"),"cancel");
+ await verify(category.locator("[data-cat-edit-save]"),"save");
+ await verify(category.locator("[data-cat-edit-cancel]"),"cancel");
 
  await page.evaluate(()=>{setStack=["ui","themes"];themeSelectedId=null;renderSet();document.querySelector("#ss").hidden=false});
  await page.locator('[data-tselect="icon-theme"]').click();
