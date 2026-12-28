@@ -850,7 +850,7 @@ function renderDash(){
  const byId=new Map(defs.map(x=>[x[0],x])),order=dashOrgOn&&dashDraftOrder?dashDraftOrder:dashCardOrder();
  const cards=order.map((id,index)=>{const d=byId.get(id);return d?card(...d,index):""}).join("");
  const sel=S.habits.find(h=>h.id===dashHabit);if(dashHabit&&!sel)dashHabit=null;
- $("#dash").innerHTML=`<div class="dwrap">${dashOrgOn?`<div class="dash-organize-actions"><button type="button" data-dash-cancel="1">${l.cx}</button><button type="button" data-dash-save="1">${l.save}</button></div>`:""}<div class="fcg">${cards}</div>
+ $("#dash").innerHTML=`<div class="dwrap">${dashOrgOn?`<div class="dash-organize-actions"><button type="button" class="confirm-button" data-dash-cancel="1">${l.cx}</button><button type="button" class="confirm-button" data-dash-save="1">${l.save}</button></div>`:""}<div class="fcg">${cards}</div>
  <p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.n_ws} · 40 ${S.lang==="ms"?"hari":"days"}</p>${sleepChartSVG()}
  <div class="fs drp"><p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.dtr} · ${sel?esc(sel.n):l.dall} · ${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}</p><button data-dr="cycle" aria-label="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}" title="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V5m-4 4 4-4 4 4M16 5v14m-4-4 4 4 4-4"/></svg></button></div>
  ${chartSVG(trendData(dashRange,sel?sel.id:null))}
