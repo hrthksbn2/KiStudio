@@ -1149,7 +1149,7 @@ function openSheet(id){
  $("#shT").textContent=h?l.ed:l.nw;$("#deleteWarning").hidden=true;$("#deleteWarningText").textContent="Are you sure?";$("#in").value=h?h.n:"";$("#in").placeholder=h?l.phRenameHabit:l.ph;$("#in").setAttribute("aria-label",h?l.phRenameHabit:l.ph);
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
  $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");$("#sv").classList.remove("is-selected");
- $("#shCancel").hidden=isNew;$("#shCancel").innerHTML=actionText("cancel");$("#dl").innerHTML=h?iconMarkup("delete","Delete habit"):actionText("cancel");$("#dl").setAttribute("aria-label",h?"Delete habit":"Cancel");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=false;$("#dl").classList.toggle("confirm-button",isNew);
+ $("#shCancel").hidden=isNew;$("#shCancel").innerHTML=actionText("cancel");$("#dl").innerHTML=h?iconMarkup("delete","Delete habit"):actionText("cancel");$("#dl").setAttribute("aria-label",h?"Delete habit":"Cancel");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=false;$("#dl").classList.add("confirm-button");
  $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
@@ -1172,7 +1172,7 @@ function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L
 function addPromptCategory(){const n=$("#catPromptInput")?.value.trim();if(!n){$("#catPromptInput")?.focus();return}const c={id:uid(),n:n.slice(0,30),col:categoryPromptDraft?.col||CATCOL[S.cats.length%CATCOL.length],subs:[]};S.cats.push(c);pendingCatId=c.id;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}finishSaveSheet(pendingCatId)}
 function delHabit(){
- $("#deleteWarning").hidden=false;$("#deleteWarningText").textContent="Are you sure?";$("#dl").hidden=true;$("#shCancel").hidden=true;$("#sv").hidden=true;$("#deleteWarningYes").focus();}
+ $("#deleteWarning").hidden=false;$("#deleteWarningText").textContent="Are you sure?";$("#deleteWarningNo").innerHTML=actionText("no","No");$("#deleteWarningYes").innerHTML=actionText("yes","Yes");$("#dl").hidden=true;$("#shCancel").hidden=true;$("#sv").hidden=true;$("#deleteWarningYes").focus();}
 function confirmDeleteHabit(){
  S.habits=S.habits.filter(h=>h.id!==ed);
  for(const k in S.logs)S.logs[k]=S.logs[k].filter(i=>i!==ed);
