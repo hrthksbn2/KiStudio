@@ -100,15 +100,12 @@ test("Sun global symbols mark 5 AM and 7 PM and are precached",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>setPage("dash"));
  const sun=page.locator(".sleep-chart image[href*='sun.svg?v=393']");
- await expect(sun).toHaveCount(1);
- await expect(sun).toBeVisible();
- const bounds=await sun.evaluate(el=>{
-  const b=el.getBoundingClientRect();
-  return {width:b.width,height:b.height,x:b.x,y:b.y,href:el.getAttribute("href")};
- });
- expect(bounds.width).toBeGreaterThan(0);
- expect(bounds.height).toBeGreaterThan(0);
- expect(bounds.href).toContain("sun.svg?v=393");
+ await expect(sun).toHaveCount(2);
+ await expect(sun.first()).toBeVisible();
+ await expect(sun.last()).toBeVisible();
+ const bounds=await sun.evaluateAll(els=>els.map(el=>{const b=el.getBoundingClientRect();return {width:b.width,height:b.height,y:b.y,href:el.getAttribute("href")};}));
+ expect(bounds.every(b=>b.width>0&&b.height>0&&b.href.includes("sun.svg?v=393"))).toBeTruthy();
+ expect(bounds[0].y).toBeLessThan(bounds[1].y);
  const sw=await page.request.get("/Traku/sw.js");
  expect(await sw.text()).toContain("assets/icons/sun.svg?v=393");
 });
