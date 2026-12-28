@@ -76,7 +76,7 @@ test("Apply buttons use the uploaded Tick SVG and its asset is cached",async({pa
  expect(themeMask).toContain("/assets/icons/tick.svg?v=417");
  const sw=await page.request.get("/Traku/sw.js");
  const source=await sw.text();
- expect(source).toContain("traku-pages-v417");
+ expect(source).toContain("traku-pages-v418");
  expect(source).toContain("./assets/icons/tick.svg?v=417");
  expect(source).not.toContain("./assets/icons/apply.svg");
 });
