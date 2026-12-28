@@ -74,7 +74,7 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
   const category=getComputedStyle($("#cp .edit-category-item"));
   const saturation=getComputedStyle($("#sl"));
   const dot=getComputedStyle($("#sp .dot[aria-pressed=true]"));
-  return {categoryColor:category.color,defaultColor:getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim(),saturationColor:saturation.color,defaultSize:getComputedStyle(document.documentElement).getPropertyValue("--s-sit").trim(),saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
+  return {categoryColor:category.color,defaultColor:getComputedStyle($("#cl")).color,saturationColor:saturation.color,defaultSize:getComputedStyle($("#cp .edit-category-item")).fontSize,saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
  });
  expect(styles.categoryColor).not.toBe(styles.defaultColor);
  expect(styles.saturationColor).toBe(styles.defaultColor);
