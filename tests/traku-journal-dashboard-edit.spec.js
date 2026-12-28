@@ -44,15 +44,15 @@ test("Journal edits are saved before a held Home navigation completes",async({pa
 test("Dashboard cards can be reordered, saved and cancelled",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{S.ui=S.ui||{};delete S.ui.dashOrder;setPage("dash")});
- await expect(page.locator("#dash [data-dash-organize]")).toBeVisible();
+ await expect(page.locator("#dash [data-dash-organize]")).toHaveCount(0);
  await expect(page.locator("#dash .fc")).toHaveCount(18);
- await page.locator("#dash [data-dash-organize]").click();
+ await holdSelect(page,"organize");
  await expect(page.locator("#dash [data-dash-move='p1:down']")).toBeVisible();
  await page.locator("#dash [data-dash-move='p1:down']").click();
  await page.locator("#dash [data-dash-save]").click();
  expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
  expect(await page.locator("#dash .fc").first().getAttribute("data-dash-card")).toBe("p2");
- await page.locator("#dash [data-dash-organize]").click();
+ await holdSelect(page,"organize");
  await page.locator("#dash [data-dash-move='p2:down']").click();
  await page.locator("#dash [data-dash-cancel]").click();
  expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
@@ -65,20 +65,23 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
   S.habits=[{id:"h1",n:"Morning Walk",cat:"work",sub:"low"}];
   S.logs={};applyUI();render();openSheet("h1");
  });
- await expect(page.locator("#tw [data-edit='h1'] .habit-edit-mark")).toBeVisible();
+ await expect(page.locator("#tw [data-edit='h1'] .habit-edit-mark")).toHaveCount(0);
  await expect(page.locator("#cl")).toHaveText("Categories");
  await expect(page.locator("#cp .edit-category-item")).toHaveCount(1);
  await expect(page.locator("#cp .edit-category-item")).toHaveAttribute("aria-pressed","true");
+ await expect(page.locator("#cp .edit-category-color")).toHaveCount(0);
  await expect(page.locator("#cp .edit-category-add")).toContainText("Add category");
  const styles=await page.evaluate(()=>{
   const category=getComputedStyle($("#cp .edit-category-item"));
+  const defaultItem=getComputedStyle($("#v .default-time-row .tl"));
   const saturation=getComputedStyle($("#sl"));
   const dot=getComputedStyle($("#sp .dot[aria-pressed=true]"));
-  return {categoryWeight:category.fontWeight,defaultColor:getComputedStyle($("#cl")).color,saturationColor:saturation.color,defaultSize:getComputedStyle($("#cp .edit-category-item")).fontSize,saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
+  return {categoryWeight:category.fontWeight,defaultColor:getComputedStyle($("#cl")).color,saturationColor:saturation.color,defaultSize:category.fontSize,tableDefaultSize:defaultItem.fontSize,saturationSize:saturation.fontSize,dotBorder:dot.borderTopWidth,dotShadow:dot.boxShadow};
  });
  expect(styles.categoryWeight).toBe("700");
  expect(styles.saturationColor).toBe(styles.defaultColor);
  expect(styles.saturationSize).toBe(styles.defaultSize);
+ expect(styles.defaultSize).toBe(styles.tableDefaultSize);
  expect(styles.dotBorder).toBe("1px");
  expect(styles.dotShadow).toBe("none");
  await page.locator("#cp [data-nc]").click();
