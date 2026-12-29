@@ -2429,7 +2429,6 @@ html[data-pg="cal"] #obar{display:none!important;visibility:hidden!important;poi
  transform:none!important;
  justify-self:center!important;
  align-self:center!important;
- font-size:calc(var(--s-selectedItem,11px)*1)!important;
 }
 #obar .obar-actions>#ocn{grid-column:1!important;left:auto!important;right:auto!important}
 #obar .obar-actions>#osv{grid-column:3!important;left:auto!important;right:auto!important}
