@@ -83,9 +83,10 @@ test("Swipe Indicator color applies after opening Journal and supports Copy/Past
  await expect.poll(()=>page.evaluate(()=>S.ui.col.jhint)).toBe("#E63946");
  await hintRow.locator('[data-cp="jhint"]').click();
  const borderRow=page.locator("#r-jcardborder");
+ await borderRow.locator(".setting-layer-toggle").click();
  await borderRow.locator('[data-ps="jcardborder"]').click();
  await expect.poll(()=>page.evaluate(()=>S.ui.col.jcardborder)).toBe("#E63946");
- await page.evaluate(()=>{applyUI();openJournal(key(new Date()),false)});
+ await page.evaluate(()=>{S.ui.opacity.jhint=35;applyUI();openJournal(key(new Date()),false)});
  const hint=page.locator("#journalSwipeHint");
  const colorStyle=await hint.evaluate(el=>({value:el.style.getPropertyValue("color"),priority:el.style.getPropertyPriority("color")}));
  expect(colorStyle.priority).toBe("important");
