@@ -2023,14 +2023,14 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-name .element-label-text{flex:1 1 auto!important;min-width:0!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-name .setting-color-preview{
- display:block!important;flex:0 0 14px!important;width:14px!important;min-width:14px!important;height:14px!important;
+ display:block!important;flex:0 0 12px!important;width:12px!important;min-width:12px!important;height:12px!important;
  min-height:14px!important;margin-left:auto!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{
  order:1!important;display:grid!important;grid-template-columns:20px minmax(42px,1fr) repeat(5,24px)!important;
  grid-auto-rows:minmax(30px,auto)!important;align-items:center!important;justify-content:stretch!important;
  gap:5px!important;align-self:stretch!important;width:100%!important;min-width:0!important;margin:0!important;
- padding:0 0 0 18px!important;box-sizing:border-box!important;white-space:normal!important;
+ padding:0 0 0 23px!important;box-sizing:border-box!important;white-space:normal!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{
  grid-template-columns:20px minmax(42px,1fr) repeat(4,24px)!important;
@@ -2067,19 +2067,19 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset .setting-history[data-sundo]{grid-column:5!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset .setting-history[data-sredo]{grid-column:6!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy:disabled{opacity:.35!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel,
-#ss #sb .setting-list-row.has-subsettings>.setting-mini>#pk{
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel,
+#ss #sb .setting-list-row.has-subsettings>#pk{
  grid-column:1/-1!important;grid-row:auto!important;display:block!important;order:initial!important;
  width:100%!important;min-width:0!important;max-width:none!important;margin:2px 0 0!important;
 }
-#ss #sb .setting-list-row.has-subsettings>.setting-mini>#pk{
+#ss #sb .setting-list-row.has-subsettings>#pk{
  position:relative!important;align-self:stretch!important;padding:10px 8px!important;
  border:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;box-sizing:border-box!important;
 }
-#ss #sb .setting-list-row.has-subsettings>.setting-mini>#pk .pk-actions{
+#ss #sb .setting-list-row.has-subsettings>#pk .pk-actions{
  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;
 }
-#ss #sb .setting-list-row.has-subsettings>.setting-mini>#pk .pk-actions .mb{min-width:0!important;padding:6px 4px!important}
+#ss #sb .setting-list-row.has-subsettings>#pk .pk-actions .mb{min-width:0!important;padding:6px 4px!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{
  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
  gap:8px!important;padding-left:18px!important;
@@ -2093,13 +2093,13 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
  order:2!important;display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;
 }
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .fs,
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .rw{width:100%!important;min-width:0!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .fs{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:4px 0!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .fs button{width:100%!important;min-width:0!important;text-align:left!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .rw{margin:4px 0!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel .sz{width:100%!important;min-width:0!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel input[type=range]{width:100%!important;min-width:0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs,
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .rw{width:100%!important;min-width:0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:4px 0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs button{width:100%!important;min-width:0!important;text-align:left!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .rw{margin:4px 0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .sz{width:100%!important;min-width:0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel input[type=range]{width:100%!important;min-width:0!important}
 #ss #sb .theme-rename-subsetting{
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
  justify-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important;
@@ -2120,7 +2120,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  grid-column:2!important;grid-row:2!important;justify-self:stretch!important;
 }
 @media(max-width:360px){
- #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:18px minmax(36px,1fr) repeat(5,22px)!important;gap:4px!important;padding-left:14px!important}
+ #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:18px minmax(36px,1fr) repeat(5,22px)!important;gap:4px!important;padding-left:19px!important}
  #ss #sb .setting-list-row.has-subsettings>.setting-mini.no-reset{grid-template-columns:18px minmax(36px,1fr) repeat(4,22px)!important}
  #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{width:18px!important;min-width:18px!important}
  #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}
