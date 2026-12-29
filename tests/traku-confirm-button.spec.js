@@ -390,3 +390,20 @@ test("Table organize symbol and both confirmation buttons share one aligned row"
  expect(centers[2].x).toBeCloseTo(325,0);
  expect(Math.max(...centers.map(p=>p.y))-Math.min(...centers.map(p=>p.y))).toBeLessThanOrEqual(1);
 });
+
+test("Table organizer bar is forcibly removed on Dashboard and Calendar renders",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ for(const target of ["dash","cal"]){
+  await page.evaluate(n=>{
+   pgN=n;
+   document.querySelector("#obar").hidden=false;
+   document.documentElement.classList.add("org");
+   render();
+  },target);
+  await expect(page.locator("#obar")).toBeHidden();
+  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
+  expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
+  await expect(page.locator("#ad")).toBeVisible();
+ }
+});
