@@ -1164,6 +1164,7 @@ const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gestur
 let pendingHabitName="",pendingCatId=null;
 function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id),isNew=!h;
+ $("#sh").classList.toggle("is-add-habit",isNew);$("#sh").classList.toggle("is-edit-habit",!isNew);
  pendingHabitName="";pendingCatId=null;ed=id;dz=false;sCat=h&&h.cat||null;$("#cl").textContent=L().ca;catChips();$("#ncw").hidden=true;$("#nci").value="";$("#nci").placeholder=L().nc;$("#ncb").innerHTML=actionText("save");$("#ncc").innerHTML=actionText("cancel");sSub=h&&h.sub||null;subUI();
  $("#shT").textContent=h?l.ed:l.nw;$("#deleteWarning").hidden=true;$("#deleteWarningText").textContent="Are you sure?";$("#in").value=h?h.n:"";$("#in").placeholder=h?l.phRenameHabit:l.ph;$("#in").setAttribute("aria-label",h?l.phRenameHabit:l.ph);
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
