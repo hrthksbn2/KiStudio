@@ -2172,3 +2172,38 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #catPrompt .sheet,#eventCategoryPrompt .sheet{max-height:min(82vh,var(--traku-visible-height,82vh))!important}
 #tsh .sheet,#eventSheet .sheet{max-height:var(--traku-visible-height,100dvh)!important}
 
+
+
+/* Edit Habit: keep confirmation controls anchored inside the sheet, never behind the app bar. */
+#sh .sheet{
+ display:flex!important;
+ flex-direction:column!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ padding-bottom:0!important;
+}
+#sh .acts.confirm-actions{
+ position:sticky!important;
+ bottom:0!important;
+ z-index:4!important;
+ flex:0 0 auto!important;
+ width:calc(100% + 40px)!important;
+ margin:16px -20px 0!important;
+ padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))!important;
+ box-sizing:border-box!important;
+ background:var(--bg)!important;
+ border-top:1px solid var(--c-sln,var(--line))!important;
+}
+#sh .habit-delete-warning{
+ position:sticky!important;
+ bottom:0!important;
+ z-index:4!important;
+ flex:0 0 auto!important;
+ width:calc(100% + 40px)!important;
+ margin:16px -20px 0!important;
+ padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px))!important;
+ box-sizing:border-box!important;
+ background:var(--bg)!important;
+ border-top:1px solid var(--c-sln,var(--line))!important;
+}
