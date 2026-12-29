@@ -2259,3 +2259,33 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes,
  #ss #sb .tick-shapes{gap:7px!important;padding:1px!important}
 }
+
+/* New supplied SVG assets: animation, sound, enable/disable, mute and event settings. */
+.setting-symbol-icon.icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=478");mask-image:url("./assets/icons/animation.svg?v=478")}
+.setting-symbol-icon.icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=478");mask-image:url("./assets/icons/sound.svg?v=478")}
+.setting-symbol-icon.icon-disenable{-webkit-mask-image:url("./assets/icons/disenable.svg?v=478");mask-image:url("./assets/icons/disenable.svg?v=478")}
+#ss #sb .setting-mini-sound .icon-sound::before{content:none!important;display:none!important}
+.traku-action-icon[data-icon="enable"]{mask-image:url("./assets/icons/enable.svg?v=478");-webkit-mask-image:url("./assets/icons/enable.svg?v=478")}
+.traku-action-icon[data-icon="disable"]{mask-image:url("./assets/icons/disable.svg?v=478");-webkit-mask-image:url("./assets/icons/disable.svg?v=478")}
+.traku-action-icon[data-icon="mute"]{mask-image:url("./assets/icons/mute.svg?v=478");-webkit-mask-image:url("./assets/icons/mute.svg?v=478")}
+.traku-action-icon[data-icon="unmute"]{mask-image:url("./assets/icons/unmute.svg?v=478");-webkit-mask-image:url("./assets/icons/unmute.svg?v=478")}
+.traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset2.svg?v=478");-webkit-mask-image:url("./assets/icons/reset2.svg?v=478")}
+.traku-action-icon[data-icon="save"]{mask-image:url("./assets/icons/save2.svg?v=478");-webkit-mask-image:url("./assets/icons/save2.svg?v=478")}
+.traku-action-icon[data-icon="setting2"]{mask-image:url("./assets/icons/setting2.svg?v=478");-webkit-mask-image:url("./assets/icons/setting2.svg?v=478")}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{
+ grid-template-columns:20px minmax(42px,1fr) 30px 30px!important;
+ column-gap:8px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>[data-app-enable],
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>[data-app-disable]{
+ display:grid!important;place-items:center!important;
+ width:30px!important;min-width:30px!important;max-width:30px!important;
+ height:30px!important;min-height:30px!important;padding:3px!important;
+}
+#ss #sb .setting-mini-app-toggle .traku-action-icon{width:20px;height:20px;flex:0 0 20px}
+#ss #sb .setting-mini-app-toggle [aria-pressed="true"]{opacity:1}
+#ss #sb .setting-mini-app-toggle [aria-pressed="false"]{opacity:.48}
+.sound-toggle{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;margin:0;padding:1px;border:0;background:transparent;color:var(--c-app,var(--ink));cursor:pointer}
+.sound-toggle .traku-action-icon{width:24px;height:24px;flex:0 0 24px}
+.cevent-settings{display:grid;place-items:center}
+.cevent-settings .traku-action-icon{width:18px;height:18px;flex:0 0 18px}
