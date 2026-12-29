@@ -263,7 +263,7 @@ test("Add Habit uses Item Names and Grid Line appearance, then proceeds to categ
 });
 
 
-test("Saved Themes and Categories subsettings use the same aligned list",async({page})=>{
+test("Saved Themes and Categories subsettings preserve their compact aligned actions",async({page})=>{
  await page.addInitScript(()=>localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"keep-theme",name:"Keep theme"}])));
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
@@ -282,6 +282,6 @@ test("Saved Themes and Categories subsettings use the same aligned list",async({
  const themeActions=page.locator('[data-theme-row="keep-theme"] .theme-actions');
  await expect(themeActions.locator(".theme-action-text")).toHaveCount(4);
  const theme=await themeActions.evaluate(el=>{const parent=el.parentElement.querySelector(".theme-select .theme-name").getBoundingClientRect(),buttons=[...el.querySelectorAll(".theme-action-text")],rects=buttons.map(b=>b.getBoundingClientRect()),r=el.getBoundingClientRect();return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).columnGap,padding:getComputedStyle(el).paddingLeft,labels:buttons.map(b=>getComputedStyle(b,"::before").content),leftOffset:rects[0].x-parent.x,topGap:rects[0].y-el.parentElement.querySelector(".theme-select").getBoundingClientRect().bottom,rightOffset:rects.at(-1).right-r.right,ys:rects.map(x=>x.y)}});
- expect(theme.display).toBe("flex");expect(theme.direction).toBe("row");expect(theme.gap).toBe("16px");expect(theme.padding).toBe("23px");
- expect(theme.labels).toEqual(["none",'"Overwrite"','"Rename"','"Delete"']);expect(theme.topGap).toBeCloseTo(4,0);expect(theme.ys.length).toBe(4);theme.ys.forEach(y=>expect(y).toBeCloseTo(theme.ys[0],0));
+ expect(theme.display).toBe("flex");expect(theme.direction).toBe("column");expect(theme.gap).toBe("10px");expect(theme.padding).toBe("23px");
+ expect(theme.labels).toEqual(["none",'"Overwrite"','"Rename"','"Delete"']);expect(theme.topGap).toBeCloseTo(10,0);expect(theme.ys.length).toBe(4);for(let i=1;i<theme.ys.length;i++)expect(theme.ys[i]).toBeGreaterThan(theme.ys[i-1]);
 });
