@@ -2146,3 +2146,5 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .theme-delete-confirm>p{display:block!important;width:100%!important;min-width:0!important;margin:0!important;text-align:center!important;box-sizing:border-box!important}
 #ss #sb .reset-confirm-actions.confirm-actions,
 #ss #sb .theme-action-confirm .confirm-actions{width:100%!important}
+
+.confirm-actions>span.confirm-warning-icon{font-family:var(--font-sbt,inherit)!important;font-size:18px!important;font-weight:800!important;line-height:1!important;color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
