@@ -2489,11 +2489,28 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 
 /* Calendar > Event > Tag: use the same left chevron + label geometry as the Event setting rows above. */
-/* Calendar navigation rows: match the exact bullet/text geometry used by setting rows. */
-#ss #sb .nl .nr.calendar-setting-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;padding:5px 4px!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,14px)!important;line-height:1.3!important;text-align:left!important}
-#ss #sb .nl .nr.calendar-setting-nav::before,#ss #sb .nl .nr.calendar-setting-nav::after{content:none!important;display:none!important}
-#ss #sb .nl .nr.calendar-setting-nav>.element-label-arrow{display:inline-flex!important;flex:0 0 12px!important;align-items:center!important;justify-content:center!important;width:12px!important;min-width:12px!important;height:auto!important;margin:0!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font-size:var(--s-sbt,12px)!important;line-height:1!important}
-#ss #sb .nl .nr.calendar-setting-nav>.element-label-text{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;color:inherit!important;-webkit-text-fill:currentColor!important;text-align:left!important;line-height:inherit!important}
+/* Calendar navigation rows: use the same native left bullet as every standard nav row. */
+#ss #sb .nl .nr.calendar-setting-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;padding:5px 4px!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,14px)!important;line-height:1.3!important;text-align:left!important}
+#ss #sb .nl .nr.calendar-setting-nav::before{content:"›"!important;display:inline-flex!important;flex:0 0 12px!important;align-items:center!important;justify-content:center!important;width:12px!important;min-width:12px!important;margin:0 7px 0 0!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font-size:var(--s-sbt,12px)!important;font-weight:400!important;line-height:1!important;position:static!important}
+#ss #sb .nl .nr.calendar-setting-nav::after{content:none!important;display:none!important}
+#ss #sb .nl .nr.calendar-setting-nav>span{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;text-align:left!important;line-height:inherit!important}
 #ss #sb .category-settings-name{gap:7px!important}
 #ss #sb .category-settings-name .element-label-arrow{display:inline-flex!important;flex:0 0 12px!important;align-items:center!important;justify-content:center!important;width:12px!important;min-width:12px!important;height:auto!important;margin:0!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font-size:var(--s-sbt,12px)!important;line-height:1!important}
 #ss #sb .category-settings-name .element-label-text{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important;line-height:inherit!important}
+
+/* Final global square lock for every color preview, including rows with older min-height overrides. */
+#ss #sb .setting-color-preview,
+#ss #sb .bubble-color-preview,
+#ss #sb .theme-color-preview,
+#ss #sb .category-settings-preview,
+#catPrompt .setting-color-preview,
+#catPrompt .category-settings-preview,
+#eventCategoryChoices .setting-color-preview,
+#eventCategoryButton i{
+ display:block!important;box-sizing:border-box!important;
+ width:12px!important;min-width:12px!important;max-width:12px!important;
+ height:12px!important;min-height:12px!important;max-height:12px!important;
+ aspect-ratio:1/1!important;flex:0 0 12px!important;
+ border-radius:0!important;align-self:center!important
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-name>.bubble-color-preview{width:12px!important;min-width:12px!important;height:12px!important;min-height:12px!important;max-height:12px!important;flex:0 0 12px!important}
