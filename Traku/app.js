@@ -229,6 +229,14 @@ function watchActionSymbolBackgrounds(){
  actionSymbolObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class","style","hidden"]});
  syncActionSymbolContrast();
 }
+function syncSwipeIndicatorColor(){
+ const value=S.ui&&S.ui.col&&S.ui.col.jhint;
+ const valid=typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value);
+ const hint=$("#journalSwipeHint");
+ if(hint){if(valid)hint.style.setProperty("color",value,"important");else hint.style.removeProperty("color");}
+ const row=$("#r-jhint");
+ if(row){const preview=row.querySelector(".setting-color-preview"),swatch=row.querySelector(".swb");if(preview){if(valid)preview.style.backgroundColor=value;else preview.style.removeProperty("background-color");}if(swatch&&valid)swatch.style.backgroundColor=value;}
+}
 function applyUI(){
  syncEventCategoryTokens();
  if(!S.cats)S.cats=DEFCATS.map(c=>({...c}));if(!S.tm)S.tm={};
@@ -244,6 +252,7 @@ function applyUI(){
  if(u.font&&!FONTS.includes(u.font))u.font=FONTS[0];
  if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=curHex(v);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
+ syncSwipeIndicatorColor();
  for(const category of (S.eventCategories||[])){const k="evc_"+category.id;if(!u.col[k])r.setProperty("--c-"+k,category.color)}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");r.setProperty("--action-symbol-opacity",((u.opacity.actionSymbol!=null?u.opacity.actionSymbol:100)/100).toString());
  r.setProperty("--placeholder-opacity",((u.opacity.placeholderText!=null?u.opacity.placeholderText:60)/100).toString());
@@ -1243,16 +1252,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN==="dash"&&!DASH_ORGANIZER_DIAGNOSTIC_OFF){dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()}else if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
-// Isolated paste handler for Journal > Swipe Indicator color.
-// Keep this control independent from the shared settings action router.
-document.addEventListener("click",e=>{
- const button=e.target&&e.target.closest?e.target.closest('#r-jhint [data-ps="jhint"]'):null;
- if(!button)return;
- e.preventDefault();e.stopImmediatePropagation();
- if(!clipC)return;
- S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.jhint=clipC;
- applyUI();save();renderSet();
-},true);
+// Swipe Indicator uses the shared color picker and Copy/Paste action router.
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
