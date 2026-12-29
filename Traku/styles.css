@@ -2161,3 +2161,10 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  grid-template-columns:repeat(3,minmax(0,1fr))!important;
 }
 
+
+
+/* Shared modal stacking and first-open layout refresh. */
+#sh,#ss,#stt,#tsh{position:fixed!important;inset:0!important;z-index:30!important;isolation:isolate!important}
+#catPrompt{position:fixed!important;inset:0!important;z-index:31!important;isolation:isolate!important}
+#eventSheet{position:fixed!important;inset:0!important;z-index:32!important;isolation:isolate!important}
+#eventCategoryPrompt{position:fixed!important;inset:0!important;z-index:33!important;isolation:isolate!important}
