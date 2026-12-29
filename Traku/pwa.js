@@ -1,6 +1,9 @@
 
 if ("serviceWorker" in navigator) {
+  let updateCheckInFlight = false;
   const checkAppUpdate = async () => {
+    if (updateCheckInFlight) return;
+    updateCheckInFlight = true;
     try {
       const response = await fetch("./index.html?traku_check=" + Date.now(), {
         cache: "no-store",
@@ -11,7 +14,10 @@ if ("serviceWorker" in navigator) {
       const remoteBuild = page.match(/<meta name=["']traku-build["'] content=["']([^"']+)["']/i)?.[1];
       const localBuild = document.querySelector('meta[name="traku-build"]')?.content;
       if (remoteBuild && localBuild && remoteBuild !== localBuild) location.reload();
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      updateCheckInFlight = false;
+    }
   };
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
