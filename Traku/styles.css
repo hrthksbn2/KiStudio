@@ -2168,3 +2168,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #catPrompt{position:fixed!important;inset:0!important;z-index:31!important;isolation:isolate!important}
 #eventSheet{position:fixed!important;inset:0!important;z-index:32!important;isolation:isolate!important}
 #eventCategoryPrompt{position:fixed!important;inset:0!important;z-index:33!important;isolation:isolate!important}
+#sh .sheet{max-height:min(88vh,var(--traku-visible-height,88vh))!important}
+#catPrompt .sheet,#eventCategoryPrompt .sheet{max-height:min(82vh,var(--traku-visible-height,82vh))!important}
+#tsh .sheet,#eventSheet .sheet{max-height:var(--traku-visible-height,100dvh)!important}
+
