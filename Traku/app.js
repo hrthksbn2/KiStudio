@@ -1197,7 +1197,7 @@ function openSheet(id){
  $("#shT").textContent=h?l.ed:l.nw;$("#deleteWarning").hidden=true;$("#deleteWarningText").textContent="Are you sure?";$("#in").value=h?h.n:"";$("#in").placeholder=h?l.phRenameHabit:l.ph;$("#in").setAttribute("aria-label",h?l.phRenameHabit:l.ph);
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
  $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");$("#sv").classList.remove("is-selected");
- $("#shCancel").hidden=false;$("#shCancel").innerHTML=actionText("cancel");$("#shCancel").setAttribute("aria-label","Cancel");$("#dl").innerHTML=iconMarkup("delete","Delete habit");$("#dl").setAttribute("aria-label","Delete habit");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=isNew;$("#dl").classList.add("confirm-button");
+ $("#shCancel").hidden=false;$("#shCancel").classList.add("confirm-slot-a");$("#shCancel").innerHTML=actionText("cancel");$("#shCancel").setAttribute("aria-label","Cancel");$("#dl").classList.add("confirm-slot-b");$("#dl").innerHTML=iconMarkup("delete","Delete habit");$("#dl").setAttribute("aria-label","Delete habit");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=isNew;$("#dl").classList.add("confirm-button");
  $("#sh").hidden=false;decorateActionIcons($("#sh"));setTimeout(()=>$("#in").focus({preventScroll:true}),60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
