@@ -2137,6 +2137,9 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 /* Shared confirmation layout: every action group occupies three equal positions. */
 .confirm-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:center!important;justify-items:center!important;justify-content:stretch!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 .confirm-actions>.confirm-button,.confirm-actions>.confirm-spacer{grid-row:1!important;justify-self:center!important;align-self:center!important;min-width:0!important;width:100%!important;max-width:96px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:4px!important;box-sizing:border-box!important}
+.confirm-actions>button:nth-of-type(1){grid-column:1!important}
+.confirm-actions>button:nth-of-type(2){grid-column:2!important}
+.confirm-actions>button:nth-of-type(3){grid-column:3!important}
 .confirm-actions>.confirm-button{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:0!important;cursor:pointer!important;transform:none!important}
 .confirm-actions>.confirm-button .traku-action-icon{display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;color:currentColor!important}
 .confirm-actions>.confirm-spacer{display:block!important;grid-column:2!important;pointer-events:none!important}
