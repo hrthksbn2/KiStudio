@@ -2159,3 +2159,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* The button's base inset is 4px; compensate so its left edge sits at 23px. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:-4px!important}
+
+/* Place each subsetting icon at the required 23px inset: 19px row padding + 4px button offset. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:4px!important}
