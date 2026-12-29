@@ -208,6 +208,7 @@ test("Subsetting groups stay collapsed until their parent is selected and labels
  await expect(row.locator(":scope > .setting-mini").first()).toBeHidden();
  await row.locator(".setting-layer-toggle").click();
  await expect(row.locator(":scope > .setting-mini")).toHaveCount(6);
+ for(const area of ["shape","animation","sound"]){const group=row.locator(".setting-mini-"+area);await expect(group.locator(".setting-copy")).toHaveCount(5);await expect(group.locator(".setting-mini-label")).toBeVisible()}
  await expect(row.locator(".setting-inline-panel")).toHaveCount(0);
  await row.locator(".setting-mini-animation .setting-mini-label").click();
  await expect(row.locator(".tick-animation-options [data-tick-animation]")).toHaveCount(2);
