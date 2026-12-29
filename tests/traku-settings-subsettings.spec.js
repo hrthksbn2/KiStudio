@@ -199,3 +199,19 @@ test("All visible subsettings follow the global Color, Font, Size, Opacity, Thic
  expect(result.tickOrder).toEqual(["Color","Size","Opacity","Shape","Animation"]);
  expect(result.lineOrder).toEqual(["Color","Opacity","Thickness"]);
 });
+
+test("Subsetting groups stay collapsed until their parent is selected and labels open their editor",async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["home:table"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const row=page.locator("#r-tk");
+ await expect(row).not.toHaveClass(/is-expanded/);
+ await expect(row.locator(":scope > .setting-mini").first()).toBeHidden();
+ await row.locator(".setting-layer-toggle").click();
+ await expect(row.locator(":scope > .setting-mini")).toHaveCount(6);
+ await expect(row.locator(".setting-inline-panel")).toHaveCount(0);
+ await row.locator(".setting-mini-animation .setting-mini-label").click();
+ await expect(row.locator(".tick-animation-options [data-tick-animation]")).toHaveCount(2);
+ await row.locator(".setting-layer-toggle").click();
+ await expect(row.locator(":scope > .setting-mini").first()).toBeHidden();
+});
+
