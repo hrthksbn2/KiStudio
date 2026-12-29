@@ -2153,3 +2153,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/tick.svg?v=409");mask-image:url("./assets/icons/tick.svg?v=409")}
 #ss #sb .setting-mini-sound .icon-sound{position:relative;background:none!important;-webkit-mask:none!important;mask:none!important}
 #ss #sb .setting-mini-sound .icon-sound::before{content:"♪";display:block;color:currentColor;font-family:system-ui,sans-serif;font-size:19px;line-height:18px;text-align:center}
+
+/* Align the subsetting symbol column with the 23px visual inset. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{padding-left:19px!important}
