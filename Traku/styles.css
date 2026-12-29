@@ -740,10 +740,10 @@ html.org #tw{max-height:none;overflow:auto}
 
 #journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,32px);padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
 #journalConfirmBar[hidden]{display:none!important}
-#journalConfirmBar .confirm-button{flex:0 1 112px;width:auto;min-width:0;padding:0 6px;border-radius:999px}
 
 
 /* Two-step reset confirmation */
+#ss #sb .reset-confirm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:64px;padding:12px 2px;border-bottom:1px solid var(--c-sln,var(--line));box-sizing:border-box}
 #ss #sb .reset-confirm-row>span{text-align:center;font-size:12px;line-height:1.35;color:var(--c-sit,var(--ink));min-width:0}
 #ss #sb .reset-confirm-row>button{border:0;background:transparent;color:var(--c-sbt,var(--ink));font:inherit;font-size:13px;font-weight:600;padding:8px 4px;white-space:nowrap;cursor:pointer}
 
@@ -1461,6 +1461,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-rename-row .theme-action-text:first-of-type,#ss #sb .theme-rename-subsetting .theme-action-text:first-of-type,#ss #sb .theme-add-subsetting .theme-action-text:first-of-type{grid-column:2!important}
 #ss #sb .category-rename-row .theme-action-text:last-of-type,#ss #sb .theme-rename-subsetting .theme-action-text:last-of-type,#ss #sb .theme-add-subsetting .theme-action-text:last-of-type{grid-column:3!important}
 #ss #sb .category-color-row .rh>span{display:none!important}
+.obar .om{top:auto!important;bottom:env(safe-area-inset-bottom,0px)!important;height:40px!important;transform:translateX(-50%)!important;align-items:center!important}
 
 /* Selected color-picker actions use Selected Item only after interaction. */
 #pk .pk-actions button{color:var(--c-sit,var(--ink))!important;-webkit-text-fill-color:var(--c-sit,var(--ink))!important}
@@ -2024,60 +2025,6 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 }
 
 
-/* Confirmation layout: distribute every item across fixed quarter points. */
-.confirm-actions,
-.editor-action-set{
- display:grid!important;
- grid-template-columns:repeat(4,minmax(0,1fr))!important;
- grid-auto-flow:row!important;
- align-items:center!important;
- justify-items:center!important;
- position:relative!important;
- width:100%!important;
- max-width:none!important;
- min-width:0!important;
- min-height:44px!important;
- height:auto!important;
- margin:0!important;
- padding:0!important;
- gap:0!important;
- box-sizing:border-box!important;
-}
-.confirm-actions[hidden],
-.reset-confirm-row[hidden],
-.theme-action-confirm[hidden],
-.theme-delete-confirm[hidden],
-.editor-action-set[hidden]{
- display:none!important;
-}
-.confirm-actions>*,
-.editor-action-set>*{
- position:relative!important;
- top:auto!important;
- left:auto!important;
- right:auto!important;
- bottom:auto!important;
- transform:none!important;
- grid-column:1 / span 2!important;
- grid-row:1!important;
- justify-self:center!important;
- align-self:center!important;
- width:min(112px,100%)!important;
- max-width:112px!important;
- min-width:0!important;
- min-height:40px!important;
- height:40px!important;
- margin:0!important;
- box-sizing:border-box!important;
-}
-.confirm-actions>:nth-child(2),
-.editor-action-set>:nth-child(2){grid-column:3 / span 2!important}
-.confirm-actions:has(>:nth-child(3))>:nth-child(1),
-.editor-action-set:has(>:nth-child(3))>:nth-child(1){grid-column:1 / span 2!important;width:min(90px,100%)!important}
-.confirm-actions:has(>:nth-child(3))>:nth-child(2),
-.editor-action-set:has(>:nth-child(3))>:nth-child(2){grid-column:2 / span 2!important;width:min(90px,100%)!important}
-.confirm-actions:has(>:nth-child(3))>:nth-child(3),
-.editor-action-set:has(>:nth-child(3))>:nth-child(3){grid-column:3 / span 2!important;width:min(90px,100%)!important}
 .reset-confirm-row,
 .theme-action-confirm,
 .theme-delete-confirm{
