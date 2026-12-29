@@ -116,10 +116,10 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(page.locator("#ss #sb #r-hcf .element-label-text")).toHaveText("Text");
  await expect(page.locator('#ss #sb [data-go="hl"]')).toHaveText("Layout");
  await expect(page.locator("#ss #sb [data-ymv]")).toHaveCount(0);
- await page.locator("#ss #sb #r-app [data-app-toggle]").click();
+ await page.locator("#ss #sb #r-app [data-app-disable]").click();
  await expect(page.locator(".app")).toBeHidden();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(false);
- await page.locator("#ss #sb #r-app [data-app-toggle]").click();
+ await page.locator("#ss #sb #r-app [data-app-enable]").click();
  await expect(page.locator(".app")).toBeVisible();
  expect(await page.evaluate(()=>S.ui.appEnabled)).toBe(true);
  await page.locator('#ss #sb [data-go="hl"]').click();
