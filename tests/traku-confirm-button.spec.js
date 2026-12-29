@@ -123,7 +123,7 @@ test("Home > Table > Background Color uses the aligned list row",async({page})=>
  await expect(group.locator(".setting-open")).toHaveText("Color");
  await expect(group.locator(".setting-copy")).toHaveCount(5);
  const positions=await group.evaluate(el=>{const r=el.getBoundingClientRect(),label=el.querySelector(".setting-open").getBoundingClientRect(),actions=[...el.querySelectorAll(".setting-copy")],last=actions.at(-1).getBoundingClientRect();return {labelX:label.x,expectedX:r.x+23,right:last.right,edge:r.right}});
- expect(Math.abs(positions.labelX-positions.expectedX)).toBeLessThanOrEqual(1);
+ expect(Math.abs(positions.labelX-positions.expectedX),JSON.stringify(positions)).toBeLessThanOrEqual(1);
  expect(Math.abs(positions.right-positions.edge)).toBeLessThanOrEqual(1);
 });
 
