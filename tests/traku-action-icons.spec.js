@@ -47,10 +47,11 @@ test("Action SVGs are visible and loaded in their matching Traku controls",async
  await verify(actions.locator('[data-theme-action="overwrite"]'),"overwrite");
  await verify(actions.locator('[data-theme-action="rename"]'),"rename");
  await verify(actions.locator('[data-theme-action="delete"]'),"delete");
- const actionLayout=await actions.evaluate(el=>{const buttons=[...el.querySelectorAll('.theme-action-text')];const boxes=buttons.map(button=>button.getBoundingClientRect());return {direction:getComputedStyle(el).flexDirection,wrap:getComputedStyle(el).flexWrap,tops:boxes.map(box=>Math.round(box.top))};});
- expect(actionLayout.direction).toBe('row');
- expect(actionLayout.wrap).toBe('nowrap');
- expect(new Set(actionLayout.tops).size).toBe(1);
+ const actionLayout=await actions.evaluate(el=>({display:getComputedStyle(el).display,columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,buttons:[...el.querySelectorAll('.theme-action-text')].map(button=>button.getBoundingClientRect())}));
+ expect(actionLayout.display).toBe('grid');
+ expect(actionLayout.columns).toBe(4);
+ expect(actionLayout.buttons).toHaveLength(4);
+ expect(Math.max(...actionLayout.buttons.map(box=>box.top))-Math.min(...actionLayout.buttons.map(box=>box.top))).toBeLessThanOrEqual(1);
 });
 
 
