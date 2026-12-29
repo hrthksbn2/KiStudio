@@ -2097,11 +2097,7 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
  color:currentColor!important;
 }
 .confirm-actions>.confirm-mode-icon .organize-icon{width:22px!important;height:22px!important}
-.confirm-actions>button.confirm-button:active,
-.confirm-actions>button.confirm-button.is-selected{
- color:var(--c-selectedItem,var(--ink))!important;
- -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
-}
+/* Confirmation actions always use Default Item styling; selection highlighting is reserved for selectable content. */
 .confirm-actions>button.confirm-button:disabled{opacity:.35!important;cursor:not-allowed!important}
 .confirm-actions[hidden]{display:none!important}
 #obar{
@@ -2148,3 +2144,17 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .theme-action-confirm .confirm-actions{width:100%!important}
 
 .confirm-actions>span.confirm-warning-icon{font-family:var(--font-sbt,inherit)!important;font-size:18px!important;font-weight:800!important;line-height:1!important;color:var(--c-rl,var(--ink))!important;-webkit-text-fill-color:var(--c-rl,var(--ink))!important}
+
+
+/* Keep New Habit's two actions separate from Edit Habit's three-action row. */
+#sh.is-add-habit .acts.confirm-actions{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#sh.is-add-habit .acts.confirm-actions>.confirm-slot-a{grid-column:1!important;grid-row:1!important}
+#sh.is-add-habit .acts.confirm-actions>.confirm-slot-c{grid-column:2!important;grid-row:1!important}
+#sh.is-add-habit .acts.confirm-actions>.confirm-slot-b{display:none!important}
+#sh.is-edit-habit .acts.confirm-actions{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
