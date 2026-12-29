@@ -378,13 +378,13 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cevent-pixel{background:var(--event-tag-color,var(--ac))}
 .cd small{position:absolute;right:6px;bottom:5px;font-size:var(--s-kct,9px);color:var(--c-kct)}
 .cevents{padding:18px 0 10px}
-.cevents-title{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-kwd)}
+.cevents-title{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-eventTitle,var(--c-kwd))}
 .cevent-list{display:grid;gap:0}
 .cevent{display:grid;grid-template-columns:8px 48px minmax(0,1fr) auto;align-items:start;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--th);font-size:12px;line-height:1.35}.cevent-dates{display:grid;gap:3px;min-width:0}.cevent-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}.cevent-action,.cevent-settings{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:3px 5px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}.cevent-action .traku-action-icon{width:15px;height:15px}.cevent-settings{width:28px;height:28px;padding:5px}.cevent-settings i{display:block;width:18px;height:18px;background:currentColor;-webkit-mask:url("./assets/icons/settings.svg?v=344") center/contain no-repeat;mask:url("./assets/icons/settings.svg?v=344") center/contain no-repeat}.cevent-delete-warning{grid-column:1/-1;margin-top:9px}.cevent-actions [hidden]{display:none!important}
 .cevent-pixel{width:6px;height:6px;margin-top:4px;background:var(--event-tag-color,var(--c-eventTag,var(--ac)));image-rendering:pixelated}
 .cevent-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventGregorianDate,11px);color:var(--c-eventGregorianDate,var(--c-kwd));white-space:nowrap}.cevent-hijri-date{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:var(--s-eventHijriDate,10px);color:var(--c-eventHijriDate,var(--c-kwd));white-space:nowrap}
-.cevent-name{min-width:0;color:var(--ink)}
-.cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-kwd)}
+.cevent-name{min-width:0;color:var(--c-eventLabel,var(--ink))}
+.cevent-meta{display:block;margin-top:2px;font-size:10px;color:var(--c-eventInfo,var(--c-kwd))}
 .cevent-empty{padding:8px 0;color:var(--c-kwd);font-size:11px}/* Indicator uses a fixed two-column grid so every tag shares the same horizontal and vertical axes. */
 .cindicator-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;column-gap:16px;row-gap:10px}
 .cindicator-row{display:flex;align-items:flex-start;gap:7px;width:100%;min-width:0;margin:0;padding:0;border:0;font-size:var(--indicator-font-size,12px);line-height:1.35;color:var(--ink)}
@@ -2177,6 +2177,8 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .tick-sound-library>.lb{margin:0!important;padding:8px 0!important}
 #ss #sb .tick-sound-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:12px!important;min-width:0!important;padding:10px 0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
 #ss #sb .tick-sound-name{min-width:0!important;color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,13px)!important}
+#ss #sb .tick-sound-select{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#ss #sb .tick-sound-select[aria-pressed=true]{color:var(--c-selectedItem,var(--c-sit,var(--ink)))!important;font-weight:800!important}
 #ss #sb .tick-sound-status{color:var(--c-selectedItem,var(--ink))!important;font-size:11px!important;white-space:nowrap!important}
 #ss #sb .tick-sound-preview{min-height:30px!important;padding:5px 9px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:6px!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;font-size:11px!important}
 @media(max-width:360px){#ss #sb .tick-sound-item{gap:7px!important}#ss #sb .tick-sound-status{font-size:10px!important}}
