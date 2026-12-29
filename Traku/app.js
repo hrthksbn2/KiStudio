@@ -1197,7 +1197,7 @@ function openSheet(id){
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
  $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");$("#sv").classList.remove("is-selected");
  $("#shCancel").hidden=false;$("#shCancel").innerHTML=actionText("cancel");$("#shCancel").setAttribute("aria-label","Cancel");$("#dl").innerHTML=iconMarkup("delete","Delete habit");$("#dl").setAttribute("aria-label","Delete habit");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=isNew;$("#dl").classList.add("confirm-button");
- $("#sh").hidden=false;syncOverlayLayout();setTimeout(()=>{$("#in").focus({preventScroll:true});syncOverlayLayout()},60)}
+ $("#sh").hidden=false;decorateActionIcons($("#sh"));syncOverlayLayout();setTimeout(()=>{$("#in").focus({preventScroll:true});syncOverlayLayout()},60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
  const n=pendingHabitName||$("#in").value.trim();if(!n)return;
@@ -1219,7 +1219,7 @@ function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L
 function addPromptCategory(){const n=$("#catPromptInput")?.value.trim();if(!n){$("#catPromptInput")?.focus();return}const c={id:uid(),n:n.slice(0,30),col:categoryPromptDraft?.col||CATCOL[S.cats.length%CATCOL.length],subs:[]};S.cats.push(c);pendingCatId=c.id;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}finishSaveSheet(pendingCatId)}
 function delHabit(){
- $("#deleteWarning").hidden=false;$("#deleteWarningText").textContent="Are you sure?";$("#deleteWarningNo").innerHTML=actionText("no","No");$("#deleteWarningYes").innerHTML=actionText("yes","Yes");$("#dl").hidden=true;$("#shCancel").hidden=true;$("#sv").hidden=true;$("#deleteWarningYes").focus();}
+ $("#deleteWarning").hidden=false;$("#deleteWarningText").textContent="Are you sure?";$("#deleteWarningNo").innerHTML=actionText("no","No");$("#deleteWarningYes").innerHTML=actionText("yes","Yes");$("#dl").hidden=true;$("#shCancel").hidden=true;$("#sv").hidden=true;$("#deleteWarningYes").focus();decorateActionIcons($("#sh"));syncOverlayLayout();}
 function confirmDeleteHabit(){
  S.habits=S.habits.filter(h=>h.id!==ed);
  for(const k in S.logs)S.logs[k]=S.logs[k].filter(i=>i!==ed);
@@ -1410,7 +1410,7 @@ if(d.sundo||d.sredo){const q=(d.sundo||d.sredo).split(":");moveSettingHistory(q[
  if(d.dr){dashRange=["30d","12w","12m"][((["30d","12w","12m"].indexOf(dashRange))+1)%3];renderDash();return}
  if(d.dh){dashHabit=dashHabit===d.dh?null:d.dh;renderDash();return}
  
- if(t.id==="dl")return ed?delHabit():closeSheet();if(t.id==="shCancel")return closeSheet();if(t.id==="deleteWarningNo"){ $("#deleteWarning").hidden=true;$("#dl").hidden=false;$("#shCancel").hidden=false;$("#sv").hidden=false;return}if(t.id==="deleteWarningYes")return confirmDeleteHabit();
+ if(t.id==="dl")return ed?delHabit():closeSheet();if(t.id==="shCancel")return closeSheet();if(t.id==="deleteWarningNo"){ $("#deleteWarning").hidden=true;$("#dl").hidden=false;$("#shCancel").hidden=false;$("#sv").hidden=false;decorateActionIcons($("#sh"));syncOverlayLayout();return}if(t.id==="deleteWarningYes")return confirmDeleteHabit();
  if(t.classList.contains("bk")){if(t.closest("#eventCategoryPrompt")){$("#eventCategoryPrompt").hidden=true;return}if(t.closest("#eventSheet")){$("#eventSheet").hidden=true;return}closeSheet();$("#catPrompt").hidden=true;$("#ss").hidden=true;$("#tsh").hidden=true;$("#stt").hidden=true}});
 document.addEventListener("click",e=>{const button=e.target.closest&&e.target.closest("#sv");if(!button)return;e.preventDefault();e.stopImmediatePropagation();saveSheet()},true);
 $("#backupFile")?.addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)importBackup(f);e.target.value=""});
