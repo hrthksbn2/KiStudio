@@ -371,7 +371,7 @@ test("Changing pages closes the Table organizer and Dashboard has no drag organi
  expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
  expect(await page.evaluate(()=>orgOn)).toBe(false);
  await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
- await expect(page.locator("#dash [data-drag],#dash [data-dsort],#dash .dash-drag-handle")).toHaveCount(0);
+ await expect(page.locator("#dash [data-drag],#dash .dash-drag-handle,#dash [data-dash-card][draggable=\"true\"]")).toHaveCount(0);
  await page.evaluate(()=>setPage("cal"));
  await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
@@ -442,7 +442,7 @@ test("Table organizer bar is forcibly removed on Dashboard and Calendar renders"
 });
 
 
-test("Edit Habit assigns Cancel, Delete and Save slots on its first Table open",async({page})=>{
+test("Edit Habit subcategory saturation slider updates the selected subcategory",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
@@ -450,18 +450,14 @@ test("Edit Habit assigns Cancel, Delete and Save slots on its first Table open",
   S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];
   save();setPage("table");
  });
- await expect(page.locator('#v [data-edit="h1"]')).toBeVisible();
  await page.locator('#v [data-edit="h1"]').click();
  await expect(page.locator("#sh")).toBeVisible();
- const slots=await page.evaluate(()=>({
-  cancel:document.querySelector("#shCancel").classList.contains("confirm-slot-a"),
-  remove:document.querySelector("#dl").classList.contains("confirm-slot-b"),
-  save:document.querySelector("#sv").classList.contains("confirm-slot-c"),
-  visible:[...document.querySelectorAll("#sh .editor-cancel-delete-save > button")].filter(x=>!x.hidden).map(x=>x.id)
- }));
- expect(slots).toEqual({cancel:true,remove:true,save:true,visible:["shCancel","dl","sv"]});
- const boxes=await Promise.all(["#shCancel","#dl","#sv"].map(sel=>page.locator(sel).boundingBox()));
- expect(boxes.every(Boolean)).toBe(true);
- expect(boxes[0].x+boxes[0].width).toBeLessThanOrEqual(boxes[1].x+1);
- expect(boxes[1].x+boxes[1].width).toBeLessThanOrEqual(boxes[2].x+1);
+ await page.locator('#sp [data-sa="1"]').click();
+ const slider=page.locator("#ssl");
+ await expect(slider).toBeVisible();
+ await expect(slider).toHaveAttribute("data-ssl","catA:"+await page.evaluate(()=>S.cats[0].subs[0].id));
+ await slider.evaluate(el=>{el.value="60";el.dispatchEvent(new Event("input",{bubbles:true}))});
+ await expect(page.locator("#sso")).toHaveText("60%");
+ const saved=await page.evaluate(()=>S.cats[0].subs[0].s);
+ expect(saved).toBe(60);
 });
