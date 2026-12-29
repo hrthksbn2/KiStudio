@@ -2125,3 +2125,11 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{width:18px!important;min-width:18px!important}
  #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}
 }
+
+/* Restore the clickable parent row: child subsettings stay visible, but the item header remains operable. */
+#ss #sb .setting-list-row.has-subsettings>.setting-name{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-name>.setting-layer-toggle{display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;min-width:0!important;min-height:30px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;font:inherit!important;text-align:left!important;cursor:pointer!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-name>.setting-layer-toggle .element-label-arrow{display:inline-flex!important;flex:0 0 12px!important;align-items:center!important;justify-content:center!important;width:12px!important;min-width:12px!important;margin:0!important;color:var(--c-sbt,var(--ink))!important;font-size:18px!important;line-height:1!important;transition:transform .16s ease!important}
+#ss #sb .setting-list-row.has-subsettings.is-expanded>.setting-name>.setting-layer-toggle .element-label-arrow{transform:rotate(90deg)!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-name>.setting-layer-toggle .element-label-text{display:block!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-name>.setting-layer-toggle:focus-visible{outline:1px solid var(--c-selectedItem,var(--ink))!important;outline-offset:2px!important}
