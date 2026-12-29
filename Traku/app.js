@@ -230,12 +230,14 @@ function watchActionSymbolBackgrounds(){
  syncActionSymbolContrast();
 }
 function syncSwipeIndicatorColor(){
- const value=S.ui&&S.ui.col&&S.ui.col.jhint;
+ const value=S.ui&&S.ui.col&&S.ui.col.jhint,opacity=S.ui&&S.ui.opacity&&S.ui.opacity.jhint;
  const valid=typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value);
+ const amount=opacity==null?100:Math.max(0,Math.min(100,Number(opacity)));
+ const applied=valid&&amount<100?`color-mix(in srgb,${value} ${amount}%,transparent)`:value;
  const hint=$("#journalSwipeHint");
- if(hint){if(valid)hint.style.setProperty("color",value,"important");else hint.style.removeProperty("color");}
+ if(hint){if(valid)hint.style.setProperty("color",applied,"important");else hint.style.removeProperty("color");}
  const row=$("#r-jhint");
- if(row){const preview=row.querySelector(".setting-color-preview"),swatch=row.querySelector(".swb");if(preview){if(valid)preview.style.backgroundColor=value;else preview.style.removeProperty("background-color");}if(swatch&&valid)swatch.style.backgroundColor=value;}
+ if(row){const preview=row.querySelector(".setting-color-preview"),swatch=row.querySelector(".swb");if(preview){if(valid)preview.style.backgroundColor=applied;else preview.style.removeProperty("background-color");}if(swatch){if(valid)swatch.style.backgroundColor=applied;else swatch.style.removeProperty("background-color");}}
 }
 function syncJournalCardBorderColor(){
  const card=$("#journalPage .jsummary");if(!card)return;
@@ -564,7 +566,7 @@ const SETTING_ELEMENTS={
  "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch","dclb"],"dash:list":["dhr"],
  "journal":["jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","jhint"],
- "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","calendarWeekend","calendarWeekdays","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"],"settings":["sbg","shd","sit","sbt","sln","selectedItem"]
+ "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","calendarWeekend","calendarWeekdays","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"],"settings":["sbg","shd","sit","sbt","sln"]
 };
 const FONT_KEYS=new Set(["placeholderText","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","kwd","kdn","kct","calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","hijriDate","jhead","jdate","jtoday","jtime","jtext","jcl","jcv","jhint","hcf","shd","sit","sbt","selectedItem","symbolGeneral","actionSymbol","tableSymbols"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
