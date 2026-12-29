@@ -28,7 +28,7 @@ test("Every UI Pages subsetting uses one aligned list on mobile",async({page})=>
     expect(layout.groups[0].y-layout.nameBottom,path+" row "+i+" first subsetting spacing").toBeCloseTo(10,0);
     for(let j=0;j<layout.groups.length;j++){
      const group=layout.groups[j];
-     if(!group.isToggle)expect(Math.abs(group.labelX-(group.x+23)),path+" row "+i+" subsetting label inset").toBeLessThanOrEqual(1);
+     if(!group.isToggle)expect(Math.abs(group.labelX-(group.x+23)),path+" row "+i+" subsetting label inset "+JSON.stringify(group)).toBeLessThanOrEqual(1);
      if(j)expect(group.y-(layout.groups[j-1].y+layout.groups[j-1].height),path+" row "+i+" subsetting vertical spacing").toBeCloseTo(10,0);
      if(group.actionCount)expect(Math.abs(group.right-(group.x+group.width)),path+" row "+i+" action buttons right alignment").toBeLessThanOrEqual(1);
      for(const border of group.borders)expect(border).toBe("0px");
