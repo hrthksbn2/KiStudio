@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 201">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <polygon class="cls-1" points="100.5 .5 100.5 200.5 80.5 200.5 80.5 180.5 60.5 180.5 60.5 160.5 .5 160.5 .5 80.5 60.5 80.5 60.5 60.5 80.5 60.5 80.5 .5 100.5 .5"/>
+        <rect class="cls-1" x="140.5" y=".5" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x="60.5" y="20.5" width="20" height="20"/>
+        <rect class="cls-1" x="160.5" y="20.5" width="20" height="20"/>
+      </g>
+      <g>
+        <rect class="cls-1" x=".5" y="40.5" width="60" height="20"/>
+        <rect class="cls-1" x="120.5" y="40.5" width="20" height="20"/>
+        <rect class="cls-1" x="180.5" y="40.5" width="20" height="120"/>
+      </g>
+      <rect class="cls-1" x="140.5" y="60.5" width="20" height="80"/>
+      <rect class="cls-1" x="120.5" y="140.5" width="20" height="20"/>
+      <g>
+        <rect class="cls-1" x="140.5" y="180.5" width="20" height="20"/>
+        <rect class="cls-1" x="160.5" y="160.5" width="20" height="20"/>
+      </g>
+    </g>
+  </g>
+</svg>
