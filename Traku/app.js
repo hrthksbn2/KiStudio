@@ -476,12 +476,12 @@ function rowHTML(k){
 
  return h+"</div>"}
 
- function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+ function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");return Array.isArray(v)?v.filter(t=>t&&t.id!=="__original__"):[]}catch(e){return[]}}
  function writeThemes(v){localStorage.setItem(THEME_LS,JSON.stringify(v))}
  function themeSnapshot(){return{ui:JSON.parse(JSON.stringify(S.ui||{})),categoryColors:(S.cats||[]).map(c=>({id:c.id,col:c.col,subs:(c.subs||[]).map(x=>({id:x.id,s:x.s}))}))}}
  /* Original Theme is the immutable baseline for the current built-in UI/UX. */
   function originalTheme(){return{id:"__original__",name:"Original",snapshot:{ui:{col:{},sz:{}},categoryColors:DEFCATS.map(c=>({id:c.id,col:c.col,subs:[]}))}}}
- function allThemes(){return[originalTheme(),...readThemes().filter(t=>t.id!=="__original__")]}
+ function allThemes(){return[originalTheme(),...readThemes()]}
  function applyTheme(theme){
   if(!theme||!theme.snapshot)return;
   S.ui=JSON.parse(JSON.stringify(theme.snapshot.ui||{col:{},sz:{}}));
