@@ -744,6 +744,12 @@ $("#dash").addEventListener("pointerdown",e=>{if(!dashOrgOn||e.button!==0)return
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
 function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
+ // The Table organizer confirmation bar belongs exclusively to the Table page.
+ // Enforce this at every render, including navigation paths that bypass setPage().
+ if(pgN!=="table"){
+  if(orgOn)exitOrg();
+  else{$("#obar").hidden=true;root.classList.remove("org")}
+ }
  const journal=$("#journalPage"),addButton=$("#ad"),addIcon=addButton&&addButton.querySelector(".add");
  const home=!!(journal&&!journal.hidden)||pgN!=="table";
  if(addIcon){
