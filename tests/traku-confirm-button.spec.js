@@ -366,7 +366,8 @@ test("Changing pages always closes the active table or dashboard organizer",asyn
  expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
  expect(await page.evaluate(()=>orgOn)).toBe(false);
  await page.evaluate(()=>{dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()});
- await expect(page.locator("#dash .dash-organize-actions")).toBeVisible();
+ await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
+ expect(await page.evaluate(()=>dashOrgOn)).toBe(false);
  await page.evaluate(()=>setPage("cal"));
  await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
