@@ -1243,6 +1243,16 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN==="dash"&&!DASH_ORGANIZER_DIAGNOSTIC_OFF){dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()}else if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
+// Isolated paste handler for Journal > Swipe Indicator color.
+// Keep this control independent from the shared settings action router.
+document.addEventListener("click",e=>{
+ const button=e.target&&e.target.closest?e.target.closest('#r-jhint [data-ps="jhint"]'):null;
+ if(!button)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!clipC)return;
+ S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.jhint=clipC;
+ applyUI();save();renderSet();
+},true);
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
   if(addHoldConsumed){addHoldConsumed=false;return}
