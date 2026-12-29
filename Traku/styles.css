@@ -2185,3 +2185,77 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  margin:0!important;padding:3px 4px!important;box-sizing:border-box!important;white-space:nowrap!important;
 }
 #ss #sb .setting-mini-app-toggle .icon-app{-webkit-mask-image:url("./assets/icons/setting.svg?v=410");mask-image:url("./assets/icons/setting.svg?v=410")}
+
+
+/* Traku subsetting polish: clearer icon-to-label spacing and a wrapping 5-column Tick Shape library. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ column-gap:10px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{
+ gap:12px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{
+ column-gap:10px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>.setting-open{
+ margin-right:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>.setting-mini-label{
+ padding-left:1px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{
+ margin-left:4px!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-mini-label{
+ padding-left:1px!important;
+}
+
+/* Shape choices are a true grid: five items per row, with future choices wrapping naturally. */
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes,
+#ss #sb .tick-shapes{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ align-items:stretch!important;
+ justify-items:stretch!important;
+ justify-content:stretch!important;
+ gap:10px!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:10px 0!important;
+ padding:2px!important;
+ box-sizing:border-box!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes button,
+#ss #sb .tick-shapes button{
+ display:grid!important;
+ place-items:center!important;
+ flex:none!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ height:auto!important;
+ min-height:0!important;
+ aspect-ratio:1/1!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+#ss #sb .tick-shapes button::before,
+#ss #sb .tick-shapes button::after{
+ content:none!important;
+ display:none!important;
+}
+#ss #sb .tick-shapes .shp{
+ width:20px!important;
+ min-width:20px!important;
+ max-width:20px!important;
+ height:20px!important;
+ min-height:20px!important;
+ max-height:20px!important;
+}
+@media(max-width:360px){
+ #ss #sb .setting-list-row.has-subsettings>.setting-mini{column-gap:9px!important}
+ #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{column-gap:9px!important}
+ #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .tick-shapes,
+ #ss #sb .tick-shapes{gap:7px!important;padding:1px!important}
+}
