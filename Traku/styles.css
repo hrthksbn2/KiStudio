@@ -2261,17 +2261,17 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 
 /* New supplied SVG assets: animation, sound, enable/disable, mute and event settings. */
-.setting-symbol-icon.icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=478");mask-image:url("./assets/icons/animation.svg?v=478")}
-.setting-symbol-icon.icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=478");mask-image:url("./assets/icons/sound.svg?v=478")}
-.setting-symbol-icon.icon-disenable{-webkit-mask-image:url("./assets/icons/disenable.svg?v=478");mask-image:url("./assets/icons/disenable.svg?v=478")}
+.setting-symbol-icon.icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=479");mask-image:url("./assets/icons/animation.svg?v=479")}
+.setting-symbol-icon.icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=479");mask-image:url("./assets/icons/sound.svg?v=479")}
+.setting-symbol-icon.icon-disenable{-webkit-mask-image:url("./assets/icons/disenable.svg?v=479");mask-image:url("./assets/icons/disenable.svg?v=479")}
 #ss #sb .setting-mini-sound .icon-sound::before{content:none!important;display:none!important}
-.traku-action-icon[data-icon="enable"]{mask-image:url("./assets/icons/enable.svg?v=478");-webkit-mask-image:url("./assets/icons/enable.svg?v=478")}
-.traku-action-icon[data-icon="disable"]{mask-image:url("./assets/icons/disable.svg?v=478");-webkit-mask-image:url("./assets/icons/disable.svg?v=478")}
-.traku-action-icon[data-icon="mute"]{mask-image:url("./assets/icons/mute.svg?v=478");-webkit-mask-image:url("./assets/icons/mute.svg?v=478")}
-.traku-action-icon[data-icon="unmute"]{mask-image:url("./assets/icons/unmute.svg?v=478");-webkit-mask-image:url("./assets/icons/unmute.svg?v=478")}
-.traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset2.svg?v=478");-webkit-mask-image:url("./assets/icons/reset2.svg?v=478")}
-.traku-action-icon[data-icon="save"]{mask-image:url("./assets/icons/save2.svg?v=478");-webkit-mask-image:url("./assets/icons/save2.svg?v=478")}
-.traku-action-icon[data-icon="setting2"]{mask-image:url("./assets/icons/setting2.svg?v=478");-webkit-mask-image:url("./assets/icons/setting2.svg?v=478")}
+.traku-action-icon[data-icon="enable"]{mask-image:url("./assets/icons/enable.svg?v=479");-webkit-mask-image:url("./assets/icons/enable.svg?v=479")}
+.traku-action-icon[data-icon="disable"]{mask-image:url("./assets/icons/disable.svg?v=479");-webkit-mask-image:url("./assets/icons/disable.svg?v=479")}
+.traku-action-icon[data-icon="mute"]{mask-image:url("./assets/icons/mute.svg?v=479");-webkit-mask-image:url("./assets/icons/mute.svg?v=479")}
+.traku-action-icon[data-icon="unmute"]{mask-image:url("./assets/icons/unmute.svg?v=479");-webkit-mask-image:url("./assets/icons/unmute.svg?v=479")}
+.traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset2.svg?v=479");-webkit-mask-image:url("./assets/icons/reset2.svg?v=479")}
+.traku-action-icon[data-icon="save"]{mask-image:url("./assets/icons/save2.svg?v=479");-webkit-mask-image:url("./assets/icons/save2.svg?v=479")}
+.traku-action-icon[data-icon="setting2"]{mask-image:url("./assets/icons/setting2.svg?v=479");-webkit-mask-image:url("./assets/icons/setting2.svg?v=479")}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{
  grid-template-columns:20px minmax(42px,1fr) 30px 30px!important;
  column-gap:8px!important;
