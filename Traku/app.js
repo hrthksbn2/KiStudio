@@ -739,6 +739,7 @@ function clearTime(){
  if(S.tm[tsOriginalK]){delete S.tm[tsOriginalK][tsW];delete S.tm[tsOriginalK][tsW+"Date"];if(!S.tm[tsOriginalK].w&&!S.tm[tsOriginalK].s)delete S.tm[tsOriginalK]}
  save();$("#tsh").hidden=true;render()}
 /* 09 — Dashboard, charts and analytics */
+const DASH_ORGANIZER_DIAGNOSTIC_OFF=true; // Temporary isolation test: disable Dashboard-only organizer without touching shared confirmation buttons.
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0,dashOrgOn=false,dashDraftOrder=null;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
 function dashCardOrder(){const saved=Array.isArray(S.ui&&S.ui.dashOrder)?[...new Set(S.ui.dashOrder.filter(id=>DASH_CARD_IDS.includes(id)))]:[];return [...saved,...DASH_CARD_IDS.filter(id=>!saved.includes(id))]}
@@ -837,7 +838,7 @@ function totalTicks(){const ids=new Set(S.habits.map(h=>h.id));let n=0;for(const
 function bestWd(){const ids=S.habits.map(h=>h.id),sum=Array(7).fill(0),cnt=Array(7).fill(0),t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
  for(let i=0;i<84;i++){const d=new Date(today);d.setDate(d.getDate()-i);sum[d.getDay()]+=dayPct(key(d),ids);cnt[d.getDay()]++}
  let b=0,bv=-1;for(let i=0;i<7;i++){const v=cnt[i]?sum[i]/cnt[i]:0;if(v>bv){bv=v;b=i}}return [b,Math.round(bv*100)]}
-function renderDash(){
+function renderDash(){if(DASH_ORGANIZER_DIAGNOSTIC_OFF){dashOrgOn=false;dashDraftOrder=null}
  const l=L(),H=S.habits.length,pn=[l.p1,l.p2,l.p3,l.p4];
  const card=(id,a,b,c,tx,index)=>`<div class="fc${tx?" t":""}${dashOrgOn?" is-organizing":""}" data-dash-card="${id}">${dashOrgOn?`<button type="button" class="dash-card-handle" aria-label="Drag ${a}" title="Drag to move"><span class="organize-icon" aria-hidden="true"></span></button>`:""}<small>${a}</small><b>${b}</b><span>${c||"&nbsp;"}</span></div>`;
  const all=topStreaks(H),best=all[0],run=all.filter(x=>x[1][1]>0).length;
@@ -1224,7 +1225,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const journalOpen=!$("#journalPage").hidden;
   const currentPage=journalOpen?"journal":pgN;
-  const choices=currentPage==="cal"?["settings","dashboard","journal"]:currentPage==="dash"?["settings","organize","calendar","journal"]:currentPage==="journal"?["settings","dashboard","calendar"]:["settings","organize","journal","dashboard","calendar"];
+  const choices=currentPage==="cal"?["settings","dashboard","journal"]:currentPage==="dash"?(DASH_ORGANIZER_DIAGNOSTIC_OFF?["settings","calendar","journal"]:["settings","organize","calendar","journal"]):currentPage==="journal"?["settings","dashboard","calendar"]:["settings","organize","journal","dashboard","calendar"];
   const crown=(ids)=>{const offsets=ids.length===5?[[-132,-48],[-66,-100],[0,-124],[66,-100],[132,-48]]:ids.length===3?[[-86,-70],[0,-116],[86,-70]]:[[-112,-58],[-42,-108],[42,-108],[112,-58]];const out={};ids.forEach((id,i)=>{const [dx,dy]=offsets[i];out[id]={x:clamp(ox+dx,34,innerWidth-34),y:clamp(oy+dy,34,innerHeight-34)}});return out};
   holdTargets=crown(choices);
   const iconClass={add:"add-icon",settings:"settings-icon",organize:"organize-icon",dashboard:"dashboard-icon",calendar:"calendar-icon",table:"home-icon",journal:"journal-icon"};
@@ -1234,7 +1235,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  };
  $("#ad")?.addEventListener("pointerdown",e=>{if(e.button!==0)return;holdPointer=e.pointerId;holdMoved=false;clearTimeout(addHoldTimer);addHoldTimer=setTimeout(()=>showHoldMenu(e.clientX,e.clientY),320)},{passive:true});
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
- document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN==="dash"){dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()}else if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
+ document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){if(!$("#journalPage").hidden){requestJournalClose("settings")}else{setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}}else if(chosen==="organize"){if(pgN==="dash"&&!DASH_ORGANIZER_DIAGNOSTIC_OFF){dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()}else if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
