@@ -2083,7 +2083,7 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
  cursor:pointer!important;
  transform:none!important;
 }
-.confirm-actions>.confirm-slot-b{
+.confirm-actions>span.confirm-slot-b{
  border:0!important;
  background:transparent!important;
  pointer-events:none!important;
