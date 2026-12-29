@@ -776,10 +776,8 @@ function clearTime(){
  if(S.tm[tsOriginalK]){delete S.tm[tsOriginalK][tsW];delete S.tm[tsOriginalK][tsW+"Date"];if(!S.tm[tsOriginalK].w&&!S.tm[tsOriginalK].s)delete S.tm[tsOriginalK]}
  save();$("#tsh").hidden=true;render()}
 /* 09 — Dashboard, charts and analytics */
-/* Dashboard cards use their fixed default order; card dragging has been removed. */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
-const dashCardOrder=()=>DASH_CARD_IDS.slice();
 function dashSorted(){const a=S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
 function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
@@ -895,7 +893,7 @@ function renderDash(){
   ["topHabit",l.dtp,hr.length?esc(hr[0][0].n):"–",hr.length?hr[0][1]+"%":"",true],
   ["topLazy",l.dlh,hr.length?esc(hr[hr.length-1][0].n):"–",hr.length?hr[hr.length-1][1]+"%":"",true]
  ];
- const byId=new Map(defs.map(x=>[x[0],x])),order=dashCardOrder();
+ const byId=new Map(defs.map(x=>[x[0],x])),order=DASH_CARD_IDS;
  const cards=order.map((id,index)=>{const d=byId.get(id);return d?card(...d,index):""}).join("");
  const sel=S.habits.find(h=>h.id===dashHabit);if(dashHabit&&!sel)dashHabit=null;
  $("#dash").innerHTML=`<div class="dwrap"><div class="fcg">${cards}</div>
