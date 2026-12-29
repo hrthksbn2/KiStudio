@@ -2302,3 +2302,65 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-mini-contrast .setting-open,#ss #sb .setting-mini-contrast .setting-copy{width:26px!important;min-width:26px!important;max-width:26px!important;height:28px!important;padding:3px!important}
 @media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:minmax(72px,1fr) 25px repeat(5,22px)!important;gap:2px!important}#ss #sb .setting-mini-contrast .setting-open,#ss #sb .setting-mini-contrast .setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
 .sound-toggle{display:none!important}
+
+
+/* Final shared fixes: square previews, icon-only enable/disable, header sound control. */
+#ss #sb .setting-color-preview,
+#ss #sb .bubble-color-preview,
+#ss #sb .setting-list-row .setting-color-preview{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:12px!important;
+  min-width:12px!important;
+  max-width:12px!important;
+  height:12px!important;
+  min-height:12px!important;
+  max-height:12px!important;
+  aspect-ratio:1 / 1!important;
+  flex:0 0 12px!important;
+  align-self:center!important;
+  margin-left:auto!important;
+}
+#ss #sb .setting-mini-app-toggle>[data-app-enable],
+#ss #sb .setting-mini-app-toggle>[data-app-disable]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:grid!important;
+  place-items:center!important;
+  width:24px!important;
+  min-width:24px!important;
+  max-width:24px!important;
+  height:24px!important;
+  min-height:24px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:inherit!important;
+  cursor:pointer!important;
+}
+#ss #sb .setting-mini-app-toggle .traku-action-icon{width:20px!important;height:20px!important;flex:0 0 20px!important}
+#ss #sb .setting-mini-app-toggle [aria-pressed="true"]{opacity:1!important}
+#ss #sb .setting-mini-app-toggle [aria-pressed="false"]{opacity:.48!important}
+.top .sound-toggle{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 22px!important;
+  width:22px!important;
+  min-width:22px!important;
+  max-width:22px!important;
+  height:22px!important;
+  min-height:22px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--c-app,var(--ink))!important;
+  cursor:pointer!important;
+}
+.top .sound-toggle .traku-action-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
