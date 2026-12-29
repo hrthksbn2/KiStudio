@@ -70,3 +70,24 @@ test("Tick Sound offers only the three selected sounds and saves the active choi
  const width=await row.locator(".tick-sound-library").evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
  expect(width.scroll).toBeLessThanOrEqual(width.client+1);
 });
+
+
+test("Swipe Indicator color applies after opening Journal and supports Copy/Paste",async({page})=>{
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
+ const hintRow=page.locator("#r-jhint");
+ await hintRow.locator(".setting-layer-toggle").click();
+ await hintRow.locator('[data-sw="jhint"]').click();
+ await hintRow.locator("#pkCC").fill("#E63946");
+ await hintRow.locator("#pkCC").dispatchEvent("change");
+ await expect.poll(()=>page.evaluate(()=>S.ui.col.jhint)).toBe("#E63946");
+ await hintRow.locator('[data-cp="jhint"]').click();
+ const borderRow=page.locator("#r-jcardborder");
+ await borderRow.locator('[data-ps="jcardborder"]').click();
+ await expect.poll(()=>page.evaluate(()=>S.ui.col.jcardborder)).toBe("#E63946");
+ await page.evaluate(()=>{applyUI();openJournal(key(new Date()),false)});
+ const hint=page.locator("#journalSwipeHint");
+ const colorStyle=await hint.evaluate(el=>({value:el.style.getPropertyValue("color"),priority:el.style.getPropertyPriority("color")}));
+ expect(colorStyle.priority).toBe("important");
+ expect(colorStyle.value).toContain("color-mix");
+});
