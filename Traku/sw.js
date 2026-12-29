@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v539";
+const CACHE_NAME = "traku-pages-v540";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -53,16 +53,16 @@ const APP_SHELL = [
   "./assets/icons/type.svg?v=392",
   "./assets/icons/import.svg?v=1",
   "./assets/icons/export.svg?v=1",
-  "./assets/icons/animation.svg?v=478",
-  "./assets/icons/enable.svg?v=478",
-  "./assets/icons/disable.svg?v=478",
-  "./assets/icons/disenable.svg?v=478",
-  "./assets/icons/mute.svg?v=478",
-  "./assets/icons/unmute.svg?v=478",
-  "./assets/icons/reset2.svg?v=478",
-  "./assets/icons/save2.svg?v=478",
-  "./assets/icons/setting2.svg?v=478",
-  "./assets/icons/sound.svg?v=478",
+  "./assets/icons/animation.svg?v=479",
+  "./assets/icons/enable.svg?v=479",
+  "./assets/icons/disable.svg?v=479",
+  "./assets/icons/disenable.svg?v=479",
+  "./assets/icons/mute.svg?v=479",
+  "./assets/icons/unmute.svg?v=479",
+  "./assets/icons/reset2.svg?v=479",
+  "./assets/icons/save2.svg?v=479",
+  "./assets/icons/setting2.svg?v=479",
+  "./assets/icons/sound.svg?v=479",
 ];
 
 self.addEventListener("install", event => {
