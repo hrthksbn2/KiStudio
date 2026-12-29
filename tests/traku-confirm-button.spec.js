@@ -319,13 +319,17 @@ test("Journal edit uses Journal icon and event settings uses Settings icon",asyn
  await expect(page.locator(".cevent-settings")).toBeVisible();
  expect(await page.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("settings.svg");
 });
-test("Add Habit confirmation buttons are centered at 25 and 75 percent",async({page})=>{
+test("Add Habit confirmation buttons use three equally distributed slots",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  await page.evaluate(()=>openSheet(null));
  await expect(page.locator("#shCancel")).toBeVisible();await expect(page.locator("#dl")).toBeHidden();
- const cancel=await page.locator("#shCancel").boundingBox(),save=await page.locator("#sv").boundingBox();
- expect(cancel.x+cancel.width/2).toBeCloseTo(65,0);
- expect(save.x+save.width/2).toBeCloseTo(325,0);
+ const slots=await page.locator("#sh .acts.confirm-actions").evaluate(el=>{const r=el.getBoundingClientRect(),buttons=["#shCancel","#dl","#sv"].map(id=>{const b=el.querySelector(id).getBoundingClientRect();return b.x+b.width/2});return {width:r.width,centers:buttons,grid:getComputedStyle(el).gridTemplateColumns.split(" ").length,hiddenMiddle:getComputedStyle(el.querySelector("#dl")).visibility}});
+ expect(slots.grid).toBe(3);
+ expect(slots.centers[0]).toBeLessThan(slots.centers[1]);
+ expect(slots.centers[1]).toBeLessThan(slots.centers[2]);
+ expect(slots.centers[1]).toBeCloseTo(slots.centers[0]+slots.width/3,0);
+ expect(slots.centers[2]).toBeCloseTo(slots.centers[0]+slots.width*2/3,0);
+ expect(slots.hiddenMiddle).toBe("hidden");
 });
 
 
@@ -356,7 +360,7 @@ test("Journal swipe indicator remains visible below the compact wake/sleep card"
  expect(geometry.bottom).toBeLessThanOrEqual(844);
 });
 
-test("Changing pages always closes the active table or dashboard organizer",async({page})=>{
+test("Changing pages closes the Table organizer and Dashboard has no drag organizer",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>enterOrg());
@@ -366,16 +370,13 @@ test("Changing pages always closes the active table or dashboard organizer",asyn
  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
  expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
  expect(await page.evaluate(()=>orgOn)).toBe(false);
- await page.evaluate(()=>{dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()});
  await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
- expect(await page.evaluate(()=>dashOrgOn)).toBe(false);
+ await expect(page.locator("#dash [data-drag],#dash [data-dsort],#dash .dash-drag-handle")).toHaveCount(0);
  await page.evaluate(()=>setPage("cal"));
  await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
- expect(await page.evaluate(()=>dashOrgOn)).toBe(false);
- expect(await page.locator("body").evaluate(el=>el.classList.contains("dash-card-drag-active"))).toBe(false);
  await expect(page.locator("#obar")).toBeHidden();
 });
 
@@ -407,7 +408,6 @@ test("Every render synchronizes page layers and organizer controls with the acti
  await expect(page.locator("#obar")).toBeHidden();
  await expect(page.locator("#ad")).toBeVisible();
  await page.evaluate(()=>{
-  dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash();
   pgN="cal";render();
  });
  await expect(page.locator("#dash")).toBeHidden();
