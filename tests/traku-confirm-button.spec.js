@@ -391,6 +391,35 @@ test("Table organize symbol and both confirmation buttons share one aligned row"
  expect(Math.max(...centers.map(p=>p.y))-Math.min(...centers.map(p=>p.y))).toBeLessThanOrEqual(1);
 });
 
+test("Every render synchronizes page layers and organizer controls with the active page",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  enterOrg();
+  pgN="dash";
+  render();
+ });
+ await expect(page.locator("#v")).toBeHidden();
+ await expect(page.locator("#dash")).toBeVisible();
+ await expect(page.locator("#cal")).toBeHidden();
+ await expect(page.locator("#obar")).toBeHidden();
+ await expect(page.locator("#ad")).toBeVisible();
+ await page.evaluate(()=>{
+  dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash();
+  pgN="cal";render();
+ });
+ await expect(page.locator("#dash")).toBeHidden();
+ await expect(page.locator("#cal")).toBeVisible();
+ await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
+ await expect(page.locator("#obar")).toBeHidden();
+ await expect(page.locator("#ad")).toBeVisible();
+ await page.evaluate(()=>{pgN="table";orgOn=false;render()});
+ await expect(page.locator("#v")).toBeVisible();
+ await expect(page.locator("#dash")).toBeHidden();
+ await expect(page.locator("#cal")).toBeHidden();
+ await expect(page.locator("#obar")).toBeHidden();
+});
+
 test("Table organizer bar is forcibly removed on Dashboard and Calendar renders",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
