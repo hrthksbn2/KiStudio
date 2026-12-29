@@ -2108,3 +2108,36 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .theme-row .theme-actions>.theme-action-text{display:grid!important;place-items:center!important;justify-self:stretch!important;width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;margin:0!important;padding:4px!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;box-sizing:border-box!important}
 #ss #sb .theme-actions .theme-action-text.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
 #ss #sb .theme-actions .theme-action-text:active{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
+
+
+/* Unified subsetting layout: label, setting symbol, symbol-only actions. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini{
+ display:grid!important;grid-template-columns:minmax(62px,1fr) 30px repeat(5,26px)!important;
+ align-items:center!important;justify-content:stretch!important;gap:6px!important;
+ width:100%!important;padding:0 0 0 23px!important;box-sizing:border-box!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-mini-label{
+ display:block!important;min-width:0!important;width:auto!important;color:var(--c-sit,var(--ink))!important;
+ font-size:var(--s-sit,14px)!important;line-height:1.3!important;white-space:nowrap!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{
+ display:grid!important;place-items:center!important;width:30px!important;min-width:30px!important;max-width:30px!important;
+ height:28px!important;min-height:28px!important;padding:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open .setting-symbol-icon,
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open .color-setting-icon{width:18px!important;height:18px!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-copy{
+ display:grid!important;place-items:center!important;width:26px!important;min-width:26px!important;max-width:26px!important;
+ height:28px!important;min-height:28px!important;padding:0!important;font-size:17px!important;line-height:1!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-inline-panel{
+ grid-column:1/-1!important;order:initial!important;width:100%!important;min-width:0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-color>#pk{
+ grid-column:1/-1!important;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:4px 0 0!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-color>#pk .pk-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-color>#pk .pk-actions .mb{min-width:0!important;padding:6px 4px!important}
+.theme-rename-subsetting{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:7px!important}
+.theme-rename-subsetting input{grid-column:1/-1!important;width:100%!important;box-sizing:border-box!important}
+.theme-rename-subsetting button{width:100%!important;min-width:0!important;justify-content:center!important}
