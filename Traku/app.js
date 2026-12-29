@@ -28,7 +28,7 @@ function normalizeState(value){
  if(!Array.isArray(state.eventCategories))state.eventCategories=[];
  if(!Array.isArray(state.events))state.events=[];
  if(!isRecord(state.ui))state.ui={};
- for(const key of ["col","sz","opacity","fonts"])if(!isRecord(state.ui[key]))state.ui[key]={};
+ for(const key of ["col","sz","opacity","fonts"])if(!isRecord(state.ui[key]))state.ui[key]={};\n delete state.ui.dashOrder;
  state.lang=state.lang==="ms"?"ms":"en";
  state.t=Number.isFinite(Number(state.t))?Number(state.t):0;
  return state;
