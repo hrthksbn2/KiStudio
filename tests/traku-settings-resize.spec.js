@@ -49,7 +49,7 @@ test("Every element uses aligned subsetting labels and right-edge actions",async
      const text=el.querySelector(".setting-name .element-label-text").getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(g=>{
       const r=g.getBoundingClientRect(),label=g.querySelector(".setting-open")?.getBoundingClientRect(),buttons=[...g.querySelectorAll(".setting-copy")];
-      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,edge:r.right,isToggle:!!g.querySelector("[data-app-toggle]")};
+      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-enable],[data-app-disable]")?.getBoundingClientRect().right??null,edge:r.right,isToggle:!!g.querySelector("[data-app-toggle]")};
      });
      return {textX:text.x,groups,scroll:el.scrollWidth,client:el.clientWidth};
     });
@@ -111,7 +111,7 @@ test("Home Header and Card settings use the requested groups and order",async({p
  await expect(page.locator("#ss #sb #r-hd .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-app .element-label-text")).toHaveText("App Name");
  await page.locator("#ss #sb #r-app .setting-layer-toggle").click();
- await expect(page.locator("#ss #sb #r-app [data-app-toggle]")).toBeVisible();
+ await expect(page.locator("#ss #sb #r-app [data-app-disable]")).toBeVisible();
  await expect(page.locator("#ss #sb #r-hcb .element-label-text")).toHaveText("Background");
  await expect(page.locator("#ss #sb #r-hcf .element-label-text")).toHaveText("Text");
  await expect(page.locator('#ss #sb [data-go="hl"]')).toHaveText("Layout");
