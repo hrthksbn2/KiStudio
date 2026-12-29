@@ -18,13 +18,13 @@ test("Every UI Pages subsetting uses one aligned list on mobile",async({page})=>
       const g=node.getBoundingClientRect(),open=node.querySelector(".setting-open"),actions=[...node.querySelectorAll(".setting-copy")];
       return {x:g.x,y:g.y,width:g.width,height:g.height,labelX:open?.getBoundingClientRect().x??null,right:actions.at(-1)?.getBoundingClientRect().right??node.querySelector("[data-app-toggle]")?.getBoundingClientRect().right??null,isToggle:!!node.querySelector("[data-app-toggle]"),actionCount:actions.length,borders:actions.map(b=>getComputedStyle(b).borderTopWidth)};
      });
-     return {display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameBottom:nr.bottom,textX:tr.x,groups};
+     return {id:el.id,className:el.className,display:getComputedStyle(el).display,direction:getComputedStyle(el).flexDirection,gap:getComputedStyle(el).rowGap,width:r.width,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,nameBottom:nr.bottom,textX:tr.x,groups,children:[...el.children].map(n=>({className:n.className,x:n.getBoundingClientRect().x,width:n.getBoundingClientRect().width,scrollWidth:n.scrollWidth,clientWidth:n.clientWidth}))};
     });
     expect(layout.display,path+" row "+i).toBe("flex");
     expect(layout.direction,path+" row "+i).toBe("column");
     expect(layout.gap,path+" row "+i).toBe("10px");
     expect(layout.groups.length,path+" row "+i+" must contain subsettings").toBeGreaterThan(0);
-    expect(layout.scrollWidth,path+" row "+i+" horizontal overflow").toBeLessThanOrEqual(layout.clientWidth+1);
+    expect(layout.scrollWidth,path+" row "+i+" horizontal overflow "+JSON.stringify(layout)).toBeLessThanOrEqual(layout.clientWidth+1);
     expect(layout.groups[0].y-layout.nameBottom,path+" row "+i+" first subsetting spacing").toBeCloseTo(10,0);
     for(let j=0;j<layout.groups.length;j++){
      const group=layout.groups[j];
