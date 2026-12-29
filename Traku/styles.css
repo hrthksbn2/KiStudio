@@ -1389,7 +1389,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle [data-app-toggle]{flex:0 1 auto!important;margin-left:auto!important;justify-content:flex-start!important}
 #ss #sb .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{color:var(--c-selectedItem,var(--ink))!important}
 #v tr.jr .jcell.blank{color:var(--c-tableSymbols,var(--c-jblank,var(--ink)))}
-#v tr.jr .jcell.written{color:var(--c-tableSymbols,var(--c-jwritten,var(--ac)))}
+
 #v tr.jr .jcell svg{width:var(--s-tableSymbols,17px);height:var(--s-tableSymbols,17px)}
 
 /* Action icons use the live foreground color, including custom dark/light themes. */
@@ -2159,8 +2159,3 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  grid-template-columns:repeat(3,minmax(0,1fr))!important;
 }
 
-/* Add Habit only: isolated three-column action row; never changes other confirmation bars. */
-#sh.is-add-habit .acts.confirm-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:40px!important;grid-auto-flow:row!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;margin:16px 0 0!important;padding:0!important}
-#sh.is-add-habit .acts.confirm-actions>#shCancel{grid-column:1!important;grid-row:1!important}
-#sh.is-add-habit .acts.confirm-actions>#sv{grid-column:3!important;grid-row:1!important}
-#sh.is-add-habit .acts.confirm-actions>#dl{display:none!important}
