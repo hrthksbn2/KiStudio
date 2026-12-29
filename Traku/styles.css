@@ -2156,3 +2156,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Align the subsetting symbol column with the 23px visual inset. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{padding-left:19px!important}
+
+/* The button's base inset is 4px; compensate so its left edge sits at 23px. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:-4px!important}
