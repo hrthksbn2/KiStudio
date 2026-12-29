@@ -438,6 +438,8 @@ function playTickBurst(target){
   document.body.appendChild(el);window.setTimeout(()=>el.remove(),(life+delay)*1000+100);
  }
 }
+// Sound preview uses its own capture handler so it does not depend on the central action router.
+document.addEventListener("click",e=>{const button=e.target&&e.target.closest?e.target.closest("[data-tick-sound-preview]"):null;if(!button)return;e.preventDefault();e.stopImmediatePropagation();pixelTick()},true);
 async function pixelTick(){
  try{
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
