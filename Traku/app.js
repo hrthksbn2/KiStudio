@@ -316,7 +316,7 @@ function settingValue(key,area){const u=S.ui||{};if(area==="color")return catOf(
 function settingHistoryRecord(key,area,before){const after=settingValue(key,area);if(JSON.stringify(before)===JSON.stringify(after))return;const id=key+":"+area,h=settingHistory.get(id)||{items:[before],index:0};if(JSON.stringify(h.items[h.index])===JSON.stringify(after))return;h.items=h.items.slice(0,h.index+1);h.items.push(after);h.index=h.items.length-1;settingHistory.set(id,h);syncSettingHistoryButtons(key,area)}
 function syncSettingHistoryButtons(key,area){const h=settingHistory.get(key+":"+area),undo=document.querySelector('[data-sundo="'+key+":"+area+'"]'),redo=document.querySelector('[data-sredo="'+key+":"+area+'"]');if(undo)undo.disabled=!h||h.index<=0;if(redo)redo.disabled=!h||h.index>=h.items.length-1}
 function syncAllSettingHistoryButtons(){for(const id of settingHistory.keys()){const split=id.lastIndexOf(":");syncSettingHistoryButtons(id.slice(0,split),id.slice(split+1))}}
- function originalSettingValue(key,area){const saved=readThemes(),theme=saved.find(t=>t.id==="__original__")||saved.find(t=>/^original(\s|$|-)/i.test(String(t.name||"").trim()))||originalTheme(),snap=theme.snapshot||{},u=snap.ui||{};if(area==="color"){const cat=String(key).startsWith("cat_")?(snap.categoryColors||[]).find(x=>"cat_"+x.id===key):null;return cat?cat.col:(u.col||{})[key]??null}if(area==="size")return key==="ln"?(u.ln??1):(u.sz||{})[key]??null;if(area==="font")return(u.fonts||{})[key]??null;if(area==="opacity")return key==="ln"?(u.lo??100):(u.opacity||{})[key]??null;return null}
+ function originalSettingValue(key,area){const snap=originalTheme().snapshot,u=snap.ui||{};if(area==="color"){const cat=String(key).startsWith("cat_")?(snap.categoryColors||[]).find(x=>"cat_"+x.id===key):null;return cat?cat.col:(u.col||{})[key]??null}if(area==="size")return key==="ln"?(u.ln??1):(u.sz||{})[key]??null;if(area==="font")return(u.fonts||{})[key]??null;if(area==="opacity")return key==="ln"?(u.lo??100):(u.opacity||{})[key]??null;return null}
  function applySettingHistoryValue(key,area,value){const u=S.ui||(S.ui={});if(area==="color"){const cat=catOf(key);if(cat)cat.col=value;else{u.col=u.col||{};if(value==null)delete u.col[key];else u.col[key]=value}}if(area==="size"){u.sz=u.sz||{};if(key==="ln")u.ln=value;else if(value==null)delete u.sz[key];else u.sz[key]=value}if(area==="font"){u.fonts=u.fonts||{};if(value==null)delete u.fonts[key];else u.fonts[key]=value}if(area==="opacity"){u.opacity=u.opacity||{};if(key==="ln")u.lo=value;else if(value==null)delete u.opacity[key];else u.opacity[key]=value}}
  function resetSettingToOriginal(key,area){const before=settingValue(key,area),value=originalSettingValue(key,area);applySettingHistoryValue(key,area,value);settingHistoryRecord(key,area,before);applyUI();save();renderSet();syncSettingHistoryButtons(key,area)}
 function moveSettingHistory(key,area,step){const h=settingHistory.get(key+":"+area);if(!h)return;const next=h.index+step;if(next<0||next>=h.items.length)return;h.index=next;applySettingHistoryValue(key,area,h.items[next]);applyUI();save();renderSet();syncSettingHistoryButtons(key,area)}
@@ -481,7 +481,7 @@ function rowHTML(k){
  function themeSnapshot(){return{ui:JSON.parse(JSON.stringify(S.ui||{})),categoryColors:(S.cats||[]).map(c=>({id:c.id,col:c.col,subs:(c.subs||[]).map(x=>({id:x.id,s:x.s}))}))}}
  /* Original Theme is the immutable baseline for the current built-in UI/UX. */
   function originalTheme(){return{id:"__original__",name:"Original",snapshot:{ui:{col:{},sz:{}},categoryColors:DEFCATS.map(c=>({id:c.id,col:c.col,subs:[]}))}}}
- function allThemes(){const saved=readThemes(),original=saved.find(t=>t.id==="__original__")||originalTheme();return[original,...saved.filter(t=>t.id!=="__original__")]}
+ function allThemes(){return[originalTheme(),...readThemes().filter(t=>t.id!=="__original__")]}
  function applyTheme(theme){
   if(!theme||!theme.snapshot)return;
   S.ui=JSON.parse(JSON.stringify(theme.snapshot.ui||{col:{},sz:{}}));
@@ -513,7 +513,8 @@ function rowHTML(k){
   writeThemes(themes);themeAddOpen=false;renderSet();
  }
  function overwriteTheme(id){
-  const themes=readThemes();let theme=themes.find(t=>t.id===id);if(!theme&&id==="__original__"){theme=originalTheme();themes.unshift(theme)}if(!theme)return;
+   if(id==="__original__")return;
+   const themes=readThemes(),theme=themes.find(t=>t.id===id);if(!theme)return;
   
   theme.snapshot=themeSnapshot();theme.updatedAt=Date.now();writeThemes(themes);renderSet();
  }
