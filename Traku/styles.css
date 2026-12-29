@@ -2027,7 +2027,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
  min-height:14px!important;margin-left:auto!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{
- order:1!important;display:grid!important;grid-template-columns:20px minmax(42px,1fr) repeat(5,24px)!important;
+ order:initial!important;display:grid!important;grid-template-columns:20px minmax(42px,1fr) repeat(5,24px)!important;
  grid-auto-rows:minmax(30px,auto)!important;align-items:center!important;justify-content:stretch!important;
  gap:5px!important;align-self:stretch!important;width:100%!important;min-width:0!important;margin:0!important;
  padding:0 0 0 23px!important;box-sizing:border-box!important;white-space:normal!important;
@@ -2091,7 +2091,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle [data-app-toggle]{margin-left:auto!important}
 #ss #sb .setting-list-row.has-subsettings .setting-layer-toggle{cursor:default!important;user-select:none!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel{
- order:2!important;display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;
+ order:initial!important;display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs,
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .rw{width:100%!important;min-width:0!important}
