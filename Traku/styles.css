@@ -2092,13 +2092,10 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 @media(max-width:360px){#ss #sb .tick-sound-item{gap:7px!important}#ss #sb .tick-sound-status{font-size:10px!important}}
 
 
-/* Category action controls. */
-#ss #sb .category-subsetting-buttons{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:10px 0 10px 23px!important;box-sizing:border-box!important}
-#ss #sb .category-subsetting-buttons .theme-action-text{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0!important;min-height:28px!important;height:auto!important;margin:0!important;padding:4px 0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;line-height:1.3!important}
-#ss #sb .category-subsetting-buttons .theme-action-text::before{display:inline-block!important;flex:1 1 auto!important;margin-right:auto!important;text-align:left!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important}
-#ss #sb .category-subsetting-buttons [data-cat-action="rename"]::before{content:"Rename"}
-#ss #sb .category-subsetting-buttons [data-cat-action="color"]::before{content:"Color"}
-#ss #sb .category-subsetting-buttons [data-cat-action="delete"]::before{content:"Delete"}
+/* Category subsettings: three compact, evenly spaced icon actions. */
+#ss #sb .category-subsetting-buttons{display:grid!important;grid-template-columns:repeat(3,22px)!important;align-items:center!important;justify-content:space-between!important;justify-items:center!important;gap:0!important;width:100%!important;min-width:0!important;min-height:32px!important;margin:0!important;padding:4px 0 8px 23px!important;box-sizing:border-box!important}
+#ss #sb .category-subsetting-buttons>.theme-action-text{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;box-sizing:border-box!important}
+#ss #sb .category-subsetting-buttons>.theme-action-text::before{content:none!important;display:none!important}
 
 /* Saved Themes: one authoritative layout; four equal actions below each theme. */
 #ss #sb .theme-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;background:transparent!important;box-sizing:border-box!important}
