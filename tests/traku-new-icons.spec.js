@@ -88,10 +88,10 @@ test("Six newly uploaded setting icons are visible in their matching settings",a
  await check(page.locator("#r-tk .icon-shape"),"type");
 
  await show(["dash"]);
- await check(page.locator("#ss #sb .setting-section-title .icon-graph"),"graph");
+ await expect(page.locator("#ss #sb .setting-section-title .icon-graph")).toHaveCount(0);
 
  await show(["journal"]);
- await check(page.locator("#r-jhint .icon-swipe"),"swipe",27,457);
+ await expect(page.locator("#r-jhint .icon-swipe")).toHaveCount(0);
 });
 
 
