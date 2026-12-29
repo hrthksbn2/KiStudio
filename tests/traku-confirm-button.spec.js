@@ -439,3 +439,27 @@ test("Table organizer bar is forcibly removed on Dashboard and Calendar renders"
   await expect(page.locator("#ad")).toBeVisible();
  }
 });
+
+
+test("Edit Habit assigns Cancel, Delete and Save slots on its first Table open",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>{
+  S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
+  S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];
+  save();render();
+ });
+ await page.locator('#v [data-edit="h1"]').click();
+ await expect(page.locator("#sh")).toBeVisible();
+ const slots=await page.evaluate(()=>({
+  cancel:document.querySelector("#shCancel").classList.contains("confirm-slot-a"),
+  remove:document.querySelector("#dl").classList.contains("confirm-slot-b"),
+  save:document.querySelector("#sv").classList.contains("confirm-slot-c"),
+  visible:[...document.querySelectorAll("#sh .editor-cancel-delete-save > button")].filter(x=>!x.hidden).map(x=>x.id)
+ }));
+ expect(slots).toEqual({cancel:true,remove:true,save:true,visible:["shCancel","dl","sv"]});
+ const boxes=await Promise.all(["#shCancel","#dl","#sv"].map(sel=>page.locator(sel).boundingBox()));
+ expect(boxes.every(Boolean)).toBe(true);
+ expect(boxes[0].x+boxes[0].width).toBeLessThanOrEqual(boxes[1].x+1);
+ expect(boxes[1].x+boxes[1].width).toBeLessThanOrEqual(boxes[2].x+1);
+});
