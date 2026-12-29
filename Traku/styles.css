@@ -2379,3 +2379,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=480")!important;mask-image:url("./assets/icons/animation.svg?v=480")!important}
 #ss #sb .setting-mini-sound .icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=480")!important;mask-image:url("./assets/icons/sound.svg?v=480")!important}
 @media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:20px minmax(0,1fr) repeat(5,22px)!important;gap:9px!important}#ss #sb .setting-mini-contrast>.setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
+/* Journal: empty writing placeholder follows Writing Text size; title uses the same ruled-line rhythm as the writing area. */
+#journalPage #journalText::placeholder{font-size:var(--s-jtext,17px)!important}
+#journalPage #journalTitle{border-bottom:0!important;line-height:1.65!important;background-color:transparent!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) 1.65em)!important;background-size:100% 1.65em!important;background-position:0 0!important;background-repeat:repeat!important}
