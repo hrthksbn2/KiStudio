@@ -59,21 +59,16 @@ test("Journal edits are saved before a held Home navigation completes",async({pa
  expect(await page.evaluate(()=>S.journals[key(new Date())]?.text)).toBe("Keep this journal entry");
 });
 
-test("Dashboard cards can be reordered, saved and cancelled",async({page})=>{
+test("Dashboard cards stay in their standard order without drag controls",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{S.ui=S.ui||{};delete S.ui.dashOrder;setPage("dash")});
- await expect(page.locator("#dash [data-dash-organize]")).toHaveCount(0);
+ await page.evaluate(()=>setPage("dash"));
  await expect(page.locator("#dash .fc")).toHaveCount(18);
- await holdSelect(page,"organize");
- await expect(page.locator("#dash .dash-card-handle")).toHaveCount(18);
- await page.evaluate(()=>{const cards=[...document.querySelectorAll("#dash [data-dash-card]")],a=cards[0],b=cards[1],r=a.getBoundingClientRect(),q=b.getBoundingClientRect();startDashCardDrag(a,77,r.left+r.width/2,r.top+r.height/2);moveDashCardDrag(q.left+q.width/2,q.top+q.height*.8);finishDashCardDrag()});
- await page.locator("#dash [data-dash-save]").click();
- expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
- expect(await page.locator("#dash .fc").first().getAttribute("data-dash-card")).toBe("p2");
- await holdSelect(page,"organize");
- await page.evaluate(()=>{const cards=[...document.querySelectorAll("#dash [data-dash-card]")],a=cards[0],b=cards[1],r=a.getBoundingClientRect(),q=b.getBoundingClientRect();startDashCardDrag(a,78,r.left+r.width/2,r.top+r.height/2);moveDashCardDrag(q.left+q.width/2,q.top+q.height*.8);finishDashCardDrag()});
- await page.locator("#dash [data-dash-cancel]").click();
- expect(await page.evaluate(()=>S.ui.dashOrder.slice(0,2))).toEqual(["p2","p1"]);
+ await expect(page.locator("#dash .dash-card-handle")).toHaveCount(0);
+ await expect(page.locator("#dash [data-dash-save],#dash [data-dash-cancel]")).toHaveCount(0);
+ const before=await page.locator("#dash [data-dash-card]").evaluateAll(nodes=>nodes.map(node=>node.dataset.dashCard));
+ await page.evaluate(()=>renderDash());
+ const after=await page.locator("#dash [data-dash-card]").evaluateAll(nodes=>nodes.map(node=>node.dataset.dashCard));
+ expect(after).toEqual(before);
 });
 
 test("Edit Habit exposes its action and uses Default Item styling for category and saturation",async({page})=>{
