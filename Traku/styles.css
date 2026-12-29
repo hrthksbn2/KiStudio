@@ -2423,3 +2423,43 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   flex:0 0 22px!important;
   border-radius:0!important;
 }
+
+
+/* JOURNAL RULES: one ruled-line interval per text line, scaled by each field's own font size. */
+#journalPage #journalTitle{
+  box-sizing:border-box!important;
+  height:1.65em!important;
+  min-height:1.65em!important;
+  max-height:1.65em!important;
+  margin:4px 0 8px!important;
+  padding:0!important;
+  font-size:var(--s-jhead,20px)!important;
+  line-height:1.65!important;
+  vertical-align:top!important;
+  border:0!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.65em - 1px),
+    var(--c-jline,rgba(128,128,128,.55)) calc(1.65em - 1px),
+    var(--c-jline,rgba(128,128,128,.55)) 1.65em
+  )!important;
+  background-size:100% 1.65em!important;
+  background-position:0 0!important;
+  background-repeat:repeat!important;
+}
+#journalPage #journalText{
+  box-sizing:border-box!important;
+  font-size:var(--s-jtext,17px)!important;
+  line-height:1.65!important;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.65em - 1px),
+    var(--c-jline,rgba(128,128,128,.55)) calc(1.65em - 1px),
+    var(--c-jline,rgba(128,128,128,.55)) 1.65em
+  )!important;
+  background-size:100% 1.65em!important;
+  background-position:0 0!important;
+  background-repeat:repeat!important;
+}
