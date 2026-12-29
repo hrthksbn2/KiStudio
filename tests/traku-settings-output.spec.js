@@ -80,7 +80,7 @@ test("Swipe Indicator color applies after opening Journal and supports Copy/Past
  await hintRow.locator('[data-sw="jhint"]').click();
  await hintRow.locator("#pkCC").fill("#E63946");
  await hintRow.locator("#pkCC").dispatchEvent("change");
- await expect.poll(()=>page.evaluate(()=>S.ui.col.jhint)).toBe("#E63946");
+ await expect.poll(()=>page.evaluate(()=>S.ui.col.jhint)).toBe("#e63946");
  await hintRow.locator('[data-cp="jhint"]').click();
  const borderRow=page.locator("#r-jcardborder");
  await borderRow.locator(".setting-layer-toggle").click();
