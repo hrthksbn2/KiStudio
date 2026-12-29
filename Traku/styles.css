@@ -1341,7 +1341,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .setting-symbol-icon.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=392")}
 .setting-symbol-icon.icon-opacity{-webkit-mask-image:url("./assets/icons/opacity.svg?v=392");mask-image:url("./assets/icons/opacity.svg?v=392")}
 .setting-symbol-icon.icon-size{-webkit-mask-image:url("./assets/icons/size.svg?v=392");mask-image:url("./assets/icons/size.svg?v=392")}
-.setting-symbol-icon.icon-swipe{width:27px;height:12px;margin-right:6px;-webkit-mask-image:url("./assets/icons/swipe.svg?v=457");mask-image:url("./assets/icons/swipe.svg?v=457")}
 .setting-symbol-icon.icon-shape{-webkit-mask-image:url("./assets/icons/type.svg?v=392");mask-image:url("./assets/icons/type.svg?v=392")}
 #ss .setting-mini-font .setting-open,#ss .setting-mini-size .setting-open,#ss .setting-mini-opacity .setting-open,#ss .setting-mini-shape .setting-open{display:grid;place-items:center;min-width:34px;width:34px;padding:0}
 #ss .setting-mini-font .setting-symbol-icon,#ss .setting-mini-size .setting-symbol-icon,#ss .setting-mini-opacity .setting-symbol-icon,#ss .setting-mini-shape .setting-symbol-icon{width:18px;height:18px}
@@ -1836,10 +1835,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #journalPage .jsummary>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;min-width:0!important;min-height:42px!important}
 
 @media(max-height:700px){#journalPage .jsummary{min-height:60px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{min-height:42px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
-/* Make the two requested Swipe Indicator controls explicit and readable in its expanded settings row. */
-#ss #sb #r-jhint .setting-mini-font .setting-open,#ss #sb #r-jhint .setting-mini-opacity .setting-open{display:inline-flex!important;flex:1 1 auto!important;justify-content:flex-start!important;width:auto!important;min-width:64px!important;max-width:none!important;height:auto!important;min-height:28px!important;padding:4px 0!important;overflow:visible!important;white-space:nowrap!important;text-align:left!important;font-size:var(--s-sit,14px)!important}
-
-
 /* Final Journal summary sizing: override legacy fixed-height rules so both lines fit and retain equal insets. */
 #journalPage .jsummary{height:auto!important;min-height:64px!important;max-height:none!important;flex:0 0 auto!important;padding:10px 14px!important;box-sizing:border-box!important}
 #journalPage .jsummary>div{min-height:42px!important;justify-content:space-between!important}
@@ -2117,6 +2112,12 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .theme-rename-subsetting button{
  display:grid!important;place-items:center!important;justify-self:stretch!important;width:100%!important;
  min-width:0!important;height:32px!important;min-height:32px!important;margin:0!important;padding:4px!important;
+}
+#ss #sb .theme-row .theme-rename-subsetting>.theme-action-text:first-of-type{
+ grid-column:1!important;grid-row:2!important;justify-self:stretch!important;
+}
+#ss #sb .theme-row .theme-rename-subsetting>.theme-action-text:last-of-type{
+ grid-column:2!important;grid-row:2!important;justify-self:stretch!important;
 }
 @media(max-width:360px){
  #ss #sb .setting-list-row.has-subsettings>.setting-mini{grid-template-columns:18px minmax(36px,1fr) repeat(5,22px)!important;gap:4px!important;padding-left:14px!important}
