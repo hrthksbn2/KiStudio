@@ -22,7 +22,7 @@ test("Calendar Event Title, Label and Info colors reach their visible text",asyn
   S.ui.col.eventTitle="#112233";S.ui.col.eventLabel="#223344";S.ui.col.eventInfo="#334455";
   cur=new Date(2027,0,1);syncEventCategoryTokens();applyUI();renderCal();
  });
- await expect(page.locator(".cevents-title").first()).toHaveCSS("color","rgb(17, 34, 51)");
+ await expect(page.locator('.cevents[aria-label="Events"] .cevents-title').first()).toHaveCSS("color","rgb(17, 34, 51)");
  await expect(page.locator(".cevent-name").first()).toHaveCSS("color","rgb(34, 51, 68)");
  await expect(page.locator(".cevent-meta").first()).toHaveCSS("color","rgb(51, 68, 85)");
 });
