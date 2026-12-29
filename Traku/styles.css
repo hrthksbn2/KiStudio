@@ -2162,3 +2162,26 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Place each subsetting icon at the required 23px inset: 19px row padding + 4px button offset. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:4px!important}
+
+/* App Enable/Disable is a single standard subsetting row with a trailing state action. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{
+ display:grid!important;grid-template-columns:20px minmax(42px,1fr) auto!important;grid-auto-rows:minmax(30px,auto)!important;
+ align-items:center!important;justify-content:stretch!important;gap:5px!important;align-self:stretch!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;
+ padding:0 0 0 19px!important;box-sizing:border-box!important;overflow:hidden!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>.setting-open{
+ display:grid!important;grid-column:1!important;place-items:center!important;
+ width:20px!important;min-width:20px!important;max-width:20px!important;height:28px!important;
+ margin-left:4px!important;padding:0!important;font-size:0!important;line-height:1!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>.setting-mini-label{
+ grid-column:2!important;display:block!important;width:auto!important;min-width:0!important;
+ margin:0!important;white-space:nowrap!important;text-align:left!important;
+}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle>[data-app-toggle]{
+ grid-column:3!important;justify-self:end!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;height:28px!important;min-height:28px!important;
+ margin:0!important;padding:3px 4px!important;box-sizing:border-box!important;white-space:nowrap!important;
+}
+#ss #sb .setting-mini-app-toggle .icon-app{-webkit-mask-image:url("./assets/icons/setting.svg?v=410");mask-image:url("./assets/icons/setting.svg?v=410")}
