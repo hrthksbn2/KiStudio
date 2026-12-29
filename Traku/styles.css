@@ -2171,3 +2171,12 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #sh .habit-delete-confirm-actions>button.confirm-button,#sh .habit-delete-confirm-actions>.confirm-warning-icon{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;justify-self:center!important;align-self:center!important;width:100%!important;max-width:96px!important;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:4px!important;box-sizing:border-box!important}
 #sh .habit-delete-confirm-actions>.confirm-warning-icon{border:0!important;background:transparent!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-sbt,inherit)!important;font-size:18px!important;font-weight:800!important;line-height:1!important;pointer-events:none!important}
 #sh .habit-delete-warning[hidden],#sh #dl[hidden],#sh #sv[hidden],#sh #shCancel[hidden]{display:none!important}
+
+/* Tick sound library: preview the existing tick sound without changing its playback. */
+#ss #sb .tick-sound-library{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;padding-left:23px!important;box-sizing:border-box!important}
+#ss #sb .tick-sound-library>.lb{margin:0!important;padding:8px 0!important}
+#ss #sb .tick-sound-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:12px!important;min-width:0!important;padding:10px 0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
+#ss #sb .tick-sound-name{min-width:0!important;color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,13px)!important}
+#ss #sb .tick-sound-status{color:var(--c-selectedItem,var(--ink))!important;font-size:11px!important;white-space:nowrap!important}
+#ss #sb .tick-sound-preview{min-height:30px!important;padding:5px 9px!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:6px!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;font-size:11px!important}
+@media(max-width:360px){#ss #sb .tick-sound-item{gap:7px!important}#ss #sb .tick-sound-status{font-size:10px!important}}
