@@ -57,7 +57,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.locator("#ss #sb #r-holdMain .setting-layer-toggle").click();
  await expect(page.locator("#ss #sb #r-holdMain [data-sw=holdMain]")).toBeVisible();
  await page.evaluate(()=>{setStack=["settings"];renderSet()});
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Section Titles","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
 });
 
 
@@ -159,7 +159,7 @@ test("Bottom Bar bubble color previews stay at the right edge of item labels",as
   expect(item.previewInsideLabel).toBe(true);
   expect(item.previewIsLast).toBe(true);
   expect(item.previewOutsideColorControl).toBe(true);
-  expect(item.previewSize).toBe("14px");
+  expect(item.previewSize).toBe("12px");
  }
 });
 
@@ -278,7 +278,7 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  await page.locator("#ss #sb [data-start-day=\"friday\"]").click();
  await expect(page.locator("#ss #sb [data-start-day=\"friday\"]")).toHaveAttribute("aria-pressed","true");
  await expect(page.locator("#ss #sb [data-start-day=\"monday\"]")).toHaveAttribute("aria-pressed","false");
- const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),expectedWeekday:L().wd[5],firstCell:[...document.querySelectorAll("#cal .cg .cd")][0]?.textContent.trim()}));
+ const result=await page.evaluate(()=>({value:S.ui.startDay,weekdays:[...document.querySelectorAll("#cal .cwh i")].map(x=>x.textContent),expectedWeekday:L().wd[5],firstCell:document.querySelector("#cal .cg .cd b")?.textContent.trim()}));
  expect(result.value).toBe("friday");
  expect(result.weekdays[0]).toBe(result.expectedWeekday);
  const firstDay=new Date(new Date().getFullYear(),new Date().getMonth(),1).getDay();
