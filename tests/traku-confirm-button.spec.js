@@ -354,3 +354,35 @@ test("Journal swipe indicator remains visible below the compact wake/sleep card"
  expect(geometry.top).toBeGreaterThanOrEqual(card.y+card.height);
  expect(geometry.bottom).toBeLessThanOrEqual(844);
 });
+
+test("Changing pages always closes the active table or dashboard organizer",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ await expect(page.locator("#obar")).toBeVisible();
+ await page.evaluate(()=>setPage("dash"));
+ await expect(page.locator("#obar")).toBeHidden();
+ expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
+ expect(await page.evaluate(()=>orgOn)).toBe(false);
+ await page.evaluate(()=>{dashOrgOn=true;dashDraftOrder=dashCardOrder();renderDash()});
+ await expect(page.locator("#dash .dash-organize-actions")).toBeVisible();
+ await page.evaluate(()=>setPage("cal"));
+ await expect(page.locator("#dash .dash-organize-actions")).toHaveCount(0);
+ expect(await page.evaluate(()=>dashOrgOn)).toBe(false);
+ expect(await page.locator("body").evaluate(el=>el.classList.contains("dash-card-drag-active"))).toBe(false);
+ await expect(page.locator("#obar")).toBeHidden();
+});
+
+test("Table organize symbol and both confirmation buttons share one aligned row",async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/Traku/index.html");
+ await page.evaluate(()=>enterOrg());
+ const bar=page.locator("#obar"),icon=bar.locator(".om"),cancel=bar.locator("#ocn"),save=bar.locator("#osv");
+ await expect(icon).toBeVisible();await expect(cancel).toBeVisible();await expect(save).toBeVisible();
+ const boxes=await Promise.all([cancel,icon,save].map(el=>el.boundingBox()));
+ const centers=boxes.map(b=>({x:b.x+b.width/2,y:b.y+b.height/2}));
+ expect(centers[0].x).toBeCloseTo(65,0);
+ expect(centers[1].x).toBeCloseTo(195,0);
+ expect(centers[2].x).toBeCloseTo(325,0);
+ expect(Math.max(...centers.map(p=>p.y))-Math.min(...centers.map(p=>p.y))).toBeLessThanOrEqual(1);
+});
