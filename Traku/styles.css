@@ -2404,7 +2404,7 @@ html[data-pg="cal"] #obar{display:none!important;visibility:hidden!important;poi
  padding-right:clamp(8px,2vw,16px)!important;
  box-sizing:border-box!important;
 }
-#obar .obar-actions.confirm-actions{
+#obar#obar .obar-actions.confirm-actions{
  display:contents!important;
  position:static!important;
  inset:auto!important;
