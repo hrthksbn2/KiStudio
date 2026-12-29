@@ -93,6 +93,8 @@ const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
 
 function render(){
+ // Leaving Dashboard through any render path must also discard its temporary organizer state.
+ if(pgN!=="dash"&&(dashOrgOn||dashDragState)){if(dashDragState)finishDashCardDrag();dashOrgOn=false;dashDraftOrder=null;document.body.classList.remove("dash-card-drag-active")}
  // Keep page-layer visibility owned by pgN on every render, not only setPage().
  // This prevents stale organizer controls from a previously rendered page leaking into the bottom bar.
  $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";
