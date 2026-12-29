@@ -2013,7 +2013,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 /* Traku settings subsetting layout — one row per control, editor directly underneath. */
 #ss #sb .setting-list-row.has-subsettings{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
- gap:10px!important;width:100%!important;min-width:0!important;padding:4px 4px!important;
+ gap:10px!important;width:100%!important;min-width:0!important;padding:3px 4px!important;
  box-sizing:border-box!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-name{
@@ -2139,5 +2139,8 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>.setting-inline-panel{display:none!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle [data-app-toggle]{grid-column:1!important;justify-self:end!important;max-width:100%!important;min-width:0!important;margin-left:auto!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{padding-left:23px!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{padding-left:19px!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-name>.bubble-color-preview{flex:0 0 14px!important;width:14px!important;min-width:14px!important;height:14px!important;min-height:14px!important}
+
+/* The whole subsetting label is a tap target, not only its tiny icon. */
+#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-mini-label{cursor:pointer!important;user-select:none!important}
