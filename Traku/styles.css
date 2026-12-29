@@ -2370,3 +2370,13 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 .obar .obar-actions>#ocn{left:16.666667%!important;right:auto!important}
 .obar .obar-actions>#osv{left:83.333333%!important;right:auto!important}
 .obar[hidden]{display:none!important}
+
+
+/* Organize bar: hidden means hidden, regardless of the fixed-bar display rule. */
+#obar[hidden]{display:none!important}
+.obar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;align-items:center;justify-items:center;gap:0}
+.obar .obar-actions{display:contents}
+.obar .obar-actions .confirm-button{grid-row:1;width:min(112px,90%);height:40px;min-width:0;max-width:112px;flex:none;padding:0 6px}
+.obar .obar-actions #ocn{grid-column:1}
+.obar .obar-actions #osv{grid-column:3}
+.obar .om{position:static;grid-column:2;grid-row:1;align-self:center;justify-self:center;transform:none;top:auto;left:auto;margin:0}
