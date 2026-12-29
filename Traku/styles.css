@@ -2134,25 +2134,18 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 @media(max-height:700px){#journalPage .jsummary{height:auto!important;min-height:60px!important;max-height:none!important;flex:0 0 auto!important;padding:8px 12px!important}#journalPage .jsummary>div{min-height:42px!important}}
 
 
-/* Confirmation system — one shared component, with explicit two- and three-action layouts. */
-.editor-action-set{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;width:100%!important;min-width:0!important;min-height:44px!important;box-sizing:border-box!important}
-.editor-action-set>*{grid-column:span 2!important;justify-self:center!important;max-width:112px!important}
-
-/* Rebuilt confirmation controls: all actions are symbol-only. Two actions use two equal columns; three use three equal columns. */
-.confirm-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;justify-content:stretch!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
-.confirm-actions:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.confirm-actions>.confirm-button{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;justify-self:center!important;align-self:center!important;width:100%!important;max-width:112px!important;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:4px!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:0!important;cursor:pointer!important;transform:none!important}
-.confirm-actions:has(>:nth-child(3))>.confirm-button{max-width:88px!important}
+/* Shared confirmation layout: every action group occupies three equal positions. */
+.confirm-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:center!important;justify-items:center!important;justify-content:stretch!important;gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+.confirm-actions>.confirm-button,.confirm-actions>.confirm-spacer{grid-row:1!important;justify-self:center!important;align-self:center!important;min-width:0!important;width:100%!important;max-width:96px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:4px!important;box-sizing:border-box!important}
+.confirm-actions>.confirm-button{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:0!important;cursor:pointer!important;transform:none!important}
 .confirm-actions>.confirm-button .traku-action-icon{display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;color:currentColor!important}
+.confirm-actions>.confirm-spacer{display:block!important;grid-column:2!important;pointer-events:none!important}
 .confirm-actions>.confirm-button:active,.confirm-actions>.confirm-button.is-selected{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important}
 .confirm-actions>.confirm-button:disabled{opacity:.35!important;cursor:not-allowed!important}
 .confirm-actions[hidden]{display:none!important}
-#sh .acts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;margin:16px 0 0!important;box-sizing:border-box!important}
-#sh .acts>.btn{display:grid!important;place-items:center!important;width:100%!important;max-width:112px!important;min-width:0!important;height:40px!important;padding:4px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;font-size:0!important}
-#sh .acts>.btn .traku-action-icon{width:20px;height:20px}
-#journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center;justify-items:center;gap:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
+#sh .acts.confirm-actions{margin:16px 0 0!important}
+#journalConfirmBar{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center;justify-items:center;gap:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
 #journalConfirmBar[hidden]{display:none!important}
-#journalConfirmBar .confirm-button{width:100%!important;max-width:112px!important}
 #obar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr;align-items:center;justify-items:center;gap:0;height:calc(84px + env(safe-area-inset-bottom,0px));padding:8px 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;background:var(--c-bar);border-top:var(--ln) solid var(--th);color:var(--c-st)}
 #obar[hidden]{display:none!important}
 #obar .obar-actions{display:contents!important}
@@ -2163,6 +2156,4 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 #obar .om .organize-icon{width:22px;height:22px;flex:0 0 22px}
 html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visibility:hidden!important;pointer-events:none!important}
 #tsh .ts-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;margin-top:auto!important;padding:26px 0 0!important}
-#tsh .ts-actions>.confirm-button{max-width:88px!important}
-#sh .acts:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#sh .acts:has(>:nth-child(3))>.btn{max-width:88px!important}
+#tsh .ts-actions>.confirm-button{max-width:96px!important}
