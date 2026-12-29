@@ -49,7 +49,7 @@ test("Every element uses aligned subsetting labels and right-edge actions",async
      const text=el.querySelector(".setting-name .element-label-text").getBoundingClientRect();
      const groups=[...el.querySelectorAll(":scope > .setting-mini")].map(g=>{
       const r=g.getBoundingClientRect(),label=g.querySelector(".setting-open")?.getBoundingClientRect(),buttons=[...g.querySelectorAll(".setting-copy")];
-      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-enable],[data-app-disable]")?.getBoundingClientRect().right??null,edge:r.right,isToggle:!!g.querySelector("[data-app-toggle]")};
+      return {labelX:label?.x??null,expectedX:r.x+23,right:buttons.at(-1)?.getBoundingClientRect().right??g.querySelector("[data-app-enable],[data-app-disable]")?.getBoundingClientRect().right??null,edge:r.right,isToggle:!!g.querySelector("[data-app-enable],[data-app-disable]")};
      });
      return {textX:text.x,groups,scroll:el.scrollWidth,client:el.clientWidth};
     });
