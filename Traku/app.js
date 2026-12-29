@@ -752,7 +752,12 @@ function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
  }
  if(addButton)addButton.setAttribute("aria-label",home?"Home":l.add);
 }
-function setPage(n){pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit()}
+function setPage(n){
+  // Leaving an organizer must always close its controls and release temporary drag state.
+  if(n!=="table"&&orgOn)exitOrg();
+  if(n!=="dash"&&dashOrgOn){if(dashDragState)finishDashCardDrag();dashOrgOn=false;dashDraftOrder=null;document.body.classList.remove("dash-card-drag-active")}
+  pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit()
+}
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
 const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).includes(h.id))n++;return ks.length?Math.round(100*n/ks.length):0};
 const hcl=h=>{const c=S.cats.find(x=>x.id===h.cat);return c?mixc(c.col,subSat(c,h.sub)):"var(--ink)"};
