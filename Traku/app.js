@@ -98,7 +98,7 @@ function render(){
  // Keep page-layer visibility owned by pgN on every render, not only setPage().
  // This prevents stale organizer controls from a previously rendered page leaking into the bottom bar.
  $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";
- const organizerBar=$("#obar");if(organizerBar)organizerBar.hidden=pgN!=="table"||!orgOn;
+ const organizerBar=$("#obar");if(organizerBar){const inactive=pgN!=="table"||!orgOn;organizerBar.hidden=inactive;if(inactive)organizerBar.style.setProperty("display","none","important");else organizerBar.style.removeProperty("display");}
  if(pgN!=="dash"){const staleDashActions=$("#dash .dash-organize-actions");if(staleDashActions)staleDashActions.remove()}
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
@@ -756,7 +756,7 @@ function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;
  // Enforce this at every render, including navigation paths that bypass setPage().
  if(pgN!=="table"){
   if(orgOn)exitOrg();
-  else{$("#obar").hidden=true;root.classList.remove("org")}
+  else{$("#obar").hidden=true;$("#obar").style.setProperty("display","none","important");root.classList.remove("org")}
  }
  const journal=$("#journalPage"),addButton=$("#ad"),addIcon=addButton&&addButton.querySelector(".add");
  const home=!!(journal&&!journal.hidden)||pgN!=="table";
@@ -1090,7 +1090,7 @@ if(typeof ResizeObserver!=="undefined"){
 function enterOrg(){if(pgN!=="table")setPage("table");
  const l=L();$("#ss").hidden=true;orgOn=true;
  document.documentElement.classList.add("org");
- $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").hidden=false;
+ $("#ocn").innerHTML=actionText("cancel");$("#osv").innerHTML=actionText("save");$("#obar").style.removeProperty("display");$("#obar").hidden=false;
  // Size only the existing scroll viewport to the real space between the table and Organize bar.
  let raf=0;const tw=$("#tw"),bar=$("#obar"),vv=window.visualViewport;
  const fit=()=>{if(!orgOn||!tw||!bar)return;
@@ -1107,7 +1107,7 @@ function enterOrg(){if(pgN!=="table")setPage("table");
  if(ro){const sticky=$(".stk"),history=$("#hst");if(sticky)ro.observe(sticky);if(history)ro.observe(history);ro.observe(bar)}
  orgFitCleanup=()=>{cancelAnimationFrame(raf);removeEventListener("resize",schedule);vv?.removeEventListener("resize",schedule);vv?.removeEventListener("scroll",schedule);ro?.disconnect();tw?.style.removeProperty("height");tw?.style.removeProperty("flex");tw?.style.removeProperty("max-height");tw?.style.removeProperty("padding-bottom")};
 }
-function exitOrg(){orgFitCleanup?.();orgFitCleanup=null;orgOn=false;document.documentElement.classList.remove("org");$("#obar").hidden=true}
+function exitOrg(){orgFitCleanup?.();orgFitCleanup=null;orgOn=false;document.documentElement.classList.remove("org");$("#obar").hidden=true;$("#obar").style.setProperty("display","none","important")}
 function cancelOrg(){exitOrg();render()}
 function saveOrg(){
  const ids=[...document.querySelectorAll("#tw tbody.grp")].map(x=>x.dataset.cid).filter(Boolean);
