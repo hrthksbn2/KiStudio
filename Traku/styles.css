@@ -2144,3 +2144,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* The whole subsetting label is a tap target, not only its tiny icon. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-mini-label{cursor:pointer!important;user-select:none!important}
+
+/* Final mobile alignment: include parent padding in the inset and match nav row height. */
+#ss #sb .setting-list-row.has-subsettings{padding:5px 4px!important}
+#ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{padding-left:15px!important}
