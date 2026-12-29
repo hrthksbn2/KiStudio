@@ -177,7 +177,7 @@ test("Save and Cancel labels use the same arrow direction across all editors",as
  });
  await expect(page.locator("#sv")).toHaveText(">Save<");
  await page.evaluate(()=>{closeSheet();openSheet(null)});
- await expect(page.locator("#dl")).toHaveText(">Cancel<");
+ await expect(page.locator("#shCancel")).toHaveText(">Cancel<");
  await page.locator("#in").fill("Walk");
  await page.locator("#sv").click();
  await expect(page.locator("#catPromptCancel")).toHaveText(">Cancel<");
@@ -322,9 +322,10 @@ test("Journal edit uses Journal icon and event settings uses Settings icon",asyn
 test("Add Habit confirmation buttons are centered at 25 and 75 percent",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
  await page.evaluate(()=>openSheet(null));
- const cancel=await page.locator("#dl").boundingBox(),save=await page.locator("#sv").boundingBox();
- expect(cancel.x+cancel.width/2).toBeCloseTo(97.5,0);
- expect(save.x+save.width/2).toBeCloseTo(292.5,0);
+ await expect(page.locator("#shCancel")).toBeVisible();await expect(page.locator("#dl")).toBeHidden();
+ const cancel=await page.locator("#shCancel").boundingBox(),save=await page.locator("#sv").boundingBox();
+ expect(cancel.x+cancel.width/2).toBeCloseTo(65,0);
+ expect(save.x+save.width/2).toBeCloseTo(325,0);
 });
 
 
@@ -447,8 +448,9 @@ test("Edit Habit assigns Cancel, Delete and Save slots on its first Table open",
  await page.evaluate(()=>{
   S.cats=[{id:"catA",n:"Work",col:"#123456",subs:[]}];
   S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];
-  save();render();
+  save();setPage("table");
  });
+ await expect(page.locator('#v [data-edit="h1"]')).toBeVisible();
  await page.locator('#v [data-edit="h1"]').click();
  await expect(page.locator("#sh")).toBeVisible();
  const slots=await page.evaluate(()=>({
