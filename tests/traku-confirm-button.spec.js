@@ -317,7 +317,7 @@ test("Journal edit uses Journal icon and event settings uses Settings icon",asyn
  expect(await page.locator("#journalEdit .journal-icon").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("journal.svg");
  await page.evaluate(()=>{closeJournal();const d=new Date();S.events=[{id:"user-event",name:"Test event",date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),categoryKey:"evBirthday",categoryName:"Birthday",repeat:"never"}];setPage("cal")});
  await expect(page.locator(".cevent-settings")).toBeVisible();
- expect(await page.locator(".cevent-settings i").evaluate(el=>getComputedStyle(el).webkitMaskImage)).toContain("settings.svg");
+ expect(await page.locator(".cevent-settings .traku-action-icon[data-icon=setting2]").evaluate(el=>getComputedStyle(el).maskImage)).toContain("setting2.svg");
 });
 test("Add Habit confirmation buttons use three equally distributed slots",async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto("/Traku/index.html");
