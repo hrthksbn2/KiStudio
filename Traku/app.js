@@ -235,7 +235,7 @@ function syncSwipeIndicatorColor(){
  const amount=opacity==null?100:Math.max(0,Math.min(100,Number(opacity)));
  const applied=valid&&amount<100?`color-mix(in srgb,${value} ${amount}%,transparent)`:value;
  const hint=$("#journalSwipeHint");
- if(hint){if(valid)hint.style.setProperty("color",applied,"important");else hint.style.removeProperty("color");}
+ if(hint){if(valid){hint.style.setProperty("color",applied,"important");const label=hint.querySelector(".jswipe-label"),symbol=hint.querySelector(".jswipe-symbol");if(label)label.style.setProperty("color",applied,"important");if(symbol)symbol.style.setProperty("background-color",applied,"important")}else{hint.style.removeProperty("color");const label=hint.querySelector(".jswipe-label"),symbol=hint.querySelector(".jswipe-symbol");if(label)label.style.removeProperty("color");if(symbol)symbol.style.removeProperty("background-color")}}
  const row=$("#r-jhint");
  if(row){const preview=row.querySelector(".setting-color-preview"),swatch=row.querySelector(".swb");if(preview){if(valid)preview.style.backgroundColor=applied;else preview.style.removeProperty("background-color");}if(swatch){if(valid)swatch.style.backgroundColor=applied;else swatch.style.removeProperty("background-color");}}
 }
