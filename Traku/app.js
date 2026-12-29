@@ -1411,7 +1411,7 @@ function decorateActionIcons(root=document){
  ];
  const scan=el=>{
   if(!el)return;
-  const labelButton=btn=>{if(btn&&btn.querySelector(".traku-action-icon")&&!btn.hasAttribute("aria-label")){const text=btn.querySelector(".traku-sr-only")?.textContent||"";btn.setAttribute("aria-label",text.replace(/^>/,"").replace(/<$/,""))}};
+  const labelButton=btn=>{if(!btn)return;if(btn.classList.contains("confirm-button")&&!btn.querySelector(".traku-action-icon")){const label=(btn.textContent||btn.getAttribute("aria-label")||btn.id||"").trim();const low=label.toLowerCase();const icon=/(cancel|close|back)/.test(low)?"cancel":/(save|done|apply)/.test(low)?"save":/(confirm|continue|ok)/.test(low)?"tick":/^no$/.test(low)?"no":/^yes$/.test(low)?"yes":/(delete|remove|clear)/.test(low)?"delete":"tick";btn.innerHTML=iconMarkup(icon,label||icon);if(!btn.hasAttribute("aria-label"))btn.setAttribute("aria-label",label||icon)}if(btn.querySelector(".traku-action-icon")&&!btn.hasAttribute("aria-label")){const text=btn.querySelector(".traku-sr-only")?.textContent||"";btn.setAttribute("aria-label",text.replace(/^>/,"").replace(/<$/,""))}};
   if(el.nodeType===1&&el.matches("button"))labelButton(el);
   if(el.querySelectorAll)el.querySelectorAll("button").forEach(labelButton);
   for(const [selector,name,label] of rules){
