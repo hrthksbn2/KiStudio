@@ -138,7 +138,7 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const expected=[["symbolGeneral","General"],["actionSymbol","Action"],["tableSymbols","Table"]];
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Header","Default Item","Selected Item","Section Titles","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
  for(const [key,name] of expected){
   const row=page.locator("#r-"+key);
   await expect(row.locator(".element-label-text")).toHaveText(name);
