@@ -125,34 +125,34 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
 
 test("Swipe Indicator subsettings list includes both Font and Opacity",async({page})=>{
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","journal","el:jhint"];renderSet();document.querySelector("#ss").hidden=false;});
+ await page.evaluate(()=>{setStack=["ui","pages","journal","el:journalSwipe"];renderSet();document.querySelector("#ss").hidden=false;});
  const options=page.locator("#ss #sb .nr");
  await expect(options.filter({hasText:/^Font$/})).toHaveCount(1);
  await expect(options.filter({hasText:/^Opacity$/})).toHaveCount(1);
  await options.filter({hasText:/^Font$/}).click();
  await expect(page.locator("#ss #sb .font-preview").first()).toBeVisible();
- await page.evaluate(()=>{setStack=["ui","pages","journal","el:jhint:opacity"];renderSet();});
- await expect(page.locator('#ss #sb input[data-opacity="jhint"]')).toBeVisible();
+ await page.evaluate(()=>{setStack=["ui","pages","journal","el:journalSwipe:opacity"];renderSet();});
+ await expect(page.locator('#ss #sb input[data-opacity="journalSwipe"]')).toBeVisible();
 });
 
 test("Swipe Indicator exposes Font and Opacity controls and applies them to the correct elements",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false;});
- const row=page.locator("#r-jhint");
+ const row=page.locator("#r-journalSwipe");
  await expect(row.locator(".element-label-text")).toHaveText("Swipe Indicator");
  await row.locator(".setting-layer-toggle").click();
- const fontButton=row.locator('[data-inline-setting="jhint:font"]');
- const opacityButton=row.locator('[data-inline-setting="jhint:opacity"]');
+ const fontButton=row.locator('[data-inline-setting="journalSwipe:font"]');
+ const opacityButton=row.locator('[data-inline-setting="journalSwipe:opacity"]');
  await expect(fontButton).toBeVisible();
  await expect(fontButton).toHaveText("Font");
  await expect(opacityButton).toBeVisible();
  await expect(opacityButton).toHaveText("Opacity");
  await fontButton.click();
- await expect(row.locator('[data-inline-panel="jhint:font"]')).toBeVisible();
+ await expect(row.locator('[data-inline-panel="journalSwipe:font"]')).toBeVisible();
  await expect(row.locator(".font-preview").first()).toBeVisible();
  await opacityButton.click();
- await expect(row.locator('[data-inline-panel="jhint:opacity"] input[data-opacity="jhint"]')).toBeVisible();
- await page.evaluate(()=>{S.ui.col.jhint="#E63946";S.ui.opacity.jhint=35;S.ui.fonts.jhint=FONT_OPTIONS[1];applyUI();openJournal(key(new Date()),false)});
+ await expect(row.locator('[data-inline-panel="journalSwipe:opacity"] input[data-opacity="journalSwipe"]')).toBeVisible();
+ await page.evaluate(()=>{S.ui.col.journalSwipe="#E63946";S.ui.opacity.journalSwipe=35;S.ui.fonts.journalSwipe=FONT_OPTIONS[1];applyUI();openJournal(key(new Date()),false)});
  const hint=page.locator("#journalSwipeHint"),symbol=hint.locator(".jswipe-symbol");
  await expect(symbol).toHaveCount(1);
  const expectedFont=await page.evaluate(()=>FONT_OPTIONS[1]);
