@@ -27,9 +27,10 @@ test("Action SVGs are visible and loaded in their matching Traku controls",async
  await verify(row.locator('.setting-mini-color [data-cp="bg"]'),"copy");
  await verify(row.locator('.setting-mini-color [data-ps="bg"]'),"paste");
 
- await page.evaluate(()=>{closeSheet();openSheet(null)});
+ await page.evaluate(()=>{closeSheet();S.habits=[{id:"icon-habit",n:"Icon habit",cat:null,sub:null}];save();openSheet("icon-habit")});
+ await verify(page.locator("#shCancel"),"cancel");
+ await verify(page.locator("#dl"),"delete");
  await verify(page.locator("#sv"),"save");
- await verify(page.locator("#dl"),"cancel");
 
  await page.evaluate(()=>{closeSheet();setStack=["ui","pages","cats"];S.cats=[{id:"icon-cat",n:"Icon category",col:"#123456",subs:[]}];categoryExpandedId=null;categoryActiveSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const category=page.locator("#cat-row-icon-cat");
