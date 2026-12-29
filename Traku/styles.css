@@ -2289,3 +2289,16 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .sound-toggle .traku-action-icon{width:24px;height:24px;flex:0 0 24px}
 .cevent-settings{display:grid;place-items:center}
 .cevent-settings .traku-action-icon{width:18px;height:18px;flex:0 0 18px}
+
+
+/* Symbol > Action sound control: same inline subsetting row, compact icon. */
+#ss #sb .setting-mini-sound-toggle{display:grid!important;grid-template-columns:20px minmax(0,1fr) 30px!important;align-items:center!important;gap:6px!important;width:100%!important;min-width:0!important;padding:0 4px 0 19px!important;box-sizing:border-box!important}
+#ss #sb .setting-mini-sound-toggle .icon-sound{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;background-color:currentColor!important;-webkit-mask-image:url("./assets/icons/sound.svg?v=479")!important;mask-image:url("./assets/icons/sound.svg?v=479")!important}
+#ss #sb .setting-mini-sound-toggle .setting-mini-label{min-width:0!important;white-space:nowrap!important}
+#ss #sb .setting-mini-sound-toggle .setting-sound-toggle{display:grid!important;place-items:center!important;width:28px!important;height:28px!important;min-width:28px!important;margin:0!important;padding:3px!important;border:0!important;background:transparent!important}
+#ss #sb .setting-mini-sound-toggle .setting-sound-toggle .traku-action-icon{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#ss #sb .setting-mini-contrast{display:grid!important;grid-template-columns:minmax(82px,1fr) 28px repeat(5,26px)!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important}
+#ss #sb .setting-mini-contrast .setting-mini-label{display:block!important;min-width:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:var(--s-sit,13px)!important}
+#ss #sb .setting-mini-contrast .setting-open,#ss #sb .setting-mini-contrast .setting-copy{width:26px!important;min-width:26px!important;max-width:26px!important;height:28px!important;padding:3px!important}
+@media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:minmax(72px,1fr) 25px repeat(5,22px)!important;gap:2px!important}#ss #sb .setting-mini-contrast .setting-open,#ss #sb .setting-mini-contrast .setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
+.sound-toggle{display:none!important}
