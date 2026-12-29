@@ -433,6 +433,8 @@ test("Table organizer bar is forcibly removed on Dashboard and Calendar renders"
   },target);
   await expect(page.locator("#obar")).toBeHidden();
   expect(await page.locator("#obar").evaluate(el=>getComputedStyle(el).display)).toBe("none");
+  expect(await page.locator("#obar").evaluate(el=>el.style.getPropertyValue("display"))).toBe("none");
+  expect(await page.locator("#obar").evaluate(el=>el.style.getPropertyPriority("display"))).toBe("important");
   expect(await page.locator("html").evaluate(el=>el.classList.contains("org"))).toBe(false);
   await expect(page.locator("#ad")).toBeVisible();
  }
