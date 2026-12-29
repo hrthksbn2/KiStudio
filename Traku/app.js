@@ -1164,6 +1164,31 @@ const viewportMeta=document.querySelector('meta[name="viewport"]');if(viewportMe
 const blockSafariPinch=ev=>ev.preventDefault();document.addEventListener("gesturestart",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gesturechange",blockSafariPinch,{capture:true,passive:false});document.addEventListener("gestureend",blockSafariPinch,{capture:true,passive:false});document.addEventListener("touchmove",ev=>{if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{capture:true,passive:false});
 /* 13 — Habit and category dialogs */
 let pendingHabitName="",pendingCatId=null;
+/* Shared modal lifecycle: settle viewport geometry whenever an overlay first opens. */
+const overlayLayoutIds=["sh","ss","stt","tsh","catPrompt","eventSheet","eventCategoryPrompt"];
+let overlayLayoutFrame=0;
+function syncOverlayLayout(){
+ const vv=window.visualViewport;
+ const visibleHeight=Math.max(1,Math.round(vv?.height||window.innerHeight));
+ document.documentElement.style.setProperty("--traku-visible-height",visibleHeight+"px");
+ cancelAnimationFrame(overlayLayoutFrame);
+ overlayLayoutFrame=requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  overlayLayoutIds.forEach(id=>{
+   const layer=$("#"+id);if(!layer||layer.hidden)return;
+   const sheet=layer.querySelector(".sheet");if(!sheet)return;
+   sheet.getBoundingClientRect();
+   sheet.querySelectorAll(".confirm-actions").forEach(row=>row.getBoundingClientRect());
+  });
+ }));
+}
+const overlayLayoutObserver=new MutationObserver(records=>{
+ if(records.some(record=>record.target.id&&overlayLayoutIds.includes(record.target.id)))syncOverlayLayout();
+});
+overlayLayoutObserver.observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+window.visualViewport?.addEventListener("resize",syncOverlayLayout,{passive:true});
+window.visualViewport?.addEventListener("scroll",syncOverlayLayout,{passive:true});
+window.addEventListener("resize",syncOverlayLayout,{passive:true});
+window.addEventListener("orientationchange",syncOverlayLayout,{passive:true});
 function openSheet(id){
  const l=L(),h=S.habits.find(x=>x.id===id),isNew=!h;
  $("#sh").classList.toggle("is-add-habit",isNew);$("#sh").classList.toggle("is-edit-habit",!isNew);
@@ -1172,7 +1197,7 @@ function openSheet(id){
  $("#er").textContent="";$("#cl").hidden=isNew;$("#cp").hidden=isNew;$("#sw").hidden=isNew;
  $("#sv").innerHTML=isNew?actionText("save",S.lang==="ms"?"Teruskan":"Proceed"):actionText("save");$("#sv").classList.add("confirm-button");$("#sv").classList.remove("is-selected");
  $("#shCancel").hidden=false;$("#shCancel").innerHTML=actionText("cancel");$("#shCancel").setAttribute("aria-label","Cancel");$("#dl").innerHTML=iconMarkup("delete","Delete habit");$("#dl").setAttribute("aria-label","Delete habit");$("#dl").classList.remove("delete-armed","is-selected");$("#dl").hidden=isNew;$("#dl").classList.add("confirm-button");
- $("#sh").hidden=false;setTimeout(()=>$("#in").focus(),60)}
+ $("#sh").hidden=false;syncOverlayLayout();setTimeout(()=>{$("#in").focus({preventScroll:true});syncOverlayLayout()},60)}
 const closeSheet=()=>{$("#sh").hidden=true};
 function finishSaveSheet(catId){
  const n=pendingHabitName||$("#in").value.trim();if(!n)return;
