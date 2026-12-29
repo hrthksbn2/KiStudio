@@ -2380,3 +2380,13 @@ body.dash-card-drag-active{user-select:none;-webkit-user-select:none;touch-actio
 .obar .obar-actions #ocn{grid-column:1}
 .obar .obar-actions #osv{grid-column:3}
 .obar .om{position:static;grid-column:2;grid-row:1;align-self:center;justify-self:center;transform:none;top:auto;left:auto;margin:0}
+
+
+/* Page ownership: the Table-only organizer bar must never cover Dashboard or Calendar. */
+html[data-pg="dash"] #obar,
+html[data-pg="cal"] #obar{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Keep Table organizer controls on fixed left / center / right anchor points. */
+.obar .obar-actions>#ocn{left:16.666667%!important;right:auto!important}
+.obar .obar-actions>#osv{left:83.333333%!important;right:auto!important}
+.obar .om{left:50%!important;right:auto!important}
