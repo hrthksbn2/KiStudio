@@ -774,6 +774,7 @@ function clearTime(){
  if(S.tm[tsOriginalK]){delete S.tm[tsOriginalK][tsW];delete S.tm[tsOriginalK][tsW+"Date"];if(!S.tm[tsOriginalK].w&&!S.tm[tsOriginalK].s)delete S.tm[tsOriginalK]}
  save();$("#tsh").hidden=true;render()}
 /* 09 — Dashboard, charts and analytics */
+/* Dashboard cards use their fixed default order; card dragging has been removed. */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
 function dashCardOrder(){const saved=Array.isArray(S.ui&&S.ui.dashOrder)?[...new Set(S.ui.dashOrder.filter(id=>DASH_CARD_IDS.includes(id)))]:[];const order=[...saved,...DASH_CARD_IDS.filter(id=>!saved.includes(id))];const duration=order.indexOf("duration"),overslept=order.indexOf("overslept"),lateSleep=order.indexOf("lateSleep");if(duration>=0&&overslept>=0&&lateSleep>=0){order[duration]="overslept";order[overslept]="lateSleep";order[lateSleep]="duration"}return order}
