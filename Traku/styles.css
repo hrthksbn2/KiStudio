@@ -2138,6 +2138,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-color>#pk .pk-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-color>#pk .pk-actions .mb{min-width:0!important;padding:6px 4px!important}
-.theme-rename-subsetting{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:7px!important}
-.theme-rename-subsetting input{grid-column:1/-1!important;width:100%!important;box-sizing:border-box!important}
-.theme-rename-subsetting button{width:100%!important;min-width:0!important;justify-content:center!important}
+#ss #sb .theme-rename-subsetting{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:7px!important}
+#ss #sb .theme-rename-subsetting input{grid-column:1/-1!important;width:100%!important;box-sizing:border-box!important}
+#ss #sb .theme-rename-subsetting button{width:100%!important;min-width:0!important;justify-content:center!important}
