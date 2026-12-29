@@ -8,7 +8,8 @@ async function visibleMask(locator,asset){
  });
  expect(state.width).toBeGreaterThan(0);
  expect(state.height).toBeGreaterThan(0);
- expect(state.mask).toContain(asset+".svg?v=381");
+ const currentAsset=asset==="reset"?"reset2":asset;
+ expect(state.mask).toContain("/assets/icons/"+currentAsset+".svg");
 }
 
 test("New uploaded SVGs render visibly in Table and action controls",async({page})=>{
