@@ -2150,7 +2150,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{padding-left:15px!important}
 
 /* Tick Shape, Animation and Sound use the same action-row structure as every other subsetting. */
-#ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/tick.svg?v=409");mask-image:url("./assets/icons/tick.svg?v=409")}
+#ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=480)!important;mask-image:url("./assets/icons/animation.svg?v=480)!important}
 #ss #sb .setting-mini-sound .icon-sound{position:relative;background:none!important;-webkit-mask:none!important;mask:none!important}
 #ss #sb .setting-mini-sound .icon-sound::before{content:"♪";display:block;color:currentColor;font-family:system-ui,sans-serif;font-size:19px;line-height:18px;text-align:center}
 
@@ -2364,3 +2364,18 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   cursor:pointer!important;
 }
 .top .sound-toggle .traku-action-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
+
+
+/* Traku targeted alignment fixes v542. */
+.top .sound-toggle{margin-left:auto!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;padding:0!important}
+.top .sound-toggle .traku-action-icon{width:16px!important;height:16px!important;flex:0 0 16px!important}
+.setting-color-preview,.bubble-color-preview{display:block!important;box-sizing:border-box!important;width:12px!important;min-width:12px!important;max-width:12px!important;height:12px!important;min-height:12px!important;max-height:12px!important;aspect-ratio:1/1!important;flex:0 0 12px!important}
+#ss #sb .setting-mini-contrast{display:grid!important;grid-template-columns:20px minmax(0,1fr) repeat(5,26px)!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;padding-left:19px!important;box-sizing:border-box!important}
+#ss #sb .setting-mini-contrast>.setting-open{grid-column:1!important;display:grid!important;place-items:center!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:28px!important;margin:0 0 0 4px!important;padding:0!important}
+#ss #sb .setting-mini-contrast>.setting-mini-label{grid-column:2!important;min-width:0!important;padding-left:1px!important;white-space:nowrap!important;text-align:left!important}
+#ss #sb .setting-mini-contrast>.setting-copy{width:26px!important;min-width:26px!important;max-width:26px!important;height:28px!important;padding:3px!important}
+#ss #sb .setting-mini-contrast .icon-disenable{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;background-color:currentColor!important;-webkit-mask-image:url("./assets/icons/disenable.svg?v=480")!important;mask-image:url("./assets/icons/disenable.svg?v=480")!important}
+#ss #sb .setting-mini-animation .icon-animation,#ss #sb .setting-mini-sound .icon-sound{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;background-color:currentColor!important}
+#ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=480")!important;mask-image:url("./assets/icons/animation.svg?v=480")!important}
+#ss #sb .setting-mini-sound .icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=480")!important;mask-image:url("./assets/icons/sound.svg?v=480")!important}
+@media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:20px minmax(0,1fr) repeat(5,22px)!important;gap:9px!important}#ss #sb .setting-mini-contrast>.setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
