@@ -1546,20 +1546,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 }
 
 
-/* Saved Themes: keep every selected theme subsetting action on one horizontal row. */
-#ss #sb .theme-row .theme-actions{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:center!important;justify-content:flex-start!important;gap:16px!important;
- width:auto!important;min-width:0!important;min-height:32px!important;height:auto!important;
- margin:0!important;padding:4px 0 10px 23px!important;box-sizing:border-box!important;
-}
-#ss #sb .theme-row .theme-actions .theme-action-text{
- display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
- width:auto!important;min-width:22px!important;max-width:none!important;min-height:28px!important;
- margin:0!important;padding:2px 0!important;white-space:nowrap!important;
-}
-#ss #sb .theme-row .theme-actions .traku-action-icon{flex:0 0 16px!important;width:16px!important;height:16px!important}
-
 /* Existing category editor: rename icon and colour preview share the row; editor controls stack below. */
 #ss #sb .category-settings-heading{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:42px!important;padding:8px 0!important;box-sizing:border-box!important}
 #ss #sb .category-settings-heading>.element-label-text{flex:1 1 auto!important;min-width:0!important}
