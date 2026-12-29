@@ -450,7 +450,7 @@ test("Edit Habit subcategory saturation slider updates the selected subcategory"
   S.habits=[{id:"h1",n:"Read",cat:"catA",sub:null}];
   save();openSheet("h1");
  });
- await expect(page.locator("#sh")).toBeVisible();
+ await expect(page.locator("#sh .sheet")).toBeVisible();
  await page.locator('#sp [data-sa="1"]').click();
  const slider=page.locator("#ssl");
  await expect(slider).toBeVisible();
