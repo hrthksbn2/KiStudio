@@ -91,7 +91,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(itemSize-expectedSize)).toBeLessThan(.2);
  await expect(item).toHaveCSS("font-family",/IBM Plex Mono/);
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
- expect(itemColor).toMatch(/(?:rgba?\(255,\s*0,\s*0|color\(srgb 1 0 0)/g);
+ expect(itemColor).toBe("rgb(176, 0, 0)");
  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim())).toBe("#b00000");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow="r-sit";activeInlineSetting="sit:font";renderSet()});
  const selected=page.locator('#ss .font-preview[data-efc="sit:IBM Plex Mono"]');
