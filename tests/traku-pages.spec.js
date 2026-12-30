@@ -44,7 +44,7 @@ test("Journal, Calendar, Bottom Bar and Settings labels are concise",async({page
  await page.evaluate(()=>{setStack=["calendar"];renderSet()});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Fill In Color","Weekend Background","Weekdays Background","Weekday Letters","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Add Event Button","Fill In Color","Today Outline","Today Background","Weekday Letters","Weekdays Background","Weekend Background","Gregorian Date","Hijri Date","Day Ticks","Label","Gregorian Date","Hijri Date","Info"]);
  await page.evaluate(()=>{setStack=["ui","pages","home"];renderSet()});
  await expect(page.locator("#ss #sb .nr")).toContainText(["Header","Table","Bottom Bar"]);
  await page.locator('#ss #sb [data-go="home:bar"]').click();
@@ -339,7 +339,7 @@ test("Calendar Add Event saves recurring events and preserves events when a cust
  console.log("EVT 9b repeat selected");
  await page.locator("#eventSave").click();
  console.log("EVT 10 event saved");
- const familyTripEvent=page.locator("#cal .cevent-name").filter({hasText:"Family Trip"});
+ const familyTripEvent=page.locator("#cal .cevent-name-label").filter({hasText:"Family Trip"});
  await expect(familyTripEvent).toHaveCount(1);
  await expect(familyTripEvent).toContainText("Family Trip");
  await page.evaluate(()=>{cur=new Date(2027,1,1);renderCal()});
@@ -410,7 +410,7 @@ test("Calendar Event appearance controls remain separate from the Tag category p
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
   setStack=["ui","pages","calendar"];renderSet();
-  const full=["calendarWeekend","eventTitle","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
+  const full=["calendarWeekend","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
   return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go))})),tagNav:[...document.querySelectorAll("#ss #sb .nr")].some(b=>b.dataset.go==="calendar:tag")};
  });
  expect(result.full).toHaveLength(6);

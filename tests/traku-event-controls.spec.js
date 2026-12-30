@@ -32,14 +32,14 @@ test("Only user-created calendar events get settings, edit and delete controls",
  expect(editState).toEqual({date:"2027-01-02",repeat:"annually",category:"evBirthday"});
  await page.locator("#eventNameInput").fill("Updated event");
  await page.locator("#eventSave").click();
- await expect(page.locator('.cevent[data-event-row="user-event-1"] .cevent-name')).toContainText("Updated event");
+ await expect(page.locator('.cevent[data-event-row="user-event-1"] .cevent-name-label')).toContainText("Updated event");
  expect(await page.evaluate(()=>S.events.length)).toBe(1);
 
  await page.locator('.cevent[data-event-row="user-event-1"] [data-event-settings]').click();
  await page.locator('.cevent[data-event-row="user-event-1"] [data-event-edit]').click();
  await page.locator("#eventNameInput").fill("Discard this");
  await page.locator("#eventCancel").click();
- await expect(page.locator('.cevent[data-event-row="user-event-1"] .cevent-name')).toContainText("Updated event");
+ await expect(page.locator('.cevent[data-event-row="user-event-1"] .cevent-name-label')).toContainText("Updated event");
  expect(await page.evaluate(()=>S.events.length)).toBe(1);
 
  await page.locator('.cevent[data-event-row="user-event-1"] [data-event-settings]').click();
