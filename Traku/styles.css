@@ -103,12 +103,12 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .pkbar{position:relative;height:26px;border-radius:13px;margin-top:6px;touch-action:none;overflow:visible}.hue{background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}.pk-label{font-size:11px;font-weight:600;margin:10px 0 4px;opacity:.7}.pk-cc{display:flex;align-items:center;gap:8px;margin-top:12px;width:100%;min-width:0}.pk-cc input{flex:1 1 auto;width:100%;min-width:0;height:42px;border:1px solid var(--ink);border-radius:999px;background:none;padding:0 14px;letter-spacing:.04em}.pk-actions{display:flex;align-items:center;justify-content:flex-start;gap:clamp(8px,3vw,16px);width:100%;margin-top:8px}.pk-actions .mb{min-width:0;flex:0 1 auto}.pk-cc label{font-size:12px;font-weight:700}
 .knob{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #000;transform:translate(-50%,-50%);pointer-events:none}
 #rs{margin-top:0;width:100%}
-#sh .sheet,#catPrompt .sheet{background:var(--bg);color:var(--ink);border-color:var(--line)}
+#sh .sheet,#catPrompt .sheet{background:var(--bg);color:var(--ink)}
 #catPrompt #catPromptChoices{display:grid;grid-template-columns:1fr;gap:7px;max-height:38vh;overflow:auto;margin:10px 0}
 #catPrompt #catPromptChoices .nr{height:44px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 97%,var(--ink));text-align:left}
 #catPrompt #catPromptChoices .nr .dotc{margin-right:4px}
 #catPrompt .btn{border-radius:9px}
-.sheet{box-sizing:border-box;z-index:10;position:fixed;top:50vh;top:50dvh;left:0;right:0;bottom:0;width:100%;height:auto;max-width:480px;max-height:none;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:0;border-top:1.5px solid var(--ink);border-radius:24px 24px 0 0;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
+.sheet{box-sizing:border-box;z-index:10;position:fixed;top:50vh;top:50dvh;left:0;right:0;bottom:0;width:100%;height:auto;max-width:480px;max-height:none;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 28px rgba(0,0,0,.16);padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
 #ss .bk{background:rgba(0,0,0,.12)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{font-size:15px;font-weight:800;margin:0 0 14px}
