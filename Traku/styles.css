@@ -1324,7 +1324,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss .setting-section-title .setting-symbol-icon{width:17px;height:17px}
 #ss .element-label-text .icon-swipe{vertical-align:-2px}
 
-.global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
+.global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.global-symbol.icon-change{width:18px;height:18px;margin:0;-webkit-mask-image:url("./assets/icons/change.svg?v=1");mask-image:url("./assets/icons/change.svg?v=1")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
 
 
 /* Unselected confirmation and subsetting controls follow Default Item. */
