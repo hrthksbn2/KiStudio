@@ -76,11 +76,11 @@ test("Swipe Indicator uses standard Color, Font, Size and Opacity controls with 
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const hintRow=page.locator("#r-journalSwipe");
+ await hintRow.locator(".setting-layer-toggle").click();
  await expect(hintRow.locator(".setting-mini-color [data-sw='journalSwipe']")).toBeVisible();
  await expect(hintRow.locator(".setting-mini-font [data-inline-setting='journalSwipe:font']")).toBeVisible();
  await expect(hintRow.locator(".setting-mini-size [data-inline-setting='journalSwipe:size']")).toBeVisible();
  await expect(hintRow.locator(".setting-mini-opacity [data-inline-setting='journalSwipe:opacity']")).toBeVisible();
- await hintRow.locator(".setting-layer-toggle").click();
  await hintRow.locator('[data-sw="journalSwipe"]').click();
  await hintRow.locator("#pkCC").fill("#E63946");
  await hintRow.locator("#pkCC").dispatchEvent("change");
@@ -96,14 +96,14 @@ test("Swipe Indicator uses standard Color, Font, Size and Opacity controls with 
  await hintRow.locator('[data-efc="journalSwipe:IBM Plex Mono"]').click();
  await expect.poll(()=>page.evaluate(()=>S.ui.fonts.journalSwipe)).toBe("IBM Plex Mono");
  await hintRow.locator('[data-inline-setting="journalSwipe:size"]').click();
- await hintRow.locator('[data-z="journalSwipe"]').fill("15");
+ await hintRow.locator('[data-z="journalSwipe"]').evaluate(el=>{el.value="15";el.dispatchEvent(new Event("input",{bubbles:true}))});
  await expect.poll(()=>page.evaluate(()=>S.ui.sz.journalSwipe)).toBe(15);
  await hintRow.locator('[data-inline-setting="journalSwipe:opacity"]').click();
- await hintRow.locator('[data-opacity="journalSwipe"]').fill("35");
+ await hintRow.locator('[data-opacity="journalSwipe"]').evaluate(el=>{el.value="35";el.dispatchEvent(new Event("input",{bubbles:true}))});
  await expect.poll(()=>page.evaluate(()=>S.ui.opacity.journalSwipe)).toBe(35);
  await page.evaluate(()=>{applyUI();openJournal(key(new Date()),false)});
  const label=page.locator("#journalSwipeHint .jswipe-label").first();
- await expect(label).toHaveCSS("font-family",/IBM Plex Mono/);
+ await expect.poll(()=>label.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("IBM Plex Mono");
  await expect(label).toHaveCSS("font-size","15px");
  const colors=await page.evaluate(()=>{
   const hint=document.querySelector("#journalSwipeHint"),label=hint.querySelector(".jswipe-label"),symbol=hint.querySelector(".jswipe-symbol");
