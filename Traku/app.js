@@ -156,6 +156,14 @@ function requestJournalClose(destination=null){journalPendingDestination=destina
 const EL=[["bg","--bg"],["app","--c-app",13,7,40],["yr","--c-yr",15,7,40],["mo","--c-mo",20,7,40],["ar","--c-ar",16,7,40],["nm","--c-nm",11,7,40],["dt","--c-dt",11,7,40],["wd","--c-wd",11,7,40],["ln","--gl"],["tk","--c-tk",26,6,26],["td","--c-td"],["ad","--c-ad"],["st","--c-st"],["bar","--c-bar"],["hd","--c-hd"],["we","--c-we"],["cn","--c-cn",11,7,40],["tw","--c-tw",11,7,40],["ts","--c-ts",11,7,40],["wb","--c-wb",2,1,6],["wk","--c-wk",11,7,40],["rl","--c-rl",11,7,40],["dcb","--c-dcb"],["dcl","--c-dcl",9,7,40],["dcv","--c-dcv",24,7,40],["dcs","--c-dcs",11,7,40],["dhd","--c-dhd",11,7,40],["dch","--c-dch"],["dclb","--c-dclb"],["dhr","--c-dhr",12,7,40],["dhp","--c-dhp",12,7,17],["kwd","--c-kwd",10,7,40],["kdn","--c-kdn",12,7,40],["hijriDate","--c-hijriDate",9,7,40],["kct","--c-kct",9,7,40],["kfl","--c-kfl"],["kbs","--c-kbs"],["ktd","--c-ktd"],["calendarWeekend","--c-calendarWeekend",12,7,40],["calendarWeekdays","--c-calendarWeekdays"],["jhead","--c-jhead",14,7,40],["jdate","--c-jdate",20,7,40],["jtime","--c-jtime",13,7,40],["jtext","--c-jtext",17,7,40],["jline","--c-jline"],["jcardbg","--c-jcardbg"],["jcardborder","--c-jcardborder"],["jcl","--c-jcl",11,7,40],["jcv","--c-jcv",16,7,40],["journalSwipe","--c-journalSwipe",11,7,17],["jblank","--c-jblank"],["jwritten","--c-jwritten"],["hcb","--c-hcb"],["hcf","--c-hcf",13,7,40],["di","--c-di",11,7,40],["sbg","--c-sbg"],["shd","--c-shd",14,7,40],["sit","--c-sit",14,7,40],["selectedItem","--c-selectedItem",11,7,40],["stx","--c-stx",13,7,40],["sbt","--c-sbt",12,7,40],["sln","--c-sln"],["symbolGeneral","--c-symbolGeneral",14,7,40],["tableSymbols","--c-tableSymbols",17,7,40],["timePicker","--c-timePicker",16,7,40],["twd","--c-twd",11,7,40],["tdd","--c-tdd",11,7,40],["eventLabel","--c-eventLabel",12,7,40],["eventGregorianDate","--c-eventGregorianDate",11,7,40],["eventHijriDate","--c-eventHijriDate",10,7,40],["eventInfo","--c-eventInfo",10,7,40],["eventAddButton","--c-eventAddButton",32,24,48],["evBirthday","--c-evBirthday",12,7,40],["evAnniversary","--c-evAnniversary",12,7,40],["evPublicHoliday","--c-evPublicHoliday",12,7,40],["evIslamicEvent","--c-evIslamicEvent",12,7,40],["evReligiousFestival","--c-evReligiousFestival",12,7,40],["evCulturalFestival","--c-evCulturalFestival",12,7,40],["evNationalDay","--c-evNationalDay",12,7,40],["evInternationalDay","--c-evInternationalDay",12,7,40],["evAwarenessDay","--c-evAwarenessDay",12,7,40],["evFamilyAppreciation","--c-evFamilyAppreciation",12,7,40],["jtoday","--c-jtoday",20,7,40],["actionSymbol","--c-actionSymbol",20,8,40],["actionDark","--c-actionDark"],["actionLight","--c-actionLight"]];
 const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square","TT Octosquares Trial Bold","Symtext","Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
 const DEFAULT_FONT="Symtext";
+const PRESERVED_FONTS=new Set(["Symtext","Digital Play St"]);
+function normalizeFontPreferences(ui){
+ if(!isRecord(ui))return false;
+ let changed=false;
+ if(isRecord(ui.fonts))for(const [key,font] of Object.entries(ui.fonts))if(!PRESERVED_FONTS.has(font)){ui.fonts[key]=DEFAULT_FONT;changed=true;}
+ if(ui.font&&!PRESERVED_FONTS.has(ui.font)){ui.font=DEFAULT_FONT;changed=true;}
+ return changed;
+}
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
 const FONT_GLYPHS="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -250,6 +258,7 @@ function applyUI(){
  const u=S.ui||(S.ui={}),r=document.documentElement.style;
  const appName=document.querySelector(".app");if(appName)appName.hidden=u.appEnabled===false;
  if(!isRecord(u.col))u.col={};if(!isRecord(u.sz))u.sz={};if(!isRecord(u.opacity))u.opacity={};if(!isRecord(u.fonts))u.fonts={};
+  if(normalizeFontPreferences(u))save();
   /* Preserve saved Swipe Indicator preferences from the former jhint key. */
   for(const group of ["col","sz","opacity","fonts"]){if(u[group].journalSwipe==null&&u[group].jhint!=null)u[group].journalSwipe=u[group].jhint;delete u[group].jhint;}if(u.sz.actionSymbol==null&&u.sz.symbol!=null)u.sz.actionSymbol=u.sz.symbol;
   /* Legacy Settings Labels now share the Item Names controls. */
@@ -258,7 +267,7 @@ function applyUI(){
   for(const group of ["col","sz","opacity","fonts"])delete u[group].stx;
   for(const group of ["col","sz","fonts","opacity"])if(u[group].rl==null&&u[group].di!=null)u[group].rl=u[group].di;
   for(const group of ["col","sz","opacity","fonts"]){if(u[group].eventGregorianDate==null&&u[group].eventDate!=null)u[group].eventGregorianDate=u[group].eventDate;if(u[group].eventLabel==null&&u[group].eventName!=null)u[group].eventLabel=u[group].eventName;}
- if(u.font&&!FONTS.includes(u.font))u.font=DEFAULT_FONT;
+ if(u.font&&!PRESERVED_FONTS.has(u.font))u.font=DEFAULT_FONT;
  if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=pickerBaseColor(k);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  
@@ -512,7 +521,7 @@ function rowHTML(k){
 
  return h+"</div>"}
 
- function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");return Array.isArray(v)?v.filter(t=>t&&t.id!=="__original__"):[]}catch(e){return[]}}
+ function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");if(!Array.isArray(v))return[];let changed=false;for(const theme of v){if(theme&&theme.snapshot&&isRecord(theme.snapshot.ui)&&normalizeFontPreferences(theme.snapshot.ui))changed=true;}if(changed)localStorage.setItem(THEME_LS,JSON.stringify(v));return v.filter(t=>t&&t.id!=="__original__")}catch(e){return[]}}
  function writeThemes(v){localStorage.setItem(THEME_LS,JSON.stringify(v))}
  function themeSnapshot(){return{ui:JSON.parse(JSON.stringify(S.ui||{})),categoryColors:(S.cats||[]).map(c=>({id:c.id,col:c.col,subs:(c.subs||[]).map(x=>({id:x.id,s:x.s}))}))}}
  /* Original Theme is the immutable baseline for the current built-in UI/UX. */
