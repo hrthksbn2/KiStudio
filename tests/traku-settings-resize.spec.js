@@ -146,17 +146,17 @@ test("Settings navigation arrows appear before item names",async({page})=>{
  const popupArrow=await popup.locator(".element-label-arrow").evaluate(el=>getComputedStyle(el).display);
  expect(popupArrow).toBe("flex");
 });
-test("Selected options across Settings use Item Names color and leading marker",async({page})=>{
+test("Selected Language and Tick options expose their active styling",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
-  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.sit="#ff0000";applyUI();
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.sit="#ff0000";S.ui.col.selectedItem="#00ff00";applyUI();
   setStack=["system:lang"];renderSet();document.querySelector("#ss").hidden=false;
  });
- const language=page.locator('#ss #sb .nr[aria-pressed="true"]');
+ const language=page.locator('#ss #sb .language-option.is-active .language-choice[aria-pressed="true"]');
  await expect(language).toHaveCount(1);
- const langStyle=await language.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el.querySelector("span")).color,expected:getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim()}));
+ const langStyle=await language.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el).color,expected:getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem").trim()}));
  expect(langStyle.marker).toBe('">"');
- expect(langStyle.color).toBe("rgb(255, 0, 0)");
+ expect(langStyle.color).toBe("rgb(0, 255, 0)");
  await page.evaluate(()=>{setStack=["tick:shape"];renderSet()});
  const shape=page.locator('#ss #sb .fs button[aria-pressed="true"]');
  await expect(shape).toHaveCount(1);
