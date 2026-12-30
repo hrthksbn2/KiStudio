@@ -286,7 +286,6 @@ function applyUI(){
  };
  r.setProperty("--c-shd",settingsContrastColor("shd"));
  r.setProperty("--c-sit",settingsContrastColor("sit"));
- r.setProperty("--c-sbt",settingsContrastColor("sbt"));
  
  syncJournalCardBorderColor();
  for(const category of (S.eventCategories||[])){const k="evc_"+category.id;if(!u.col[k])r.setProperty("--c-"+k,category.color)}
