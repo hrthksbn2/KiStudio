@@ -369,7 +369,6 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .cd.fu{opacity:1}
 .cd b{position:absolute;top:6px;right:7px;font-size:var(--s-kdn,12px);font-weight:500;color:var(--c-kdn)}
 .cd-hijri{position:absolute;left:7px;top:6px;font-size:var(--s-hijriDate,9px);font-weight:500;line-height:1;color:var(--c-hijriDate,var(--c-kwd))}.cd-event-tag{position:absolute;left:6px;bottom:7px;width:5px;height:5px;background:var(--event-tag-color,var(--ac));image-rendering:pixelated}.cd-event-tag+.cd-event-tag{left:14px}.cd-event-tag:nth-of-type(n+3){display:none}
-.cevent-pixel{background:var(--event-tag-color,var(--ac))}
 .cd small{position:absolute;right:6px;bottom:5px;font-size:var(--s-kct,9px);color:var(--c-kct)}
 .cevents{padding:18px 0 10px}
 .cevents-title{margin:0 0 10px}
@@ -1254,7 +1253,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .traku-action-icon[data-icon="overwrite"]{mask-image:url("./assets/icons/overwrite.svg?v=375");-webkit-mask-image:url("./assets/icons/overwrite.svg?v=375")}
 .traku-action-icon[data-icon="undo"]{mask-image:url("./assets/icons/undo.svg?v=375");-webkit-mask-image:url("./assets/icons/undo.svg?v=375")}
 .traku-action-icon[data-icon="redo"]{mask-image:url("./assets/icons/redo.svg?v=375");-webkit-mask-image:url("./assets/icons/redo.svg?v=375")}
-.traku-action-icon[data-icon="reset"]{mask-image:url("./assets/icons/reset.svg?v=381");-webkit-mask-image:url("./assets/icons/reset.svg?v=381")}
+
 .traku-action-icon[data-icon="color"]{mask-image:url("./assets/icons/color.svg?v=381");-webkit-mask-image:url("./assets/icons/color.svg?v=381")}
 
 .traku-action-icon[data-icon="yes"]{mask-image:url("./assets/icons/yes.svg?v=376");-webkit-mask-image:url("./assets/icons/yes.svg?v=376")}
@@ -2137,15 +2136,12 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-plain{padding-left:15px!important}
 
 /* Tick Shape, Animation and Sound use the same action-row structure as every other subsetting. */
-#ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=480")!important;mask-image:url("./assets/icons/animation.svg?v=480")!important}
 #ss #sb .setting-mini-sound .icon-sound{position:relative;background:none!important;-webkit-mask:none!important;mask:none!important}
-#ss #sb .setting-mini-sound .icon-sound::before{content:"♪";display:block;color:currentColor;font-family:system-ui,sans-serif;font-size:19px;line-height:18px;text-align:center}
 
 /* Align the subsetting symbol column with the 23px visual inset. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini{padding-left:19px!important}
 
 /* The button's base inset is 4px; compensate so its left edge sits at 23px. */
-#ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:-4px!important}
 
 /* Place each subsetting icon at the required 23px inset: 19px row padding + 4px button offset. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open{margin-left:4px!important}
