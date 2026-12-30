@@ -1229,6 +1229,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 .traku-action-icon[data-icon="copy"]{mask-image:url("./assets/icons/copy.svg?v=375");-webkit-mask-image:url("./assets/icons/copy.svg?v=375")}
 .traku-action-icon[data-icon="paste"]{mask-image:url("./assets/icons/paste.svg?v=375");-webkit-mask-image:url("./assets/icons/paste.svg?v=375")}
 .traku-action-icon[data-icon="save"]{mask-image:url("./assets/icons/save.svg?v=375");-webkit-mask-image:url("./assets/icons/save.svg?v=375")}
+.traku-action-icon[data-icon="apply"]{mask-image:url("./assets/icons/apply.svg?v=493");-webkit-mask-image:url("./assets/icons/apply.svg?v=493")}
 .traku-action-icon[data-icon="cancel"]{mask-image:url("./assets/icons/cancel.svg?v=375");-webkit-mask-image:url("./assets/icons/cancel.svg?v=375")}
 .traku-action-icon[data-icon="delete"]{mask-image:url("./assets/icons/delete.svg?v=375");-webkit-mask-image:url("./assets/icons/delete.svg?v=375")}
 .traku-action-icon[data-icon="rename"]{mask-image:url("./assets/icons/rename.svg?v=375");-webkit-mask-image:url("./assets/icons/rename.svg?v=375")}
@@ -2377,8 +2378,8 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   line-height:1.35;text-align:left;cursor:pointer;
 }
 #ss #sb .language-choice::before{
-  content:"•";position:absolute;left:0;top:50%;transform:translateY(-50%);
-  color:var(--c-sbt,var(--ink));font-family:inherit;font-size:14px;line-height:1;
+  content:">";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  color:var(--c-sbt,var(--ink));font-family:inherit;font-size:12px;line-height:1;
 }
 #ss #sb .language-option.is-active .language-choice{
   color:var(--c-selectedItem,var(--ink))!important;
@@ -2404,3 +2405,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Reset to Default is a direct action row, not a navigation item. */
 #ss #sb #rs::after{content:none!important;display:none!important}
+
+/* Language actions use the supplied Apply and Cancel SVG assets. */
+#ss #sb .language-actions .traku-action-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
