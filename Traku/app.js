@@ -275,7 +275,7 @@ function applyUI(){
  const settingsOpacity=u.opacity.sbg==null?100:Math.max(0,Math.min(100,Number(u.opacity.sbg)));
  const baseBg=/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff";
  const settingsBgEffective=settingsOpacity>=100?settingsBg:"#"+[16,8,0].map(shift=>Math.round(((parseInt(settingsBg.slice(1),16)>>shift)&255)*settingsOpacity/100+((parseInt(baseBg.slice(1),16)>>shift)&255)*(1-settingsOpacity/100)).toString(16).padStart(2,"0")).join("");
- if(u.col.tableSymbols){if(!u.col.jblank)u.col.jblank=u.col.tableSymbols;if(!u.col.jwritten)u.col.jwritten=u.col.tableSymbols;}
+ if(u.col.tableSymbols){if(!u.col.jblank)u.col.jblank=u.col.tableSymbols;if(!u.col.jwritten)u.col.jwritten=u.col.tableSymbols;delete u.col.tableSymbols;}
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=pickerBaseColor(k);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  /* Keep Settings labels readable even if saved text color/opacity matches the sheet background. */
  const settingsContrastColor=(key)=>{
