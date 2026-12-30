@@ -72,10 +72,14 @@ test("Tick Sound offers only the three selected sounds and saves the active choi
 });
 
 
-test("Swipe Indicator color applies after opening Journal and supports Copy/Paste",async({page})=>{
+test("Swipe Indicator uses standard Color, Font, Size and Opacity controls with working copy/paste",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const hintRow=page.locator("#r-journalSwipe");
+ await expect(hintRow.locator(".setting-mini-color [data-sw='journalSwipe']")).toBeVisible();
+ await expect(hintRow.locator(".setting-mini-font [data-inline-setting='journalSwipe:font']")).toBeVisible();
+ await expect(hintRow.locator(".setting-mini-size [data-inline-setting='journalSwipe:size']")).toBeVisible();
+ await expect(hintRow.locator(".setting-mini-opacity [data-inline-setting='journalSwipe:opacity']")).toBeVisible();
  await hintRow.locator(".setting-layer-toggle").click();
  await hintRow.locator('[data-sw="journalSwipe"]').click();
  await hintRow.locator("#pkCC").fill("#E63946");
@@ -86,9 +90,27 @@ test("Swipe Indicator color applies after opening Journal and supports Copy/Past
  await borderRow.locator(".setting-layer-toggle").click();
  await borderRow.locator('[data-ps="jcardborder"]').click();
  await expect.poll(()=>page.evaluate(()=>S.ui.col.jcardborder)).toBe("#e63946");
- await page.evaluate(()=>{S.ui.opacity.journalSwipe=35;applyUI();openJournal(key(new Date()),false)});
- const hint=page.locator("#journalSwipeHint");
- const colorStyle=await hint.evaluate(el=>({value:el.style.getPropertyValue("color"),priority:el.style.getPropertyPriority("color")}));
- expect(colorStyle.priority).toBe("important");
- expect(colorStyle.value).toContain("color-mix");
+ await borderRow.locator(".setting-layer-toggle").click();
+ await hintRow.locator(".setting-layer-toggle").click();
+ await hintRow.locator('[data-inline-setting="journalSwipe:font"]').click();
+ await hintRow.locator('[data-efc="journalSwipe:IBM Plex Mono"]').click();
+ await expect.poll(()=>page.evaluate(()=>S.ui.fonts.journalSwipe)).toBe("IBM Plex Mono");
+ await hintRow.locator('[data-inline-setting="journalSwipe:size"]').click();
+ await hintRow.locator('[data-z="journalSwipe"]').fill("15");
+ await expect.poll(()=>page.evaluate(()=>S.ui.sz.journalSwipe)).toBe(15);
+ await hintRow.locator('[data-inline-setting="journalSwipe:opacity"]').click();
+ await hintRow.locator('[data-opacity="journalSwipe"]').fill("35");
+ await expect.poll(()=>page.evaluate(()=>S.ui.opacity.journalSwipe)).toBe(35);
+ await page.evaluate(()=>{applyUI();openJournal(key(new Date()),false)});
+ const label=page.locator("#journalSwipeHint .jswipe-label").first();
+ await expect(label).toHaveCSS("font-family",/IBM Plex Mono/);
+ await expect(label).toHaveCSS("font-size","15px");
+ const colors=await page.evaluate(()=>{
+  const hint=document.querySelector("#journalSwipeHint"),label=hint.querySelector(".jswipe-label"),symbol=hint.querySelector(".jswipe-symbol");
+  return {inline:hint.style.getPropertyValue("color"),label:getComputedStyle(label).color,symbol:getComputedStyle(symbol).backgroundColor,token:getComputedStyle(document.documentElement).getPropertyValue("--c-journalSwipe").trim()};
+ });
+ expect(colors.inline).toBe("");
+ expect(colors.token).toContain("color-mix");
+ expect(colors.label).not.toBe("rgb(230, 57, 70)");
+ expect(colors.symbol).toBe(colors.label);
 });
