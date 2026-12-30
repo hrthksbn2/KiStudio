@@ -70,7 +70,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  await page.evaluate(()=>{
   S.ui=S.ui||{};
   S.ui.sz=S.ui.sz||{};S.ui.col=S.ui.col||{};S.ui.opacity=S.ui.opacity||{};S.ui.fonts=S.ui.fonts||{};
-  S.ui.sz.sit=23;S.ui.col.sit="#ff0000";S.ui.opacity.sit=100;S.ui.fonts.sit="IBM Plex Mono";
+  S.ui.sz.sit=23;S.ui.col.sit="#b00000";S.ui.opacity.sit=100;S.ui.fonts.sit="IBM Plex Mono";
   applyUI();
   setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false;
  });
@@ -83,7 +83,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(navSize-expectedSize)).toBeLessThan(.2);
  await expect(nav).toHaveCSS("font-family",/IBM Plex Mono/);
  const navColor=await nav.evaluate(el=>getComputedStyle(el).color);
- expect(navColor).toMatch(/(?:rgba?\(255,\s*0,\s*0|color\(srgb 1 0 0)/g);
+ expect(navColor).toBe("rgb(176, 0, 0)");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet()});
  const item=page.locator("#ss .setting-name .element-label-text").first();
  await expect(item).toBeVisible();
@@ -92,7 +92,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  await expect(item).toHaveCSS("font-family",/IBM Plex Mono/);
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
  expect(itemColor).toMatch(/(?:rgba?\(255,\s*0,\s*0|color\(srgb 1 0 0)/g);
- expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim())).toBe("#ff0000");
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim())).toBe("#b00000");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow="r-sit";activeInlineSetting="sit:font";renderSet()});
  const selected=page.locator('#ss .font-preview[data-efc="sit:IBM Plex Mono"]');
  await expect(selected).toHaveAttribute("aria-pressed","true");
@@ -149,7 +149,7 @@ test("Settings navigation arrows appear before item names",async({page})=>{
 test("Selected Language and Tick options expose their active styling",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
-  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.sit="#ff0000";S.ui.col.selectedItem="#00ff00";applyUI();
+  S.ui=S.ui||{};S.ui.col=S.ui.col||{};S.ui.col.sit="#b00000";S.ui.col.selectedItem="#00ff00";applyUI();
   setStack=["system:lang"];renderSet();document.querySelector("#ss").hidden=false;
  });
  const language=page.locator('#ss #sb .language-option.is-active .language-choice[aria-pressed="true"]');
@@ -162,7 +162,7 @@ test("Selected Language and Tick options expose their active styling",async({pag
  await expect(shape).toHaveCount(1);
  const shapeStyle=await shape.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el).color}));
  expect(shapeStyle.marker).toBe('">"');
- expect(shapeStyle.color).toBe("rgb(255, 0, 0)");
+ expect(shapeStyle.color).toBe("rgb(176, 0, 0)");
 });
 
 test("Home Table settings are grouped and ordered as requested",async({page})=>{
