@@ -76,7 +76,6 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 #v tr.jr .jcell.written{color:var(--c-tableSymbols,var(--c-jwritten,var(--ac)))}
 #ss .setting-mini-color .setting-open{display:grid;place-items:center;min-width:34px}
 #ss .setting-mini-color .color-setting-icon{width:18px;height:18px}
-.category-subsetting-buttons [data-cat-action="color"]{display:inline-grid;place-items:center}
 .category-add-toggle .add2-inline-icon{margin-right:7px}
 .category-settings-name .add2-inline-icon{vertical-align:-3px}
 .event-add-icon{width:var(--s-actionSymbol,20px);height:var(--s-actionSymbol,20px);flex-basis:var(--s-actionSymbol,20px);color:var(--action-symbol-color,currentColor);opacity:var(--action-symbol-opacity,1)}
@@ -121,7 +120,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{font-size:15px;font-weight:800;margin:0 0 14px}
 tr.jr{height:36px!important}tr.jr>th,tr.jr>td{height:36px!important;min-height:36px!important;padding:0!important;vertical-align:middle;box-sizing:border-box}tr.jr>th.nm{width:120px;min-width:120px;max-width:120px}tr.jr>td{width:36px!important;min-width:36px!important;max-width:36px!important}tr.jr>th.nm .cl2{height:auto;line-height:1.15!important}tr.jr .jcell{display:grid;place-items:center;box-sizing:border-box;width:calc(36px - var(--ln));height:calc(36px - var(--ln));min-height:0;max-height:calc(36px - var(--ln));margin:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.jcell svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.jcell .table-journal-icon,.jcell .table-write-icon{width:var(--s-tableSymbols,17px);height:var(--s-tableSymbols,17px)}tr.jr .jcell.blank{color:var(--c-jblank,var(--ink))}tr.jr .jcell.written{color:var(--c-jwritten,var(--ac))}.jcell:disabled{opacity:.22;cursor:default}
-#dash,#cal,#journalPage{touch-action:pan-y}#journalPage{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;touch-action:pan-y;background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(78px + env(safe-area-inset-bottom,0px))}.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding-top:4px}.jactions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.jtop button{width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.jtop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.jmeta{padding:0;min-width:0;flex:1}.jmeta div{font-size:var(--s-jdate,20px);color:var(--c-jdate,var(--ink));font-weight:500;line-height:1.15}.jmeta .today-label{font-size:var(--s-jtoday,20px);color:var(--c-jtoday,var(--c-jdate,var(--ink)))}.jmeta small{display:block;color:var(--c-jtime,var(--mute));font-size:var(--s-jtime,13px);margin-top:3px}#journalPage[hidden]{display:none!important}#journalTitle,#journalText{pointer-events:auto;-webkit-user-select:text;user-select:text}#journalTitle{display:block;width:100%;height:44px;margin:4px 0 8px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;outline:0;background:transparent;color:var(--c-jhead,var(--ink));font-family:inherit;font-size:var(--s-jhead,20px);font-weight:600;line-height:1.2;letter-spacing:inherit}#journalTitle::placeholder{color:var(--mute);font-weight:400}#journalText{flex:1;min-height:0;width:100%;resize:none;border:0;outline:0;background-color:transparent!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) 1.65em)!important;background-size:100% 1.65em!important;background-position:0 0!important;background-repeat:repeat!important;background-attachment:scroll!important;color:var(--c-jtext,var(--ink));font-family:inherit;font-size:var(--s-jtext,17px);font-weight:400;line-height:1.65;letter-spacing:inherit;padding:0 0 20px}#journalText:focus-visible{outline:0}#journalText::placeholder{color:var(--mute)}.jsummary{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:1px solid var(--c-jcardborder,var(--line));border-radius:14px;padding:12px 14px;margin-top:8px;background:var(--c-jcardbg,transparent);text-align:center}.jsummary>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.jsummary small{font-size:var(--s-jcl,11px);color:var(--c-jcl,var(--mute))}.jsummary b{font-size:var(--s-jcv,16px);font-weight:600;color:var(--c-jcv,var(--ink))}#journalPage #journalSwipeHint{display:block;text-align:center;color:var(--c-journalSwipe,var(--mute))!important;font-size:var(--s-journalSwipe,11px);letter-spacing:.02em;padding:10px 0 2px;white-space:nowrap}
+#dash,#cal,#journalPage{touch-action:pan-y}#journalPage{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;touch-action:pan-y;background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(78px + env(safe-area-inset-bottom,0px))}.jtop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding-top:4px}.jactions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.jtop button{width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.jtop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.jmeta{padding:0;min-width:0;flex:1}.jmeta div{font-size:var(--s-jdate,20px);color:var(--c-jdate,var(--ink));font-weight:500;line-height:1.15}.jmeta .today-label{font-size:var(--s-jtoday,20px);color:var(--c-jtoday,var(--c-jdate,var(--ink)))}.jmeta small{display:block;color:var(--c-jtime,var(--mute));font-size:var(--s-jtime,13px);margin-top:3px}#journalPage[hidden]{display:none!important}#journalTitle,#journalText{pointer-events:auto;-webkit-user-select:text;user-select:text}#journalTitle{display:block;width:100%;height:44px;margin:4px 0 8px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;outline:0;background:transparent;color:var(--c-jhead,var(--ink));font-family:inherit;font-size:var(--s-jhead,20px);font-weight:600;line-height:1.2;letter-spacing:inherit}#journalTitle::placeholder{color:var(--mute);font-weight:400}#journalText{flex:1;min-height:0;width:100%;resize:none;border:0;outline:0;background-color:transparent!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) calc(1.65em - 1px),var(--c-jline,rgba(128,128,128,.55)) 1.65em)!important;background-size:100% 1.65em!important;background-position:0 0!important;background-repeat:repeat!important;background-attachment:scroll!important;color:var(--c-jtext,var(--ink));font-family:inherit;font-size:var(--s-jtext,17px);font-weight:400;line-height:1.65;letter-spacing:inherit;padding:0 0 20px}#journalText:focus-visible{outline:0}#journalText::placeholder{color:var(--mute)}
 #in{width:100%;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 3%,transparent)}
 #er{font-weight:700;font-size:14px;margin:8px 0 0}
 .acts{display:grid;gap:10px;margin-top:16px}
@@ -846,14 +845,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Categories list and category color page. */
-#ss #sb .category-settings-row{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:12px!important;width:100%!important;min-width:0!important;min-height:52px!important;
- margin:0!important;padding:9px 4px!important;box-sizing:border-box!important;
- border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;
- border-radius:0!important;background:transparent!important;box-shadow:none!important;
- color:var(--c-sit,var(--ink))!important;text-align:left!important;cursor:pointer!important
-}
 #ss #sb .category-settings-name{
  display:flex!important;align-items:center!important;justify-content:flex-start!important;
  flex:1 1 auto!important;gap:9px!important;min-width:0!important;min-height:34px!important;
@@ -977,7 +968,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-action-confirm{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important;margin:4px 0 10px!important;padding:12px 4px!important;border-top:1px solid var(--c-sln,var(--line))!important;box-sizing:border-box!important}
 #ss #sb .theme-action-confirm>span,#ss #sb .theme-action-confirm>p{display:block!important;margin:0!important;text-align:center!important;color:var(--c-sit,var(--ink))!important;font-size:var(--s-sit,14px)!important;line-height:1.4!important}
 
-#ss #sb .category-settings-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;padding:0 4px!important}
 #ss #sb .category-settings-name{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:42px!important;padding:10px 0!important;gap:9px!important;border:0!important;background:transparent!important;text-align:left!important}
 #ss #sb .category-settings-name .element-label-arrow{display:inline-block!important;transition:transform .16s ease!important}
 #ss #sb .category-settings-row.is-expanded .category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
@@ -1004,7 +994,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-role-history{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px}
 #ss #sb .theme-role-history .mb{min-width:42px;padding:5px 4px;border:0;border-radius:0;background:transparent;color:var(--c-sbt,var(--ink));font:inherit;font-size:12px}
 #ss #sb .theme-role-history .mb:disabled{opacity:.3}
-#ss #sb .category-settings-row{border-bottom:1px solid var(--c-sln,var(--line))!important}
 
 
 /* Unified text-only subsettings and confirmation controls. */
@@ -1031,14 +1020,13 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-add-toggle{border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
 #ss #sb .theme-add-subsetting{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 4px 12px 28px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important}
 #ss #sb .theme-add-subsetting[hidden]{display:none!important}
-#ss #sb .category-settings-row,#ss #sb .category-add-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;background:transparent!important;box-shadow:none!important}
+#ss #sb .category-add-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;background:transparent!important;box-shadow:none!important}
 #ss #sb .category-settings-name{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;min-height:42px!important;margin:0!important;padding:9px 0!important;border:0!important;background:transparent!important;text-align:left!important}
 #ss #sb .category-settings-name .element-label-arrow{display:inline-block!important;flex:0 0 12px!important;width:12px!important;transition:transform .16s ease!important}
 #ss #sb .category-settings-row.is-expanded>.category-settings-name .element-label-arrow,
 #ss #sb .category-add-row:has(.category-inline-panel)>.category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
 #ss #sb .category-settings-name .element-label-text{flex:1 1 auto!important}
 #ss #sb .category-settings-preview{margin-left:auto!important}
-#ss #sb .category-subsetting-buttons{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:32px!important;padding:2px 0 8px 28px!important;box-sizing:border-box!important}
 #ss #sb .category-inline-panel{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:8px 0 12px 28px!important;border:0!important;background:transparent!important;box-sizing:border-box!important}
 #ss #sb .category-color-row .rh{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important}
 
@@ -1096,7 +1084,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-add-subsetting .theme-action-text,
 #ss #sb .category-subsetting-buttons .theme-action-text,
 #ss #sb .category-inline-panel .theme-action-text,
-#ss #sb .category-color-row .theme-action-text,
+#ss #sb .category-color-row .theme-action-text {
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -1124,7 +1112,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .setting-list-row.has-subsettings .setting-copy:focus,
 #ss #sb .setting-list-row.has-subsettings .setting-copy:focus-visible,
 #ss #sb .theme-action-text:focus,
-#ss #sb .theme-action-text:focus-visible,
+#ss #sb .theme-action-text:focus-visible {
   outline:0!important;
   box-shadow:none!important;
 }
@@ -1155,7 +1143,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 #ss #sb .category-color-row #pk {border:0!important;box-shadow:none!important}
 #ss #sb .theme-row,
-#ss #sb .category-settings-row,
 #ss #sb .category-add-row,
 #ss #sb .theme-add-row {
   border-top:0!important;
@@ -1205,7 +1192,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-action-confirm>p{
  flex:1 1 auto!important;min-width:0!important;margin:0!important;text-align:left!important;
 }
- display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;
+#ss #sb .theme-action-confirm>.confirm-actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;
  gap:10px!important;width:auto!important;margin-left:auto!important;
 }
 
@@ -1347,7 +1334,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-rename-subsetting .theme-action-text,
 #ss #sb .theme-add-subsetting .theme-action-text,
 #ss #sb .category-subsetting-buttons .theme-action-text,
-#ss #sb .category-inline-panel .theme-action-text,
+#ss #sb .category-inline-panel .theme-action-text {
  color:var(--c-sit,var(--ink))!important;
  -webkit-text-fill-color:var(--c-sit,var(--ink))!important;
 }
@@ -1357,7 +1344,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-rename-subsetting .theme-action-text.is-selected,
 #ss #sb .theme-add-subsetting .theme-action-text.is-selected,
 #ss #sb .category-subsetting-buttons .theme-action-text.is-selected,
-#ss #sb .category-inline-panel .theme-action-text.is-selected,
+#ss #sb .category-inline-panel .theme-action-text.is-selected {
  color:var(--c-selectedItem,var(--ink))!important;
  -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
 }
@@ -1367,7 +1354,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .theme-rename-subsetting .theme-action-text:active,
 #ss #sb .theme-add-subsetting .theme-action-text:active,
 #ss #sb .category-subsetting-buttons .theme-action-text:active,
-#ss #sb .category-inline-panel .theme-action-text:active,
+#ss #sb .category-inline-panel .theme-action-text:active {
  color:var(--c-selectedItem,var(--ink))!important;
  -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
 }
@@ -1410,15 +1397,10 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt .category-editor-actions .theme-action-text{min-width:28px}
 
 /* Settings > UI > Pages > Categories: one expanded Default Item, three equal subsettings. */
-#ss #sb .category-settings-row{width:100%;box-sizing:border-box;border-bottom:1px solid var(--line,rgba(128,128,128,.18))}
 #ss #sb .category-settings-heading{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 0;box-sizing:border-box}
 #ss #sb .category-default-item{flex:1 1 auto;min-width:0;min-height:30px;padding:5px 0;border:0;background:transparent;color:var(--c-sit,var(--ink));text-align:left}
-#ss #sb .category-settings-row.is-selected .category-default-item{color:var(--c-selectedItem,var(--ink));-webkit-text-fill-color:var(--c-selectedItem,var(--ink))}
 #ss #sb .category-settings-heading .category-settings-preview{margin-left:auto}
 #ss #sb .category-settings-heading>input{flex:1 1 auto;width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;background:var(--bg);color:var(--ink)}
-#ss #sb .category-subsetting-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:0;width:100%;padding:2px 0 10px;box-sizing:border-box}
-#ss #sb .category-subsetting-buttons>.theme-action-text{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:34px;margin:0;padding:5px 0;border:0;background:transparent}
-#ss #sb .category-subsetting-buttons .traku-action-icon{width:18px;height:18px}
 #ss #sb .category-editor{display:flex;flex-direction:column;gap:10px;width:100%;padding:8px 0 12px;box-sizing:border-box}
 #ss #sb .category-editor input{width:100%;min-width:0;min-height:38px;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:6px;background:var(--bg);color:var(--ink)}
 #ss #sb .category-editor .category-color-row{width:100%;min-width:0;padding:6px 0;box-sizing:border-box}
@@ -1430,8 +1412,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Category subsettings are deliberately a single equal-width horizontal row. */
-#ss #sb .category-subsetting-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column!important;align-items:stretch!important;justify-items:stretch!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:0!important;width:100%!important;min-width:0!important;min-height:36px!important;margin:0!important;padding:2px 0 10px!important;box-sizing:border-box!important}
-#ss #sb .category-subsetting-buttons>.theme-action-text{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:34px!important;height:auto!important;margin:0!important;padding:5px 0!important;box-sizing:border-box!important}
 
 
 
@@ -1440,14 +1420,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Final category layout: compact dividers, equal settings actions, selected-row Edit. */
-#ss #sb .category-settings-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;box-sizing:border-box!important;background:transparent!important;box-shadow:none!important}
 #ss #sb .category-settings-heading{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:42px!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 #ss #sb .category-settings-heading .category-settings-name,#ss #sb .category-settings-heading .category-default-item{display:flex!important;flex:1 1 auto!important;align-items:center!important;min-width:0!important;min-height:42px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;text-align:left!important;box-shadow:none!important}
 #ss #sb .category-settings-heading .category-settings-preview{margin:0 0 0 auto!important}
-#ss #sb .category-subsetting-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column!important;align-items:center!important;justify-items:stretch!important;gap:0!important;width:100%!important;min-width:0!important;min-height:34px!important;height:34px!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
-#ss #sb .category-subsetting-buttons>.theme-action-text{display:flex!important;flex:initial!important;align-items:center!important;justify-content:center!important;justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:34px!important;height:34px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;box-sizing:border-box!important}
-#ss #sb .category-subsetting-buttons>.theme-action-text .traku-action-icon{display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important}
-#ss #sb .category-subsetting-buttons [data-cat-action="color"]::before{content:none!important;display:none!important}
 
 /* Add Habit > Add Categories: one arrow, selected name, Edit at the far right. */
 #catPrompt #catPromptChoices{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important}
@@ -1469,31 +1444,9 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Categories-only repair: keep these rules scoped to Settings Categories and Add Habit > Category. */
-#ss #sb .category-settings-row{padding:0 4px!important;margin:0!important;gap:0!important}
 #ss #sb .category-settings-row+.category-settings-row,
 #ss #sb .category-settings-row+.category-add-row{margin-top:0!important}
 
-#ss #sb .category-settings-row.is-selected .category-default-item,
-#ss #sb .category-settings-row.is-selected .category-default-item .element-label-text{
- color:var(--c-selectedItem,var(--ink))!important;
- -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
-}
-#ss #sb .category-subsetting-buttons{
- display:grid!important;grid-template-columns:repeat(3,22px)!important;grid-auto-flow:column!important;
- align-items:center!important;justify-content:end!important;column-gap:20px!important;row-gap:0!important;width:100%!important;
- min-height:34px!important;height:34px!important;margin:0!important;
- padding:0 0 0 0!important;box-sizing:border-box!important;
-}
-#ss #sb .category-subsetting-buttons>.theme-action-text{
- display:inline-flex!important;flex:0 0 22px!important;align-items:center!important;
- justify-content:center!important;width:22px!important;min-width:22px!important;
- max-width:22px!important;height:30px!important;min-height:30px!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- outline:0!important;box-shadow:none!important;background:transparent!important;
-}
-#ss #sb .category-subsetting-buttons>.theme-action-text .traku-action-icon{
- display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;
-}
 
 
 /* Add Habit category: one arrow only; selected row reveals the Overwrite symbol at the far right. */
@@ -1661,177 +1614,51 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 /* Edit Habit: match the shared three-action and warning-confirmation layouts. */
 #sh .habit-delete-warning{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;margin:16px 0 0!important;padding:14px 0!important;border-top:1px solid var(--c-sln,var(--line))!important;border-bottom:0!important;box-sizing:border-box!important}
-#sh .habit-delete-warning>.reset-confirm-warning{display:block!important;width:100%!important;text-align:center!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;line-height:1.35!important}
+#sh .habit-delete-warning>.reset-confirm-warning{display:block!important;width:100%!important;text-align:center!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;line-height:1.35!important;font-weight:500!important}
 #sh .habit-delete-warning[hidden]{display:none!important}
 
 
-/* Journal swipe indicator: use its own setting size and reserve visible space below the summary card. */
-#journalPage .jsummary{flex:0 0 auto;margin-top:6px;padding:8px 12px;gap:8px}
-#journalPage .jsummary>div{gap:2px}
-#journalPage #journalSwipeHint{display:block;flex:0 0 auto;min-height:22px;box-sizing:border-box;margin:0;padding:6px 0 0;font-size:var(--s-jhint,11px)!important;line-height:1.2;white-space:nowrap;text-align:center}
-@media(max-height:700px){#journalPage .jsummary{margin-top:4px;padding:6px 10px}#journalPage #journalSwipeHint{min-height:20px;padding-top:4px}}
-
-
-/* Final layout and style corrections: keep Journal swipe hint visible and use Default Item styling for habit-delete confirmation. */
-#journalPage #journalSwipeHint{
- position:fixed!important;
- left:18px!important;
- right:18px!important;
- bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;
- z-index:20!important;
- display:flex!important;
- align-items:center!important;
- justify-content:center!important;
- min-height:26px!important;
- height:26px!important;
- margin:0!important;
- padding:0!important;
- box-sizing:border-box!important;
- color:var(--c-journalSwipe,var(--mute))!important;
- font-size:var(--s-jhint,11px)!important;
- line-height:1.2!important;
- text-align:center!important;
- white-space:nowrap!important;
- visibility:visible!important;
- opacity:1!important;
- pointer-events:none!important;
-}
+/* Journal: one source of truth for the current summary card and in-flow swipe indicator. */
 #journalPage .jsummary{
- flex:0 0 auto!important;
- min-height:42px!important;
- margin-top:4px!important;
- padding:5px 8px!important;
- gap:4px!important;
- box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
+ flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:64px!important;max-height:none!important;
+ margin-top:12px!important;padding:10px 14px!important;gap:10px!important;box-sizing:border-box!important;
+ border:1px solid var(--c-jcardborder,var(--line))!important;border-radius:14px!important;
+ background:var(--c-jcardbg,transparent)!important;text-align:center!important;
 }
-#journalPage .jsummary>div{gap:1px!important}
-#journalPage #journalText{padding-bottom:52px!important}
-#sh .habit-delete-warning>.reset-confirm-warning{
- color:var(--c-rl,var(--ink))!important;
- font-weight:500!important;
- line-height:1.35!important;
+#journalPage .jsummary>div{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;
+ gap:0!important;min-width:0!important;min-height:42px!important;
 }
- color:var(--c-rl,var(--ink))!important;
- -webkit-text-fill-color:var(--c-rl,var(--ink))!important;
- font-weight:500!important;
- line-height:1.3!important;
-}
-@media(max-height:700px){
- #journalPage .jsummary{min-height:38px!important;margin-top:2px!important;padding:3px 7px!important}
- #journalPage .jsummary>div{gap:0!important}
- #journalPage #journalSwipeHint{min-height:24px!important;height:24px!important}
-}
-
-/* Journal swipe indicator: use the uploaded SVG as a normal flex item below the summary card. */
+#journalPage .jsummary small{font-size:var(--s-jcl,11px)!important;color:var(--c-jcl,var(--mute))!important}
+#journalPage .jsummary b{font-size:var(--s-jcv,16px)!important;font-weight:600!important;color:var(--c-jcv,var(--ink))!important}
 #journalPage #journalSwipeHint{
- position:relative!important;
- inset:auto!important;
- z-index:1!important;
- display:flex!important;
- flex:0 0 30px!important;
- align-items:center!important;
- justify-content:center!important;
- width:100%!important;
- height:30px!important;
- min-height:30px!important;
- margin:4px 0 0!important;
- padding:0!important;
- overflow:visible!important;
- visibility:visible!important;
- opacity:1!important;
- pointer-events:none!important;
-}
-#journalPage #journalSwipeHint img{
- display:block!important;
- width:90px!important;
- height:27px!important;
- max-width:32vw!important;
- object-fit:contain!important;
-}
-#journalPage .jsummary{
- flex:0 0 auto!important;
- min-height:36px!important;
- margin-top:2px!important;
- padding:3px 7px!important;
- gap:2px!important;
-}
-#journalPage .jsummary>div{gap:0!important}
-#journalPage #journalText{padding-bottom:12px!important}
-@media(max-height:700px){
- #journalPage .jsummary{min-height:32px!important;margin-top:1px!important;padding:2px 6px!important}
- #journalPage #journalSwipeHint{flex-basis:26px!important;height:26px!important;min-height:26px!important;margin-top:2px!important}
- #journalPage #journalSwipeHint img{width:82px!important;height:25px!important}
-}
-
-
-/* Hidden organize confirmation bar must never leak into the normal Home bottom bar. */
-
-/* Journal day controls occupy three equal columns across the full row. */
-#journalPage #journalSwipeHint{
- display:grid!important;
- grid-template-columns:repeat(3,minmax(0,1fr))!important;
- align-items:center!important;
- justify-items:stretch!important;
- justify-content:stretch!important;
- gap:0!important;
- width:100%!important;
- height:24px!important;
- min-height:24px!important;
- flex:0 0 24px!important;
- margin:2px 0 0!important;
- padding:0!important;
- box-sizing:border-box!important;
- text-align:center!important;
- font-size:var(--s-jhint,11px)!important;
- line-height:1!important;
- white-space:nowrap!important;
+ position:relative!important;inset:auto!important;z-index:1!important;display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;justify-items:stretch!important;
+ justify-content:stretch!important;gap:0!important;width:100%!important;height:24px!important;min-height:24px!important;
+ flex:0 0 24px!important;margin:8px 0 0!important;padding:0!important;box-sizing:border-box!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:var(--c-journalSwipe,var(--mute))!important;font-family:inherit!important;font-size:var(--s-jhint,11px)!important;
+ letter-spacing:.02em!important;line-height:1!important;text-align:center!important;white-space:nowrap!important;
+ visibility:visible!important;opacity:1!important;pointer-events:none!important;
 }
 #journalPage #journalSwipeHint .jswipe-label{
- display:block!important;
- width:100%!important;
- min-width:0!important;
- text-align:center!important;
- font-size:inherit!important;
- font-weight:inherit!important;
- line-height:1!important;
+ display:block!important;width:100%!important;min-width:0!important;color:inherit!important;font:inherit!important;
+ line-height:1!important;text-align:center!important;
 }
-#journalPage #journalSwipeHint img{
- display:block!important;
- justify-self:center!important;
- align-self:center!important;
- width:3.33em!important;
- height:1em!important;
- max-width:100%!important;
- object-fit:contain!important;
+#journalPage #journalSwipeHint .jswipe-symbol{
+ display:block!important;justify-self:center!important;align-self:center!important;width:3.33em!important;height:1em!important;
+ max-width:100%!important;background-color:currentColor!important;
+ -webkit-mask-image:url("./assets/icons/swipe.svg?v=457");mask-image:url("./assets/icons/swipe.svg?v=457");
+ -webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+ -webkit-mask-size:contain!important;mask-size:contain!important;
 }
-
-
-/* Swipe Indicator is one colorable, font-scaled unit. Use the SVG as a mask so its color follows Settings > Journal > Swipe Indicator. */
-#journalPage #journalSwipeHint{color:var(--c-journalSwipe,var(--mute))!important;font-family:inherit!important;font-size:var(--s-jhint,11px)!important}
-#journalPage #journalSwipeHint .jswipe-symbol{display:block!important;justify-self:center!important;align-self:center!important;width:3.33em!important;height:1em!important;max-width:100%!important;background-color:currentColor!important;-webkit-mask-image:url("./assets/icons/swipe.svg?v=457");mask-image:url("./assets/icons/swipe.svg?v=457");-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-size:contain!important;mask-size:contain!important}
-#journalPage #journalSwipeHint img{display:none!important}
-
-
-/* Journal summary card: restore comfortable size and breathing room below the journal clock. */
-#journalPage .jsummary{flex:0 0 auto!important;min-height:58px!important;margin-top:12px!important;padding:10px 14px!important;gap:10px!important;box-sizing:border-box!important}
-#journalPage .jsummary>div{gap:4px!important;min-width:0!important}
-#journalPage #journalSwipeHint{margin-top:8px!important}
-@media(max-height:700px){#journalPage .jsummary{min-height:52px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{gap:3px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
-
-
-/* Journal summary card: distribute its two text lines evenly between equal top and bottom insets. */
-#journalPage .jsummary{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:stretch!important;min-height:64px!important;margin-top:12px!important;padding:10px 14px!important;gap:10px!important;box-sizing:border-box!important}
-#journalPage .jsummary>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;min-width:0!important;min-height:42px!important}
-
-@media(max-height:700px){#journalPage .jsummary{min-height:60px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}#journalPage .jsummary>div{min-height:42px!important}#journalPage #journalSwipeHint{margin-top:6px!important}}
-/* Final Journal summary sizing: override legacy fixed-height rules so both lines fit and retain equal insets. */
-#journalPage .jsummary{height:auto!important;min-height:64px!important;max-height:none!important;flex:0 0 auto!important;padding:10px 14px!important;box-sizing:border-box!important}
-#journalPage .jsummary>div{min-height:42px!important;justify-content:space-between!important}
-@media(max-height:700px){#journalPage .jsummary{height:auto!important;min-height:60px!important;max-height:none!important;flex:0 0 auto!important;padding:8px 12px!important}#journalPage .jsummary>div{min-height:42px!important}}
-
-
-
-
+#journalPage #journalText{padding-bottom:12px!important}
+@media(max-height:700px){
+ #journalPage .jsummary{min-height:60px!important;margin-top:8px!important;padding:8px 12px!important;gap:8px!important}
+ #journalPage .jsummary>div{min-height:42px!important}
+ #journalPage #journalSwipeHint{margin-top:6px!important}
+}
 /* Traku confirmation layout — fixed A / B / C positions across the full screen row. */
 .confirm-actions{
  display:grid!important;
@@ -1958,7 +1785,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Edit Habit delete confirmation: fixed three-column layout, independent of page reflow. */
 #sh .habit-delete-warning{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;margin:16px 0 0!important;padding:14px 0!important;border-top:1px solid var(--c-sln,var(--line))!important;box-sizing:border-box!important}
-#sh .habit-delete-warning>.reset-confirm-warning{display:block!important;width:100%!important;text-align:center!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;line-height:1.35!important}
+#sh .habit-delete-warning>.reset-confirm-warning{display:block!important;width:100%!important;text-align:center!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;line-height:1.35!important;font-weight:500!important}
 #sh .habit-delete-confirm-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:40px!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 #sh .habit-delete-confirm-actions>.confirm-slot-a{grid-column:1!important;grid-row:1!important}
 #sh .habit-delete-confirm-actions>.confirm-slot-b{grid-column:2!important;grid-row:1!important}
@@ -1980,8 +1807,34 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 
 /* Category subsettings: three compact, evenly spaced icon actions. */
-#ss #sb .category-subsetting-buttons{display:grid!important;grid-template-columns:repeat(3,22px)!important;align-items:center!important;justify-content:space-between!important;justify-items:center!important;gap:0!important;width:100%!important;min-width:0!important;min-height:32px!important;margin:0!important;padding:4px 0 8px 23px!important;box-sizing:border-box!important}
-#ss #sb .category-subsetting-buttons>.theme-action-text{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;-webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sit,13px)!important;font-weight:500!important;box-sizing:border-box!important}
+
+/* Settings > UI > Pages > Categories: authoritative row and three-action layout. */
+#ss #sb .category-settings-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
+ width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0 4px!important;
+ border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;box-sizing:border-box!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#ss #sb .category-settings-row.is-selected .category-default-item,
+#ss #sb .category-settings-row.is-selected .category-default-item .element-label-text{
+ color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
+#ss #sb .category-subsetting-buttons{
+ display:grid!important;grid-template-columns:repeat(3,22px)!important;grid-auto-flow:column!important;
+ align-items:center!important;justify-content:space-between!important;justify-items:center!important;gap:0!important;
+ width:100%!important;min-width:0!important;min-height:32px!important;height:32px!important;margin:0!important;
+ padding:4px 0 8px 23px!important;box-sizing:border-box!important;
+}
+#ss #sb .category-subsetting-buttons>.theme-action-text{
+ display:grid!important;place-items:center!important;width:22px!important;height:22px!important;min-width:22px!important;
+ min-height:22px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;
+ -webkit-text-fill-color:var(--c-sbt,var(--ink))!important;font:inherit!important;font-size:var(--s-sit,13px)!important;
+ font-weight:500!important;box-sizing:border-box!important;
+}
+#ss #sb .category-subsetting-buttons>.theme-action-text .traku-action-icon{
+ display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+}
 #ss #sb .category-subsetting-buttons>.theme-action-text::before{content:none!important;display:none!important}
 
 /* Saved Themes: one authoritative layout; four equal actions below each theme. */
