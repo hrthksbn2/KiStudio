@@ -270,6 +270,11 @@ function applyUI(){
   for(const group of ["col","sz","opacity","fonts"]){if(u[group].eventGregorianDate==null&&u[group].eventDate!=null)u[group].eventGregorianDate=u[group].eventDate;if(u[group].eventLabel==null&&u[group].eventName!=null)u[group].eventLabel=u[group].eventName;}
  
  if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
+ /* Settings text contrast follows the Settings sheet background, not the Home/Table background. */
+ const settingsBg=/^#[0-9a-f]{6}$/i.test(u.col.sbg||"")?u.col.sbg:(/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff");
+ const settingsOpacity=u.opacity.sbg==null?100:Math.max(0,Math.min(100,Number(u.opacity.sbg)));
+ const baseBg=/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff";
+ const settingsBgEffective=settingsOpacity>=100?settingsBg:"#"+[16,8,0].map(shift=>Math.round(((parseInt(settingsBg.slice(1),16)>>shift)&255)*settingsOpacity/100+((parseInt(baseBg.slice(1),16)>>shift)&255)*(1-settingsOpacity/100)).toString(16).padStart(2,"0")).join("");
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=pickerBaseColor(k);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  /* Keep Settings labels readable even if saved text color/opacity matches the sheet background. */
  const settingsContrastColor=(key)=>{
@@ -297,11 +302,6 @@ function applyUI(){
  
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--selected-item-ink",lum(u.col.selectedItem||"#111111")>.18?"#000":"#fff");r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
  if(u.col.bg){const dk=lum(u.col.bg)<=.18;r.setProperty("--ink",dk?"#ffffff":"#000000");r.setProperty("--mute",dk?"rgba(255,255,255,.6)":"rgba(0,0,0,.55)")}else{r.removeProperty("--ink");r.removeProperty("--mute")}
- /* Settings text contrast follows the Settings sheet background, not the Home/Table background. */
- const settingsBg=/^#[0-9a-f]{6}$/i.test(u.col.sbg||"")?u.col.sbg:(/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff");
- const settingsOpacity=u.opacity.sbg==null?100:Math.max(0,Math.min(100,Number(u.opacity.sbg)));
- const baseBg=/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff";
- const settingsBgEffective=settingsOpacity>=100?settingsBg:"#"+[16,8,0].map(shift=>Math.round(((parseInt(settingsBg.slice(1),16)>>shift)&255)*settingsOpacity/100+((parseInt(baseBg.slice(1),16)>>shift)&255)*(1-settingsOpacity/100)).toString(16).padStart(2,"0")).join("");
  r.setProperty("--settings-ink",lum(settingsBgEffective)>.18?"#000000":"#ffffff");
  u.col.ad?r.setProperty("--on-ad",lum(u.col.ad)>.18?"#000":"#fff"):r.removeProperty("--on-ad");
  /* Weekend Background now uses the standard color + opacity controls above. */
