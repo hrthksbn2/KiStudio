@@ -104,7 +104,6 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .knob{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #000;transform:translate(-50%,-50%);pointer-events:none}
 #rs{margin-top:0;width:100%}
 #sh .sheet,#catPrompt .sheet{background:var(--bg);color:var(--ink);border-color:var(--line)}
-#catPrompt .sheet{top:50vh;top:50dvh;bottom:auto;transform:translateY(-50%);border:1px solid var(--line);border-radius:14px;max-height:82vh}
 #catPrompt #catPromptChoices{display:grid;grid-template-columns:1fr;gap:7px;max-height:38vh;overflow:auto;margin:10px 0}
 #catPrompt #catPromptChoices .nr{height:44px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 97%,var(--ink));text-align:left}
 #catPrompt #catPromptChoices .nr .dotc{margin-right:4px}
@@ -114,8 +113,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 #sh #cp button[aria-pressed=true]{border-color:var(--ck);background:color-mix(in srgb,var(--ck) 14%,var(--bg))}
 #sh #cp button i{flex:0 0 11px;width:11px;height:11px;border-radius:4px;background:var(--ck);box-shadow:0 0 0 3px color-mix(in srgb,var(--ck) 17%,transparent)}
 #sh #cp button[data-nc]{justify-content:center;border-style:dashed;background:transparent;color:var(--ink)}
-.sheet{z-index:10;max-height:88vh;overflow:auto;position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--bg);color:var(--ink);border-top:1.5px solid var(--ink);border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
-#ss .sheet{top:50vh;top:50dvh;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.sheet{box-sizing:border-box;z-index:10;position:fixed;top:50vh;top:50dvh;left:0;right:0;bottom:0;width:100%;height:auto;max-width:480px;max-height:none;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:0;border-top:1.5px solid var(--ink);border-radius:24px 24px 0 0;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
 #ss .bk{background:rgba(0,0,0,.12)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{font-size:15px;font-weight:800;margin:0 0 14px}
@@ -140,7 +138,6 @@ th.nm button{font-weight:500}
 .add svg{stroke-width:2.2}
 .gear{stroke-width:1.5}
 .bar{border-top:var(--ln) solid var(--th)}
-.sheet{border-radius:0;border-top:1px solid var(--ink)}
 .sheet h2{font-weight:400;letter-spacing:-.02em}
 #in{border:1px solid var(--ink);border-radius:999px;padding:0 20px}
 .btn{height:48px;border:1px solid var(--ink);border-radius:999px;font-weight:500}
@@ -424,15 +421,7 @@ input::placeholder,textarea::placeholder{opacity:var(--placeholder-opacity,.6)!i
 }
 
 /* Time & Date Picker: mirror the Settings half-screen bottom sheet. */
-#tsh .sheet{
- top:50vh;top:50dvh;bottom:0;left:0;right:0;transform:none;
- width:100%;max-width:480px;height:auto;max-height:none;margin:0 auto;
- display:flex;flex-direction:column;
- overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
- padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));
- border-top:1.5px solid var(--ink);border-left:0;border-right:0;border-bottom:0;
- border-radius:24px 24px 0 0;animation:up .25s;
-}
+#tsh .sheet{display:flex;flex-direction:column;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px))}
 #tsh .ts-handle{width:34px;height:4px;border-radius:99px;background:var(--mute);opacity:.45;margin:0 auto 11px}
 #tsh .ts-heading{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;text-align:center;flex:0 0 auto}
  #tsh .ts-heading h2{width:100%;font-size:14px;line-height:1.15;font-weight:800;margin:0;text-align:center}
@@ -758,12 +747,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #catPrompt{position:fixed;inset:0;z-index:11}
 #catPrompt[hidden]{display:none!important}
 #catPrompt .bk{background:rgba(0,0,0,.12)}
-#catPrompt .category-chooser{
- top:50vh;top:50dvh;bottom:0;height:auto;max-height:none;max-width:480px;
- transform:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
- padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px))!important;
- border-radius:0;border-top:1px solid var(--ink)
-}
+#catPrompt .category-chooser{max-width:480px;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px))!important}
 #catPrompt .category-chooser h2{
  display:flex;align-items:center;min-height:44px;margin:0 0 18px!important;
  color:var(--c-shd,var(--ink))!important;font-size:var(--s-shd,16px)!important;
@@ -887,10 +871,10 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Calendar Add Event — Build 323 */
 .cevents-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.cevents-title-row .cevents-title{margin:0}.event-add-button{display:grid;place-items:center;flex:0 0 auto;width:var(--s-eventAddButton,32px);height:var(--s-eventAddButton,32px);padding:0;border:0;border-radius:7px;background:var(--c-eventAddButton,var(--ink));color:var(--bg);cursor:pointer}.event-add-button svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #eventSheet .event-name-row{display:flex;align-items:center;gap:10px;margin:0 0 18px;min-width:0}#eventNameInput{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--ink);font:inherit;font-size:14px}#eventNameInput::placeholder{color:var(--placeholder-color,var(--mute));opacity:var(--placeholder-opacity,.6)}.event-category-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}.event-category-button i{display:block;width:18px;height:18px;background:var(--event-category-color,#E6A23C)}
-#eventCategoryPrompt{position:fixed;inset:0;z-index:32}#eventCategoryPrompt .bk{position:absolute;inset:0;background:rgba(0,0,0,.42)}#eventCategoryPrompt .sheet{position:absolute;left:0;right:0;bottom:0;max-height:82dvh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--c-sbg,var(--bg));color:var(--ink)}#eventCategoryPrompt .sheet h2{margin:0 0 14px;text-align:center;font-size:14px}#eventCategoryChoices{display:flex;flex-direction:column;max-height:42dvh;overflow:auto}#eventCategoryChoices .nr{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 4px;border:0;border-bottom:1px solid var(--c-sln,var(--line));background:transparent;color:var(--ink);text-align:left}#eventCategoryChoices .nr[aria-pressed=true]{font-weight:800}#eventCategoryPrompt .category-chooser-actions{display:flex;justify-content:center;gap:clamp(16px,5vw,28px);margin-top:16px}#eventCategoryPrompt .category-chooser-actions .btn{flex:0 1 112px;min-width:0}.event-category-delete-choice[aria-pressed=true]{font-weight:800;color:var(--c-selectedItem,var(--ink))}.event-category-delete-choice[aria-pressed=true]::before{content:"✓";margin-right:8px}@media(max-width:360px){#eventSheet .event-date-grid{gap:8px;padding:12px 7px}#eventSheet .event-name-row{gap:7px}}
+#eventCategoryPrompt{position:fixed;inset:0;z-index:32}#eventCategoryPrompt .bk{position:absolute;inset:0;background:rgba(0,0,0,.42)}#eventCategoryPrompt .sheet{background:var(--c-sbg,var(--bg));color:var(--ink)}#eventCategoryPrompt .sheet h2{margin:0 0 14px;text-align:center;font-size:14px}#eventCategoryChoices{display:flex;flex-direction:column;max-height:42dvh;overflow:auto}#eventCategoryChoices .nr{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 4px;border:0;border-bottom:1px solid var(--c-sln,var(--line));background:transparent;color:var(--ink);text-align:left}#eventCategoryChoices .nr[aria-pressed=true]{font-weight:800}#eventCategoryPrompt .category-chooser-actions{display:flex;justify-content:center;gap:clamp(16px,5vw,28px);margin-top:16px}#eventCategoryPrompt .category-chooser-actions .btn{flex:0 1 112px;min-width:0}.event-category-delete-choice[aria-pressed=true]{font-weight:800;color:var(--c-selectedItem,var(--ink))}.event-category-delete-choice[aria-pressed=true]::before{content:"✓";margin-right:8px}@media(max-width:360px){#eventSheet .event-date-grid{gap:8px;padding:12px 7px}#eventSheet .event-name-row{gap:7px}}
 
 /* Event category chooser shares the established category-list controls. */
-#eventCategoryPrompt .category-chooser{top:50vh;top:50dvh;bottom:0;height:auto;max-height:none;max-width:480px;transform:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:0;border-top:1px solid var(--ink)}
+#eventCategoryPrompt .category-chooser{max-width:480px;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px))}
 #eventCategoryPrompt .category-add-toggle{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:0;height:auto;padding:11px 4px;margin:0;gap:9px;border:0;border-bottom:1px solid var(--c-sln,var(--line));border-radius:0;background:transparent;color:var(--c-sit,var(--ink));text-align:left;font:inherit;font-size:var(--s-sit,14px);cursor:pointer}
 #eventCategoryPrompt .category-add-toggle::before{content:">";display:grid;place-items:center;flex:0 0 12px;width:12px;height:12px;margin-right:9px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:12px;transition:transform .16s ease}
 #eventCategoryPrompt .category-add-toggle[aria-expanded=true]::before{transform:rotate(90deg)}#eventCategoryPrompt .category-add-toggle[aria-expanded=true] span{color:var(--c-selectedItem,var(--ink))!important;font-weight:800}
@@ -901,7 +885,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #eventCategoryPrompt .category-inline-action{display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:0 0 18px!important;width:18px!important;min-width:18px!important;height:22px!important;min-height:22px!important;margin:0!important;padding:0!important;border:1px solid var(--c-sln,var(--line))!important;border-radius:4px!important;background:transparent!important;color:var(--c-sbt,var(--ink))!important;font-family:"Symtext",sans-serif!important;font-size:9px!important;line-height:1!important;cursor:pointer!important}
 
 /* Add Event sheet mirrors the established Wake Up / Sleep picker. */
-#eventSheet{position:fixed;inset:0;z-index:24}#eventSheet .bk{z-index:0;background:rgba(0,0,0,.5)}#eventSheet .sheet{top:50vh;top:50dvh;bottom:0;left:0;right:0;transform:none;width:100%;max-width:480px;height:auto;max-height:none;margin:0 auto;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--ink);border-left:0;border-right:0;border-bottom:0;border-radius:24px 24px 0 0;animation:up .25s;z-index:1}
+#eventSheet{position:fixed;inset:0;z-index:24}#eventSheet .bk{z-index:0;background:rgba(0,0,0,.5)}#eventSheet .sheet{display:flex;flex-direction:column;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));z-index:1}
 #eventSheet .ts-handle{width:34px;height:4px;border-radius:99px;background:var(--mute);opacity:.45;margin:0 auto 11px}#eventSheet .ts-heading{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;text-align:center;flex:0 0 auto}#eventSheet .ts-heading h2{width:100%;font-size:14px;line-height:1.15;font-weight:800;margin:0;text-align:center}
 #eventSheet .ts-group{margin:0;padding:18px 14px 22px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--bg) 96%,var(--ink));flex:0 0 auto}#eventSheet .ts-group-title,#eventSheet .ts-group-index{display:none}#eventSheet .ts-wheel{height:66px;width:100%}#eventSheet .ts-wheel-pad{height:22px}#eventSheet .ts-wheel-selection{top:22px;height:22px;border:0!important;border-radius:0;background:transparent!important}#eventSheet .ts-wheel-wrap{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0}#eventSheet .ts-wheel-item{height:22px;font-size:15px;padding-left:0;box-sizing:border-box}#eventSheet .ts-wheel-item[aria-selected=true]{font-size:18px}
 @media(max-width:360px){#eventSheet .ts-group{padding:12px 8px;margin-bottom:0}#eventSheet .ts-picker-grid{gap:10px}}
