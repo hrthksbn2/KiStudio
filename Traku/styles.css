@@ -2357,3 +2357,49 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   padding:0!important;
   align-self:center!important;
 }
+
+
+/* System > Language: clean bullet rows, with actions immediately before the flag. */
+#ss #sb .language-options{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:100%!important;margin:0!important;padding:0!important;border:0!important;
+}
+#ss #sb .language-option{
+  box-sizing:border-box;display:flex;align-items:center;gap:10px;
+  width:100%;min-height:46px;margin:0;padding:9px 4px;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+#ss #sb .language-choice{
+  position:relative;display:flex;align-items:center;flex:1 1 auto;
+  min-width:0;min-height:28px;padding:0 0 0 17px;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:var(--c-sit,var(--ink));font:inherit;font-size:var(--s-sit,14px);
+  line-height:1.35;text-align:left;cursor:pointer;
+}
+#ss #sb .language-choice::before{
+  content:"›";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;
+  font-size:12px;line-height:1;
+}
+#ss #sb .language-option.is-active .language-choice,
+#ss #sb .language-option.is-pending .language-choice{
+  color:var(--c-selectedItem,var(--ink))!important;
+  -webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;
+}
+#ss #sb .language-actions{
+  order:2;display:flex;flex:0 0 auto;align-items:center;gap:12px;
+  margin-left:auto;white-space:nowrap;
+}
+#ss #sb .language-actions button{
+  min-width:0;min-height:28px;padding:3px 0;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:var(--c-sit,var(--ink));font:inherit;font-size:11px;font-weight:700;
+  cursor:pointer;
+}
+#ss #sb .language-actions .language-apply{
+  color:var(--c-selectedItem,var(--ink))!important;
+}
+#ss #sb .language-option>.flag{
+  order:3;flex:0 0 22px;width:22px;height:22px;margin-left:0;
+  box-shadow:none!important;
+}
