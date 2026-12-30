@@ -358,7 +358,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .hb .hb-label{display:block;min-width:0;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hb .hb-bar{display:block;width:70%;justify-self:end;height:11px;min-width:0;background-color:color-mix(in srgb,var(--ink) 10%,var(--bg));background-image:repeating-linear-gradient(to right,transparent 0 4.5px,var(--bg) 4.5px 6.5px),repeating-linear-gradient(to bottom,transparent 0 4.5px,var(--bg) 4.5px 6.5px);overflow:hidden}
 .hb .hb-bar u{display:block;height:11px;background-color:var(--ck);background-image:repeating-linear-gradient(to right,transparent 0 4.5px,var(--bg) 4.5px 6.5px),repeating-linear-gradient(to bottom,transparent 0 4.5px,var(--bg) 4.5px 6.5px);border-radius:0}
-.hb .hb-pct{display:block;font:inherit;font-size:inherit;font-family:inherit;font-weight:inherit;line-height:inherit;color:inherit;white-space:nowrap;text-align:right}
+.hb .hb-pct{display:block;font:inherit;font-size:var(--s-dhp,12px);font-family:inherit;font-weight:inherit;line-height:inherit;color:var(--c-dhp,var(--c-dhr));white-space:nowrap;text-align:right}
 .hb.on{background:color-mix(in srgb,var(--ac) 16%,transparent)}
 .cwh{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;font-size:var(--s-kwd,10px);text-align:center;color:var(--c-kwd)}
 .cwh i{font-style:normal}
