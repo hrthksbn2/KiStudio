@@ -581,8 +581,9 @@ const SETTING_ELEMENTS={
  "journal":["jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","journalSwipe"],
  "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","calendarWeekend","calendarWeekdays","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"],"settings":["sbg","shd","sit","sbt","sln"]
 };
-const FONT_KEYS=new Set(["placeholderText","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","dhp","kwd","kdn","kct","calendarWeekend","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","hijriDate","jhead","jdate","jtoday","jtime","jtext","jcl","jcv","journalSwipe","hcf","shd","sit","sbt","selectedItem","symbolGeneral","actionSymbol"]);
+const FONT_KEYS=new Set(["placeholderText","timePicker","twd","tdd","categoriesLabel","app","yr","mo","ar","nm","dt","wd","cn","tw","ts","wk","rl","dcl","dcv","dcs","dhd","dhr","dhp","kwd","kdn","kct","calendarWeekend","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","hijriDate","jhead","jdate","jtoday","jtime","jtext","jcl","jcv","journalSwipe","hcf","shd","sit","sbt","selectedItem","actionSymbol"]);
 const SEPARATE_SIZE_KEYS=new Set([...FONT_KEYS].filter(k=>EL.some(e=>e[0]===k&&e[2])));
+SEPARATE_SIZE_KEYS.add("symbolGeneral");
 SEPARATE_SIZE_KEYS.add("actionSymbol");
 const OPACITY_KEYS=new Set(["eventAddButton","actionSymbol","placeholderText","twd","tdd","app","yr","mo","ar","nm","dt","wd","tk","we","td","st","hd","ln","cn","tw","ts","wb","wk","rl","dcb","dcl","dcv","dcs","dhd","dhr","dhp","kwd","kdn","kct","kfl","kbs","ktd","calendarWeekend","eventLabel","eventGregorianDate","eventHijriDate","eventInfo","hijriDate","jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","journalSwipe","jblank","jwritten","hcb","hcf","dch","sbg","shd","sit","sbt","sln","symbolGeneral"]);
 /* Theme Installer draft palette — separate from active UI customisations. */
