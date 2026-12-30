@@ -286,6 +286,12 @@ function applyUI(){
  
  const holdMain=u.col.holdMain||u.col.ad||"#111111",holdSecond=u.col.holdSecond||"#555555";r.setProperty("--selected-item-ink",lum(u.col.selectedItem||"#111111")>.18?"#000":"#fff");r.setProperty("--hold-main",holdMain);r.setProperty("--hold-second",holdSecond);r.setProperty("--hold-main-ink",lum(holdMain)>.18?"#000":"#fff");r.setProperty("--hold-second-ink",lum(holdSecond)>.18?"#000":"#fff");
  if(u.col.bg){const dk=lum(u.col.bg)<=.18;r.setProperty("--ink",dk?"#ffffff":"#000000");r.setProperty("--mute",dk?"rgba(255,255,255,.6)":"rgba(0,0,0,.55)")}else{r.removeProperty("--ink");r.removeProperty("--mute")}
+ /* Settings text contrast follows the Settings sheet background, not the Home/Table background. */
+ const settingsBg=/^#[0-9a-f]{6}$/i.test(u.col.sbg||"")?u.col.sbg:(/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff");
+ const settingsOpacity=u.opacity.sbg==null?100:Math.max(0,Math.min(100,Number(u.opacity.sbg)));
+ const baseBg=/^#[0-9a-f]{6}$/i.test(u.col.bg||"")?u.col.bg:"#ffffff";
+ const settingsBgEffective=settingsOpacity>=100?settingsBg:"#"+[16,8,0].map(shift=>Math.round(((parseInt(settingsBg.slice(1),16)>>shift)&255)*settingsOpacity/100+((parseInt(baseBg.slice(1),16)>>shift)&255)*(1-settingsOpacity/100)).toString(16).padStart(2,"0")).join("");
+ r.setProperty("--settings-ink",lum(settingsBgEffective)>.18?"#000000":"#ffffff");
  u.col.ad?r.setProperty("--on-ad",lum(u.col.ad)>.18?"#000":"#fff"):r.removeProperty("--on-ad");
  /* Weekend Background now uses the standard color + opacity controls above. */
  if(u.lo!=null){r.setProperty("--gp",u.lo+"%");r.setProperty("--gv",u.lo*0.2+"%")}else{r.removeProperty("--gp");r.removeProperty("--gv")}
