@@ -268,7 +268,7 @@ test("Calendar Start Day setting changes weekday order and first calendar column
  await page.evaluate(()=>{setStack=["ui","pages","calendar"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["General","Event"]);
  await expect(page.locator("#ss #sb .nr")).toContainText(["Start Day","Tag"]);
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["ADD EVENT BUTTON","Day Background","Fill In Color","Weekend Background","Weekdays Background","Weekday Letters","Gregorian Date","Hijri Date","Day Ticks","Today Outline","Title","Label","Gregorian Date","Hijri Date","Info"]);
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Add Event Button","Fill In Color","Today Outline","Today Background","Weekday Letters","Weekdays Background","Weekend Background","Gregorian Date","Hijri Date","Day Ticks","Label","Gregorian Date","Hijri Date","Info"]);
  await expect(page.locator("#ss #sb [data-go=\"calendar:startDay\"]")).toHaveText("Start Day");
  await page.locator("#ss #sb [data-go=\"calendar:startDay\"]").click();
  await expect(page.locator("#ss #sb .calendar-start-day-choice")).toHaveText(["Sunday","Monday","Friday"]);
@@ -413,7 +413,7 @@ test("Calendar Event appearance controls remain separate from the Tag category p
   const full=["calendarWeekend","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"];
   return {full:full.map(id=>({id,controls:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.textContent.trim()),routes:[...document.querySelectorAll("#ss #sb #r-"+id+" .setting-open")].map(b=>b.dataset.inlineSetting||(b.dataset.sw?"color":b.dataset.go))})),tagNav:[...document.querySelectorAll("#ss #sb .nr")].some(b=>b.dataset.go==="calendar:tag")};
  });
- expect(result.full).toHaveLength(6);
+ expect(result.full).toHaveLength(5);
  for(const row of result.full){
   expect(row.controls).toEqual(["Color","Font","Size","Opacity"]);
   expect(row.routes).toEqual(["color",row.id+":font",row.id+":size",row.id+":opacity"]);
