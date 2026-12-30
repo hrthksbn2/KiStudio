@@ -146,7 +146,7 @@ function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)ret
 let journalPendingDestination=null;
 function continueAfterJournalClose(destination){if(!destination)return;if(destination==="settings"){setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false;return}setPage(destination)}
 function cancelJournalEdit(){const destination=journalPendingDestination;journalPendingDestination=null;closeJournal();if(destination)continueAfterJournalClose(destination);else render()}
-function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");const dateLabel=$("#journalDate");dateLabel.textContent=journalDateLabel(k);if(isToday){const todayLabel=document.createElement("span");todayLabel.className="today-label";todayLabel.textContent=" · TODAY";dateLabel.appendChild(todayLabel)}$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI();syncJournalCardBorderColor()}
+function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");const dateLabel=$("#journalDate");dateLabel.textContent=journalDateLabel(k);if(isToday){const todayLabel=document.createElement("span");todayLabel.className="today-label";todayLabel.textContent=" · TODAY";dateLabel.appendChild(todayLabel)}$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
 function editJournal(){activeJournalEditable=true;$("#journalTitle").readOnly=false;const area=$("#journalText");area.readOnly=false;area.placeholder=L().writeJournal;$("#journalEdit").hidden=true;updateJournalConfirmBar();$("#journalTitle").focus({preventScroll:true})}
 function closeJournal(){$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");document.body.style.overflow="";barUI()}
 function saveJournal(){const k=activeJournalKey||key(new Date()),entry=S.journals[k]||{createdAt:new Date().toISOString()};if(!entry.createdAt)entry.createdAt=new Date().toISOString();entry.title=$("#journalTitle").value.trim();entry.text=$("#journalText").value;S.journals[k]=entry;save();const destination=journalPendingDestination;journalPendingDestination=null;closeJournal();if(destination)continueAfterJournalClose(destination);else render()}
@@ -238,21 +238,6 @@ function watchActionSymbolBackgrounds(){
  actionSymbolObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class","style","hidden"]});
  syncActionSymbolContrast();
 }
-function syncJournalCardBorderColor(){
- const color=S.ui&&S.ui.col&&S.ui.col.jcardborder,opacity=S.ui&&S.ui.opacity&&S.ui.opacity.jcardborder;
- const valid=typeof color==="string"&&/^#[0-9a-f]{6}$/i.test(color);
- const amount=opacity==null?100:Math.max(0,Math.min(100,Number(opacity)));
- const applied=valid&&amount<100?`color-mix(in srgb,${color} ${amount}%,transparent)`:color;
- document.querySelectorAll(".jsummary").forEach(card=>{
-  if(valid)card.style.setProperty("border-color",applied,"important");
-  else card.style.removeProperty("border-color");
- });
- const row=$("#r-jcardborder");
- if(row){const preview=row.querySelector(".setting-color-preview"),swatch=row.querySelector(".swb");
-  if(preview){if(valid)preview.style.backgroundColor=applied;else preview.style.removeProperty("background-color");}
-  if(swatch){if(valid)swatch.style.backgroundColor=applied;else swatch.style.removeProperty("background-color");}
- }
-}
 function applyUI(){
  syncEventCategoryTokens();
  if(!S.cats)S.cats=DEFCATS.map(c=>({...c}));if(!S.tm)S.tm={};
@@ -287,8 +272,7 @@ function applyUI(){
  };
  r.setProperty("--c-shd",settingsContrastColor("shd"));
  r.setProperty("--c-sit",settingsContrastColor("sit"));
- 
- syncJournalCardBorderColor();
+
  for(const category of (S.eventCategories||[])){const k="evc_"+category.id;if(!u.col[k])r.setProperty("--c-"+k,category.color)}
  r.setProperty("--jline-opacity",(u.jlo!=null?u.jlo:35)+"%");r.setProperty("--action-symbol-opacity",((u.opacity.actionSymbol!=null?u.opacity.actionSymbol:100)/100).toString());
  r.setProperty("--placeholder-opacity",((u.opacity.placeholderText!=null?u.opacity.placeholderText:60)/100).toString());
