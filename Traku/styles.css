@@ -128,7 +128,7 @@ tr.jr{height:36px!important}tr.jr>th,tr.jr>td{height:36px!important;min-height:3
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :root{--ac:#FF8A1F;--c-td:var(--ac);--c-ad:var(--ac);--on-ad:#000;--action-edge-inset:20px}
 button,input{letter-spacing:inherit}
-body{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;letter-spacing:-.02em}
+body{font-family:"Symtext",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em}
 
 .app{font-weight:500;letter-spacing:.01em}
 .yr,.hd h1{font-weight:400;letter-spacing:-.04em}
