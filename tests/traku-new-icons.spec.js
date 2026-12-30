@@ -32,7 +32,7 @@ test("New uploaded SVGs render visibly in Table and action controls",async({page
  await page.locator("#eventCategoryPrompt").evaluate(el=>el.hidden=true);
 });
 
-test("Color and Reset subsetting icons render visibly",async({page})=>{
+test("Color icon renders and Reset to Default remains a direct action",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{
@@ -49,10 +49,10 @@ test("Color and Reset subsetting icons render visibly",async({page})=>{
   setStack=["system"];
   renderSet();
  });
- const reset=page.locator("#rs .traku-action-icon");
- await expect(page.locator("#rs")).toBeVisible();
- await expect(reset).toHaveAttribute("data-icon","reset");
- await visibleMask(reset,"reset");
+ const reset=page.locator("#rs");
+ await expect(reset).toBeVisible();
+ await expect(reset).toContainText("Reset to default");
+ await expect(reset.locator(".traku-action-icon")).toHaveCount(0);
 
  await page.evaluate(()=>{
   setStack=["cats"];
