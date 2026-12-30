@@ -271,6 +271,17 @@ function applyUI(){
  
  if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=pickerBaseColor(k);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
+ /* Keep Settings labels readable even if saved text color/opacity matches the sheet background. */
+ const settingsContrastColor=(key)=>{
+  const raw=/^#[0-9a-f]{6}$/i.test(u.col[key]||"")?u.col[key]:"#000000";
+  const alpha=Math.max(0,Math.min(100,u.opacity[key]==null?100:Number(u.opacity[key])))/100;
+  const mixed="#"+[16,8,0].map(shift=>Math.round(((parseInt(raw.slice(1),16)>>shift)&255)*alpha+((parseInt(settingsBgEffective.slice(1),16)>>shift)&255)*(1-alpha)).toString(16).padStart(2,"0")).join("");
+  const l1=lum(mixed),l2=lum(settingsBgEffective),ratio=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+  return ratio>=4.5?mixed:(l2>.18?"#000000":"#ffffff");
+ };
+ r.setProperty("--c-shd",settingsContrastColor("shd"));
+ r.setProperty("--c-sit",settingsContrastColor("sit"));
+ r.setProperty("--c-sbt",settingsContrastColor("sbt"));
  
  syncJournalCardBorderColor();
  for(const category of (S.eventCategories||[])){const k="evc_"+category.id;if(!u.col[k])r.setProperty("--c-"+k,category.color)}
