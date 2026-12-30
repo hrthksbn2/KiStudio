@@ -269,7 +269,7 @@ function applyUI(){
  
  r.setProperty("--placeholder-size",(u.sz.placeholderText||14)+"px");
  if(!FONT_OPTIONS.includes(u.fonts.placeholderText))u.fonts.placeholderText=DEFAULT_FONT;
-  r.setProperty("--placeholder-font",'"'+u.fonts.placeholderText+'",system-ui,sans-serif);
+  r.setProperty("--placeholder-font",'"'+u.fonts.placeholderText+'",system-ui,sans-serif');
  if(u.col.placeholderText)r.setProperty("--placeholder-color",u.col.placeholderText);else r.removeProperty("--placeholder-color");
  u.col.selectedItem?r.setProperty("--c-selectedItem",u.col.selectedItem):r.removeProperty("--c-selectedItem");
   u.col.hd?r.setProperty("--on-hd",lum(u.col.hd)>.18?"#000":"#fff"):r.removeProperty("--on-hd");
