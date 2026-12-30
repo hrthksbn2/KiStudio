@@ -134,11 +134,11 @@ test("Global Bullet Point controls both expandable and non-expandable settings a
  expect(parseFloat(values.normal)).toBeCloseTo(23,0);
 });
 
-test("Symbol settings expose expandable General, Action and Table CFSO groups",async({page})=>{
+test("Symbol settings expose expandable General and Action CFSO groups",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
- const expected=[["symbolGeneral","General"],["actionSymbol","Action"],["tableSymbols","Table"]];
- await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Pages Label","Default Item","Selected Item","Section Titles","Bullet Point","Dividers","Placeholder Text","General","Action","Table"]);
+ const expected=[["symbolGeneral","General"],["actionSymbol","Action"]];
+ await expect(page.locator("#ss #sb .element-label-text")).toHaveText(["Background","Pages Label","Default Item","Selected Item","Section Titles","Bullet Point","Dividers","Placeholder Text","General","Action"]);
  for(const [key,name] of expected){
   const row=page.locator("#r-"+key);
   await expect(row.locator(".element-label-text")).toHaveText(name);
@@ -155,20 +155,15 @@ test("Symbol settings expose expandable General, Action and Table CFSO groups",a
  const result=await page.evaluate(()=>{
   S.ui.col.actionDark="#123456";
   S.ui.col.actionLight="#abcdef";
-  S.ui.col.tableSymbols="#654321";
-  S.ui.sz.tableSymbols=24;
-  S.ui.opacity.tableSymbols=55;
   applyUI();
   const darkBg=document.createElement("div");darkBg.style.background="#000000";const lightIcon=document.createElement("span");lightIcon.className="add-icon";darkBg.append(lightIcon);document.body.append(darkBg);
   const lightBg=document.createElement("div");lightBg.style.background="#ffffff";const darkIcon=document.createElement("span");darkIcon.className="add-icon";lightBg.append(darkIcon);document.body.append(lightBg);syncActionSymbolContrast();
   const lightOnDark=lightIcon.style.getPropertyValue("--action-symbol-color"),darkOnLight=darkIcon.style.getPropertyValue("--action-symbol-color");darkBg.remove();lightBg.remove();
   const journal=document.querySelector("#v .jcell.blank .table-journal-icon");
-  return {lightOnDark,darkOnLight,tableSize:journal?getComputedStyle(journal).width:"",tableColor:getComputedStyle(document.documentElement).getPropertyValue("--c-tableSymbols").trim()};
+  return {lightOnDark,darkOnLight};
  });
  expect(result.lightOnDark).toBe("#abcdef");
  expect(result.darkOnLight).toBe("#123456");
- expect(result.tableSize).toBe("24px");
- expect(result.tableColor).toContain("#654321");
 });
 
 test("All visible subsettings follow the global Color, Font, Size, Opacity, Thickness, Shape, Animation order",async({page})=>{
