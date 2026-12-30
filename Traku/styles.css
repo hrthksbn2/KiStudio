@@ -73,7 +73,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .table-journal-icon{width:17px;height:17px;mask-image:url("./assets/icons/tablejournal.svg?v=381");-webkit-mask-image:url("./assets/icons/tablejournal.svg?v=381")}
 .table-write-icon{width:17px;height:17px;mask-image:url("./assets/icons/tablewrite.svg?v=381");-webkit-mask-image:url("./assets/icons/tablewrite.svg?v=381")}
 #v tr.jr .jcell.blank{color:var(--c-jblank,var(--ink))}
-#v tr.jr .jcell.written{color:var(--c-jwritten,var(--ac))}
+#v tr.jr .jcell.written{color:var(--c-jwritten,var(--ac))}#v tfoot tr.jr .jcell{color:var(--c-write,var(--ink))}
 #ss .setting-mini-color .setting-open{display:grid;place-items:center;min-width:34px}
 #ss .setting-mini-color .color-setting-icon{width:18px;height:18px}
 .category-add-toggle .add2-inline-icon{margin-right:7px}
