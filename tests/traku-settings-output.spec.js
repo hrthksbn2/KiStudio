@@ -74,6 +74,7 @@ test("Tick Sound offers only the three selected sounds and saves the active choi
 
 test("Swipe Indicator uses standard Color, Font, Size and Opacity controls with working copy/paste",async({page})=>{
  await page.goto("/Traku/index.html");
+ await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
  await page.evaluate(()=>{setStack=["ui","pages","journal"];expandedSettingRow=null;activeInlineSetting=null;renderSet();document.querySelector("#ss").hidden=false});
  const hintRow=page.locator("#r-journalSwipe");
  await hintRow.locator(".setting-layer-toggle").click();
@@ -104,7 +105,9 @@ test("Swipe Indicator uses standard Color, Font, Size and Opacity controls with 
  await page.evaluate(()=>{applyUI();openJournal(key(new Date()),false)});
  const label=page.locator("#journalSwipeHint .jswipe-label").first();
  await expect.poll(()=>label.evaluate(el=>getComputedStyle(el).fontFamily)).toContain("IBM Plex Mono");
- await expect(label).toHaveCSS("font-size","15px");
+ const renderedSize=await label.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+ const normalizedSize=await page.evaluate(()=>15*(FONT_NORMALIZATION["IBM Plex Mono"]||1));
+ expect(renderedSize).toBeCloseTo(normalizedSize,2);
  const colors=await page.evaluate(()=>{
   const hint=document.querySelector("#journalSwipeHint"),label=hint.querySelector(".jswipe-label"),symbol=hint.querySelector(".jswipe-symbol");
   return {inline:hint.style.getPropertyValue("color"),label:getComputedStyle(label).color,symbol:getComputedStyle(symbol).backgroundColor,token:getComputedStyle(document.documentElement).getPropertyValue("--c-journalSwipe").trim()};
