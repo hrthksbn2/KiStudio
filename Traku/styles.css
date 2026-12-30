@@ -108,11 +108,6 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 #catPrompt #catPromptChoices .nr{height:44px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bg) 97%,var(--ink));text-align:left}
 #catPrompt #catPromptChoices .nr .dotc{margin-right:4px}
 #catPrompt .btn{border-radius:9px}
-#sh #cp{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:10px 0}
-#sh #cp button{min-height:46px;width:100%;display:flex;align-items:center;gap:11px;padding:9px 13px;text-align:left;white-space:normal;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--bg) 94%,var(--ink));color:var(--ink);font-size:13px;font-weight:700;line-height:1.25}
-#sh #cp button[aria-pressed=true]{border-color:var(--ck);background:color-mix(in srgb,var(--ck) 14%,var(--bg))}
-#sh #cp button i{flex:0 0 11px;width:11px;height:11px;border-radius:4px;background:var(--ck);box-shadow:0 0 0 3px color-mix(in srgb,var(--ck) 17%,transparent)}
-#sh #cp button[data-nc]{justify-content:center;border-style:dashed;background:transparent;color:var(--ink)}
 .sheet{box-sizing:border-box;z-index:10;position:fixed;top:50vh;top:50dvh;left:0;right:0;bottom:0;width:100%;height:auto;max-width:480px;max-height:none;margin:0 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:0;border-top:1.5px solid var(--ink);border-radius:24px 24px 0 0;padding:clamp(18px,5vw,24px) 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s}
 #ss .bk{background:rgba(0,0,0,.12)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -1579,7 +1574,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 /* Edit Habit: categories and saturation follow the shared Default Item style. */
 #sh #cl,#sh #sl{margin:12px 0 0!important;padding:8px 4px!important;border-bottom:1px solid var(--c-sln,var(--line))!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;font-weight:500!important;line-height:1.3!important}
 #sh #cp{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;margin:0!important;padding:0 4px!important}
-#sh #cp .edit-category-item,#sh #cp .edit-category-add{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-rl,var(--ink))!important;text-align:left!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;font-weight:400!important;line-height:1.3!important}
+#sh #cp .edit-category-item,#sh #cp .edit-category-add{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--ink))!important;text-align:left!important;font-family:var(--font-sit,inherit)!important;font-size:var(--s-sit,14px)!important;font-weight:400!important;line-height:1.3!important}
 #sh #cp .edit-category-item[aria-pressed="true"]{color:var(--c-selectedItem,var(--ink))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--ink))!important;font-weight:700!important}
 #sh #cp .edit-category-arrow{display:grid!important;place-items:center!important;flex:0 0 12px!important;width:12px!important;color:var(--c-sbt,var(--ink))!important;font-family:"Symtext",sans-serif!important;font-size:13px!important}
 #sh #cp .edit-category-item[aria-pressed="true"] .edit-category-arrow{transform:rotate(90deg)}
