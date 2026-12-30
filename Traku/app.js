@@ -158,11 +158,12 @@ const FONTS=["Plus Jakarta Sans","Inter","Space Grotesk","IBM Plex Mono","Square
 const DEFAULT_FONT="Symtext";
 const PRESERVED_FONTS=new Set(["Symtext","Digital Play St"]);
 function normalizeFontPreferences(ui){
- if(!isRecord(ui))return false;
- let changed=false;
- if(isRecord(ui.fonts))for(const [key,font] of Object.entries(ui.fonts))if(!PRESERVED_FONTS.has(font)){ui.fonts[key]=DEFAULT_FONT;changed=true;}
- if(ui.font&&!PRESERVED_FONTS.has(ui.font)){ui.font=DEFAULT_FONT;changed=true;}
- return changed;
+ if(!isRecord(ui)||ui.fontMigrationVersion===1)return false;
+ if(!isRecord(ui.fonts))ui.fonts={};
+ for(const [key,font] of Object.entries(ui.fonts))if(!PRESERVED_FONTS.has(font))ui.fonts[key]=DEFAULT_FONT;
+ if(ui.font&&!PRESERVED_FONTS.has(ui.font))ui.font=DEFAULT_FONT;
+ ui.fontMigrationVersion=1;
+ return true;
 }
 const FONT_CATS=[{id:"hero",n:"Display / Hero",d:"Big headline numbers on Dashboard cards and Table header cards."},{id:"title",n:"Page Titles",d:"App name, year and month headings."},{id:"section",n:"Section Titles",d:"Dashboard section headings."},{id:"body",n:"Body Text",d:"Habit names and journal writing."},{id:"data",n:"Numbers / Data",d:"Small stats, dates and calendar numbers."},{id:"labels",n:"Labels / Captions",d:"Small labels, journal time and helper text."}];
 const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
@@ -267,7 +268,7 @@ function applyUI(){
   for(const group of ["col","sz","opacity","fonts"])delete u[group].stx;
   for(const group of ["col","sz","fonts","opacity"])if(u[group].rl==null&&u[group].di!=null)u[group].rl=u[group].di;
   for(const group of ["col","sz","opacity","fonts"]){if(u[group].eventGregorianDate==null&&u[group].eventDate!=null)u[group].eventGregorianDate=u[group].eventDate;if(u[group].eventLabel==null&&u[group].eventName!=null)u[group].eventLabel=u[group].eventName;}
- if(u.font&&!PRESERVED_FONTS.has(u.font))u.font=DEFAULT_FONT;
+ 
  if(!isRecord(u.hl))u.hl={a:1,b:2,c:5,d:6,e:3,f:4};delete u.hl.ym;if(u.hl.e==null){const us=[u.hl.a,u.hl.b,u.hl.c,u.hl.d],fr=[1,2,3,4,5,6].filter(n=>!us.includes(n));u.hl.e=fr[0];u.hl.f=fr[1]}delete document.documentElement.dataset.hy;if(!Array.isArray(u.hc))u.hc=["pd","ws","sd","st","tt","bd"];
  for(const [k,v,d] of EL){const op=k==="bar"?null:u.opacity[k];if(u.col[k])r.setProperty(v,op!=null&&op<100?`color-mix(in srgb,${u.col[k]} ${op}%,transparent)`:u.col[k]);else if(op!=null&&op<100){const base=pickerBaseColor(k);r.setProperty(v,`color-mix(in srgb,${base} ${op}%,transparent)`)}else r.removeProperty(v);if(d){const p="--s-"+k;u.sz[k]?r.setProperty(p,u.sz[k]+"px"):r.removeProperty(p)}}
  
