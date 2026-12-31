@@ -2441,25 +2441,3 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 
 
-/* Bottom Bar > Navigation: Popup and Swipe are nested choices, not sibling Bottom Bar settings. */
-#ss #sb .bottom-navigation-setting{display:flex;flex-direction:column;gap:0;padding:0;border:0}
-#ss #sb .bottom-navigation-title{display:flex;align-items:center;gap:9px;min-height:40px;margin:0;padding:11px 4px;box-sizing:border-box;border:0;border-bottom:1px solid var(--c-sln,var(--line));color:var(--c-sit,var(--settings-ink,var(--ink)));font:inherit;font-size:var(--s-sit,14px);line-height:1.3}
-#ss #sb .bottom-navigation-title::before{content:">";display:inline-flex;flex:0 0 10px;align-items:center;justify-content:center;width:10px;min-width:10px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:var(--s-sbt,12px);line-height:1}
-#ss #sb .bottom-navigation-options{display:flex;flex-direction:column;gap:0;margin-left:18px;padding-left:10px;border-left:1px solid var(--c-sln,var(--line))}
-#ss #sb .bottom-navigation-options .bottom-navigation-item{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:11px 4px!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:var(--s-sit,14px)!important;line-height:1.3!important;text-align:left!important;box-shadow:none!important;opacity:1!important}
-#ss #sb .bottom-navigation-options .bottom-navigation-item::before{content:">";display:inline-flex;flex:0 0 10px;align-items:center;justify-content:center;width:10px;min-width:10px;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:var(--s-sbt,12px);line-height:1}
-#ss #sb .bottom-navigation-options .bottom-navigation-item.is-selected{color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important}
-#ss #sb .bottom-navigation-options .bottom-navigation-item.is-selected::before{color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:currentColor!important}
-#ss #sb .bottom-navigation-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:calc(100% - 28px);margin:8px 0 10px 28px;padding:0 4px}
-#ss #sb .bottom-navigation-action{display:flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;padding:0;border:0;background:transparent;color:var(--c-actionSymbol,var(--ink));opacity:1;cursor:pointer}
-#ss #sb .bottom-navigation-action .traku-action-icon{display:block;width:13px;height:13px;flex:0 0 13px}
-
-/* Swipe navigation: three equal, independently centered cells. */
-html.swipe-navigation .bar{grid-template-columns:repeat(3,minmax(0,1fr))}
-html.swipe-navigation.org .bar{display:grid}
-html.swipe-navigation .bar-cell{display:grid;place-items:center;justify-content:center;align-content:center}
-body.swipe-settings-open #ss{z-index:30}
-body.swipe-settings-open{--swipe-bar-height:calc(64px + env(safe-area-inset-bottom,0px))}
-body.swipe-settings-open #ss .bk{bottom:var(--swipe-bar-height)}
-body.swipe-settings-open #ss .sheet{top:calc(50dvh - var(--swipe-bar-height));bottom:var(--swipe-bar-height);height:50dvh;max-height:50dvh}
-body.swipe-settings-open .bar{z-index:32}
