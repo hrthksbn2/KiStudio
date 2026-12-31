@@ -95,7 +95,7 @@ test("Uploaded fonts are selectable and available as offline app assets",async({
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];expandedSettingRow="r-ar";activeInlineSetting="ar:font";renderSet();document.querySelector("#ss").hidden=false});
  const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital","Digital Play St","ELEKTRA_"];
- const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","Digital Play St.TTF","ELEKTRA_.ttf"];
+ const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","Digital Play St.ttf","ELEKTRA_.ttf"];
  await expect(page.locator("#ss #sb .font-preview")).toHaveCount(13);
  for(let n=0;n<names.length;n++){
   const option=page.locator("#ss #sb [data-efc]").filter({hasText:names[n]});
