@@ -2391,8 +2391,8 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 .top .refresh-toggle .traku-action-icon{
   background-color:currentColor!important;
-  -webkit-mask-image:url("./assets/icons/refresh.svg?v=1")!important;
-  mask-image:url("./assets/icons/refresh.svg?v=1")!important;
+  -webkit-mask-image:url("./assets/icons/refresh.svg?v=2")!important;
+  mask-image:url("./assets/icons/refresh.svg?v=2")!important;
 }
 
 
@@ -2402,3 +2402,17 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .milestone-follow-category{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:36px!important;padding:7px 0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:var(--c-sit,var(--settings-ink,var(--ink)))!important;font:inherit!important;text-align:left!important}
 #ss #sb .milestone-follow-category.is-selected{color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important}
 #ss #sb .milestone-follow-state{font-size:var(--s-sit,11px)!important;opacity:.75!important}
+
+
+/* Bottom Bar information popup and newly supplied compact SVG symbols. */
+.traku-action-icon[data-icon="setting3"]{mask-image:url("./assets/icons/setting3.svg?v=1");-webkit-mask-image:url("./assets/icons/setting3.svg?v=1")}
+.traku-action-icon[data-icon="info"]{mask-image:url("./assets/icons/info.svg?v=1");-webkit-mask-image:url("./assets/icons/info.svg?v=1")}
+.traku-action-icon[data-icon="hold"]{mask-image:url("./assets/icons/hold.svg?v=1");-webkit-mask-image:url("./assets/icons/hold.svg?v=1")}
+.traku-action-icon[data-icon="swipe2"]{mask-image:url("./assets/icons/swipe2.svg?v=1");-webkit-mask-image:url("./assets/icons/swipe2.svg?v=1")}
+.bar .bar-info-button{height:64px;padding:0;border:0;background:transparent;color:var(--c-app,var(--ink));cursor:pointer}
+.bar .bar-info-button .traku-action-icon{width:12px;height:12px;flex:0 0 12px}
+.bar-info-popup{position:absolute;left:8px;bottom:calc(100% + 7px);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;width:78px;height:78px;padding:7px 5px;box-sizing:border-box;border:1px solid var(--line);background:var(--c-bar);color:var(--c-app,var(--ink));text-align:center}
+.bar-info-popup[hidden]{display:none!important}
+.bar-info-popup .bar-info-hold{display:block;width:8px;height:9px;flex:0 0 9px}
+.bar-info-popup .bar-info-copy{display:block;width:100%;font-size:8px!important;line-height:1.15;text-align:center;white-space:normal}
+.bar-info-popup .bar-info-swipe{display:block;width:21px;height:8px;flex:0 0 8px}
