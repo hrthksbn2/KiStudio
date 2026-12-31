@@ -2176,7 +2176,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .top .sound-toggle{margin-left:auto!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;padding:0!important}
 .top .sound-toggle .traku-action-icon{width:16px!important;height:16px!important;flex:0 0 16px!important}
 
-#ss #sb .setting-mini-contrast{display:grid!important;grid-template-columns:20px minmax(0,1fr) repeat(5,26px)!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;padding-left:19px!important;box-sizing:border-box!important}
+#ss #sb .setting-mini-contrast{display:grid!important;grid-template-columns:20px minmax(0,1fr) 12px repeat(5,26px)!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;padding-left:19px!important;box-sizing:border-box!important}
 #ss #sb .setting-mini-contrast>.setting-open{grid-column:1!important;display:grid!important;place-items:center!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:28px!important;margin:0 0 0 4px!important;padding:0!important}
 #ss #sb .setting-mini-contrast>.setting-mini-label{grid-column:2!important;min-width:0!important;padding-left:1px!important;white-space:nowrap!important;text-align:left!important}
 #ss #sb .setting-mini-contrast>.setting-copy{width:26px!important;min-width:26px!important;max-width:26px!important;height:28px!important;padding:3px!important}
@@ -2184,7 +2184,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-mini-animation .icon-animation,#ss #sb .setting-mini-sound .icon-sound{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;background-color:currentColor!important}
 #ss #sb .setting-mini-animation .icon-animation{-webkit-mask-image:url("./assets/icons/animation.svg?v=480")!important;mask-image:url("./assets/icons/animation.svg?v=480")!important}
 #ss #sb .setting-mini-sound .icon-sound{-webkit-mask-image:url("./assets/icons/sound.svg?v=480")!important;mask-image:url("./assets/icons/sound.svg?v=480")!important}
-@media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:20px minmax(0,1fr) repeat(5,22px)!important;gap:9px!important}#ss #sb .setting-mini-contrast>.setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
+@media(max-width:380px){#ss #sb .setting-mini-contrast{grid-template-columns:20px minmax(0,1fr) 12px repeat(5,22px)!important;gap:9px!important}#ss #sb .setting-mini-contrast>.setting-copy{width:22px!important;min-width:22px!important;max-width:22px!important}}
 /* Journal: empty writing placeholder follows Writing Text size; title uses the same ruled-line rhythm as the writing area. */
 #journalPage #journalText::placeholder{font-size:var(--s-jtext,17px)!important}
 #journalPage #journalTitle{border-bottom:0!important;line-height:1.65!important;background-color:transparent!important;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em)!important;background-size:100% 1.65em!important;background-position:0 0!important;background-repeat:repeat!important}
@@ -2429,3 +2429,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Bottom Bar centre button: all page symbols share Symbol > Active controls. */
 #ad .add>.add-icon,#ad .add>.calendar-icon,#ad .add>.home-icon,#ad .add>.journal-icon,#ad .add>.dashboard-icon,#ad .add>.milestone-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--bg)))!important;opacity:var(--action-symbol-opacity,1)!important}
+
+/* Active LOD/DOL each has its own 12px color preview column. */
+#ss #sb .setting-mini-contrast>.active-contrast-preview{grid-column:3!important;display:block!important;width:12px!important;min-width:12px!important;max-width:12px!important;height:12px!important;min-height:12px!important;max-height:12px!important;flex:0 0 12px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
