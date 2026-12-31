@@ -222,7 +222,7 @@ async function buildFontNormalization(){
 function syncActionSymbolContrast(){
  const dark=getComputedStyle(document.documentElement).getPropertyValue("--c-actionDark").trim()||"#000000";
  const light=getComputedStyle(document.documentElement).getPropertyValue("--c-actionLight").trim()||"#ffffff";
- document.querySelectorAll(".add-icon,.calendar-icon,.home-icon,.journal-icon,.dashboard-icon,.milestone-icon,.organize-icon,.event-add-button .event-add-icon,.hold-orb .add-icon,.traku-action-icon").forEach(icon=>{
+ document.querySelectorAll(".action-symbol,.add-icon,.calendar-icon,.home-icon,.journal-icon,.dashboard-icon,.milestone-icon,.organize-icon,.event-add-button .event-add-icon,.hold-orb .add-icon,.traku-action-icon").forEach(icon=>{
   const chain=[];for(let node=icon.parentElement;node&&node!==document.documentElement;node=node.parentElement)chain.push(node);
   let rgb=[255,255,255];
   for(const node of chain.reverse()){
@@ -965,9 +965,9 @@ function renderDash(){
  const sel=S.habits.find(h=>h.id===dashHabit);if(dashHabit&&!sel)dashHabit=null;
  $("#dash").innerHTML=`<div class="dwrap"><div class="fcg">${cards}</div>
  <p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.n_ws} · 40 ${S.lang==="ms"?"hari":"days"}</p>${sleepChartSVG()}
- <div class="fs drp"><p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.dtr} · ${sel?esc(sel.n):l.dall} · ${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}</p><button data-dr="cycle" aria-label="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}" title="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}"><span class="global-symbol icon-change" aria-hidden="true"></span></button></div>
+ <div class="fs drp"><p class="dh"><span class="global-symbol icon-graph" aria-hidden="true"></span>${l.dtr} · ${sel?esc(sel.n):l.dall} · ${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}</p><button data-dr="cycle" aria-label="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}" title="${l['dr'+(['30d','12w','12m'].indexOf(dashRange)+1)]}"><span class="action-symbol icon-change" aria-hidden="true"></span></button></div>
  ${chartSVG(trendData(dashRange,sel?sel.id:null))}
- <div class="fs drp"><p class="dh">${l.dbh} · ${["Default","Most active","Least active","Most consistent"][dashSort]}</p><button data-dsort="cycle" aria-label="${["Default","Most active","Least active","Most consistent"][dashSort]}" title="${["Default","Most active","Least active","Most consistent"][dashSort]}"><span class="global-symbol icon-change" aria-hidden="true"></span></button></div>
+ <div class="fs drp"><p class="dh">${l.dbh} · ${["Default","Most active","Least active","Most consistent"][dashSort]}</p><button data-dsort="cycle" aria-label="${["Default","Most active","Least active","Most consistent"][dashSort]}" title="${["Default","Most active","Least active","Most consistent"][dashSort]}"><span class="action-symbol icon-change" aria-hidden="true"></span></button></div>
  ${dashSorted().map(h=>{const v=hPct(h,3);return `<button class="hb${dashHabit===h.id?" on":""}" data-dh="${h.id}" style="--ck:${hcl(h)}"><span class="hb-label">${esc(h.n)}</span><i class="hb-bar"><u style="width:${v}%"></u></i><span class="hb-pct">${v}%</span></button>`}).join("")}</div>`}
 
 /* 10 — Calendar and Malaysian event list */
