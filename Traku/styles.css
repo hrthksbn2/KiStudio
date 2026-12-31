@@ -78,7 +78,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 #ss .setting-mini-color .color-setting-icon{width:18px;height:18px}
 .category-add-toggle .add2-inline-icon{margin-right:7px}
 .category-settings-name .add2-inline-icon{vertical-align:-3px}
-.event-add-icon{width:var(--s-eventAddButton,32px);height:var(--s-eventAddButton,32px);flex-basis:var(--s-eventAddButton,32px);color:var(--c-eventAddButton,var(--ink));opacity:1}
+
 
 .category-add-toggle .add2-inline-icon{flex:0 0 18px;width:18px;min-width:18px;height:18px;margin-right:7px}
 .add svg{display:block;width:20px;height:20px}
@@ -1022,7 +1022,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .category-settings-row.is-expanded>.category-settings-name .element-label-arrow,
 #ss #sb .category-add-row:has(.category-inline-panel)>.category-settings-name .element-label-arrow{transform:rotate(90deg)!important}
 #ss #sb .category-settings-name .element-label-text{flex:1 1 auto!important}
-#ss #sb .category-settings-preview{margin-left:auto!important}
 #ss #sb .category-inline-panel{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0!important;padding:8px 0 12px 28px!important;border:0!important;background:transparent!important;box-sizing:border-box!important}
 #ss #sb .category-color-row .rh{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important}
 
@@ -1206,7 +1205,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle{padding-left:23px!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-mini-app-toggle [data-app-toggle]{flex:0 1 auto!important;margin-left:auto!important;justify-content:flex-start!important}
 #ss #sb .setting-list-row.has-subsettings.is-expanded>.setting-name .element-label-text{color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important}
-#v tr.jr .jcell.blank{color:var(--c-jblank,var(--ink))}
 
 #v tr.jr .jcell svg{width:17px;height:17px}
 
@@ -1767,14 +1765,12 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Edit Habit delete confirmation: fixed three-column layout, independent of page reflow. */
 #sh .habit-delete-warning{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;margin:16px 0 0!important;padding:14px 0!important;border-top:1px solid var(--c-sln,var(--line))!important;box-sizing:border-box!important}
-#sh .habit-delete-warning>.reset-confirm-warning{display:block!important;width:100%!important;text-align:center!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-rl,inherit)!important;font-size:var(--s-rl,14px)!important;line-height:1.35!important;font-weight:500!important}
 #sh .habit-delete-confirm-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:40px!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 #sh .habit-delete-confirm-actions>.confirm-slot-a{grid-column:1!important;grid-row:1!important}
 #sh .habit-delete-confirm-actions>.confirm-slot-b{grid-column:2!important;grid-row:1!important}
 #sh .habit-delete-confirm-actions>.confirm-slot-c{grid-column:3!important;grid-row:1!important}
 #sh .habit-delete-confirm-actions>button.confirm-button,#sh .habit-delete-confirm-actions>.confirm-warning-icon{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;justify-self:center!important;align-self:center!important;width:100%!important;max-width:96px!important;min-width:0!important;height:40px!important;min-height:40px!important;margin:0!important;padding:4px!important;box-sizing:border-box!important}
 #sh .habit-delete-confirm-actions>.confirm-warning-icon{border:0!important;background:transparent!important;color:var(--c-rl,var(--ink))!important;font-family:var(--font-sbt,inherit)!important;font-size:18px!important;font-weight:800!important;line-height:1!important;pointer-events:none!important}
-#sh .habit-delete-warning[hidden],#sh #dl[hidden],#sh #sv[hidden],#sh #shCancel[hidden]{display:none!important}
 
 /* Tick sound library: preview the existing tick sound without changing its playback. */
 #ss #sb .tick-sound-library{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;padding-left:23px!important;box-sizing:border-box!important}
@@ -1920,7 +1916,6 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .fs button{width:100%!important;min-width:0!important;text-align:left!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .rw{margin:4px 0!important}
 #ss #sb .setting-list-row.has-subsettings>.setting-inline-panel .sz{width:100%!important;min-width:0!important}
-#ss #sb .setting-list-row.has-subsettings>.setting-inline-panel input[type=range]{width:100%!important;min-width:0!important}
 #ss #sb .theme-rename-subsetting{
  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
  justify-items:stretch!important;gap:7px!important;width:100%!important;min-width:0!important;
