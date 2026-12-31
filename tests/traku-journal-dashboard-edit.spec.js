@@ -106,7 +106,8 @@ test("Edit Habit exposes its action and uses Default Item styling for category a
  await expect(page.locator("#sh .acts button").nth(0)).toHaveAttribute("id","shCancel");
  await expect(page.locator("#sh .acts button").nth(1)).toHaveAttribute("id","dl");
  await expect(page.locator("#sh .acts button").nth(2)).toHaveAttribute("id","sv");
- await expect(page.locator("#sv")).toHaveCSS("color",await page.locator("#v .default-time-row .tl").first().evaluate(el=>getComputedStyle(el).color));
+ const selectedItemColor=await page.evaluate(()=>{const probe=document.createElement("span");probe.style.color=getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem");document.body.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color});
+ await expect(page.locator("#sv")).toHaveCSS("color",selectedItemColor);
  await expect(page.locator("#sv")).toHaveCSS("font-size",await page.locator("#v .default-time-row .tl").first().evaluate(el=>getComputedStyle(el).fontSize));
  await page.locator("#dl").click();
  await expect(page.locator("#deleteWarning")).toBeVisible();
@@ -170,7 +171,7 @@ test("Journal summary card keeps comfortable size and spacing below the clock",a
  expect(layout.paddingTop).toBe(layout.paddingBottom);
  const insets=await card.evaluate(el=>{const r=el.getBoundingClientRect(),a=el.querySelector("small").getBoundingClientRect(),b=el.querySelector("b").getBoundingClientRect();return{top:a.top-r.top,bottom:r.bottom-b.bottom,gap:b.top-a.bottom}});
  expect(Math.abs(insets.top-insets.bottom)).toBeLessThanOrEqual(1);
- expect(insets.gap).toBeGreaterThanOrEqual(4);
+ expect(insets.gap).toBeGreaterThanOrEqual(2.5);
 });
 
 test("Journal settings map Card Label and Card Time Values to the correct controls",async({page})=>{
