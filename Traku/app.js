@@ -588,7 +588,7 @@ function rowHTML(k){
 const SETTING_ELEMENTS={
  "home:header":["hd","app","yr","mo","ar"],
  "home:table":["tk","bg","we","td","ln","wb","rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts","jblank","jwritten","write","timePicker"],
- "home:bar":["bar","st","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
+ "home:bar":["bar","ad"],"dash:cards":["dcb","dcl","dcv","dcs","dhd"],
  "dash:graph":["dch","dclb"],"dash:list":["dhr","dhp"],
  "journal":["jhead","jdate","jtoday","jtime","jtext","jline","jcardbg","jcardborder","jcl","jcv","journalSwipe"],
  "calendar":["kwd","kdn","hijriDate","kct","kfl","kbs","ktd","calendarWeekend","calendarWeekdays","eventLabel","eventGregorianDate","eventHijriDate","eventInfo"],"settings":["sbg","shd","sit","sbt","sln"]
