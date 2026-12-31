@@ -90,5 +90,5 @@ test("Theme confirmation uses only the Tick symbol and its asset is cached",asyn
  const source=await sw.text();
  expect(source).toMatch(/traku-pages-v\d+/);
  expect(source).toContain("./assets/icons/tick.svg?v=417");
- expect(source).not.toContain("./assets/icons/apply.svg");
+ expect(source).toContain("./assets/icons/apply.svg?v=493");
 });
