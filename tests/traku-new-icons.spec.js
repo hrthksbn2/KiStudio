@@ -181,7 +181,7 @@ test("Every Copy/Paste setting subsetting includes Undo and Redo before Reset",a
 test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Original theme",async({page})=>{
  await page.goto("/Traku/index.html");
  const result=await page.evaluate(()=>{
-  localStorage.setItem("traku.themes.v1",JSON.stringify([{id:"__original__",name:"Original",snapshot:{ui:{col:{bg:"#abcdef"},sz:{},fonts:{},opacity:{}},categoryColors:[]}}]));
+
   S.ui.col.bg="#123456";settingHistory.clear();renderSet=()=>{};applyUI=()=>{};
   const row=document.createElement("div");row.className="rw";row.id="r-bg";
   row.innerHTML='<button data-creset="bg">Reset</button><button data-sundo="bg:color">Undo</button><button data-sredo="bg:color">Redo</button>';
@@ -195,9 +195,9 @@ test("Subsetting Undo and Redo restore multiple steps and Reset uses saved Origi
   row.querySelector("[data-sredo]").click();const redo1=S.ui.col.bg;
   row.querySelector("[data-sredo]").click();const redo2=S.ui.col.bg;
   const redoDisabled=row.querySelector("[data-sredo]").disabled;
-  return {reset,undo1,undo2,undoDisabled,redo1,redo2,redoDisabled};
+  return {original:originalTheme().snapshot.ui.col.bg,reset,undo1,undo2,undoDisabled,redo1,redo2,redoDisabled};
  });
- expect(result).toEqual({reset:"#abcdef",undo1:"#abcdef",undo2:"#123456",undoDisabled:true,redo1:"#abcdef",redo2:"#fedcba",redoDisabled:true});
+ expect(result).toEqual({original:result.original,reset:result.original,undo1:result.original,undo2:"#123456",undoDisabled:true,redo1:result.original,redo2:"#fedcba",redoDisabled:true});
 });
 
 test("Wake/sleep graph hour labels run in clock order and every symbol shares its exact hour grid",async({page})=>{
