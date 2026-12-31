@@ -38,6 +38,12 @@ test("Bottom Bar swipe follows Achievement > Dashboard > Home > Journal > Calend
  await swipeBottomBar(page,80);
  await expect(page.locator("#achievement")).toBeVisible();
  await expect(page.locator("#ad .achievement-icon")).toBeVisible();
+ const daysInYear=(Date.UTC(new Date().getFullYear()+1,0,1)-Date.UTC(new Date().getFullYear(),0,1))/86400000;
+ await expect(page.locator("#achievement .achievement-dot")).toHaveCount(daysInYear);
+ await expect(page.locator("#achievement .achievement-dot.low")).toHaveCount(daysInYear);
+ await expect(page.locator("#mt")).toHaveText("Achievement");
+ await expect(page.locator(".stk")).toBeVisible();
+ await expect(page.locator(".bar")).toBeVisible();
 
  await swipeBottomBar(page,-80);
  await expect(page.locator("#dash")).toBeVisible();

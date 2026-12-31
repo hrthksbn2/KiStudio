@@ -104,7 +104,7 @@ function render(){
  }
  // Keep page-layer visibility owned by pgN on every render, not only setPage().
  // This prevents stale organizer controls from a previously rendered page leaking into the bottom bar.
- $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";$("#achievement").hidden=true;
+ $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";$("#achievement").hidden=pgN!=="achievement";
  const organizerBar=$("#obar");if(organizerBar){const inactive=pgN!=="table"||!orgOn;organizerBar.hidden=inactive;if(inactive)organizerBar.style.setProperty("display","none","important");else organizerBar.style.removeProperty("display");}
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
@@ -112,8 +112,8 @@ function render(){
  document.documentElement.lang=S.lang==="ms"?"ms":"en";
  $("#mt").textContent=l.mo[m];$("#yr").textContent=y;
  $("#pv").setAttribute("aria-label",l.prev);$("#nx").setAttribute("aria-label",l.next);
- barUI();if(pgN==="dash"){$("#mt").textContent=l.dash;$("#yr").textContent=now.getDate()+" "+l.mo[now.getMonth()]+" "+now.getFullYear()}
- if(pgN==="dash")renderDash();else if(pgN==="cal")renderCal();
+ barUI();if(pgN==="dash"){$("#mt").textContent=l.dash;$("#yr").textContent=now.getDate()+" "+l.mo[now.getMonth()]+" "+now.getFullYear()}else if(pgN==="achievement"){$("#mt").textContent="Achievement";$("#yr").textContent=now.getFullYear()}
+ if(pgN==="dash")renderDash();else if(pgN==="cal")renderCal();else if(pgN==="achievement")renderAchievement();
  const old=$("#tw"),sl=old?old.scrollLeft:0;
  let hd="",bd="",rw="",rs="";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d);
@@ -823,8 +823,7 @@ function barUI(){
 }
 function setPage(n){
  if(n!=="table"&&orgOn)exitOrg();
- $("#achievement").hidden=true;
- pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";
+ pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";$("#achievement").hidden=n!=="achievement";
  scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit();
 }
 function showSwipeSettings(){
@@ -838,7 +837,7 @@ function navigateSwipePage(destination){
  if(destination==="achievement"){
   if(orgOn)exitOrg();
   $("#journalPage").hidden=true;document.body.classList.remove("journal-open");
-  $("#v").hidden=true;$("#dash").hidden=true;$("#cal").hidden=true;$("#achievement").hidden=false;barUI();return;
+  setPage("achievement");return;
  }
  if(destination==="journal"){
   if(orgOn)exitOrg();$("#achievement").hidden=true;openJournal(key(new Date()),true);barUI();return;
@@ -1080,6 +1079,19 @@ function eventOccursOn(event,dateKey){const parts=String(event.date||"").split("
 function eventCategorySnapshot(event){const item=eventCategoryInfo(event.categoryKey);return {label:item?item.label:(event.categoryName||"Deleted Category"),color:item?eventCategoryColor(item.key,item.color):(event.categoryColor||"#888888"),key:item?item.key:null}}
 function deleteSelectedEventCategories(){const removed=(S.eventCategories||[]).filter(c=>eventCategoryDeleteSelection.has(c.id));for(const c of removed){const k="evc_"+c.id;for(const e of (S.events||[]))if(e.categoryKey===k){e.categoryName=c.name;e.categoryColor=eventCategoryColor(k,c.color)}for(const group of ["col","sz","fonts","opacity"])if(S.ui&&S.ui[group])delete S.ui[group][k]}S.eventCategories=(S.eventCategories||[]).filter(c=>!eventCategoryDeleteSelection.has(c.id));eventCategoryDeleteSelection.clear();eventCategoryDeleteConfirm=false;syncEventCategoryTokens();save();renderCal();renderSet()}
 
+function renderAchievement(){
+ const year=new Date().getFullYear();
+ const totalDays=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
+ const ids=S.habits.map(h=>h.id),total=ids.length,valid=new Set(ids);
+ let circles="";
+ for(let day=1;day<=totalDays;day++){
+  const date=new Date(year,0,day),dateKey=key(date),logged=new Set((S.logs[dateKey]||[]).filter(id=>valid.has(id)));
+  const completed=logged.size,ratio=total?completed/total:0;
+  const level=ratio>=.5?"high":"low";
+  circles+=`<span class="achievement-dot ${level}" data-level="${level}" aria-label="${dateKey}: ${completed} of ${total} habits completed"></span>`;
+ }
+ $("#achievement").innerHTML=circles;
+}
 function renderCal(){
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),startDay=({sunday:0,monday:1,friday:5}[S.ui&&S.ui.startDay]??1),first=(new Date(y,m,1).getDay()-startDay+7)%7,tk=key(new Date()),ids=S.habits.map(h=>h.id),categories=calendarEventCategories();
  let cells="";for(let i=0;i<first;i++)cells+="<span></span>";

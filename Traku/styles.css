@@ -84,7 +84,13 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .add svg{display:block;width:20px;height:20px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--c-bar);border-top:var(--ln) solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .cell{height:64px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
-.bar-cell{width:100%;min-width:0;display:grid;place-items:center;justify-self:stretch;align-self:stretch}.bar-empty{pointer-events:none}.cell:disabled{opacity:1;cursor:default}.achievement-page{min-height:40vh}.achievement-icon{display:block;width:20px;height:20px;position:relative}.achievement-icon::before{content:"★";display:block;font-size:20px;line-height:20px;color:var(--c-symbolGeneral,var(--ink))}
+.bar-cell{width:100%;min-width:0;display:grid;place-items:center;justify-self:stretch;align-self:stretch}.bar-empty{pointer-events:none}.cell:disabled{opacity:1;cursor:default}
+.achievement-page{display:grid;grid-template-columns:repeat(auto-fit,13px);justify-content:center;align-content:center;gap:clamp(5px,1.5vw,7px);width:100%;min-height:calc(100dvh - 236px);padding:18px 0 24px}
+.achievement-dot{display:block;width:13px;height:13px;border-radius:50%;background:var(--c-selectedItem,var(--c-symbolGeneral,var(--ink)))}
+.achievement-dot.low{filter:saturate(.5)}
+html[data-pg="achievement"] #hst{display:none!important}
+html[data-pg="achievement"] .hd .nv{visibility:hidden}
+.achievement-icon{display:block;width:20px;height:20px;position:relative}.achievement-icon::before{content:"★";display:block;font-size:20px;line-height:20px;color:var(--c-symbolGeneral,var(--ink))}
 .gear{width:26px;height:26px;fill:none;stroke:var(--c-st);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5)}
 .lb{font-size:14px;font-weight:700;margin:6px 0 0}
