@@ -143,7 +143,8 @@ test("Symbol settings expose expandable General and Action CFSO groups",async({p
   const row=page.locator("#r-"+key);
   await expect(row.locator(".element-label-text")).toHaveText(name);
   await row.locator(".setting-layer-toggle").click();
-  await expect(row.locator('[data-inline-setting="'+key+':font"]')).toBeVisible();
+  if(key==="symbolGeneral")await expect(row.locator('[data-inline-setting="symbolGeneral:font"]')).toHaveCount(0);
+  else await expect(row.locator('[data-inline-setting="'+key+':font"]')).toBeVisible();
   await expect(row.locator('[data-inline-setting="'+key+':size"]')).toBeVisible();
   if(key==="actionSymbol"){
    await expect(row.locator('[data-sw="actionLight"]')).toBeVisible();
