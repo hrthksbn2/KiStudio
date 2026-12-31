@@ -99,7 +99,7 @@ const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date
 function render(){
  // Keep page-layer visibility owned by pgN on every render, not only setPage().
  // This prevents stale organizer controls from a previously rendered page leaking into the bottom bar.
- $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";
+ $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";$("#achievement").hidden=true;
  const organizerBar=$("#obar");if(organizerBar){const inactive=pgN!=="table"||!orgOn;organizerBar.hidden=inactive;if(inactive)organizerBar.style.setProperty("display","none","important");else organizerBar.style.removeProperty("display");}
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
@@ -147,7 +147,7 @@ function journalHasChanges(){return activeJournalEditable&&journalCurrentValue()
 
 function updateJournalConfirmBar(){const bar=$("#journalConfirmBar");if(!bar)return;bar.hidden=!journalHasChanges();$("#journalConfirmCancel").innerHTML=actionText("cancel");$("#journalConfirmSave").innerHTML=actionText("save")}
 let journalPendingDestination=null;
-function continueAfterJournalClose(destination){if(!destination)return;if(destination==="settings"){setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false;return}setPage(destination)}
+function continueAfterJournalClose(destination){if(!destination)return;if((S.ui&&S.ui.bottomBarNavigation)==="swipe"){navigateSwipePage(destination);return}if(destination==="settings"){setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false;barUI();return}setPage(destination)}
 function cancelJournalEdit(){const destination=journalPendingDestination;journalPendingDestination=null;closeJournal();if(destination)continueAfterJournalClose(destination);else render()}
 function openJournal(k,editable){const todayKey=key(new Date()),isToday=k===todayKey;editable=editable||isToday;activeJournalKey=k;activeJournalEditable=editable;const l=L();let entry=S.journals[k];if(editable&&!entry)entry={text:"",title:"",createdAt:new Date().toISOString()};const stamp=entry&&entry.createdAt?new Date(entry.createdAt):new Date(k+"T12:00:00");const dateLabel=$("#journalDate");dateLabel.textContent=journalDateLabel(k);if(isToday){const todayLabel=document.createElement("span");todayLabel.className="today-label";todayLabel.textContent=" · TODAY";dateLabel.appendChild(todayLabel)}$("#journalTime").textContent=entry&&entry.createdAt?stamp.toLocaleTimeString(S.lang==="ms"?"ms-MY":"en-MY",{hour:"numeric",minute:"2-digit"}):"";const times=S.tm[k]||{};$("#journalWakeLabel").textContent=S.lang==="ms"?"Bangun":"Wake up";$("#journalSleepLabel").textContent=S.lang==="ms"?"Tidur":"Sleep";$("#journalWakeValue").textContent=fmtA(times.w);$("#journalSleepValue").textContent=fmtA(times.s);const title=$("#journalTitle");title.value=(entry&&entry.title)||"";title.readOnly=!editable;title.placeholder=S.lang==="ms"?"Tajuk":"Title";const area=$("#journalText");area.value=(entry&&entry.text)||"";area.readOnly=!editable;area.placeholder=editable?l.writeJournal:"";journalInitialValue=journalCurrentValue();$("#journalEdit").hidden=editable||isToday;$("#journalConfirmBar").hidden=true;$("#journalPage").hidden=false;document.body.classList.add("journal-open");document.body.style.overflow="hidden";barUI()}
 function editJournal(){activeJournalEditable=true;$("#journalTitle").readOnly=false;const area=$("#journalText");area.readOnly=false;area.placeholder=L().writeJournal;$("#journalEdit").hidden=true;updateJournalConfirmBar();$("#journalTitle").focus({preventScroll:true})}
@@ -794,27 +794,79 @@ function clearTime(){
  save();$("#tsh").hidden=true;render()}
 /* 09 — Dashboard, charts and analytics */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
+const SWIPE_ROUTE=["organize","settings","dash","table","journal","cal","achievement"];
+let swipePointer=null,swipeStartX=0,swipeStartY=0,swipeGestureConsumed=false;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
 function dashSorted(){const a=dashSort===0?S.cats.flatMap(c=>{const hs=S.habits.filter(h=>h.cat===c.id),direct=hs.filter(h=>!h.sub),nested=(c.subs||[]).flatMap(sub=>hs.filter(h=>h.sub===sub.id)),unmatched=hs.filter(h=>h.sub&&!(c.subs||[]).some(sub=>sub.id===h.sub));return [...direct,...nested,...unmatched]}).concat(S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))):S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
-function barUI(){const l=L(),root=document.documentElement;root.dataset.pg=pgN;const soundToggle=document.querySelector("[data-sound-toggle]");if(soundToggle){const muted=!!(S.ui&&S.ui.soundMuted);soundToggle.innerHTML=iconMarkup(muted?"unmute":"mute",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-label",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("title",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-pressed",String(muted));}
- // The Table organizer confirmation bar belongs exclusively to the Table page.
- // Enforce this at every render, including navigation paths that bypass setPage().
- if(pgN!=="table"){
-  if(orgOn)exitOrg();
-  else{$("#obar").hidden=true;$("#obar").style.setProperty("display","none","important");root.classList.remove("org")}
- }
- const journal=$("#journalPage"),addButton=$("#ad"),addIcon=addButton&&addButton.querySelector(".add");
- const home=!!(journal&&!journal.hidden)||pgN!=="table";
- if(addIcon){
-  if(home){const mark=document.createElement("span");mark.className="home-icon";mark.setAttribute("aria-hidden","true");addIcon.replaceChildren(mark)}
-  else{const mark=document.createElement("span");mark.className="add-icon";mark.setAttribute("aria-hidden","true");addIcon.replaceChildren(mark)}
- }
- if(addButton)addButton.setAttribute("aria-label",home?"Home":l.add);
+function activeNavigationPage(){
+ if(!$("#journalPage").hidden)return "journal";
+ if(!$("#ss").hidden)return "settings";
+ if(!$("#achievement").hidden)return "achievement";
+ if(orgOn)return "organize";
+ return pgN==="dash"?"dash":pgN==="cal"?"cal":"table";
+}
+function barUI(){
+ const l=L(),root=document.documentElement;root.dataset.pg=pgN;
+ const soundToggle=document.querySelector("[data-sound-toggle]");
+ if(soundToggle){const muted=!!(S.ui&&S.ui.soundMuted);soundToggle.innerHTML=iconMarkup(muted?"unmute":"mute",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-label",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("title",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-pressed",String(muted));}
+ const page=activeNavigationPage(),swipe=(S.ui&&S.ui.bottomBarNavigation)==="swipe";
+ const labels={table:l.add,dash:"Dashboard",settings:"Settings",journal:"Journal",cal:"Calendar",achievement:"Achievement",organize:"Organize"};
+ const icons={table:"add-icon",dash:"dashboard-icon",settings:"settings-icon",journal:"journal-icon",cal:"calendar-icon",achievement:"achievement-icon",organize:"organize-icon"};
+ const addButton=$("#ad"),homeButton=$("#homeNav"),addIcon=addButton&&addButton.querySelector(".add");
+ if(addIcon){const mark=document.createElement("span");mark.className=swipe?icons[page]:(page==="table"?"add-icon":"home-icon");mark.setAttribute("aria-hidden","true");addIcon.replaceChildren(mark);}
+ if(addButton){addButton.setAttribute("aria-label",swipe?labels[page]:(page==="table"?l.add:"Home"));addButton.disabled=false;addButton.dataset.navPage=page;}
+ if(homeButton){homeButton.hidden=!(swipe&&page!=="table");homeButton.setAttribute("aria-label","Home");}
+ document.body.classList.toggle("swipe-settings-open",swipe&&page==="settings");
+ root.classList.toggle("swipe-navigation",swipe);
 }
 function setPage(n){
-  if(n!=="table"&&orgOn)exitOrg();
-  pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit()
+ if(n!=="table"&&orgOn)exitOrg();
+ $("#achievement").hidden=true;
+ pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";
+ scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit();
+}
+function showSwipeSettings(){
+ if(orgOn)exitOrg();
+ setStack=[];expandedSettingRow=null;activeInlineSetting=null;
+ $("#achievement").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");
+ renderSet();$("#ss").hidden=false;barUI();
+}
+function navigateSwipePage(destination){
+ const current=activeNavigationPage();
+ if(current==="journal"&&destination!=="journal"){requestJournalClose(destination);return;}
+ if(current==="settings")$("#ss").hidden=true;
+ if(current==="achievement")$("#achievement").hidden=true;
+ document.body.classList.remove("swipe-settings-open");
+ if(destination==="settings"){showSwipeSettings();return;}
+ if(destination==="organize"){
+  if(orgOn)exitOrg();$("#ss").hidden=true;$("#achievement").hidden=true;setPage("table");enterOrg();barUI();return;
+ }
+ if(destination==="journal"){
+  if(orgOn)exitOrg();$("#ss").hidden=true;$("#achievement").hidden=true;openJournal(key(new Date()),true);barUI();return;
+ }
+ if(destination==="achievement"){
+  if(orgOn)exitOrg();$("#ss").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");
+  $("#v").hidden=true;$("#dash").hidden=true;$("#cal").hidden=true;$("#achievement").hidden=false;barUI();return;
+ }
+ if(orgOn)exitOrg();
+ $("#ss").hidden=true;$("#journalPage").hidden=true;document.body.classList.remove("journal-open");
+ setPage(destination==="dash"?"dash":destination==="cal"?"cal":"table");
+}
+function swipeNavigate(delta){
+ const index=SWIPE_ROUTE.indexOf(activeNavigationPage());if(index<0)return;
+ const next=SWIPE_ROUTE[index+(delta>0?-1:1)];if(next)navigateSwipePage(next);
+}
+function goSwipeHome(){
+ const page=activeNavigationPage();
+ if(page==="journal"){requestJournalClose("table");return;}
+ if(page==="settings")$("#ss").hidden=true;
+ if(page==="achievement")$("#achievement").hidden=true;
+ if(orgOn)exitOrg();
+ $("#ss").hidden=true;$("#achievement").hidden=true;
+ if(!$("#journalPage").hidden)closeJournal();
+ document.body.classList.remove("swipe-settings-open");
+ setPage("table");barUI();
 }
 const dayPct=(k,ids)=>{if(!ids.length)return 0;const st=new Set(ids);let n=0;for(const id of (S.logs[k]||[]))if(st.has(id))n++;return n/ids.length};
 const hPct=(h,p)=>{const ks=rng(p);let n=0;for(const k of ks)if((S.logs[k]||[]).includes(h.id))n++;return ks.length?Math.round(100*n/ks.length):0};
@@ -1256,7 +1308,13 @@ let journalTouchX=0,journalTouchY=0;const journalPage=$("#journalPage");journalP
 let calendarTouchX=0,calendarTouchY=0;const calendarPage=$("#cal");calendarPage?.addEventListener("touchstart",e=>{if(pgN!=="cal"||e.touches.length!==1)return;calendarTouchX=e.touches[0].clientX;calendarTouchY=e.touches[0].clientY},{passive:true});calendarPage?.addEventListener("touchend",e=>{if(pgN!=="cal"||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-calendarTouchX,dy=e.changedTouches[0].clientY-calendarTouchY;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;cur=new Date(cur.getFullYear(),cur.getMonth()+(dx>0?-1:1),1);scr=true;render()},{passive:true});
 /* 15 — Floating navigation and delegated actions */
 let addHoldTimer=null,addHoldConsumed=false,holdMenu=[],holdPointer=null,holdOrigin=null,holdTargets={},holdMoved=false;
-function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$("#journalPage").hidden){requestJournalClose();return}if(pgN==="table")openSheet(null);else setPage("table")}
+function addHabitClick(){
+ if(swipeGestureConsumed){swipeGestureConsumed=false;return}
+ if(addHoldConsumed){addHoldConsumed=false;return}
+ if((S.ui&&S.ui.bottomBarNavigation)==="swipe"){if(activeNavigationPage()==="table")openSheet(null);return;}
+ if(!$("#journalPage").hidden){requestJournalClose();return}
+ if(pgN==="table")openSheet(null);else setPage("table")
+}
  const closeHoldMenu=()=>{holdMenu.forEach(b=>b.remove());holdMenu=[];holdTargets={};holdOrigin=null;holdMoved=false};
  const updateHoldMenu=(x,y)=>{
   if(!holdMenu.length)return;
@@ -1285,6 +1343,20 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY)}},{passive:false});
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}else if(chosen==="organize"){if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
+
+// Swipe navigation is intentionally attached only to the center bottom-bar control.
+$("#ad")?.addEventListener("pointerdown",e=>{
+ if((S.ui&&S.ui.bottomBarNavigation)!=="swipe"||e.button!==0)return;
+ swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;
+},{passive:true});
+$("#ad")?.addEventListener("pointerup",e=>{
+ if(swipePointer!==e.pointerId)return;
+ const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
+ if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
+},{passive:true});
+$("#ad")?.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
+$("#homeNav")?.addEventListener("click",goSwipeHome);
+
 // Swipe Indicator uses the shared color picker and Copy/Paste action router.
 // Central action router: keep action order explicit to avoid double handling.
   document.addEventListener("click",e=>{
@@ -1295,6 +1367,7 @@ function addHabitClick(){if(addHoldConsumed){addHoldConsumed=false;return}if(!$(
  if(d.bottomNavigationSelect){bottomNavigationDraft=d.bottomNavigationSelect==="swipe"?"swipe":"popup";renderSet();return}
   if(d.bottomNavigationApply){if(bottomNavigationDraft){S.ui=S.ui||{};S.ui.bottomBarNavigation=bottomNavigationDraft;save();}bottomNavigationDraft=null;renderSet();return}
   if(d.bottomNavigationCancel){bottomNavigationDraft=null;renderSet();return}
+ if(d.navHome!==undefined){goSwipeHome();return}
  if(d.soundToggle!==undefined){S.ui=S.ui||{};S.ui.soundMuted=S.ui.soundMuted!==true;save();barUI();return}
  if(t.id==="eventAddButton"){openEventSheet();return}
  if(d.eventSettings){eventSettingsOpenId=eventSettingsOpenId===d.eventSettings?null:d.eventSettings;eventDeleteConfirmId=null;renderCal();return}
