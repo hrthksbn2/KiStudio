@@ -89,7 +89,7 @@ html[data-pg="milestone"] #app{display:flex;flex-direction:column;height:calc(10
 .milestone-dot{display:block;width:3px;height:3px;min-width:3px;min-height:3px;border-radius:0;background:var(--milestone-dot-color,#808080)}
 html[data-pg="milestone"] #hst{display:none!important}
 html[data-pg="milestone"] .hd .nv{visibility:hidden}
-.milestone-icon{display:block;width:var(--s-symbolGeneral,29px);height:var(--s-symbolGeneral,29px);flex:0 0 var(--s-symbolGeneral,29px);background:currentColor;mask-image:url("./assets/icons/milestone.svg?v=2");mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url("./assets/icons/milestone.svg?v=2");-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;color:var(--c-symbolGeneral,var(--ink))}
+.milestone-icon{display:block;width:var(--s-symbolActive,20px);height:var(--s-symbolActive,20px);flex:0 0 var(--s-symbolActive,20px);background:currentColor;mask-image:url("./assets/icons/milestone.svg?v=2");mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url("./assets/icons/milestone.svg?v=2");-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;color:var(--c-symbolActive,var(--ink))}
 .gear{width:26px;height:26px;fill:none;stroke:var(--c-st);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5)}
 .lb{font-size:14px;font-weight:700;margin:6px 0 0}
@@ -1306,7 +1306,7 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 #ss .setting-section-title .setting-symbol-icon{width:17px;height:17px}
 #ss .element-label-text .icon-swipe{vertical-align:-2px}
 
-.global-symbol{display:inline-block;flex:none;width:17px;height:17px;margin-right:7px;background-color:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.global-symbol.icon-change{width:18px;height:18px;margin:0;-webkit-mask-image:url("./assets/icons/change.svg?v=1");mask-image:url("./assets/icons/change.svg?v=1")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
+.global-symbol{display:inline-block;flex:none;width:var(--s-symbolGlobal,18px);height:var(--s-symbolGlobal,18px);margin-right:7px;background-color:currentColor;color:var(--c-symbolGlobal,var(--c-dhd,var(--ink)));-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain;vertical-align:middle}.global-symbol.icon-graph{-webkit-mask-image:url("./assets/icons/graph.svg?v=394");mask-image:url("./assets/icons/graph.svg?v=394")}.global-symbol.icon-calendar{-webkit-mask-image:url("./assets/icons/calendar.svg?v=344");mask-image:url("./assets/icons/calendar.svg?v=344")}.global-symbol.icon-change{width:var(--s-symbolGlobal,18px);height:var(--s-symbolGlobal,18px);margin:0;-webkit-mask-image:url("./assets/icons/change.svg?v=1");mask-image:url("./assets/icons/change.svg?v=1")}.dh:has(.global-symbol){display:flex;align-items:center;gap:0}
 
 
 /* Unselected confirmation and subsetting controls follow Default Item. */
@@ -2425,3 +2425,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Calendar Add Event now lives in the three-choice bottom-bar bubble; retain its own setting controls there. */
 .hold-orb .event-add-icon{display:block;width:var(--s-eventAddButton,32px);height:var(--s-eventAddButton,32px);flex:0 0 var(--s-eventAddButton,32px);background:currentColor;-webkit-mask:url("./assets/icons/add2.svg?v=381") center/contain no-repeat;mask:url("./assets/icons/add2.svg?v=381") center/contain no-repeat;color:var(--c-eventAddButton,var(--ink));opacity:1}
+
+
+/* Bottom Bar centre button: all page symbols share Symbol > Active controls. */
+#ad .add>.add-icon,#ad .add>.calendar-icon,#ad .add>.home-icon,#ad .add>.journal-icon,#ad .add>.dashboard-icon,#ad .add>.milestone-icon{width:var(--s-symbolActive,20px)!important;height:var(--s-symbolActive,20px)!important;flex:0 0 var(--s-symbolActive,20px)!important;color:var(--c-symbolActive,var(--on-ad,var(--bg)))!important}
