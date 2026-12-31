@@ -2406,7 +2406,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 
 /* Compact header controls: refresh and sound share the same 13px footprint. */
-.top{gap:4px}
+.top{gap:9px}
 .top .refresh-toggle,
 .top .sound-toggle{
   display:grid!important;
