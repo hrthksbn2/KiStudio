@@ -343,6 +343,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .fcg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .fc{border-radius:14px;background:var(--c-dcb);padding:12px;display:flex;flex-direction:column;gap:3px;min-height:88px;overflow:hidden}
 .fc small{font-size:var(--s-dcl,9px);letter-spacing:.08em;text-transform:uppercase;color:var(--c-dcl)}
+.dash-month-nav{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.dash-month-nav>span{font:inherit;color:inherit}.fc .dash-month-arrow{visibility:visible;display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:17px;padding:0;border:0;background:transparent;color:var(--c-ar);font:inherit;font-size:15px;line-height:1;cursor:pointer}.fc .dash-month-arrow:disabled{opacity:.25;cursor:default}
 .fc b{font-size:var(--s-dcv,24px);color:var(--c-dcv);font-weight:500;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc.t b{font-size:calc(var(--s-dcv,24px)*.67);line-height:1.4}
 .fc span{font-size:var(--s-dcs,11px);color:var(--c-dcs);line-height:1.3}
