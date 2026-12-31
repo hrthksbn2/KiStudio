@@ -104,7 +104,7 @@ function render(){
  }
  // Keep page-layer visibility owned by pgN on every render, not only setPage().
  // This prevents stale organizer controls from a previously rendered page leaking into the bottom bar.
- $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";$("#achievement").hidden=pgN!=="achievement";
+ $("#v").hidden=pgN!=="table";$("#dash").hidden=pgN!=="dash";$("#cal").hidden=pgN!=="cal";$("#milestone").hidden=pgN!=="milestone";
  const organizerBar=$("#obar");if(organizerBar){const inactive=pgN!=="table"||!orgOn;organizerBar.hidden=inactive;if(inactive)organizerBar.style.setProperty("display","none","important");else organizerBar.style.removeProperty("display");}
  document.documentElement.classList.toggle("table-page",pgN==="table");
  applyUI();renderStats();
@@ -112,8 +112,8 @@ function render(){
  document.documentElement.lang=S.lang==="ms"?"ms":"en";
  $("#mt").textContent=l.mo[m];$("#yr").textContent=y;
  $("#pv").setAttribute("aria-label",l.prev);$("#nx").setAttribute("aria-label",l.next);
- barUI();if(pgN==="dash"){$("#mt").textContent=l.dash;$("#yr").textContent=now.getDate()+" "+l.mo[now.getMonth()]+" "+now.getFullYear()}else if(pgN==="achievement"){$("#mt").textContent="Achievement";$("#yr").textContent=now.getFullYear()}
- if(pgN==="dash")renderDash();else if(pgN==="cal")renderCal();else if(pgN==="achievement")renderAchievement();
+ barUI();if(pgN==="dash"){$("#mt").textContent=l.dash;$("#yr").textContent=now.getDate()+" "+l.mo[now.getMonth()]+" "+now.getFullYear()}else if(pgN==="milestone"){$("#mt").textContent="Milestone";$("#yr").textContent=now.getFullYear()}
+ if(pgN==="dash")renderDash();else if(pgN==="cal")renderCal();else if(pgN==="milestone")renderMilestone();
  const old=$("#tw"),sl=old?old.scrollLeft:0;
  let hd="",bd="",rw="",rs="";
  for(let d=1;d<=n;d++){const k=y+"-"+p2(m+1)+"-"+p2(d);
@@ -799,14 +799,14 @@ function clearTime(){
  save();$("#tsh").hidden=true;render()}
 /* 09 — Dashboard, charts and analytics */
 let pgN="table",dashRange="30d",dashHabit=null,dashSort=0;
-const SWIPE_ROUTE=["achievement","dash","table","journal","cal"];
+const SWIPE_ROUTE=["milestone","dash","table","journal","cal"];
 let swipePointer=null,swipeStartX=0,swipeStartY=0,swipeGestureConsumed=false;
 const DASH_CARD_IDS=["p1","p2","p3","p4","wake","sleep","duration","overslept","lateSleep","bestStreak","activeStreak","perfectDays","totalTicks","bestWeekday","bestDay","bestMonth","topHabit","topLazy"];
 function dashSorted(){const a=dashSort===0?S.cats.flatMap(c=>{const hs=S.habits.filter(h=>h.cat===c.id),direct=hs.filter(h=>!h.sub),nested=(c.subs||[]).flatMap(sub=>hs.filter(h=>h.sub===sub.id)),unmatched=hs.filter(h=>h.sub&&!(c.subs||[]).some(sub=>sub.id===h.sub));return [...direct,...nested,...unmatched]}).concat(S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat))):S.habits.slice();if(dashSort===1)a.sort((x,y)=>hPct(y,3)-hPct(x,3));if(dashSort===2)a.sort((x,y)=>hPct(x,3)-hPct(y,3));if(dashSort===3)a.sort((x,y)=>streaks(y)[0]-streaks(x)[0]||hPct(y,3)-hPct(x,3));return a}
 const IC={add:'<path d="M12 5v14M5 12h14"/>',dash:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tbl:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'};
 function activeNavigationPage(){
  if(!$("#journalPage").hidden)return "journal";
- if(!$("#achievement").hidden)return "achievement";
+ if(!$("#milestone").hidden)return "milestone";
  if(orgOn)return "table";
  return pgN==="dash"?"dash":pgN==="cal"?"cal":"table";
 }
@@ -815,15 +815,15 @@ function barUI(){
  const soundToggle=document.querySelector("[data-sound-toggle]");
  if(soundToggle){const muted=!!(S.ui&&S.ui.soundMuted);soundToggle.innerHTML=iconMarkup(muted?"unmute":"mute",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-label",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("title",muted?"Unmute sound":"Mute sound");soundToggle.setAttribute("aria-pressed",String(muted));}
  const page=activeNavigationPage();
- const labels={table:L().add,dash:"Dashboard",journal:"Journal",cal:"Calendar",achievement:"Achievement"};
- const icons={table:"add-icon",dash:"dashboard-icon",journal:"journal-icon",cal:"calendar-icon",achievement:"achievement-icon"};
+ const labels={table:L().add,dash:"Dashboard",journal:"Journal",cal:"Calendar",milestone:"Milestone"};
+ const icons={table:"add-icon",dash:"dashboard-icon",journal:"journal-icon",cal:"calendar-icon",milestone:"milestone-icon"};
  const addButton=$("#ad"),addIcon=addButton&&addButton.querySelector(".add");
  if(addIcon){const mark=document.createElement("span");mark.className=icons[page]||"add-icon";mark.setAttribute("aria-hidden","true");addIcon.replaceChildren(mark);}
  if(addButton){addButton.setAttribute("aria-label",labels[page]||"Home");addButton.disabled=false;addButton.dataset.navPage=page;}
 }
 function setPage(n){
  if(n!=="table"&&orgOn)exitOrg();
- pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";$("#achievement").hidden=n!=="achievement";
+ pgN=n;$("#v").hidden=n!=="table";$("#dash").hidden=n!=="dash";$("#cal").hidden=n!=="cal";$("#milestone").hidden=n!=="milestone";
  scrollTo(0,0);render();if(n==="table")scheduleStartupTableFit();
 }
 function showSwipeSettings(){
@@ -834,16 +834,16 @@ function navigateSwipePage(destination){
  const current=activeNavigationPage();
  if(current==="journal"&&destination!=="journal"){requestJournalClose(destination);return;}
  $("#ss").hidden=true;
- if(destination==="achievement"){
+ if(destination==="milestone"){
   if(orgOn)exitOrg();
   $("#journalPage").hidden=true;document.body.classList.remove("journal-open");
-  setPage("achievement");return;
+  setPage("milestone");return;
  }
  if(destination==="journal"){
-  if(orgOn)exitOrg();$("#achievement").hidden=true;openJournal(key(new Date()),true);barUI();return;
+  if(orgOn)exitOrg();$("#milestone").hidden=true;openJournal(key(new Date()),true);barUI();return;
  }
  if(orgOn&&destination!=="table")exitOrg();
- $("#achievement").hidden=true;
+ $("#milestone").hidden=true;
  setPage(destination==="dash"?"dash":destination==="cal"?"cal":"table");
 }
 function swipeNavigate(delta){
@@ -854,9 +854,9 @@ function goSwipeHome(){
  const page=activeNavigationPage();
  if(page==="journal"){requestJournalClose("table");return;}
  if(page==="settings")$("#ss").hidden=true;
- if(page==="achievement")$("#achievement").hidden=true;
+ if(page==="milestone")$("#milestone").hidden=true;
  if(orgOn)exitOrg();
- $("#ss").hidden=true;$("#achievement").hidden=true;
+ $("#ss").hidden=true;$("#milestone").hidden=true;
  if(!$("#journalPage").hidden)closeJournal();
  setPage("table");barUI();
 }
@@ -1079,7 +1079,7 @@ function eventOccursOn(event,dateKey){const parts=String(event.date||"").split("
 function eventCategorySnapshot(event){const item=eventCategoryInfo(event.categoryKey);return {label:item?item.label:(event.categoryName||"Deleted Category"),color:item?eventCategoryColor(item.key,item.color):(event.categoryColor||"#888888"),key:item?item.key:null}}
 function deleteSelectedEventCategories(){const removed=(S.eventCategories||[]).filter(c=>eventCategoryDeleteSelection.has(c.id));for(const c of removed){const k="evc_"+c.id;for(const e of (S.events||[]))if(e.categoryKey===k){e.categoryName=c.name;e.categoryColor=eventCategoryColor(k,c.color)}for(const group of ["col","sz","fonts","opacity"])if(S.ui&&S.ui[group])delete S.ui[group][k]}S.eventCategories=(S.eventCategories||[]).filter(c=>!eventCategoryDeleteSelection.has(c.id));eventCategoryDeleteSelection.clear();eventCategoryDeleteConfirm=false;syncEventCategoryTokens();save();renderCal();renderSet()}
 
-function renderAchievement(){
+function renderMilestone(){
  const year=new Date().getFullYear();
  const totalDays=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
  const categories=new Map(S.cats.map(c=>[c.id,c]));
@@ -1090,10 +1090,10 @@ function renderAchievement(){
   for(const habit of orderedHabits){
    const ticked=logged.has(habit.id),category=categories.get(habit.cat);
    const color=ticked?(category?mixc(category.col,subSat(category,habit.sub)):"var(--c-selectedItem,var(--ink))"):"#808080";
-   circles+=`<span class="achievement-dot${ticked?" is-ticked":""}" data-date="${dateKey}" data-habit-id="${esc(habit.id)}" style="--achievement-dot-color:${color}" aria-hidden="true"></span>`;
+   circles+=`<span class="milestone-dot${ticked?" is-ticked":""}" data-date="${dateKey}" data-habit-id="${esc(habit.id)}" style="--milestone-dot-color:${color}" aria-hidden="true"></span>`;
   }
  }
- $("#achievement").innerHTML=circles;
+ $("#milestone").innerHTML=circles;
 }
 function renderCal(){
  const l=L(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),startDay=({sunday:0,monday:1,friday:5}[S.ui&&S.ui.startDay]??1),first=(new Date(y,m,1).getDay()-startDay+7)%7,tk=key(new Date()),ids=S.habits.map(h=>h.id),categories=calendarEventCategories();
