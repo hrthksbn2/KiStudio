@@ -2425,8 +2425,9 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 /* Bottom Bar centre button: all page symbols share Symbol > Active controls. */
 #ad .add>.add-icon,#ad .add>.calendar-icon,#ad .add>.home-icon,#ad .add>.journal-icon,#ad .add>.dashboard-icon,#ad .add>.milestone-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--bg)))!important;opacity:var(--action-symbol-opacity,1)!important}
 
-/* Active LOD/DOL each has its own 12px color preview column. */
-#ss #sb .setting-mini-contrast>.active-contrast-preview{grid-column:3!important;display:block!important;width:12px!important;min-width:12px!important;max-width:12px!important;height:12px!important;min-height:12px!important;max-height:12px!important;flex:0 0 12px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
+/* Symbol Active keeps both light/dark color previews on the main item-name row. */
+#ss #sb .action-contrast-previews{display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;flex:0 0 auto!important;margin-left:auto!important}
+#ss #sb .action-contrast-previews>.active-contrast-preview{display:block!important;width:12px!important;min-width:12px!important;max-width:12px!important;height:12px!important;min-height:12px!important;max-height:12px!important;flex:0 0 12px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
 
 /* Home and Add Event button symbols also follow Symbol > Active. */
 .hold-orb .home-icon,.event-add-button .event-add-icon,.hold-orb .event-add-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--ink)))!important;opacity:var(--action-symbol-opacity,1)!important}
