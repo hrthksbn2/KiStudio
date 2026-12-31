@@ -94,8 +94,8 @@ test("Header Arrows exposes Font control and opens its font choices",async({page
 test("Uploaded fonts are selectable and available as offline app assets",async({page,request})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>{setStack=["ui","pages","home","home:header"];expandedSettingRow="r-ar";activeInlineSetting="ar:font";renderSet();document.querySelector("#ss").hidden=false});
- const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital","ARCADECLASSIC","ELEKTRA_"];
- const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","ARCADECLASSIC.TTF","ELEKTRA_.ttf"];
+ const names=["Digital Play St","Pixel Digivolve","digitalism","wwDigital","Digital Play St","ELEKTRA_"];
+ const files=["Digital Play St.ttf","Pixel Digivolve.otf","digitalism.ttf","wwDigital.ttf","Digital Play St.TTF","ELEKTRA_.ttf"];
  await expect(page.locator("#ss #sb .font-preview")).toHaveCount(13);
  for(let n=0;n<names.length;n++){
   const option=page.locator("#ss #sb [data-efc]").filter({hasText:names[n]});
@@ -116,7 +116,7 @@ test("Uploaded fonts are selectable and available as offline app assets",async({
 
 test("Header Month and Year font sizes can be adjusted from 7px to 40px",async({page})=>{
  await page.goto("/Traku/index.html");
- for(const [key,expectedDefault] of [["yr",15],["mo",20]]){
+ for(const [key,expectedDefault] of [["yr",23],["mo",40]]){
   await page.evaluate(k=>{setStack=["ui","pages","home","home:header","el:"+k+":size"];renderSet();document.querySelector("#ss").hidden=false},key);
   const size=page.locator('#ss #sb input[type="range"][data-z="'+key+'"]');
   await expect(size).toHaveAttribute("min","7");
@@ -141,14 +141,14 @@ test("Font families are calibrated against Symtext across all 52 letters",async(
  expect(calibration.scales.Symtext).toBe(1);
  for(const scale of Object.values(calibration.scales))expect(Number.isFinite(scale)&&scale>0).toBeTruthy();
  const defaultMetrics=await page.evaluate(()=>{
-  const scale=FONT_NORMALIZATION["Plus Jakarta Sans"]||1;
-  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:15*scale};
+  const scale=FONT_NORMALIZATION["Symtext"]||1;
+  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:23*scale};
  });
  expect(Math.abs(defaultMetrics.size-defaultMetrics.expected)).toBeLessThan(.15);
  await page.evaluate(()=>{S.ui.fonts.yr="Digital Play St";applyUI()});
  const selectedMetrics=await page.evaluate(()=>{
   const scale=FONT_NORMALIZATION["Digital Play St"]||1;
-  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:15*scale};
+  return {size:parseFloat(getComputedStyle(document.querySelector(".yr")).fontSize),expected:23*scale};
  });
  expect(Math.abs(selectedMetrics.size-selectedMetrics.expected)).toBeLessThan(.15);
  for(const [path,key] of [[["ui","pages","home","home:table","el:nm:size"],"nm"],[["ui","pages","home","home:header","el:yr:size"],"yr"]]){
@@ -195,7 +195,7 @@ test("Font normalization remains isolated between separate elements",async({page
  await page.waitForFunction(()=>FONT_NORMALIZATION_PROMISE===true);
  await page.evaluate(()=>{
   S.ui.fonts.jdate="Symtext";
-  S.ui.fonts.jhint="ARCADECLASSIC";
+  S.ui.fonts.journalSwipe="Digital Play St";
   S.ui.fonts.rl="Symtext";
   applyUI();
  });
@@ -205,7 +205,7 @@ test("Font normalization remains isolated between separate elements",async({page
   rowLabel:getComputedStyle(document.querySelector(".tl")).fontFamily
  }));
  expect(actual.journalDate).toContain("Symtext");
- expect(actual.journalHint).toContain("ARCADECLASSIC");
+ expect(actual.journalHint).toContain("Digital Play St");
  expect(actual.rowLabel).toContain("Symtext");
 });
 
