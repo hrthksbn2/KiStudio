@@ -2446,3 +2446,15 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .bottom-navigation-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #ss #sb .bottom-navigation-options button{min-height:34px;padding:6px 10px;border:0;border-radius:0;background:transparent;color:var(--c-sbt,var(--settings-ink,var(--ink)));font:inherit;opacity:.55;box-shadow:inset 0 -1px 0 var(--th)}
 #ss #sb .bottom-navigation-options button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 -2px 0 var(--c-app,var(--ink))}
+
+
+/* Bottom Bar Navigation — default items, selected item and right-aligned Apply/Cancel. */
+#ss #sb .bottom-navigation-setting{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px 0 12px;border-bottom:1px solid var(--th)}
+#ss #sb .bottom-navigation-options{display:flex;flex-direction:column;gap:0}
+#ss #sb .bottom-navigation-options .bottom-navigation-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:32px;padding:5px 0;border:0;border-radius:0;background:transparent;color:var(--c-sit,var(--ink));font:inherit;text-align:left;opacity:1;box-shadow:none}
+#ss #sb .bottom-navigation-item .element-label-arrow{color:var(--c-sbt,var(--ink));opacity:.8}
+#ss #sb .bottom-navigation-item.is-selected{color:var(--c-selectedItem,var(--ink));opacity:1}
+#ss #sb .bottom-navigation-item.is-selected .element-label-arrow{color:var(--c-selectedItem,var(--ink))}
+#ss #sb .bottom-navigation-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;margin-top:2px;padding-right:0}
+#ss #sb .bottom-navigation-action{display:flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;padding:0;border:0;background:transparent;color:var(--c-actionSymbol,var(--ink));opacity:1}
+#ss #sb .bottom-navigation-action .traku-action-icon{width:13px;height:13px}
