@@ -13,8 +13,10 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const LS="tabiat.v1";
 let resetConfirmStep=0,clearDataConfirmStep=0;
 const THEME_LS="traku.themes.v1";
+const ORIGINAL_THEME_UI={"col":{"app":"#2b6ac6","mo":"#e64500","ar":"#2b6ac6","bg":"#27282B","holdMain":"#901010","ad":"#e64500","dch":"#2b6ac6","tw":"#D8D6C9","ts":"#e64500","jdate":"#D8D6C9","jtime":"#e64500","jtext":"#D8D6C9","jline":"#171717","jcardbg":"#27282B","jcl":"#D8D6C9","jcv":"#2b6ac6","nm":"#D8D6C9","holdSecond":"#D8D6C9","hd":"#27282B","we":"#313131","jblank":"#d8d6c9","jwritten":"#e64500","yr":"#D8D6C9","hcb":"#e64500","dt":"#e64500","ln":"#313131","cn":"#D8D6C9","wb":"#8C1515","tk":"#e64500","bar":"#27282B","dcs":"#d8d6c9","dcl":"#2b6ac6","confirmBtn":"#303236","td":"#8c1515","selectedItem":"#e64500","rl":"#D8D6C9","wk":"#2b6ac6","hcf":"#D8D6C9","jtoday":"#8C1515","calendarWeekend":"#313131","calendarWeekdays":"#313131","eventAddButton":"#8C1515","hijriDate":"#2b6ac6","ktd":"#8C1515","eventGregorianDate":"#e64500","eventHijriDate":"#2b6ac6","evAnniversary":"#c93a8d","evBirthday":"#ea0000","evPublicHoliday":"#0099ec","evIslamicEvent":"#419b50","evReligiousFestival":"#5e52e4","evCulturalFestival":"#ffe430","evNationalDay":"#09a1bf","evInternationalDay":"#d7cc89","evAwarenessDay":"#bdd8ed","evFamilyAppreciation":"#e48b86","kct":"#D8D6C9","actionLight":"#d8d6c9","sbt":"#e64500","actionDark":"#000000","symbolGeneral":"#e64500","dcv":"#e64500","jcardborder":"#171717","st":"#D8D6C9","dhd":"#2b6ac6","wd":"#2b6ac6","jhead":"#D8D6C9","kfl":"#e64500","kwd":"#D8D6C9","journalSwipe":"#e64500","tdd":"#D8D6C9","kbs":"#8C1515","eventTitle":"#D8D6C9","eventLabel":"#D8D6C9","eventInfo":"#D8D6C9","kdn":"#D8D6C9","dhp":"#e64500","sit":"#D8D6C9","sbg":"#27282B","shd":"#D8D6C9","placeholderText":"#D8D6C9","sln":"#171717","dcb":"#313131"},"sz":{"ar":18,"mo":40,"app":10,"hcf":12,"shd":12,"jhead":15,"jdate":13,"jtime":10,"jtext":13,"jcv":17,"yr":23,"dcs":8,"sit":12,"eventInfo":7,"sbt":11,"evBirthday":10,"evAnniversary":10,"evPublicHoliday":10,"evIslamicEvent":10,"evReligiousFestival":10,"evCulturalFestival":10,"evNationalDay":10,"evInternationalDay":10,"evAwarenessDay":10,"evFamilyAppreciation":10,"jtoday":13,"dcv":30,"dcl":12,"symbolGeneral":29,"journalSwipe":11,"eventAddButton":24},"hl":{"a":1,"b":2,"c":5,"d":6,"e":3,"f":4},"hc":["pd","ws","sd","st","tt","bd"],"opacity":{"app":100,"shd":100,"jline":100,"wb":50,"ar":100,"bar":49,"sln":35,"hcb":100,"journalSwipe":100,"kfl":100},"fonts":{"app":"Digital Play St","yr":"Symtext","mo":"Symtext","hcf":"Digital Play St","di":"Symtext","dt":"Symtext","wd":"Symtext","cn":"Symtext","catlist":"Symtext","tw":"Symtext","ts":"Symtext","rl":"Symtext","timePicker":"Symtext","dhd":"Symtext","dcl":"Symtext","dcv":"Digital Play St","dcs":"Symtext","dhr":"Symtext","sit":"Symtext","shd":"Symtext","jhead":"Symtext","jdate":"Symtext","jtime":"Symtext","jtext":"Symtext","jcl":"Symtext","jcv":"Symtext","nm":"Symtext","ar":"Symtext","confirmBtn":"Symtext","wk":"Symtext","settings":"Symtext","placeholderText":"Symtext","kdn":"Digital Play St","calendarWeekend":"Digital Play St","hijriDate":"Digital Play St","eventTitle":"Symtext","eventLabel":"Symtext","eventGregorianDate":"Digital Play St","eventHijriDate":"Digital Play St","eventInfo":"Symtext","kct":"Symtext","sbt":"Symtext","jtoday":"Symtext","journalSwipe":"Symtext","kwd":"Symtext","dhp":"Symtext"},"tick":"x","tickAnimation":"bubble","wo":57,"lo":100,"appEnabled":true,"startDay":"friday","tickSound":"pixel","soundMuted":false,"fontMigrationVersion":1};
 let S={habits:[],logs:{},journals:{},t:0,lang:"en"};
-try{const r=localStorage.getItem(LS);if(r)S=JSON.parse(r)}catch(e){}
+let hasStoredState=false;
+try{const r=localStorage.getItem(LS);if(r){S=JSON.parse(r);hasStoredState=true}}catch(e){}
 function isRecord(value){return !!value&&typeof value==="object"&&!Array.isArray(value)}
 function normalizeState(value){
  const state=isRecord(value)?value:{};
@@ -35,6 +37,7 @@ function normalizeState(value){
  return state;
 }
 S=normalizeState(S);
+if(!hasStoredState)S.ui=JSON.parse(JSON.stringify(ORIGINAL_THEME_UI));
 for(const group of ["col","sz","opacity","fonts"]){if(S.ui[group].sbt==null&&S.ui[group].expandArrow!=null)S.ui[group].sbt=S.ui[group].expandArrow;delete S.ui[group].expandArrow;}
 const L=()=>T[S.lang==="ms"?"ms":"en"];
 const iconMarkup=(name,label)=>`<span class="traku-action-icon" data-icon="${name}" aria-hidden="true"></span><span class="traku-sr-only">&gt;${esc(label||name)}&lt;</span>`;
@@ -527,8 +530,8 @@ function rowHTML(k){
  function readThemes(){try{const v=JSON.parse(localStorage.getItem(THEME_LS)||"[]");if(!Array.isArray(v))return[];let changed=false;for(const theme of v){if(theme&&theme.snapshot&&isRecord(theme.snapshot.ui)&&normalizeFontPreferences(theme.snapshot.ui))changed=true;}if(changed)localStorage.setItem(THEME_LS,JSON.stringify(v));return v.filter(t=>t&&t.id!=="__original__")}catch(e){return[]}}
  function writeThemes(v){localStorage.setItem(THEME_LS,JSON.stringify(v))}
  function themeSnapshot(){return{ui:JSON.parse(JSON.stringify(S.ui||{})),categoryColors:(S.cats||[]).map(c=>({id:c.id,col:c.col,subs:(c.subs||[]).map(x=>({id:x.id,s:x.s}))}))}}
- /* Original Theme is the immutable baseline for the current built-in UI/UX. */
-  function originalTheme(){try{const saved=JSON.parse(localStorage.getItem(THEME_LS)||"[]").find(t=>t&&t.id==="__original__"&&t.snapshot&&typeof t.snapshot==="object"&&t.snapshot.ui&&typeof t.snapshot.ui==="object");if(saved)return{id:"__original__",name:"Original",snapshot:JSON.parse(JSON.stringify(saved.snapshot))}}catch(e){}return{id:"__original__",name:"Original",snapshot:{ui:{col:{},sz:{}},categoryColors:DEFCATS.map(c=>({id:c.id,col:c.col,subs:[]}))}}}
+ /* Original Theme is the immutable built-in appearance baseline. */
+  function originalTheme(){return{id:"__original__",name:"Original Theme",snapshot:{ui:JSON.parse(JSON.stringify(ORIGINAL_THEME_UI)),categoryColors:[]}}}
  function allThemes(){return[originalTheme(),...readThemes()]}
  function applyTheme(theme){
   if(!theme||!theme.snapshot)return;
@@ -1430,7 +1433,7 @@ if(d.sundo||d.sredo){const q=(d.sundo||d.sredo).split(":");moveSettingHistory(q[
  if(t.id==="rs"){resetConfirmStep=1;renderSet();return}
   if("resetCancel" in d||"resetNo" in d){resetConfirmStep=0;renderSet();return}
   if("resetNext" in d){resetConfirmStep=2;renderSet();return}
-  if("resetYes" in d){S.ui={col:{},sz:{}};applyUI();save();resetConfirmStep=0;renderSet();return}
+  if("resetYes" in d){resetConfirmStep=0;applyTheme(originalTheme());return}
  if(t.id==="pv"||t.id==="nx"){cur=new Date(cur.getFullYear(),cur.getMonth()+(t.id==="pv"?-1:1),1);scr=true;render();return}
    if(d.dsort){dashSort=(dashSort+1)%4;renderDash();return}
  if(d.dr){dashRange=["30d","12w","12m"][((["30d","12w","12m"].indexOf(dashRange))+1)%3];renderDash();return}
