@@ -2425,7 +2425,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   color:var(--c-app,var(--ink))!important;
   cursor:pointer!important;
 }
-.top .refresh-toggle{margin-left:auto!important}
+.top .refresh-toggle{margin-left:auto!important;margin-right:13px!important}
 .top .refresh-toggle .traku-action-icon,
 .top .sound-toggle .traku-action-icon{
   display:block!important;
