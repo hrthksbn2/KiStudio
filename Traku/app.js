@@ -1344,17 +1344,23 @@ function addHabitClick(){
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings"){setStack=[];expandedSettingRow=null;activeInlineSetting=null;renderSet();$("#ss").hidden=false}else if(chosen==="organize"){if(pgN==="table")enterOrg()}else if(chosen==="journal")openJournal(key(new Date()),true);else if(chosen==="table")setPage("table");else if(chosen==="dashboard"){if(!$("#journalPage").hidden)requestJournalClose("dash");else setPage("dash")}else if(chosen==="calendar"){if(!$("#journalPage").hidden)requestJournalClose("cal");else setPage("cal")}}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
 
-// Swipe navigation is intentionally attached only to the center bottom-bar control.
-$("#ad")?.addEventListener("pointerdown",e=>{
- if((S.ui&&S.ui.bottomBarNavigation)!=="swipe"||e.button!==0)return;
- swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(error){}
-},{passive:true});
-$("#ad")?.addEventListener("pointerup",e=>{
- if(swipePointer!==e.pointerId)return;
- const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
- if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
-},{passive:true});
-$("#ad")?.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
+// Swipe navigation uses the center control; Organize mode routes through its existing center symbol.
+function attachSwipeGesture(target){
+ if(!target)return;
+ target.addEventListener("pointerdown",e=>{
+  if((S.ui&&S.ui.bottomBarNavigation)!=="swipe"||e.button!==0)return;
+  swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;
+  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(error){}
+ },{passive:true});
+ target.addEventListener("pointerup",e=>{
+  if(swipePointer!==e.pointerId)return;
+  const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
+  if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
+ },{passive:true});
+ target.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
+}
+attachSwipeGesture($("#ad"));
+attachSwipeGesture($("#obar .om"));
 $("#homeNav")?.addEventListener("click",goSwipeHome);
 
 // Swipe Indicator uses the shared color picker and Copy/Paste action router.
@@ -1365,8 +1371,8 @@ $("#homeNav")?.addEventListener("click",goSwipeHome);
  if(!t)return;if(t.classList.contains("setting-mini-label")){const opener=t.closest(".setting-mini")?.querySelector(".setting-open");if(opener){opener.click();return}}if(orgOn&&t.id!=="ocn"&&t.id!=="osv")return;const d=t.dataset;
  if(t.classList.contains("setting-copy")&&(d.cp!==undefined||d.ps!==undefined||d.szc!==undefined||d.szp!==undefined||d.ocp!==undefined||d.ops!==undefined||d.fcopy!==undefined||d.fpaste!==undefined||d.pkcopy!==undefined||d.pkpaste!==undefined||d.specialCopy!==undefined||d.specialPaste!==undefined||d.specialReset!==undefined)){document.querySelectorAll(".setting-copy.is-selected-action").forEach(b=>b.classList.remove("is-selected-action"));t.classList.add("is-selected-action")}
  if(d.bottomNavigationSelect){bottomNavigationDraft=d.bottomNavigationSelect==="swipe"?"swipe":"popup";renderSet();return}
-  if(d.bottomNavigationApply){if(bottomNavigationDraft){S.ui=S.ui||{};S.ui.bottomBarNavigation=bottomNavigationDraft;save();barUI();}bottomNavigationDraft=null;renderSet();return}
-  if(d.bottomNavigationCancel){bottomNavigationDraft=null;renderSet();return}
+  if(d.bottomNavigationApply!==undefined){if(bottomNavigationDraft){S.ui=S.ui||{};S.ui.bottomBarNavigation=bottomNavigationDraft;save();barUI();}bottomNavigationDraft=null;renderSet();return}
+  if(d.bottomNavigationCancel!==undefined){bottomNavigationDraft=null;renderSet();return}
  if(d.navHome!==undefined){goSwipeHome();return}
  if(d.soundToggle!==undefined){S.ui=S.ui||{};S.ui.soundMuted=S.ui.soundMuted!==true;save();barUI();return}
  if(t.id==="eventAddButton"){openEventSheet();return}
