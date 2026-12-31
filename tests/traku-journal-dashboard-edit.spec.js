@@ -5,13 +5,13 @@ async function holdSelect(page,choice){
   const b=document.querySelector("#ad"),r=b.getBoundingClientRect();
   b.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerId:41,pointerType:"touch",button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));
  });
- await page.waitForTimeout(360);
+ await page.waitForTimeout(380);
  await page.evaluate(choice=>{
-  const p=holdTargets[choice];
+  const p=holdTargets[choice],orb=document.querySelector('.hold-orb[data-choice="'+choice+'"]');
+  if(!p||!orb)throw new Error("Expected Hold bubble is missing: "+choice);
   document.dispatchEvent(new PointerEvent("pointermove",{bubbles:true,pointerId:41,pointerType:"touch",clientX:p.x,clientY:p.y}));
-  document.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,pointerId:41,pointerType:"touch",button:0,clientX:p.x,clientY:p.y}));
+  orb.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,pointerId:41,pointerType:"touch",button:0,clientX:p.x,clientY:p.y}));
  },choice);
- await page.locator("#ad").evaluate(button=>button.click());
 }
 
 
@@ -32,30 +32,26 @@ test("Journal swipe hint keeps Yesterday and Tomorrow beside a text-sized symbol
  await expect(hint).not.toContainText("SWIPE");
 });
 
-test("Holding Home from Journal routes directly to Dashboard and Calendar",async({page})=>{
+test("Holding Journal center shows Settings and Back to Home",async({page})=>{
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>openJournal(key(new Date()),false));
- await holdSelect(page,"dashboard");
+ await holdSelect(page,"home");
  await expect(page.locator("#journalPage")).toBeHidden();
- await expect(page.locator("#dash")).toBeVisible();
- await page.evaluate(()=>openJournal(key(new Date()),false));
- await holdSelect(page,"calendar");
- await expect(page.locator("#journalPage")).toBeHidden();
- await expect(page.locator("#cal")).toBeVisible();
+ await expect(page.locator("#v")).toBeVisible();
  expect(errors).toEqual([]);
 });
 
-test("Journal edits are saved before a held Home navigation completes",async({page})=>{
+test("Journal edits are saved before Back to Home navigation completes",async({page})=>{
  await page.goto("/Traku/index.html");
  await page.evaluate(()=>openJournal(key(new Date()),true));
  await page.locator("#journalText").fill("Keep this journal entry");
- await holdSelect(page,"calendar");
+ await holdSelect(page,"home");
  await expect(page.locator("#journalPage")).toBeVisible();
  await expect(page.locator("#journalConfirmBar")).toBeVisible();
  await page.locator("#journalConfirmSave").click();
  await expect(page.locator("#journalPage")).toBeHidden();
- await expect(page.locator("#cal")).toBeVisible();
+ await expect(page.locator("#v")).toBeVisible();
  expect(await page.evaluate(()=>S.journals[key(new Date())]?.text)).toBe("Keep this journal entry");
 });
 
