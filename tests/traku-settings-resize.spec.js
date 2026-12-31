@@ -70,7 +70,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  await page.evaluate(()=>{
   S.ui=S.ui||{};
   S.ui.sz=S.ui.sz||{};S.ui.col=S.ui.col||{};S.ui.opacity=S.ui.opacity||{};S.ui.fonts=S.ui.fonts||{};
-  S.ui.sz.sit=23;S.ui.col.sit="#b00000";S.ui.opacity.sit=100;S.ui.fonts.sit="IBM Plex Mono";
+  S.ui.sz.sit=23;S.ui.col.sit="#00ff00";S.ui.opacity.sit=100;S.ui.fonts.sit="IBM Plex Mono";
   applyUI();
   setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false;
  });
@@ -83,7 +83,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(navSize-expectedSize)).toBeLessThan(.2);
  await expect(nav).toHaveCSS("font-family",/IBM Plex Mono/);
  const navColor=await nav.evaluate(el=>getComputedStyle(el).color);
- expect(navColor).toBe("rgb(176, 0, 0)");
+ expect(navColor).toBe("rgb(0, 255, 0)");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];renderSet()});
  const item=page.locator("#ss .setting-name .element-label-text").first();
  await expect(item).toBeVisible();
@@ -91,8 +91,8 @@ test("Settings Item Names controls apply consistently to navigation and element 
  expect(Math.abs(itemSize-expectedSize)).toBeLessThan(.2);
  await expect(item).toHaveCSS("font-family",/IBM Plex Mono/);
  const itemColor=await item.evaluate(el=>getComputedStyle(el).color);
- expect(itemColor).toBe("rgb(176, 0, 0)");
- expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim())).toBe("#b00000");
+ expect(itemColor).toBe("rgb(0, 255, 0)");
+ expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim())).toBe("#00ff00");
  await page.evaluate(()=>{setStack=["ui","pages","settings"];expandedSettingRow="r-sit";activeInlineSetting="sit:font";renderSet()});
  const selected=page.locator('#ss .font-preview[data-efc="sit:IBM Plex Mono"]');
  await expect(selected).toHaveAttribute("aria-pressed","true");
