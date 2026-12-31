@@ -1326,8 +1326,8 @@ function addHabitClick(){
  };
  $("#ad")?.addEventListener("pointerdown",e=>{if(e.button!==0)return;holdPointer=e.pointerId;holdStartX=e.clientX;holdStartY=e.clientY;holdMoved=false;clearTimeout(addHoldTimer);addHoldTimer=setTimeout(()=>showHoldMenu(e.clientX,e.clientY),320)},{passive:true});
  document.addEventListener("pointermove",e=>{if(holdPointer!==e.pointerId)return;if(holdMenu.length){e.preventDefault();updateHoldMenu(e.clientX,e.clientY);return}if(Math.hypot(e.clientX-holdStartX,e.clientY-holdStartY)>14){clearTimeout(addHoldTimer);holdPointer=null}},{passive:false});
- document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings")showSwipeSettings();else if(chosen==="organize"&&activeNavigationPage()==="table")enterOrg();else if(chosen==="home")goSwipeHome()}holdPointer=null},{passive:true});
- document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();holdPointer=null},{passive:true});
+ document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings")showSwipeSettings();else if(chosen==="organize"&&activeNavigationPage()==="table")enterOrg();else if(chosen==="home")goSwipeHome();if(!e.target.closest("#ad"))addHoldConsumed=false}holdPointer=null},{passive:true});
+ document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();addHoldConsumed=false;holdPointer=null},{passive:true});
 
 // Fixed page navigation: horizontal gestures are recognized only inside the Bottom Bar.
 function attachSwipeGesture(target){
