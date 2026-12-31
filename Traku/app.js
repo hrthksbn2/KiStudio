@@ -678,7 +678,7 @@ function renderSet(){
  else if(pg==="home")h=list([nav("home:header","Header"),nav("home:table","Table"),nav("home:bar","Bottom Bar")]);
  else if(pg==="home:header")h=`<div class="nl dashboard-settings"><p class="lb">Header</p>${[settingRow("hd","Background"),...SETTING_ELEMENTS[pg].filter(k=>k!=="hd").map(settingRow)].join("")}<p class="lb">Card</p>${[settingRow("hcb","Background"),settingRow("hcf","Text"),nav("hl","Layout")].join("")}</div>`;
  else if(pg==="home:table")h=`<div class="nl dashboard-settings"><p class="lb">Table</p>${["tk","bg","we","td","ln","wb"].map(settingRow).join("")}<p class="lb">Label</p>${["rl","nm","cn","wd","wk","dt","twd","tdd","tw","ts"].map(settingRow).join("")}<p class="lb">Journal Icon</p>${["jblank","jwritten","write"].map(settingRow).join("")}<p class="lb">Clock</p>${settingRow("timePicker")}</div>`;
- else if(pg==="home:bar")h=`<div class="nl dashboard-settings">${SETTING_ELEMENTS[pg].map(settingRow).join("")}</div>`;
+ else if(pg==="home:bar")h=`<div class="nl dashboard-settings">${SETTING_ELEMENTS[pg].map(settingRow).join("")}${bubbleSettingRow("holdMain","Selected Bubble")+bubbleSettingRow("holdSecond","Other Bubble")}</div>`;
  else if(pg==="settings")h=`<div class="nl dashboard-settings"><p class="lb">Global</p>${[...SETTING_ELEMENTS[pg].slice(0,3).map(settingRow),settingRow("selectedItem","Selected Item"),settingRow("dhd","Section Titles"),...SETTING_ELEMENTS[pg].slice(3).map(settingRow),settingRow("placeholderText")].join("")}<p class="lb">Symbol</p>${[settingRow("symbolGeneral","General"),settingRow("actionSymbol","Action"),].join("")}</div>`;
  else if(pg==="journal")h=`<div class="nl dashboard-settings"><p class="lb">Journal</p>${[settingRow("jhead","Title"),settingRow("jdate","Day & Date"),settingRow("jtoday","Today Text"),settingRow("jtime","Time"),settingRow("jtext","Writing Text"),settingRow("jline","Writing Lines"),settingRow("jcardbg","Card Background"),settingRow("jcardborder","Card Border"),settingRow("jcl","Card Label"),settingRow("jcv","Card Time Values"),settingRow("journalSwipe","Swipe Indicator")].join("")}</div>`;
  else if(pg==="settings:symbol:action")h=list([settingRow("actionSymbol","Action")]);
@@ -1338,6 +1338,7 @@ function attachSwipeGesture(target){
  },{passive:true});
  target.addEventListener("pointerup",e=>{
   if(swipePointer!==e.pointerId)return;
+  if(holdMenu.length){swipePointer=null;return}
   const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
   if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){clearTimeout(addHoldTimer);holdPointer=null;swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
  },{passive:true});
