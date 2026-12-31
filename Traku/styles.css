@@ -2403,3 +2403,38 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Language actions use the supplied Apply and Cancel SVG assets. */
 #ss #sb .language-actions .traku-action-icon{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important}
+
+
+/* Compact header controls: refresh and sound share the same 13px footprint. */
+.top{gap:4px}
+.top .refresh-toggle,
+.top .sound-toggle{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 13px!important;
+  width:13px!important;
+  min-width:13px!important;
+  max-width:13px!important;
+  height:13px!important;
+  min-height:13px!important;
+  max-height:13px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--c-app,var(--ink))!important;
+  cursor:pointer!important;
+}
+.top .refresh-toggle{margin-left:auto!important}
+.top .refresh-toggle .traku-action-icon,
+.top .sound-toggle .traku-action-icon{
+  display:block!important;
+  width:13px!important;
+  height:13px!important;
+  flex:0 0 13px!important;
+}
+.top .refresh-toggle .traku-action-icon{
+  background-color:currentColor!important;
+  -webkit-mask-image:url("./assets/icons/refresh.svg?v=1")!important;
+  mask-image:url("./assets/icons/refresh.svg?v=1")!important;
+}
