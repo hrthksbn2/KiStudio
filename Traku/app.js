@@ -942,7 +942,27 @@ function renderDash(){
  let monthTicks=0;for(let day=1;day<=monthEnd;day++){const k=key(new Date(monthYear,monthIndex,day));for(const id of (S.logs[k]||[]))if(monthIds.has(id))monthTicks++}
  const monthTotal=H*monthEnd,monthPercent=pct(monthTicks,monthTotal);
  const monthHeading=pn[2];
- const card=(id,a,b,c,tx,index)=>`<div class="fc${tx?" t":""}" data-dash-card="${id}"><small>${a}</small><b>${b}</b><span>${c||"&nbsp;"}</span></div>`;
+ const dashCardInfo={
+  p1:S.lang==="ms"?"Jumlah tabiat yang ditanda hari ini berbanding jumlah tabiat aktif.":"Habits ticked today compared with all active habits.",
+  p2:S.lang==="ms"?"Jumlah tick yang selesai minggu ini berbanding semua tick yang sepatutnya.":"Completed habit ticks this week compared with all possible ticks.",
+  p3:S.lang==="ms"?"Jumlah tick dari awal bulan hingga hari ini berbanding semua tick yang sepatutnya.":"Completed habit ticks from the start of this month through today, versus all possible ticks.",
+  p4:S.lang==="ms"?"Jumlah tick yang selesai tahun ini berbanding semua tick yang sepatutnya.":"Completed habit ticks this year compared with all possible ticks.",
+  wake:S.lang==="ms"?"Purata masa bangun bagi rekod dalam 30 hari terkini.":"Average wake-up time from records in the last 30 days.",
+  sleep:S.lang==="ms"?"Purata masa tidur bagi rekod dalam 30 hari terkini.":"Average sleep time from records in the last 30 days.",
+  duration:S.lang==="ms"?"Purata tempoh antara masa tidur dan masa bangun seterusnya dalam 30 hari terkini.":"Average time between going to sleep and the next recorded wake-up in the last 30 days.",
+  overslept:S.lang==="ms"?"Bilangan hari dalam 30 hari terkini dengan masa bangun selepas 6:00 pagi.":"Days in the last 30 days with a recorded wake-up after 6:00 AM.",
+  lateSleep:S.lang==="ms"?"Bilangan hari dalam 30 hari terkini dengan masa tidur selepas 12:00 tengah malam.":"Days in the last 30 days with a recorded sleep time after 12:00 AM.",
+  bestStreak:S.lang==="ms"?"Streak paling panjang yang pernah dicapai oleh tabiat dengan rekod terbaik.":"The longest consecutive-day streak achieved by the habit with the highest personal record.",
+  activeStreak:S.lang==="ms"?"Bilangan tabiat yang sedang mempunyai streak aktif berbanding jumlah tabiat aktif.":"Active habits with a current streak, compared with the total number of active habits.",
+  perfectDays:S.lang==="ms"?"Bilangan hari dalam 30 hari terkini apabila semua tabiat aktif berjaya ditanda.":"Days in the last 30 days when every active habit was ticked.",
+  totalTicks:S.lang==="ms"?"Jumlah semua tick yang direkodkan untuk tabiat yang masih aktif.":"All recorded ticks belonging to habits that are currently active.",
+  bestWeekday:S.lang==="ms"?"Hari dalam seminggu dengan purata kadar penyelesaian tertinggi sepanjang 84 hari terkini.":"The weekday with the highest average completion rate over the last 84 days.",
+  bestDay:S.lang==="ms"?"Tarikh dengan kadar penyelesaian harian tertinggi dalam semua rekod yang disimpan.":"The date with the highest daily completion rate across saved records.",
+  bestMonth:S.lang==="ms"?"Bulan dengan kadar penyelesaian tertinggi dalam semua rekod yang disimpan.":"The month with the highest completion rate across saved records.",
+  topHabit:S.lang==="ms"?"Tabiat dengan kadar penyelesaian tertinggi dalam 30 hari terkini.":"The habit with the highest completion rate in the last 30 days.",
+  topLazy:S.lang==="ms"?"Tabiat dengan kadar penyelesaian terendah dalam 30 hari terkini.":"The habit with the lowest completion rate in the last 30 days."
+ };
+ const card=(id,a,b,c,tx,index)=>`<div class="fc${tx?" t":""}" data-dash-card="${id}"><button type="button" class="dash-card-info-button" data-dash-info aria-label="Info: ${esc(a)}" aria-expanded="false"><span class="traku-action-icon" data-icon="info" aria-hidden="true"></span></button><div class="dash-card-info-popup" hidden>${esc(dashCardInfo[id]||"")}</div><small>${a}</small><b>${b}</b><span>${c||"&nbsp;"}</span></div>`;
  const all=topStreaks(H),best=all[0],run=all.filter(x=>x[1][1]>0).length;
  const overslept=last30TimeStats("w",360),lateSleep=last30TimeStats("s",0),note30=n=>n.percent.toFixed(1)+"% · "+l.last30;
  const hr=S.habits.map(h=>[h,hPct(h,3)]).sort((a,b)=>b[1]-a[1]);
@@ -1384,6 +1404,31 @@ function attachSwipeGesture(target){
 }
 attachSwipeGesture(document.querySelector(".bar"));
 
+const dashInfoRoot=$("#dash");
+if(dashInfoRoot){
+ dashInfoRoot.addEventListener("click",e=>{
+  const button=e.target.closest("[data-dash-info]");
+  if(!button)return;
+  e.preventDefault();e.stopPropagation();
+  const card=button.closest(".fc"),popup=card?.querySelector(".dash-card-info-popup");
+  if(!popup)return;
+  const open=popup.hidden;
+  dashInfoRoot.querySelectorAll(".dash-card-info-popup").forEach(item=>item.hidden=true);
+  dashInfoRoot.querySelectorAll("[data-dash-info]").forEach(item=>item.setAttribute("aria-expanded","false"));
+  popup.hidden=!open;
+  button.setAttribute("aria-expanded",String(open));
+ });
+ document.addEventListener("click",e=>{
+  if(e.target.closest("#dash .fc"))return;
+  dashInfoRoot.querySelectorAll(".dash-card-info-popup").forEach(item=>item.hidden=true);
+  dashInfoRoot.querySelectorAll("[data-dash-info]").forEach(item=>item.setAttribute("aria-expanded","false"));
+ });
+ document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  dashInfoRoot.querySelectorAll(".dash-card-info-popup").forEach(item=>item.hidden=true);
+  dashInfoRoot.querySelectorAll("[data-dash-info]").forEach(item=>item.setAttribute("aria-expanded","false"));
+ });
+}
 const barInfoButton=document.querySelector("[data-bar-info]");
 const barInfoPopup=document.querySelector("#barInfoPopup");
 if(barInfoButton&&barInfoPopup){
