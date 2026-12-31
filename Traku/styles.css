@@ -89,7 +89,7 @@ html[data-pg="milestone"] #app{display:flex;flex-direction:column;height:calc(10
 .milestone-dot{display:block;width:3px;height:3px;min-width:3px;min-height:3px;border-radius:0;background:var(--milestone-dot-color,#808080)}
 html[data-pg="milestone"] #hst{display:none!important}
 html[data-pg="milestone"] .hd .nv{visibility:hidden}
-.milestone-icon{display:block;width:20px;height:20px;flex:0 0 20px;background:currentColor;mask-image:url("./assets/icons/milestone.svg?v=2");mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url("./assets/icons/milestone.svg?v=2");-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;color:var(--c-symbolGeneral,var(--ink))}
+.milestone-icon{display:block;width:var(--s-symbolGeneral,29px);height:var(--s-symbolGeneral,29px);flex:0 0 var(--s-symbolGeneral,29px);background:currentColor;mask-image:url("./assets/icons/milestone.svg?v=2");mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url("./assets/icons/milestone.svg?v=2");-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;color:var(--c-symbolGeneral,var(--ink))}
 .gear{width:26px;height:26px;fill:none;stroke:var(--c-st);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5)}
 .lb{font-size:14px;font-weight:700;margin:6px 0 0}
@@ -2413,12 +2413,15 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .bar .bar-info-button .traku-action-icon{width:12px;height:12px;flex:0 0 12px}
 .bar-info-popup{position:absolute;left:8px;bottom:calc(100% + 7px);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;width:78px;height:78px;padding:7px 5px;box-sizing:border-box;border:1px solid var(--line);background:var(--c-bar);color:var(--c-app,var(--ink));text-align:center}
 .bar-info-popup[hidden]{display:none!important}
-.bar-info-popup .bar-info-hold{display:block;width:8px;height:9px;flex:0 0 9px}
+.bar-info-popup .bar-info-hold{display:block;width:calc(var(--s-info,8px)*1.1);height:var(--s-info,8px);flex:0 0 var(--s-info,8px);color:var(--c-info,var(--c-app,var(--ink)))}
 .bar-info-popup .bar-info-copy{display:block;width:100%;font-size:var(--s-info,8px)!important;color:var(--c-info,var(--c-app,var(--ink)))!important;line-height:1.15;text-align:center;white-space:normal}
-.bar-info-popup .bar-info-swipe{display:block;width:21px;height:8px;flex:0 0 8px}
+.bar-info-popup .bar-info-swipe{display:block;width:calc(var(--s-info,8px)*2.625);height:var(--s-info,8px);flex:0 0 var(--s-info,8px);color:var(--c-info,var(--c-app,var(--ink)))}
 
 /* Milestone Follow Category is a child subsetting: reveal it only when Ticked is expanded. */
 #ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>.milestone-follow-wrap{display:none!important}
 #ss #sb .setting-list-row.has-subsettings.is-expanded>.milestone-follow-wrap{display:block!important;order:initial!important;flex:0 0 auto!important}
 #ss #sb .milestone-follow-state{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:20px!important}
 #ss #sb .milestone-follow-state .traku-action-icon{display:block!important;width:18px!important;height:18px!important}
+
+/* Calendar Add Event now lives in the three-choice bottom-bar bubble; retain its own setting controls there. */
+.hold-orb .event-add-icon{display:block;width:var(--s-eventAddButton,32px);height:var(--s-eventAddButton,32px);flex:0 0 var(--s-eventAddButton,32px);background:currentColor;-webkit-mask:url("./assets/icons/add2.svg?v=381") center/contain no-repeat;mask:url("./assets/icons/add2.svg?v=381") center/contain no-repeat;color:var(--c-eventAddButton,var(--ink));opacity:1}
