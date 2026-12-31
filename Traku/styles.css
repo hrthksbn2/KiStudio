@@ -2432,8 +2432,13 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .hold-orb .home-icon,.event-add-button .event-add-icon,.hold-orb .event-add-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--ink)))!important;opacity:var(--action-symbol-opacity,1)!important}
 
 
-/* Dashboard > Past Months: completed-month totals and completion rates. */
+/* Dashboard > Past Months: use the existing expandable-row arrow pattern. */
 .past-months{margin:0 0 8px}
+.past-month-heading{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-width:0;min-height:42px;margin:0;padding:9px 0;border:0;background:transparent;color:var(--c-dhd,var(--ink));font:inherit;text-align:left;cursor:pointer}
+.past-month-heading .element-label-arrow{display:inline-flex;flex:0 0 12px;align-items:center;justify-content:center;width:12px;min-width:12px;margin:0;color:var(--c-sbt,var(--ink));font-family:"Symtext",sans-serif;font-size:var(--s-sbt,12px);line-height:1;transform-origin:center;transition:transform .16s ease}
+.past-month-heading[aria-expanded="true"] .element-label-arrow{transform:rotate(90deg)}
+.past-month-heading-label{display:block;min-width:0;font-size:var(--s-dhd,11px);color:var(--c-dhd);letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.past-month-content[hidden]{display:none!important}
 .past-month-list{display:flex;flex-direction:column;gap:0}
 .past-month-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(52px,1fr) 42px;align-items:center;column-gap:10px;min-height:42px;padding:7px 4px;border-bottom:1px solid var(--th);color:var(--c-dhr,var(--ink))}
 .past-month-label{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--s-dhr,12px);line-height:1.2}
