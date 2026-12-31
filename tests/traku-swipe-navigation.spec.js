@@ -60,6 +60,10 @@ test("Achievement maps each habit-day in table order to a 5px dot",async({page})
  await expect(dots.nth(5)).toHaveClass(/is-ticked/);
  await expect(dots.nth(0)).toHaveCSS("width","5px");
  await expect(dots.nth(0)).toHaveCSS("height","5px");
+ await expect(page.locator("#achievement")).toHaveCSS("column-gap","2px");
+ await expect(page.locator("#achievement")).toHaveCSS("row-gap","2px");
+ const layout=await page.locator("#achievement").evaluate(el=>{const first=el.firstElementChild.getBoundingClientRect(),last=el.lastElementChild.getBoundingClientRect(),box=el.getBoundingClientRect();return {dotsCenter:(first.top+last.bottom)/2,areaCenter:(box.top+box.bottom)/2}});
+ expect(Math.abs(layout.dotsCenter-layout.areaCenter)).toBeLessThanOrEqual(2);
  await expect(page.locator("#mt")).toHaveText("Achievement");
  await expect(page.locator(".stk")).toBeVisible();
  await expect(page.locator(".bar")).toBeVisible();
