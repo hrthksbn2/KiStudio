@@ -89,7 +89,7 @@ html[data-pg="milestone"] #app{display:flex;flex-direction:column;height:calc(10
 .milestone-dot{display:block;width:3px;height:3px;min-width:3px;min-height:3px;border-radius:0;background:var(--milestone-dot-color,#808080)}
 html[data-pg="milestone"] #hst{display:none!important}
 html[data-pg="milestone"] .hd .nv{visibility:hidden}
-.milestone-icon{display:block;width:20px;height:20px;position:relative}.milestone-icon::before{content:"★";display:block;font-size:20px;line-height:20px;color:var(--c-symbolGeneral,var(--ink))}
+.milestone-icon{display:block;width:20px;height:20px;flex:0 0 20px;background:currentColor;mask-image:url("./assets/icons/milestone.svg?v=1");mask-position:center;mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url("./assets/icons/milestone.svg?v=1");-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;color:var(--c-symbolGeneral,var(--ink))}
 .gear{width:26px;height:26px;fill:none;stroke:var(--c-st);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5)}
 .lb{font-size:14px;font-weight:700;margin:6px 0 0}
