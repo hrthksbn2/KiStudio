@@ -1,3 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 13" shape-rendering="crispEdges">
-  <path fill="#000" d="M6 1h3v1h2v2h1v3h-2V5H9V3H7V2H5V3H3v2H2v3H1V5h1V3h2V2h2V1zm1 10h2v-1h2V8h1v3h-2v1H8v1H5v-1H3v-1H2V9H1V7h2v2h1v1h2v1h1z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 201">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <rect class="cls-1" x="100.5" y="60.5" width="20" height="20"/>
+        <rect class="cls-1" x="180.5" y="60.5" width="20" height="20"/>
+      </g>
+      <polygon class="cls-1" points="180.5 80.5 180.5 100.5 160.5 100.5 160.5 120.5 140.5 120.5 140.5 100.5 120.5 100.5 120.5 80.5 140.5 80.5 140.5 20.5 60.5 20.5 60.5 60.5 40.5 60.5 40.5 .5 160.5 .5 160.5 80.5 180.5 80.5"/>
+      <g>
+        <rect class="cls-1" x=".5" y="120.5" width="20" height="20"/>
+        <rect class="cls-1" x="80.5" y="120.5" width="20" height="20"/>
+      </g>
+      <polygon class="cls-1" points="160.5 140.5 160.5 200.5 40.5 200.5 40.5 120.5 20.5 120.5 20.5 100.5 40.5 100.5 40.5 80.5 60.5 80.5 60.5 100.5 80.5 100.5 80.5 120.5 60.5 120.5 60.5 180.5 140.5 180.5 140.5 140.5 160.5 140.5"/>
+    </g>
+  </g>
 </svg>
