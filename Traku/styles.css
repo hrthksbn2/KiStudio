@@ -349,7 +349,7 @@ html[data-pg=dash] .stk,html[data-pg=cal] .stk{border-bottom-color:var(--th)}
 .fc{position:relative}
 .fc small{padding-right:18px}
 .fc .dash-card-info-button{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:14px;height:14px;margin:0;padding:0;border:0;background:transparent;color:var(--c-infoIcon,var(--c-dcl));cursor:pointer}
-.fc .dash-card-info-button .traku-action-icon{display:block;width:12px;height:12px;flex:0 0 12px}
+.fc .dash-card-info-button .traku-action-icon{display:block;width:12px;height:12px;flex:0 0 12px;color:var(--c-infoIcon,var(--c-dcl))!important;background-color:currentColor!important}
 .fc .dash-card-info-popup{position:absolute;top:6px;right:6px;z-index:3;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:86px;height:86px;padding:7px;border:1px solid var(--th);border-radius:0;background:var(--c-infoBackground,var(--c-dcb));color:var(--c-infoContent,var(--c-info,var(--c-dcs)));font-family:inherit;font-size:8px!important;font-weight:400;line-height:1.15;text-align:center;overflow:hidden}
 .fc .dash-card-info-popup[hidden]{display:none!important}
 .dh,.cevents-title{font-size:var(--s-dhd,11px);color:var(--c-dhd);letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin:24px 0 10px}
@@ -2407,7 +2407,7 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Bottom Bar information popup and newly supplied compact SVG symbols. */
 .traku-action-icon[data-icon="setting3"]{mask-image:url("./assets/icons/setting3.svg?v=1");-webkit-mask-image:url("./assets/icons/setting3.svg?v=1")}
-.traku-action-icon[data-icon="info"]{mask-image:url("./assets/icons/info.svg?v=1");-webkit-mask-image:url("./assets/icons/info.svg?v=1")}
+.traku-action-icon[data-icon="info"]{mask-image:url("./assets/icons/info.svg?v=1")!important;-webkit-mask-image:url("./assets/icons/info.svg?v=1")!important}
 .traku-action-icon[data-icon="hold"]{mask-image:url("./assets/icons/hold.svg?v=1");-webkit-mask-image:url("./assets/icons/hold.svg?v=1")}
 .traku-action-icon[data-icon="swipe2"]{mask-image:url("./assets/icons/swipe2.svg?v=1");-webkit-mask-image:url("./assets/icons/swipe2.svg?v=1")}
 .bar .bar-info-button{height:64px;padding:0;border:0;background:transparent;color:var(--c-infoIcon,var(--c-app,var(--ink)));cursor:pointer}
