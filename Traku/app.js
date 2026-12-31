@@ -936,7 +936,7 @@ function renderDash(){
  const l=L(),H=S.habits.length,pn=[l.p1,l.p2,l.p3,l.p4],today=new Date(),monthDate=new Date(today.getFullYear(),today.getMonth()+dashMonthOffset,1),monthYear=monthDate.getFullYear(),monthIndex=monthDate.getMonth(),monthDays=new Date(monthYear,monthIndex+1,0).getDate(),monthEnd=dashMonthOffset===0?today.getDate():monthDays,monthIds=new Set(S.habits.map(h=>h.id));
  let monthTicks=0;for(let day=1;day<=monthEnd;day++){const k=key(new Date(monthYear,monthIndex,day));for(const id of (S.logs[k]||[]))if(monthIds.has(id))monthTicks++}
  const monthTotal=H*monthEnd,monthPercent=pct(monthTicks,monthTotal);
- const monthHeading=`<span class="dash-month-nav"><button type="button" class="nv dash-month-arrow" data-dash-month="-1" aria-label="${l.prev}" title="${l.prev}">‹</button><span>${l.p3}</span><button type="button" class="nv dash-month-arrow" data-dash-month="1" aria-label="${l.next}" title="${l.next}" ${dashMonthOffset>=0?"disabled":""}>›</button></span>`;
+ const monthHeading=`<span class="dash-month-nav"><button type="button" class="dash-month-arrow" data-dash-month="-1" aria-label="${l.prev}" title="${l.prev}">‹</button><span>${l.p3}</span><button type="button" class="dash-month-arrow" data-dash-month="1" aria-label="${l.next}" title="${l.next}" ${dashMonthOffset>=0?"disabled":""}>›</button></span>`;
  const card=(id,a,b,c,tx,index)=>`<div class="fc${tx?" t":""}" data-dash-card="${id}"><small>${a}</small><b>${b}</b><span>${c||"&nbsp;"}</span></div>`;
  const all=topStreaks(H),best=all[0],run=all.filter(x=>x[1][1]>0).length;
  const overslept=last30TimeStats("w",360),lateSleep=last30TimeStats("s",0),note30=n=>n.percent.toFixed(1)+"% · "+l.last30;
