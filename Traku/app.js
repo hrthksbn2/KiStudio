@@ -97,6 +97,9 @@ const tmFmt=t=>{if(!t)return "";const q=t.split(":").map(Number),h12=((q[0]+11)%
 const tcell=(w,k,d,y,m,tk)=>{const t=(S.tm[k]||{})[w],we=[0,6].includes(new Date(y,m,d).getDay()),l=L();return `<td class="tz${we?" we":""}${d%7===0&&d<new Date(y,m+1,0).getDate()?" wb":""}"><button type="button" class="tmb ${w}" data-tm="${w}" data-k="${k}" aria-label="${w==="w"?l.tmw:l.tms}, ${d} ${l.mo[m]}" ${k>tk?"disabled":""}>${tmFmt(t)}</button></td>`};
 
 function render(){
+ // Milestone is derived UI, not persistent state. Release its large yearly grid as soon as its page is left.
+ const milestoneRoot=$("#milestone");
+ if(pgN!=="milestone"&&milestoneRoot&&milestoneRoot.childElementCount)milestoneRoot.replaceChildren();
  // Leaving Home always ends Organizer Mode before the bottom bar is synchronized.
  if(pgN!=="table"){
   if(orgOn){orgFitCleanup?.();orgFitCleanup=null;orgOn=false;}
@@ -1423,7 +1426,7 @@ if(barInfoButton&&barInfoPopup){
  if(t.hasAttribute("data-event-category-delete-next")){if(eventCategoryDeleteSelection.size){eventCategoryDeleteConfirm=true;renderSet()}return}
  if(t.hasAttribute("data-event-category-delete-no")){eventCategoryDeleteConfirm=false;renderSet();return}
  if(t.hasAttribute("data-event-category-delete-yes")){setStack.pop();deleteSelectedEventCategories();return}
- if(d.milestoneFollowCategory!==undefined){S.ui=S.ui||{};S.ui.milestoneFollowCategory=S.ui.milestoneFollowCategory===false;save();renderSet();renderMilestone();return}
+ if(d.milestoneFollowCategory!==undefined){S.ui=S.ui||{};S.ui.milestoneFollowCategory=S.ui.milestoneFollowCategory===false;save();renderSet();if(pgN==="milestone")renderMilestone();return}
  if(d.layerToggle!==undefined){categoryExpandedId=null;categoryActiveSetting=null;categoryAddOpen=false;categoryDeleteConfirmId=null;themeSelectedId=null;themeActionMode=null;themePendingAction=null;const row=t.closest(".setting-list-row.has-subsettings");if(!row)return;const open=!row.classList.contains("is-expanded");if(open){document.querySelectorAll("#ss #sb .setting-list-row.has-subsettings.is-expanded").forEach(other=>{if(other!==row){other.classList.remove("is-expanded");const name=other.querySelector(".setting-layer-toggle");if(name)name.setAttribute("aria-expanded","false");other.querySelector(".setting-inline-panel")?.remove();}});if(pkK!==null){pk.remove();pkK=null;}document.querySelectorAll("#ss #sb .setting-inline-panel").forEach(panel=>panel.remove());expandedSettingRow=row.id;activeInlineSetting=null;row.classList.add("is-expanded");t.setAttribute("aria-expanded","true");}else{expandedSettingRow=null;activeInlineSetting=null;row.classList.remove("is-expanded");t.setAttribute("aria-expanded","false");row.querySelector(".setting-inline-panel")?.remove();if(pkK===row.id.replace(/^r-/,"")||(row.id==="r-actionSymbol"&&["actionDark","actionLight"].includes(pkK))){pk.remove();pkK=null;}}return}
  if(d.startDay){S.ui=S.ui||{};S.ui.startDay=d.startDay;save();renderSet();renderCal();return}
  if(d.themeUndo!==undefined){themeMoveHistory(+d.themeUndo,-1);return}
