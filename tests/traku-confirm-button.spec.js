@@ -156,8 +156,9 @@ test("Reset to Default requires two confirmations and preserves habit data",asyn
  await page.locator("[data-reset-next]").click();
  await page.locator("[data-reset-yes]").click();
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem("tabiat.v1")));
+ const originalAppearance=await page.evaluate(()=>originalTheme().snapshot.ui);
  expect(after.habits).toEqual(before.habits);expect(after.logs).toEqual(before.logs);expect(after.journals).toEqual(before.journals);
- expect(after.ui.col).toEqual({});expect(after.ui.sz).toEqual({});
+ expect(after.ui.col).toEqual(originalAppearance.col);expect(after.ui.sz).toEqual(originalAppearance.sz);
 });
 
 
