@@ -2430,3 +2430,15 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 /* Home and Add Event button symbols also follow Symbol > Active. */
 .hold-orb .home-icon,.event-add-button .event-add-icon,.hold-orb .event-add-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--ink)))!important;opacity:var(--action-symbol-opacity,1)!important}
+
+
+/* Dashboard > Past Months: completed-month totals and completion rates. */
+.past-months{margin:0 0 8px}
+.past-month-list{display:flex;flex-direction:column;gap:0}
+.past-month-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(52px,1fr) 42px;align-items:center;column-gap:10px;min-height:42px;padding:7px 4px;border-bottom:1px solid var(--th);color:var(--c-dhr,var(--ink))}
+.past-month-label{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--s-dhr,12px);line-height:1.2}
+.past-month-label small{font-size:var(--s-dcs,10px);color:var(--c-dcs);white-space:nowrap}
+.past-month-bar{display:block;width:100%;height:8px;min-width:0;background:color-mix(in srgb,var(--ink) 10%,var(--bg));overflow:hidden}
+.past-month-bar u{display:block;height:100%;background:var(--c-dch,var(--ac));text-decoration:none}
+.past-month-row>b{font-size:var(--s-dhp,12px);font-weight:500;color:var(--c-dhp,var(--c-dhr));text-align:right;white-space:nowrap}
+.past-month-empty,.past-month-note{margin:0;padding:7px 4px;font-size:var(--s-dcs,10px);line-height:1.35;color:var(--c-dcs)}
