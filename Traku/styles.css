@@ -2438,3 +2438,11 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
   -webkit-mask-image:url("./assets/icons/refresh.svg?v=1")!important;
   mask-image:url("./assets/icons/refresh.svg?v=1")!important;
 }
+
+
+/* Bottom Bar navigation mode selector. */
+#ss #sb .bottom-navigation-setting{padding:10px 0 12px;border-bottom:1px solid var(--th);display:flex;flex-direction:column;gap:9px}
+#ss #sb .bottom-navigation-title{font:inherit;color:var(--c-sbt,var(--settings-ink,var(--ink)));text-align:left}
+#ss #sb .bottom-navigation-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ss #sb .bottom-navigation-options button{min-height:34px;padding:6px 10px;border:0;border-radius:0;background:transparent;color:var(--c-sbt,var(--settings-ink,var(--ink)));font:inherit;opacity:.55;box-shadow:inset 0 -1px 0 var(--th)}
+#ss #sb .bottom-navigation-options button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 -2px 0 var(--c-app,var(--ink))}
