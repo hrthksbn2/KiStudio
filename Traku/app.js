@@ -1082,13 +1082,16 @@ function deleteSelectedEventCategories(){const removed=(S.eventCategories||[]).f
 function renderAchievement(){
  const year=new Date().getFullYear();
  const totalDays=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
- const ids=S.habits.map(h=>h.id),total=ids.length,valid=new Set(ids);
+ const categories=new Map(S.cats.map(c=>[c.id,c]));
+ const orderedHabits=S.cats.flatMap(cat=>catHabits(cat)).concat(S.habits.filter(h=>!S.cats.some(c=>c.id===h.cat)));
  let circles="";
  for(let day=1;day<=totalDays;day++){
-  const date=new Date(year,0,day),dateKey=key(date),logged=new Set((S.logs[dateKey]||[]).filter(id=>valid.has(id)));
-  const completed=logged.size,ratio=total?completed/total:0;
-  const level=ratio>=.5?"high":"low";
-  circles+=`<span class="achievement-dot ${level}" data-level="${level}" aria-label="${dateKey}: ${completed} of ${total} habits completed"></span>`;
+  const dateKey=key(new Date(year,0,day)),logged=new Set(S.logs[dateKey]||[]);
+  for(const habit of orderedHabits){
+   const ticked=logged.has(habit.id),category=categories.get(habit.cat);
+   const color=ticked?(category?mixc(category.col,subSat(category,habit.sub)):"var(--c-selectedItem,var(--ink))"):"#808080";
+   circles+=`<span class="achievement-dot${ticked?" is-ticked":""}" data-date="${dateKey}" data-habit-id="${esc(habit.id)}" style="--achievement-dot-color:${color}" aria-hidden="true"></span>`;
+  }
  }
  $("#achievement").innerHTML=circles;
 }
@@ -1292,7 +1295,7 @@ function renderCategoryChoices(){
  const add=categoryPromptDraft?.id==="new"?editor:'<div class="category-add-row"><button type="button" class="category-add-toggle" data-cat-add-toggle="1"><i class="add2-inline-icon" aria-hidden="true"></i><span class="category-add-label">'+(S.lang==="ms"?"Tambah kategori baharu":"Add New Category")+'</span></button></div>';
  $("#catPromptChoices").innerHTML=add+(choices||'<p class="sub">'+(S.lang==="ms"?"Belum ada kategori.":"No categories yet.")+"</p>");
 }
-function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
+function saveSheet(){const n=$("#in").value.trim();if(!n){$("#er").textContent=L().err;$("#in").focus();return}if(!ed&&S.habits.length>=50){$("#er").textContent=S.lang==="ms"?"Maksimum 50 tabiat sahaja.":"You can add up to 50 habits.";return}if(!ed){openCategoryPrompt();return}pendingHabitName=n;finishSaveSheet(sCat)}
 function addPromptCategory(){const n=$("#catPromptInput")?.value.trim();if(!n){$("#catPromptInput")?.focus();return}const c={id:uid(),n:n.slice(0,30),col:categoryPromptDraft?.col||CATCOL[S.cats.length%CATCOL.length],subs:[]};S.cats.push(c);pendingCatId=c.id;categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}save();renderCategoryChoices()}
 function saveCategoryPrompt(){if(!pendingCatId){$("#catPromptTitle").textContent=S.lang==="ms"?"Pilih satu kategori dahulu":"Select a category first";return}categoryPromptDraft=null;if(pkK!==null){pk.remove();pkK=null;}finishSaveSheet(pendingCatId)}
 function delHabit(){
