@@ -2396,3 +2396,9 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 
 
+
+/* Milestone: category-follow mode is a full-width subsetting control beneath Color and Opacity. */
+#ss #sb .setting-list-row.has-subsettings>.milestone-follow-wrap{grid-column:1/-1!important;width:100%!important;min-width:0!important;margin:2px 0 0!important}
+#ss #sb .milestone-follow-category{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:36px!important;padding:7px 0!important;border:0!important;border-bottom:1px solid var(--c-sln,var(--line))!important;border-radius:0!important;background:transparent!important;color:var(--c-sit,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:var(--c-sit,var(--settings-ink,var(--ink)))!important;font:inherit!important;text-align:left!important}
+#ss #sb .milestone-follow-category.is-selected{color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important;-webkit-text-fill-color:var(--c-selectedItem,var(--settings-ink,var(--ink)))!important}
+#ss #sb .milestone-follow-state{font-size:var(--s-sit,11px)!important;opacity:.75!important}
