@@ -1065,10 +1065,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
   box-shadow:none!important;
   background:transparent!important;
 }
-#ss #sb .setting-list-row.has-subsettings {
-  border:0!important;
-  border-radius:0!important;
-}
 #ss #sb .setting-list-row.has-subsettings .setting-copy,
 #ss #sb .setting-list-row.has-subsettings .setting-open,
 #ss #sb .theme-rename-subsetting .theme-action-text,
@@ -1142,11 +1138,6 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 /* Restore the divider between setting items; subsetting controls stay borderless. */
-#ss #sb .setting-list-row.has-subsettings {
-  border:0!important;
-  border-bottom:1px solid var(--c-sln,var(--line))!important;
-  border-radius:0!important;
-}
 
 
 #ss #sb .theme-rename-subsetting,
@@ -1199,14 +1190,8 @@ html.table-page,html.table-page body{height:100%;min-height:0;overflow:hidden;ov
 
 
 
-/* One shared Bullet Point control for expandable and non-expandable settings rows. */
-#ss #sb .element-label-arrow,
-#ss #sb .nl .nr:not(.lr)::before,
-#ss #sb .settings-grid .nr:not(.lr)::before,
-#ss #sb .system-grid .nr:not(.lr)::before{
- color:var(--c-sbt,var(--ink))!important;
- font-size:var(--s-sbt,12px)!important;
-}
+/* Expandable row arrows share the global Bullet Point control. */
+#ss #sb .element-label-arrow{color:var(--c-sbt,var(--ink))!important;font-size:var(--s-sbt,12px)!important}
 
 /* Appearance: subsetting controls use Default Item text styling; only the expanded parent uses Selected Item. */
 #ss #sb .setting-list-row.has-subsettings>.setting-mini .setting-open,
@@ -2214,66 +2199,31 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 }
 
 
-/* JOURNAL RULES: one ruled-line interval per text line, scaled by each field's own font size. */
+/* JOURNAL RULES: one ruled-line interval per field, scaled by its own font size. */
 #journalPage #journalTitle{
-  box-sizing:border-box!important;
-  height:1.65em!important;
-  min-height:1.65em!important;
-  max-height:1.65em!important;
-  margin:4px 0 8px!important;
-  padding:0!important;
-  font-size:var(--s-jhead,20px)!important;
-  line-height:1.65!important;
-  vertical-align:top!important;
-  border:0!important;
-  background-image:repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(1.65em - 1px),
-    color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),
-    color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em
-  )!important;
-  background-size:100% 1.65em!important;
-  background-position:0 0!important;
-  background-repeat:repeat!important;
+ box-sizing:border-box!important;
+ height:calc(var(--s-jhead,20px)*1.65)!important;
+ min-height:calc(var(--s-jhead,20px)*1.65)!important;
+ max-height:none!important;
+ margin:4px 0 8px!important;
+ padding:0!important;
+ font-size:var(--s-jhead,20px)!important;
+ line-height:1.65!important;
+ vertical-align:top!important;
+ border:0!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em)!important;
+ background-size:100% 1.65em!important;
+ background-position:0 0!important;
+ background-repeat:repeat!important;
 }
 #journalPage #journalText{
-  box-sizing:border-box!important;
-  font-size:var(--s-jtext,17px)!important;
-  line-height:1.65!important;
-  background-image:repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(1.65em - 1px),
-    color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),
-    color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em
-  )!important;
-  background-size:100% 1.65em!important;
-  background-position:0 0!important;
-  background-repeat:repeat!important;
-}
-
-
-/* Journal ruled lines: each line follows the active text size independently. */
-#journalPage #journalTitle{
-  box-sizing:border-box!important;
-  height:calc(var(--s-jhead,20px)*1.65)!important;
-  min-height:calc(var(--s-jhead,20px)*1.65)!important;
-  max-height:none!important;
-  padding:0!important;
-  border:0!important;
-  line-height:1.65!important;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em)!important;
-  background-size:100% 1.65em!important;
-  background-position:0 0!important;
-  background-repeat:repeat!important;
-}
-#journalPage #journalText{
-  line-height:1.65!important;
-  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em)!important;
-  background-size:100% 1.65em!important;
-  background-position:0 0!important;
-  background-repeat:repeat!important;
+ box-sizing:border-box!important;
+ font-size:var(--s-jtext,17px)!important;
+ line-height:1.65!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) calc(1.65em - 1px),color-mix(in srgb,var(--c-jline,rgba(128,128,128,.55)) var(--jline-opacity,35%),transparent) 1.65em)!important;
+ background-size:100% 1.65em!important;
+ background-position:0 0!important;
+ background-repeat:repeat!important;
 }
 
 
