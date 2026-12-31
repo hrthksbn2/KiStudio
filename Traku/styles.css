@@ -84,6 +84,7 @@ td{width:36px;min-width:36px;max-width:36px;height:36px}
 .add svg{display:block;width:20px;height:20px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--c-bar);border-top:var(--ln) solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .cell{height:64px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer}
+.bar-cell{width:100%;min-width:0;display:grid;place-items:center;justify-self:stretch;align-self:stretch}.bar-empty{pointer-events:none}.bar-home[hidden]{display:none!important}.cell:disabled{opacity:1;cursor:default}.achievement-page{min-height:40vh}.achievement-icon{display:block;width:20px;height:20px;position:relative}.achievement-icon::before{content:"★";display:block;font-size:20px;line-height:20px;color:var(--c-symbolGeneral,var(--ink))}
 .gear{width:26px;height:26px;fill:none;stroke:var(--c-st);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5)}
 .lb{font-size:14px;font-weight:700;margin:6px 0 0}
@@ -175,8 +176,8 @@ th.nm button{box-shadow:inset 4px 0 0 var(--ck,transparent)}
 .ncw input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:0 14px;font-size:16px}
 .ncw .btn{width:auto;height:44px;padding:0 20px}
 .fs button[data-nc]{border-style:dashed}
-.bar{grid-template-columns:1fr}
-.bar .cell{grid-column:1;justify-items:center;padding:0}
+.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.bar .cell{grid-column:auto;justify-items:center;padding:0}
 .dots{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
 .dot{width:36px;height:36px;border-radius:8px;border:1px solid var(--ink);padding:0;cursor:pointer;background:var(--bg)}
 .dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
@@ -233,7 +234,7 @@ th.nm{z-index:3}
 .nr.lr[aria-pressed=true]::after{content:"\2713";font-size:18px;color:var(--ink)}
 .stk{z-index:8}
 .nr.act::after{content:""}
-.org .bar{display:none}
+.org .bar{display:grid}
 .org .nv{opacity:.35}
 .org .c,.org th.nm button{pointer-events:none}
 .org *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -2458,3 +2459,11 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .bottom-navigation-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;margin-top:2px;padding-right:0}
 #ss #sb .bottom-navigation-action{display:flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;padding:0;border:0;background:transparent;color:var(--c-actionSymbol,var(--ink));opacity:1}
 #ss #sb .bottom-navigation-action .traku-action-icon{width:13px;height:13px}
+
+/* Swipe navigation frame: three equal cells, each independently centered. */
+html.swipe-navigation .bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.swipe-navigation .bar-cell{display:grid;place-items:center;justify-content:center;align-content:center}
+body.swipe-settings-open #ss{z-index:30}
+body.swipe-settings-open #ss .bk{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+body.swipe-settings-open #ss .sheet{top:calc(50dvh - 64px);bottom:calc(64px + env(safe-area-inset-bottom,0px));height:50dvh;max-height:50dvh}
+body.swipe-settings-open .bar{z-index:32}
