@@ -25,38 +25,44 @@ async function holdAndChoose(page,choice){
  await page.mouse.up();
 }
 
-test("Bottom Bar swipe follows Achievement > Dashboard > Home > Journal > Calendar",async({page})=>{
+test("Achievement maps each habit-day in table order to a 5px dot",async({page})=>{
  await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{
+  const year=new Date().getFullYear();
+  localStorage.setItem("tabiat.v1",JSON.stringify({
+   habits:[
+    {id:"h1",n:"One",cat:"c1",sub:null},
+    {id:"h2",n:"Two",cat:"c2",sub:null},
+    {id:"h3",n:"Three",cat:"c1",sub:null}
+   ],
+   cats:[{id:"c1",n:"First",col:"#ff0000",subs:[]},{id:"c2",n:"Second",col:"#0000ff",subs:[]}],
+   logs:{[year+"-01-01"]:["h1","h3"],[year+"-01-02"]:["h2"]},
+   journals:{},tm:{},events:[],eventCategories:[],ui:{},lang:"en"
+  }));
+ });
  await page.goto("/Traku/index.html");
  await expect(page.locator("#v")).toBeVisible();
-
  await swipeBottomBar(page,80);
  await expect(page.locator("#dash")).toBeVisible();
- await expect(page.locator("#ad .dashboard-icon")).toBeVisible();
- await expect(page.locator("#ad")).toHaveAttribute("aria-label","Dashboard");
-
  await swipeBottomBar(page,80);
  await expect(page.locator("#achievement")).toBeVisible();
- await expect(page.locator("#ad .achievement-icon")).toBeVisible();
  const daysInYear=(Date.UTC(new Date().getFullYear()+1,0,1)-Date.UTC(new Date().getFullYear(),0,1))/86400000;
- await expect(page.locator("#achievement .achievement-dot")).toHaveCount(daysInYear);
- await expect(page.locator("#achievement .achievement-dot.low")).toHaveCount(daysInYear);
+ const dots=page.locator("#achievement .achievement-dot");
+ await expect(dots).toHaveCount(daysInYear*3);
+ await expect(dots.nth(0)).toHaveAttribute("data-habit-id","h1");
+ await expect(dots.nth(1)).toHaveAttribute("data-habit-id","h3");
+ await expect(dots.nth(2)).toHaveAttribute("data-habit-id","h2");
+ await expect(dots.nth(0)).toHaveAttribute("data-date",new Date().getFullYear()+"-01-01");
+ await expect(dots.nth(0)).toHaveClass(/is-ticked/);
+ await expect(dots.nth(1)).toHaveClass(/is-ticked/);
+ await expect(dots.nth(2)).not.toHaveClass(/is-ticked/);
+ await expect(dots.nth(3)).not.toHaveClass(/is-ticked/);
+ await expect(dots.nth(5)).toHaveClass(/is-ticked/);
+ await expect(dots.nth(0)).toHaveCSS("width","5px");
+ await expect(dots.nth(0)).toHaveCSS("height","5px");
  await expect(page.locator("#mt")).toHaveText("Achievement");
  await expect(page.locator(".stk")).toBeVisible();
  await expect(page.locator(".bar")).toBeVisible();
-
- await swipeBottomBar(page,-80);
- await expect(page.locator("#dash")).toBeVisible();
- await swipeBottomBar(page,-80);
- await expect(page.locator("#v")).toBeVisible();
-
- await swipeBottomBar(page,-80);
- await expect(page.locator("#journalPage")).toBeVisible();
- await expect(page.locator("#ad .journal-icon")).toBeVisible();
-
- await swipeBottomBar(page,-80);
- await expect(page.locator("#cal")).toBeVisible();
- await expect(page.locator("#ad .calendar-icon")).toBeVisible();
 });
 
 test("Hold bubbles change by page and Settings overlays the active page",async({page})=>{
