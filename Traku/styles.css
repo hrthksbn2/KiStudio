@@ -2428,4 +2428,4 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 
 
 /* Bottom Bar centre button: all page symbols share Symbol > Active controls. */
-#ad .add>.add-icon,#ad .add>.calendar-icon,#ad .add>.home-icon,#ad .add>.journal-icon,#ad .add>.dashboard-icon,#ad .add>.milestone-icon{width:var(--s-symbolActive,20px)!important;height:var(--s-symbolActive,20px)!important;flex:0 0 var(--s-symbolActive,20px)!important;color:var(--c-symbolActive,var(--on-ad,var(--bg)))!important}
+#ad .add>.add-icon,#ad .add>.calendar-icon,#ad .add>.home-icon,#ad .add>.journal-icon,#ad .add>.dashboard-icon,#ad .add>.milestone-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--bg)))!important;opacity:var(--action-symbol-opacity,1)!important}
