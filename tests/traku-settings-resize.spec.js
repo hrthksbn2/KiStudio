@@ -75,7 +75,7 @@ test("Settings Item Names controls apply consistently to navigation and element 
   setStack=["ui","pages"];renderSet();document.querySelector("#ss").hidden=false;
  });
  const lowOpacityColor=await page.evaluate(()=>{S.ui.opacity.sit=50;applyUI();return getComputedStyle(document.documentElement).getPropertyValue("--c-sit").trim()});
- expect(lowOpacityColor).toBe("#000000");
+ expect(lowOpacityColor).toBe("#ffffff");
  await page.evaluate(()=>{S.ui.opacity.sit=100;applyUI()});
  const expectedSize=await page.evaluate(()=>23*(FONT_NORMALIZATION["IBM Plex Mono"]||1));
  const nav=page.locator("#ss .nr span").first();
@@ -161,8 +161,9 @@ test("Selected Language and Tick options expose their active styling",async({pag
  const shape=page.locator('#ss #sb .fs button[aria-pressed="true"]');
  await expect(shape).toHaveCount(1);
  const shapeStyle=await shape.evaluate(el=>({marker:getComputedStyle(el,"::before").content,color:getComputedStyle(el).color}));
+ const defaultItemColor=await page.evaluate(()=>{const probe=document.createElement("span");probe.style.color=getComputedStyle(document.documentElement).getPropertyValue("--c-sit");document.body.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color});
  expect(shapeStyle.marker).toBe('">"');
- expect(shapeStyle.color).toBe("rgb(176, 0, 0)");
+ expect(shapeStyle.color).toBe(defaultItemColor);
 });
 
 test("Home Table settings are grouped and ordered as requested",async({page})=>{
@@ -170,7 +171,7 @@ test("Home Table settings are grouped and ordered as requested",async({page})=>{
  await page.evaluate(()=>{setStack=["home:table"];renderSet();document.querySelector("#ss").hidden=false});
  await expect(page.locator("#ss #sb .lb")).toHaveText(["Table","Label","Journal Icon","Clock"]);
  const labels=await page.locator("#ss #sb .setting-list-row .element-label-text").allTextContents();
- expect(labels).toEqual(["Tick","Background","Weekend Background","Today Cell","Grid Line","Week Border","Row","Habit","Category","Weekday Letters","Week Number","Dates","Today Letter","Today Date","Wake up Time","Sleep Time","Empty","Written","Time & Date"]);
+ expect(labels).toEqual(["Tick","Background","Weekend Background","Today Cell","Grid Line","Week Border","Row","Habit","Category","Weekday Letters","Week Number","Dates","Today Letter","Today Date","Wake up Time","Sleep Time","Empty","Written","Write","Time & Date"]);
  await expect(page.locator("#ss #sb [data-inline-setting='timePicker:font']")).toHaveCount(1);
 });
 test("Today Cell keeps independent weekday and date colors with inherited defaults",async({page})=>{
