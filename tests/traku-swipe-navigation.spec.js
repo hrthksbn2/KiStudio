@@ -35,7 +35,7 @@ test("Bottom Bar Navigation follows Default Item and Selected Item styling and A
  await page.locator("#ss #sb [data-bottom-navigation-apply]").click();
  expect(await page.evaluate(()=>S.ui.bottomBarNavigation)).toBe("swipe");
  await expect(page.locator("html")).toHaveClass(/swipe-navigation/);
- await expect(page.locator("#homeNav")).toBeHidden();
+ await expect(page.locator("#homeNav")).toBeVisible();
 });
 
 test("Swipe Navigation routes both directions, preserves center alignment and returns Home",async({page})=>{
