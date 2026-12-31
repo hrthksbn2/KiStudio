@@ -1347,7 +1347,7 @@ function addHabitClick(){
 // Swipe navigation is intentionally attached only to the center bottom-bar control.
 $("#ad")?.addEventListener("pointerdown",e=>{
  if((S.ui&&S.ui.bottomBarNavigation)!=="swipe"||e.button!==0)return;
- swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;
+ swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(error){}
 },{passive:true});
 $("#ad")?.addEventListener("pointerup",e=>{
  if(swipePointer!==e.pointerId)return;
