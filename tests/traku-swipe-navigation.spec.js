@@ -13,7 +13,7 @@ async function swipeCenter(page,dx){
 test("Bottom Bar Navigation follows Default Item and Selected Item styling and Apply/Cancel",async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto("/Traku/index.html");
- await page.evaluate(()=>{setStack=["ui","pages","home","home:bar"];bottomNavigationDraft=null;renderSet();document.querySelector("#ss").hidden=false});
+ await page.evaluate(()=>{S.ui.col.selectedItem="#123456";applyUI();setStack=["ui","pages","home","home:bar"];bottomNavigationDraft=null;renderSet();document.querySelector("#ss").hidden=false});
  const title=page.locator("#ss #sb .bottom-navigation-title");
  const popup=page.locator("#ss #sb [data-bottom-navigation-select=popup]");
  const swipe=page.locator("#ss #sb [data-bottom-navigation-select=swipe]");
@@ -27,8 +27,7 @@ test("Bottom Bar Navigation follows Default Item and Selected Item styling and A
  await swipe.click();
  await expect(swipe).toHaveAttribute("aria-pressed","true");
  const selected=await swipe.evaluate(el=>getComputedStyle(el).color);
- const selectedToken=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--c-selectedItem").trim());
- expect(selected).toBe(selectedToken||selected);
+ expect(selected).toBe("rgb(18, 52, 86)");
  await page.locator("#ss #sb [data-bottom-navigation-cancel]").click();
  await expect(page.locator("#ss #sb [data-bottom-navigation-apply]")).toHaveCount(0);
  expect(await page.evaluate(()=>S.ui.bottomBarNavigation||"popup")).toBe("popup");
