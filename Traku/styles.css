@@ -2406,11 +2406,11 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .traku-action-icon[data-icon="swipe2"]{mask-image:url("./assets/icons/swipe2.svg?v=1");-webkit-mask-image:url("./assets/icons/swipe2.svg?v=1")}
 .bar .bar-info-button{height:64px;padding:0;border:0;background:transparent;color:var(--c-app,var(--ink));cursor:pointer}
 .bar .bar-info-button .traku-action-icon{width:12px;height:12px;flex:0 0 12px}
-.bar-info-popup{position:absolute;left:8px;bottom:calc(100% + 7px);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;width:78px;height:78px;padding:7px 5px;box-sizing:border-box;border:1px solid var(--line);background:var(--c-bar);color:var(--c-app,var(--ink));text-align:center}
+.bar-info-popup{position:absolute;left:8px;bottom:calc(100% + 7px);z-index:20;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;justify-items:center;column-gap:8px;row-gap:5px;width:78px;height:78px;padding:7px 5px;box-sizing:border-box;border:1px solid var(--line);background:var(--c-bar);color:var(--c-app,var(--ink));text-align:center}
 .bar-info-popup[hidden]{display:none!important}
-.bar-info-popup .bar-info-hold{display:block;width:calc(var(--s-info,8px)*1.1);height:var(--s-info,8px);flex:0 0 var(--s-info,8px);color:var(--c-info,var(--c-app,var(--ink)))}
-.bar-info-popup .bar-info-copy{display:block;width:100%;font-size:var(--s-info,8px)!important;color:var(--c-info,var(--c-app,var(--ink)))!important;line-height:1.15;text-align:center;white-space:normal}
-.bar-info-popup .bar-info-swipe{display:block;width:calc(var(--s-info,8px)*2.625);height:var(--s-info,8px);flex:0 0 var(--s-info,8px);color:var(--c-info,var(--c-app,var(--ink)))}
+.bar-info-popup .bar-info-hold{grid-column:1;grid-row:1;display:block;width:9px;height:9px;flex:0 0 9px;color:var(--c-info,var(--c-app,var(--ink)))}
+.bar-info-popup .bar-info-copy{grid-column:1 / -1;grid-row:2;display:block;width:100%;font-size:8px!important;color:var(--c-info,var(--c-app,var(--ink)))!important;line-height:1.15;text-align:center;white-space:normal}
+.bar-info-popup .bar-info-swipe{grid-column:2;grid-row:1;display:block;width:21px;height:8px;flex:0 0 8px;color:var(--c-info,var(--c-app,var(--ink)))}
 
 /* Milestone Follow Category is a child subsetting: reveal it only when Ticked is expanded. */
 #ss #sb .setting-list-row.has-subsettings:not(.is-expanded)>.milestone-follow-wrap{display:none!important}
