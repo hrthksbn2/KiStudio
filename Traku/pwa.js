@@ -19,6 +19,44 @@ if ("serviceWorker" in navigator) {
       updateCheckInFlight = false;
     }
   };
+
+  const refreshButton = document.querySelector("[data-app-refresh]");
+  if (refreshButton) {
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true;
+      refreshButton.setAttribute("aria-busy", "true");
+      let controllerChanged = false;
+      const onControllerChange = () => {
+        controllerChanged = true;
+        location.reload();
+      };
+      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, { once: true });
+      try {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (registration) {
+          await registration.update();
+          const worker = registration.installing || registration.waiting;
+          if (worker) {
+            await Promise.race([
+              new Promise(resolve => {
+                const finish = () => {
+                  if (worker.state === "activated" || worker.state === "redundant") {
+                    worker.removeEventListener("statechange", finish);
+                    resolve();
+                  }
+                };
+                worker.addEventListener("statechange", finish);
+                finish();
+              }),
+              new Promise(resolve => setTimeout(resolve, 12000))
+            ]);
+          }
+        }
+      } catch (_) {
+      }
+      if (!controllerChanged) location.reload();
+    });
+  }
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
       .then(registration => {
