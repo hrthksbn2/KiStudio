@@ -234,7 +234,7 @@ th.nm{z-index:3}
 .nr.lr[aria-pressed=true]::after{content:"\2713";font-size:18px;color:var(--ink)}
 .stk{z-index:8}
 .nr.act::after{content:""}
-.org .bar{display:grid}
+.org .bar{display:none}
 .org .nv{opacity:.35}
 .org .c,.org th.nm button{pointer-events:none}
 .org *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -2461,9 +2461,9 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 #ss #sb .bottom-navigation-action .traku-action-icon{width:13px;height:13px}
 
 /* Swipe navigation frame: three equal cells, each independently centered. */
-html.swipe-navigation .bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.swipe-navigation .bar{grid-template-columns:repeat(3,minmax(0,1fr))}\nhtml.swipe-navigation.org .bar{display:grid}
 html.swipe-navigation .bar-cell{display:grid;place-items:center;justify-content:center;align-content:center}
 body.swipe-settings-open #ss{z-index:30}
-body.swipe-settings-open #ss .bk{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-body.swipe-settings-open #ss .sheet{top:calc(50dvh - 64px);bottom:calc(64px + env(safe-area-inset-bottom,0px));height:50dvh;max-height:50dvh}
+body.swipe-settings-open{--swipe-bar-height:calc(64px + env(safe-area-inset-bottom,0px))}\nbody.swipe-settings-open #ss .bk{bottom:var(--swipe-bar-height)}
+body.swipe-settings-open #ss .sheet{top:calc(50dvh - var(--swipe-bar-height));bottom:var(--swipe-bar-height);height:50dvh;max-height:50dvh}
 body.swipe-settings-open .bar{z-index:32}
