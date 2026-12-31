@@ -69,7 +69,7 @@ test("Hold bubbles change by page and Settings overlays the active page",async({
  await expect(page.locator("#ss")).toBeVisible();
  await expect(page.locator("#v")).toBeVisible();
 
- await page.locator("#stx").click();
+ await page.locator("#ss .bk").click();
  await swipeBottomBar(page,80);
  await expect(page.locator("#dash")).toBeVisible();
 
