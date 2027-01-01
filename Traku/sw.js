@@ -1,4 +1,4 @@
-const CACHE_NAME = "traku-pages-v668";
+const CACHE_NAME = "traku-pages-v669";
 const APP_SHELL = [
   "./index.html",
   "./styles.css",
@@ -19,7 +19,6 @@ const APP_SHELL = [
   "./assets/icons/calendar.svg?v=344",
   "./assets/icons/home.svg?v=344",
   "./assets/icons/journal.svg?v=344",
-  "./assets/icons/organize.svg?v=344",
   "./assets/icons/dashboard.svg?v=344",
   "./assets/icons/settings.svg?v=344",
   "./assets/icons/copy.svg?v=375",
@@ -84,8 +83,14 @@ self.addEventListener("install", event => {
       if (!response.ok) throw new Error("Failed to refresh app shell: " + path);
       await cache.put(url.href, response);
     }));
-    await self.skipWaiting();
+    // Keep the new worker in "waiting" until the user chooses Update.
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "TRAKU_ACTIVATE_UPDATE") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", event => {
@@ -104,7 +109,6 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.searchParams.has("traku_check")) return;
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {
