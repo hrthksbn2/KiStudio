@@ -77,18 +77,21 @@
     updateNotice.hidden = false;
   }
 
-  function journalHasUnsavedChanges() {
-    const bar = document.getElementById("journalConfirmBar");
-    return !!(bar && !bar.hidden);
+  function hasUnsavedEditorState() {
+    const journalBar = document.getElementById("journalConfirmBar");
+    if (journalBar && !journalBar.hidden) return true;
+    return Array.from(document.querySelectorAll('[role="dialog"]')).some(dialog =>
+      dialog.getClientRects().length > 0
+    );
   }
 
   function activateUpdate() {
     if (!waitingWorker || applyingUpdate) return;
 
-    if (journalHasUnsavedChanges()) {
+    if (hasUnsavedEditorState()) {
       updateMessage.textContent = isMalay()
-        ? "Simpan jurnal dahulu sebelum mengemas kini."
-        : "Save your journal before updating.";
+        ? "Simpan atau tutup panel yang sedang dibuka sebelum mengemas kini."
+        : "Save or close the open panel before updating.";
       return;
     }
 
