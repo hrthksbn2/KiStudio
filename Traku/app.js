@@ -1164,7 +1164,7 @@ function streaks(h){const ks=Object.keys(S.logs).filter(k=>(S.logs[k]||[]).inclu
  const t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());let c=0;if(!(S.logs[key(d)]||[]).includes(h.id))d.setDate(d.getDate()-1);
  while((S.logs[key(d)]||[]).includes(h.id)){c++;d.setDate(d.getDate()-1)}return [best,c]}
 const topStreaks=n=>S.habits.map(h=>[h,streaks(h)]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,n);
-const pct=(x,t)=>t?Math.round(100*x/t):0;
+const pct=(x,t)=>t?Math.round(1000*x/t)/10:0;
 const HC=["pd","ws","sd","st","tt","bd","th"],HCODE={pd:"%",ws:"W/S",sd:"SD",st:"STK",tt:"TOT",bd:"BEST",th:"T/W"};let cyc={};
 function bestDay(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;let bk=null,bp=-1;for(const k of Object.keys(S.logs).sort()){const p=dayPct(k,ids);if(p>=bp){bp=p;bk=k}}return bk&&bp>0?{k:bk,p:Math.round(bp*100)}:null}
 function bestMonth(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;const m={},t=new Date(),cu=t.getFullYear()+"-"+p2(t.getMonth()+1);
