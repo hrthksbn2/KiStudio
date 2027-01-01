@@ -1386,13 +1386,14 @@ function addHabitClick(){
  document.addEventListener("pointerup",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);if(holdMenu.length){let chosen=null;if(holdMoved){let best=Infinity;Object.keys(holdTargets).forEach(id=>{const p=holdTargets[id],d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<best){best=d;chosen=id}})}closeHoldMenu();if(chosen==="settings")showSwipeSettings();else if(chosen==="organize"&&activeNavigationPage()==="table")enterOrg();else if(chosen==="add-event"&&activeNavigationPage()==="cal")openEventSheet();else if(chosen==="home")goSwipeHome();if(!e.target.closest("#ad"))addHoldConsumed=false}holdPointer=null},{passive:true});
  document.addEventListener("pointercancel",e=>{if(holdPointer!==e.pointerId)return;clearTimeout(addHoldTimer);closeHoldMenu();addHoldConsumed=false;holdPointer=null},{passive:true});
 
-// Fixed page navigation: horizontal gestures are recognized only inside the Bottom Bar.
+// Fixed page navigation: recognize horizontal gestures from every part of the Bottom Bar.
 function attachSwipeGesture(target){
  if(!target)return;
+ // Capture phase is required because child controls (such as the Info button) stop bubbling.
  target.addEventListener("pointerdown",e=>{
   if(e.button!==0||e.target.closest(".obar"))return;
   swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;
- },{passive:true});
+ },{capture:true,passive:true});
  // Listen for release at document level so a swipe can finish outside the fixed bar.
  document.addEventListener("pointerup",e=>{
   if(swipePointer!==e.pointerId)return;
