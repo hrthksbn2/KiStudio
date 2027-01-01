@@ -178,8 +178,14 @@
     refreshButton.addEventListener("click", async () => {
       refreshButton.disabled = true;
       refreshButton.setAttribute("aria-busy", "true");
+      dismissedWorker = null;
       await checkForUpdate();
-      if (registration && registration.waiting) showNotice(registration.waiting);
+      if (registration && registration.waiting) {
+        showNotice(registration.waiting);
+      } else if (!registration || !registration.installing) {
+        // Preserve the existing header refresh action when no update is being installed.
+        location.reload();
+      }
       refreshButton.disabled = false;
       refreshButton.removeAttribute("aria-busy");
     });
