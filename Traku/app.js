@@ -968,10 +968,10 @@ function renderDash(){
  const bw=bestWd(),bd0=bestDay(),bm0=bestMonth(),dd0=bd0?new Date(bd0.k+"T00:00:00"):null;
  const d1=doneTot(1),d2=doneTot(2),yearDays=(Date.UTC(monthYear+1,0,1)-Date.UTC(monthYear,0,1))/86400000,d4=[doneTot(4)[0],H*yearDays];
  const defs=[
-  ["p1",pn[0],pct(d1[0],d1[1]),d1[0]+" / "+d1[1],false],
-  ["p2",pn[1],pct(d2[0],d2[1]),d2[0]+" / "+d2[1],false],
-  ["p3",monthHeading,monthPercent,`${l.mo[monthIndex]} ${monthYear} · ${monthTicks.toLocaleString()} / ${monthTotal.toLocaleString()}`,false],
-  ["p4",pn[3],pct(d4[0],d4[1]),d4[0]+" / "+d4[1],false],
+  ["p1",pn[0],pct(d1[0],d1[1])+"%",d1[0]+" / "+d1[1],false],
+  ["p2",pn[1],pct(d2[0],d2[1])+"%",d2[0]+" / "+d2[1],false],
+  ["p3",monthHeading,monthPercent+"%",`${l.mo[monthIndex]} ${monthYear} · ${monthTicks.toLocaleString()} / ${monthTotal.toLocaleString()}`,false],
+  ["p4",pn[3],pct(d4[0],d4[1])+"%",d4[0]+" / "+d4[1],false],
   ["wake",l.tmw,fmtA(avgTm("w",3)),l.p2+" "+fmtA(avgTm("w",2))+" · "+l.p4+" "+fmtA(avgTm("w",4)),false],
   ["sleep",l.tms,fmtA(avgTm("s",3)),l.p2+" "+fmtA(avgTm("s",2))+" · "+l.p4+" "+fmtA(avgTm("s",4)),false],
   ["duration",l.dsd,durAvg(3),l.p2+" "+durAvg(2),false],
