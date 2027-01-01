@@ -1397,7 +1397,7 @@ function attachSwipeGesture(target){
   if(swipePointer!==e.pointerId)return;
   if(holdMenu.length){swipePointer=null;return}
   const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
-  if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){clearTimeout(addHoldTimer);holdPointer=null;swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
+  if(Math.abs(dx)>=28&&Math.abs(dx)>Math.abs(dy)*1.15){clearTimeout(addHoldTimer);holdPointer=null;swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
  },{passive:true});
  target.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
 }
