@@ -1393,13 +1393,14 @@ function attachSwipeGesture(target){
   if(e.button!==0||e.target.closest(".obar"))return;
   swipePointer=e.pointerId;swipeStartX=e.clientX;swipeStartY=e.clientY;swipeGestureConsumed=false;
  },{passive:true});
- target.addEventListener("pointerup",e=>{
+ // Listen for release at document level so a swipe can finish outside the fixed bar.
+ document.addEventListener("pointerup",e=>{
   if(swipePointer!==e.pointerId)return;
   if(holdMenu.length){swipePointer=null;return}
   const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;swipePointer=null;
   if(Math.abs(dx)>=28&&Math.abs(dx)>Math.abs(dy)*1.15){clearTimeout(addHoldTimer);holdPointer=null;swipeGestureConsumed=true;swipeNavigate(dx);setTimeout(()=>{swipeGestureConsumed=false},450);}
  },{passive:true});
- target.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
+ document.addEventListener("pointercancel",e=>{if(swipePointer===e.pointerId)swipePointer=null},{passive:true});
 }
 attachSwipeGesture(document.querySelector(".bar"));
 
