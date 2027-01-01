@@ -971,7 +971,7 @@ function renderDash(){
   ["p1",pn[0],pct(d1[0],d1[1])+"%",d1[0]+" / "+d1[1],false],
   ["p2",pn[1],pct(d2[0],d2[1])+"%",d2[0]+" / "+d2[1],false],
   ["p3",monthHeading,monthPercent+"%",`${l.mo[monthIndex]} ${monthYear} · ${monthTicks.toLocaleString()} / ${monthTotal.toLocaleString()}`,false],
-  ["p4",pn[3],pct(d4[0],d4[1])+"%",d4[0]+" / "+d4[1],false],
+  ["p4",pn[3],pctYear(d4[0],d4[1])+"%",d4[0]+" / "+d4[1],false],
   ["wake",l.tmw,fmtA(avgTm("w",3)),l.p2+" "+fmtA(avgTm("w",2))+" · "+l.p4+" "+fmtA(avgTm("w",4)),false],
   ["sleep",l.tms,fmtA(avgTm("s",3)),l.p2+" "+fmtA(avgTm("s",2))+" · "+l.p4+" "+fmtA(avgTm("s",4)),false],
   ["duration",l.dsd,durAvg(3),l.p2+" "+durAvg(2),false],
@@ -1165,6 +1165,7 @@ function streaks(h){const ks=Object.keys(S.logs).filter(k=>(S.logs[k]||[]).inclu
  while((S.logs[key(d)]||[]).includes(h.id)){c++;d.setDate(d.getDate()-1)}return [best,c]}
 const topStreaks=n=>S.habits.map(h=>[h,streaks(h)]).sort((a,b)=>b[1][0]-a[1][0]).slice(0,n);
 const pct=(x,t)=>t?Math.round(1000*x/t)/10:0;
+ const pctYear=(x,t)=>t?(100*x/t).toFixed(2):"0.00";
 const HC=["pd","ws","sd","st","tt","bd","th"],HCODE={pd:"%",ws:"W/S",sd:"SD",st:"STK",tt:"TOT",bd:"BEST",th:"T/W"};let cyc={};
 function bestDay(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;let bk=null,bp=-1;for(const k of Object.keys(S.logs).sort()){const p=dayPct(k,ids);if(p>=bp){bp=p;bk=k}}return bk&&bp>0?{k:bk,p:Math.round(bp*100)}:null}
 function bestMonth(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;const m={},t=new Date(),cu=t.getFullYear()+"-"+p2(t.getMonth()+1);
@@ -1173,7 +1174,7 @@ function bestMonth(){const ids=S.habits.map(h=>h.id);if(!ids.length)return null;
  return bq&&bp>0?{y:+bq.slice(0,4),m:+bq.slice(5)-1,p:Math.round(bp*100)}:null}
 function cardItems(id){
  const l=L(),H=S.habits.length,pn=[l.p1,l.p2,l.p3,l.p4],M=l.mo,dh="\u2013";
- if(id==="pd")return [1,2,3,4].map(p=>{const d=doneTot(p);return {l:pn[p-1],v:pct(d[0],d[1])+"%",s:d[0]+"/"+d[1]}});
+ if(id==="pd")return [1,2,3,4].map(p=>{const d=doneTot(p);return {l:pn[p-1],v:(p===4?pctYear(d[0],d[1]):pct(d[0],d[1]))+"%",s:d[0]+"/"+d[1]}});
  if(id==="ws")return [{l:l.tmw,v:fmtA(avgTm("w",3)),s:"W "+fmtA(avgTm("w",2))},{l:l.tms,v:fmtA(avgTm("s",3)),s:"W "+fmtA(avgTm("s",2))}];
  if(id==="sd")return [{l:l.f_sd,v:durAvg(3),s:"W "+durAvg(2)}];
  if(id==="st"){const all=topStreaks(H),run=all.filter(x=>x[1][1]>0).length,o=all.map((x,i)=>({l:l.bs+" #"+(i+1),v:x[1][0]+l.dy,s:esc(x[0].n)}));o.push({l:l.f_rn,v:run+"/"+H,s:l.f_h});return o}
