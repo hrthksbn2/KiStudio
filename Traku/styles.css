@@ -2439,3 +2439,78 @@ html[data-pg="dash"] #obar,html[data-pg="cal"] #obar{display:none!important;visi
 .hold-orb .home-icon,.event-add-button .event-add-icon,.hold-orb .event-add-icon{width:var(--s-actionSymbol,20px)!important;height:var(--s-actionSymbol,20px)!important;flex:0 0 var(--s-actionSymbol,20px)!important;color:var(--action-symbol-color,var(--on-ad,var(--ink)))!important;opacity:var(--action-symbol-opacity,1)!important}
 
 
+
+
+/* Traku PWA update notice: non-blocking bottom toast, matching the app shell. */
+.traku-update-notice{
+  position:fixed;
+  left:12px;
+  right:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:auto;
+  max-width:420px;
+  margin:0 auto;
+  padding:12px;
+  box-sizing:border-box;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:var(--c-bar, #27282b);
+  color:var(--c-app, var(--ink, #d8d6c9));
+  box-shadow:0 5px 22px rgba(0,0,0,.34);
+  font-family:var(--font-app, "Symtext", sans-serif);
+}
+.traku-update-notice[hidden]{display:none!important}
+.traku-update-copy{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.traku-update-heading{
+  font-size:12px;
+  line-height:1.25;
+  font-weight:700;
+}
+.traku-update-message{
+  font-size:10px;
+  line-height:1.35;
+  opacity:.82;
+}
+.traku-update-actions{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:8px;
+}
+.traku-update-actions button{
+  min-height:30px;
+  padding:5px 8px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-size:10px;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.traku-update-actions .traku-update-now{
+  border-color:var(--c-app, var(--ink));
+  background:var(--c-app, var(--ink));
+  color:var(--c-bar, #27282b);
+}
+.traku-update-actions button:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+@media(max-width:360px){
+  .traku-update-notice{left:8px;right:8px;gap:8px;padding:10px}
+  .traku-update-actions{gap:5px}
+  .traku-update-actions button{padding:5px 6px;font-size:9px}
+}
